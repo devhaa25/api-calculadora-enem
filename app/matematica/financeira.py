@@ -71,7 +71,7 @@ def resolver_juros(
     return Resposta(
         materia="matematica",
         titulo=f"Juros {regime}",
-        resultado=f"{falta} = {texto(falta, achado)} e J = {dinheiro(juros)}",
+        resultado=f"{falta} = {texto(falta, achado)}; J = {dinheiro(juros)}",
         formula="J = C·i·t; M = C + J" if simples else "M = C·(1 + i)^t; J = M - C",
         dados=dados,
         passos=passos,

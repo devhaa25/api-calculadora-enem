@@ -1,9 +1,12 @@
 """PA e PG: com 3 dos 4 dados (a1, an, n e razão), encontra o que falta e a soma."""
 
 from fractions import Fraction
+from typing import Annotated, Literal
+
+from pydantic import Field
 
 from app.comum.formato import numero, par, para_float
-from app.comum.modelos import ErroCalculo, Resposta
+from app.comum.modelos import ErroCalculo, Numero, Resposta
 
 MAX_N_PG = 1000
 TERMOS_EXIBIDOS = 10
@@ -24,14 +27,16 @@ def _montar(titulo: str, formula: str, razao: str, dados: dict[str, Fraction], p
     nomes = {"a1": "a₁", "an": "aₙ"}
     partes = []
     for s in solucoes:
-        texto = f"{nomes.get(falta, falta)} = {numero(s[falta])} e Sₙ = {numero(s['soma'])}"
+        # Com duas razões possíveis, cada par de valores fica junto.
+        ligacao = " e " if len(solucoes) > 1 else "; "
+        texto = f"{nomes.get(falta, falta)} = {numero(s[falta])}{ligacao}Sₙ = {numero(s['soma'])}"
         if s.get("soma_infinita") is not None:
             texto += f" (soma infinita = {numero(s['soma_infinita'])})"
         partes.append(texto)
     return Resposta(
         materia="matematica",
         titulo=titulo,
-        resultado=" ou ".join(partes),
+        resultado="; ou ".join(partes),
         formula=formula,
         dados={nomes.get(k, k): numero(v) for k, v in dados.items()},
         passos=passos,
@@ -188,3 +193,10 @@ def resolver_pg(a1: float | None = None, an: float | None = None,
         "Progressão geométrica (PG)", "aₙ = a₁·q^(n - 1); Sₙ = a₁·(qⁿ - 1) / (q - 1)", "q", dados, passos,
         solucoes, explicacao,
     )
+
+
+def resolver(tipo: Literal["aritmetica", "geometrica"], a1: Numero | None = None, an: Numero | None = None,
+             n: Annotated[int, Field(ge=1, le=1_000_000)] | None = None, razao: Numero | None = None) -> Resposta:
+    if tipo == "aritmetica":
+        return resolver_pa(a1, an, n, razao)
+    return resolver_pg(a1, an, n, razao)

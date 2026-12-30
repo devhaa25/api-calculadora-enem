@@ -56,9 +56,12 @@ a { color: inherit; text-decoration: none; }
 .seletor { display: none; }
 
 main { background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; padding: 1.75rem; }
-#instrucao { margin: 0.4rem 0 1.25rem; color: var(--suave); max-width: 60ch; }
+#introducao { margin: 0.5rem 0 1rem; font-size: 1.1rem; line-height: 1.4; }
+#introducao p { margin: 0 0 0.25rem; }
+#instrucao { margin: 0.4rem 0 1.25rem; color: var(--suave); max-width: 65ch; white-space: pre-line; }
 
-#modelo { margin-bottom: 1.25rem; padding: 0.9rem 1.1rem; background: var(--fundo); border-left: 4px solid var(--tinta); font-size: 1.25rem; line-height: 1.9; overflow-x: auto; }
+#modelo, .caixa { padding: 0.9rem 1.1rem; background: var(--fundo); border-left: 4px solid var(--tinta); font-size: 1.25rem; line-height: 1.9; overflow-x: auto; }
+#modelo { margin-bottom: 1.25rem; }
 #modelo p { margin: 0; }
 #modelo sup, #modelo sub { font-size: 0.75em; line-height: 0; }
 .letra, .valor { padding: 0.05em 0.25em; border-radius: 4px; }
@@ -106,6 +109,37 @@ input:not([type="checkbox"]), select {
 
 .linha > button { align-self: end; }
 
+.itens { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.itens li { display: flex; }
+.itens input:not([type="checkbox"]) { width: 6.5rem; text-align: center; }
+.itens button { min-width: 2.75rem; padding: 0; margin-left: -1px; color: var(--suave); }
+.itens li:has(button:not([hidden])) input { border-radius: 6px 0 0 6px; }
+.itens li button { border-radius: 0 6px 6px 0; border-color: var(--suave); }
+.proporcao { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; line-height: 1.4; }
+.fator { display: flex; align-items: flex-end; gap: 0.75rem; }
+.bloco { display: grid; justify-items: center; gap: 0.3rem; }
+.legenda { font-size: 0.9rem; color: var(--suave); }
+.sinal { display: flex; align-items: center; height: 5.4rem; }
+.caixa input:not([type="checkbox"]) { min-width: 3.25rem; max-width: 9rem; min-height: 2.3rem; padding: 0.1rem 0.3rem; text-align: center; font-weight: 600; background: var(--papel); border-color: var(--tinta); }
+.caixa input:placeholder-shown { border-style: dashed; border-color: var(--suave); background: none; cursor: pointer; }
+.partes { align-items: center; }
+.partes + .partes { margin-top: 1rem; }
+.partes .fracao .fracao { align-items: center; }
+.caixa + .botoes { margin-top: 0.75rem; }
+.proporcao .fracao { margin: 0; }
+.proporcao .fracao > :first-child { padding-bottom: 0.25rem; }
+.proporcao .fracao > :last-child { padding-top: 0.25rem; }
+.preencher { overflow-x: auto; padding-block: 0.2rem; }
+.preencher p { margin: 0; line-height: 2.6; }
+.preencher input:not([type="checkbox"]) { max-width: 14rem; margin: 0 0.15em; line-height: 1.4; }
+.preencher sub { display: inline-block; vertical-align: -0.9em; font-size: 0.85em; line-height: 1; }
+/* Com vários espaços vazios, basta um aviso: os outros ficam com a borda vermelha. */
+.caixa .aviso:not([hidden]) ~ .aviso { display: none; }
+.preencher sup { display: inline-block; vertical-align: 1.1em; font-size: 0.85em; line-height: 1; }
+.caixa > .legenda { margin: 0.75rem 0 0; line-height: 1.5; }
+.caixa .aviso { margin-top: 0.75rem; }
+fieldset > .aviso { margin: 0 0 0.75rem; }
+
 .botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 button {
   min-height: 2.75rem;
@@ -141,5 +175,8 @@ th { color: var(--cor); }
   .seletor select { background: var(--papel); }
   .corpo { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1rem; }
   .corpo main { padding: 1.1rem; }
+  .caixa { padding-inline: 0.75rem; }
+  .preencher { font-size: 1.05rem; }
+  .preencher input:not([type="checkbox"]) { min-width: 2.4rem; padding-inline: 0.1rem; }
   .linha { grid-template-columns: 1fr 1fr; padding-bottom: 0.5rem; border-bottom: 1px solid var(--linha); }
 }

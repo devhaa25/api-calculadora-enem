@@ -12,8 +12,9 @@ cliente = TestClient(app)
     [
         ("/matematica/segundo-grau", {"a": 1, "b": -5, "c": 6}, "x₁ = 3 e x₂ = 2"),
         ("/matematica/primeiro-grau", {"a": 2, "b": -6, "x": 5}, "Raiz: x = 3; f(5) = 4"),
-        ("/matematica/pa", {"a1": 2, "r": 3, "n": 10}, "aₙ = 29 e Sₙ = 155"),
-        ("/matematica/pg", {"a1": 3, "q": 2, "n": 5}, "aₙ = 48 e Sₙ = 93"),
+        ("/matematica/progressoes", {"tipo": "aritmetica", "a1": 2, "razao": 3, "n": 10}, "aₙ = 29; Sₙ = 155"),
+        ("/matematica/progressoes", {"tipo": "geometrica", "a1": 3, "razao": 2, "n": 5}, "aₙ = 48; Sₙ = 93"),
+        ("/matematica/progressoes", {"tipo": "geometrica", "a1": 1, "an": 4, "n": 3}, "q = 2 e Sₙ = 7; ou q = -2 e Sₙ = 3"),
         ("/matematica/logaritmo", {"logaritmando": 1000}, "log de 1000 na base 10 = 3"),
         ("/matematica/exponencial", {"a": 3, "b": 2, "c": 24}, "x = 3"),
         ("/matematica/triangulo-retangulo", {"hipotenusa": 10, "angulo": 30}, "cateto oposto = 5 e cateto adjacente = 8,66025"),

@@ -1,45 +1,16 @@
-"""Porcentagem, escala e divisão em partes proporcionais."""
+"""Escala e divisão em partes proporcionais."""
 
-from typing import Literal
+from typing import Annotated, Literal
+
+from pydantic import Field
 
 from app.comum.formato import exato, numero, para_float
 from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
 from app.comum.validacao import exigir_positivos
-from app.matematica.texto import fracao, par_exato
+from app.matematica.texto import conferir_nome, fracao, par_exato
 
 n = numero
 EM_CM = {"cm": 1, "m": 100, "km": 100_000}
-
-
-def resolver_porcentagem(parte: Numero | None = None, total: Numero | None = None, taxa: Numero | None = None) -> Resposta:
-    if [parte, total, taxa].count(None) != 1:
-        raise ErroCalculo("Informe exatamente 2 destes 3 dados: parte, total e porcentagem.")
-    exigir_positivos(parte=parte, total=total, porcentagem=taxa)
-    dados = {}
-    if parte is not None:
-        dados["parte"] = n(parte)
-    if total is not None:
-        dados["total"] = n(total)
-    if taxa is not None:
-        dados["porcentagem"] = f"{n(taxa)}%"
-    if taxa is None:
-        taxa = para_float(100 * fracao(parte) / fracao(total))
-        resultado = f"{n(taxa)}%"
-        passos = [f"Parte sobre o total: {n(parte)} / {n(total)} = {n(taxa / 100)}", f"Vezes 100: {n(taxa / 100)}·100 = {n(taxa)}%"]
-    elif parte is None:
-        parte = para_float(fracao(taxa) * fracao(total) / 100)
-        resultado = f"Parte = {n(parte)}"
-        passos = [f"{n(taxa)}% = {n(taxa)} / 100 = {n(taxa / 100)}", f"Parte = {n(taxa / 100)}·{n(total)} = {n(parte)}"]
-    else:
-        total = para_float(100 * fracao(parte) / fracao(taxa))
-        resultado = f"Total = {n(total)}"
-        passos = [f"{n(taxa)}% = {n(taxa)} / 100 = {n(taxa / 100)}", f"Total = {n(parte)} / {n(taxa / 100)} = {n(total)}"]
-    return Resposta(
-        materia="matematica", titulo="Porcentagem", resultado=resultado, formula="porcentagem = 100·parte / total",
-        dados=dados, passos=passos,
-        explicacao="Porcentagem é uma fração de denominador 100: 25% = 25/100 = 0,25. O total é sempre o valor que vem depois de “de”, como em 25% de 80.",
-        valores={"parte": parte, "total": total, "taxa": taxa},
-    )
 
 
 def resolver_escala(
@@ -89,29 +60,48 @@ def resolver_escala(
     )
 
 
-def resolver_divisao_proporcional(total: Numero, pesos: Lista, tipo: Literal["direta", "inversa"] = "direta") -> Resposta:
+def resolver_divisao_proporcional(
+    total: Numero,
+    pesos: Lista,
+    nomes: Annotated[list[Annotated[str, Field(min_length=1, max_length=12)]], Field(max_length=20, description="Nome de cada parte, como a, b e c")],
+    tipo: Literal["direta", "inversa"] = "direta",
+) -> Resposta:
     exigir_positivos(total=total)
     if len(pesos) < 2 or any(p < 1e-12 for p in pesos):
         raise ErroCalculo("Informe ao menos dois números, todos maiores que zero.")
-    usados = [fracao(p) if tipo == "direta" else 1 / fracao(p) for p in pesos]
+    if len(nomes) != len(pesos) or len(set(nomes)) != len(nomes):
+        raise ErroCalculo("Dê um nome diferente para cada parte.")
+    for nome in nomes:
+        conferir_nome(nome)
+    direta = tipo == "direta"
+    usados = [fracao(p) if direta else 1 / fracao(p) for p in pesos]
     soma = sum(usados)
     k = fracao(total) / soma
-    partes = [k * p for p in usados]
-    passos = []
-    if tipo == "inversa":
-        passos.append("Na divisão inversa, use o inverso de cada número: " + "; ".join(f"1/{n(p)}" for p in pesos))
-    passos += [
-        f"Soma: {' + '.join(map(exato, usados))} = {exato(soma)}",
-        f"Constante de proporcionalidade: k = {n(total)} / {par_exato(soma)} = {exato(k)}",
-        *(f"Parte {i}: {par_exato(k)}·{par_exato(p)} = {exato(x)}" for i, (p, x) in enumerate(zip(usados, partes), 1)),
-    ]
+    partes = [k * u for u in usados]
+    # Na inversa, cada parte é dividida pelo inverso do número: a / (1/2).
+    escritos = [n(p) if direta else f"(1/{n(p)})" for p in pesos]
+    fracoes = [f"{nome} / {e}" for nome, e in zip(nomes, escritos)]
+    soma_dos_nomes = " + ".join(nomes)
+    parcelas = " + ".join(e.strip("()") for e in escritos)
     return Resposta(
-        materia="matematica", titulo=f"Divisão {tipo}mente proporcional", resultado="Partes: " + "; ".join(map(exato, partes)),
-        formula="k = total / soma; parte = k·número" if tipo == "direta" else "k = total / soma dos inversos; parte = k / número",
-        dados={"total": n(total), "números": "; ".join(map(n, pesos))}, passos=passos,
+        materia="matematica", titulo=f"Divisão {tipo}mente proporcional",
+        resultado="; ".join(f"{nome} = {exato(x)}" for nome, x in zip(nomes, partes)),
+        formula="a + b + … = total; " + (
+            "a / n₁ = b / n₂ = … = total / (n₁ + n₂ + …)" if direta
+            else "a / (1 / n₁) = b / (1 / n₂) = … = total / (1 / n₁ + 1 / n₂ + …)"
+        ),
+        dados={"total": n(total), "números": "; ".join(map(n, pesos))},
+        passos=[
+            f"{soma_dos_nomes} = {n(total)}",
+            f"{' = '.join(fracoes)} = ({soma_dos_nomes}) / ({parcelas}) = {n(total)} / {par_exato(soma)} = {exato(k)}",
+            *(f"{f} = {exato(k)} ⇒ {nome} = {e}·{par_exato(k)} ⇒ {nome} = {exato(x)}"
+              for f, nome, e, x in zip(fracoes, nomes, escritos, partes)),
+            f"Conferindo a soma: {' + '.join(map(exato, partes))} = {n(total)}",
+        ],
         explicacao=(
-            "Na divisão direta, quem tem o maior número recebe mais, como no lucro de sócios que investiram valores diferentes. "
-            "Na inversa, recebe menos, como em um prêmio dividido conforme as faltas."
+            "Todas as frações têm o mesmo valor, a constante de proporcionalidade. "
+            + ("Use a direta, por exemplo, para dividir o lucro conforme o que cada sócio investiu." if direta
+               else "Na inversa, cada número é trocado pelo seu inverso, como em um prêmio dividido conforme as faltas.")
         ),
         valores={"k": para_float(k), "partes": [para_float(x) for x in partes]},
     )

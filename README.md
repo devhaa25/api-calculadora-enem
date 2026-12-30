@@ -4,13 +4,13 @@ API em Python que resolve cálculos do ensino médio brasileiro e explica cada p
 
 **Acesse:** https://api-calculadora-ensino-medio.vercel.app/
 
-São 179 cálculos. As rotas seguem o formato `POST /materia/calculo` e estão documentadas em `/docs`.
+São 176 cálculos. As rotas seguem o formato `POST /materia/calculo` e estão documentadas em `/docs`.
 
 Os grupos seguem os subtítulos dos objetos de conhecimento da matriz de referência do ENEM. A tela inicial também tem uma calculadora simples e um conversor de números e unidades.
 
 ### Matemática
 
-- **Conhecimentos numéricos:** MMC e MDC, Fatoração e divisores, Regra de três simples, Regra de três composta, Divisão proporcional, Porcentagem, Aumentos e descontos, Juros simples e compostos, Progressão aritmética (PA), Progressão geométrica (PG), Análise combinatória, Operações com conjuntos, Diagrama de Venn
+- **Conhecimentos numéricos:** MDC e MMC, Fatoração e divisores, Regra de três, Divisão proporcional, Aumentos e descontos, Juros simples e compostos, Progressões (PA e PG), Análise combinatória, Operações com conjuntos, Diagrama de Venn
 - **Conhecimentos geométricos:** Geometria plana, Geometria espacial, Polígonos regulares, Relação de Euler, Escala, Ângulos, Setor circular, Simetria no plano, Teorema de Tales, Semelhança de triângulos, Triângulo retângulo, Relações métricas no triângulo retângulo, Lei dos cossenos, Lei dos senos
 - **Conhecimentos de estatística e probabilidade:** Estatística, Tabela de frequências, Média ponderada, Probabilidade, Probabilidade binomial
 - **Conhecimentos algébricos:** Função do 1º grau, Equação do 2º grau, Inequação do 1º grau, Inequação do 2º grau, Equação modular, Equação exponencial, Logaritmo, Função racional, Divisão de polinômios, Raízes de um polinômio, Ciclo trigonométrico, Funções seno e cosseno

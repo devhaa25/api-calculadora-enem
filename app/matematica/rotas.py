@@ -51,39 +51,9 @@ def calcular_segundo_grau(entrada: EntradaSegundoGrau) -> Resposta:
     return segundo_grau.resolver(entrada.a, entrada.b, entrada.c)
 
 
-class EntradaProgressao(BaseModel):
-    """Informe exatamente 3 dos 4 dados: a1, an, n e a razão."""
-
-    a1: Numero | None = Field(None, description="Primeiro termo")
-    an: Numero | None = Field(None, description="Último termo (n-ésimo)")
-    n: int | None = Field(None, ge=1, le=1_000_000, description="Número de termos")
-
-
-class EntradaPA(EntradaProgressao):
-    r: Numero | None = Field(None, description="Razão")
-
-    model_config = {"json_schema_extra": {"examples": [{"a1": 2, "r": 3, "n": 10}]}}
-
-
-class EntradaPG(EntradaProgressao):
-    q: Numero | None = Field(None, description="Razão")
-
-    model_config = {"json_schema_extra": {"examples": [{"a1": 3, "q": 2, "n": 5}]}}
-
-
 @rotas.post("/primeiro-grau", summary="Analisa f(x) = ax + b")
 def calcular_primeiro_grau(entrada: EntradaPrimeiroGrau) -> Resposta:
     return primeiro_grau.resolver(entrada.a, entrada.b, entrada.x)
-
-
-@rotas.post("/pa", summary="Progressão aritmética")
-def calcular_pa(entrada: EntradaPA) -> Resposta:
-    return progressoes.resolver_pa(**entrada.model_dump())
-
-
-@rotas.post("/pg", summary="Progressão geométrica")
-def calcular_pg(entrada: EntradaPG) -> Resposta:
-    return progressoes.resolver_pg(**entrada.model_dump())
 
 
 class EntradaLogaritmo(BaseModel):
@@ -307,8 +277,8 @@ def calcular_dois_pontos(entrada: EntradaDoisPontos) -> Resposta:
 registrar_relacoes(rotas, relacoes.RELACOES)
 for rota, titulo, funcao in [
     ("divisores", "Fatoração, divisores e números primos", aritmetica.resolver_divisores),
-    ("porcentagem", "Parte, total ou porcentagem", proporcao.resolver_porcentagem),
     ("escala", "Escala de mapas, plantas e maquetes", proporcao.resolver_escala),
+    ("progressoes", "Progressão aritmética (PA) ou geométrica (PG)", progressoes.resolver),
     ("divisao-proporcional", "Divisão em partes proporcionais", proporcao.resolver_divisao_proporcional),
     ("angulos", "Complemento, suplemento e radianos", figuras.resolver_angulos),
     ("semelhanca", "Semelhança e congruência de triângulos", figuras.resolver_semelhanca),
@@ -318,9 +288,8 @@ for rota, titulo, funcao in [
     ("tabela-de-frequencias", "Média, mediana, moda e desvio de dados agrupados", estatistica.resolver_tabela),
     ("funcao-racional", "Domínio, assíntotas e zero", funcao_racional.resolver),
     ("reta-por-um-ponto", "Reta paralela e perpendicular por um ponto", analitica.resolver_reta_por_ponto),
-    ("mmc-mdc", "MMC e MDC por fatoração", aritmetica.resolver_mmc_mdc),
-    ("regra-de-tres", "Regra de três simples, direta ou inversa", aritmetica.resolver_regra_de_tres),
-    ("regra-de-tres-composta", "Regra de três com várias grandezas", aritmetica.resolver_regra_de_tres_composta),
+    ("mmc-mdc", "MDC e MMC por fatoração", aritmetica.resolver_mmc_mdc),
+    ("regra-de-tres", "Regra de três simples ou composta", aritmetica.resolver_regra_de_tres),
     ("conjuntos", "União, interseção e diferença", conjuntos.resolver_operacoes),
     ("diagrama-de-venn", "Problemas com dois ou três conjuntos", conjuntos.resolver_venn),
     ("inequacao-primeiro-grau", "Resolve a·x + b > 0 e semelhantes", inequacoes.resolver_primeiro_grau),

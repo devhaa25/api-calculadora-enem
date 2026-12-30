@@ -1,15 +1,14 @@
-"""MMC, MDC, divisores e regra de três."""
+"""MDC, MMC, divisores e regra de três."""
 
 from fractions import Fraction
 from math import gcd, lcm, prod
-from typing import Annotated, Literal
+from typing import Annotated, Literal, TypedDict
 
 from pydantic import Field
 
 from app.comum.formato import exato, numero, para_float
-from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
-from app.comum.validacao import exigir_positivos
-from app.matematica.texto import fracao, potencia
+from app.comum.modelos import ErroCalculo, Numero, Resposta
+from app.matematica.texto import conferir_nome, fracao, potencia
 
 Inteiros = Annotated[list[Annotated[int, Field(ge=1, le=10**9)]], Field(min_length=2, max_length=10)]
 
@@ -40,19 +39,19 @@ def resolver_mmc_mdc(numeros: Inteiros) -> Resposta:
     mmc, mdc = lcm(*numeros), gcd(*numeros)
     return Resposta(
         materia="matematica",
-        titulo="MMC e MDC",
-        resultado=f"MMC = {mmc}; MDC = {mdc}",
-        formula="MMC: todos os primos, com o maior expoente; MDC: só os primos comuns, com o menor expoente",
+        titulo="MDC e MMC",
+        resultado=f"MDC = {mdc}; MMC = {mmc}",
+        formula="MDC: só os primos comuns, com o menor expoente; MMC: todos os primos, com o maior expoente",
         dados={"números": "; ".join(map(str, numeros))},
         passos=[
             *(f"Fatorando: {n} = {_produto(f)}" for n, f in zip(numeros, fatoracoes)),
-            f"MMC = {_produto(maiores)} = {mmc}",
             f"MDC = {_produto(menores)} = {mdc}"
             + ("" if mdc > 1 else ". Não há fator primo comum a todos os números."),
+            f"MMC = {_produto(maiores)} = {mmc}",
         ],
         explicacao=(
-            "O MMC é o menor número divisível por todos: serve para saber quando eventos periódicos voltam a coincidir. "
-            "O MDC é o maior número que divide todos: serve para repartir em partes iguais do maior tamanho possível."
+            "Use o MDC para repartir em partes iguais do maior tamanho possível, como cortar fitas sem sobra. "
+            "Use o MMC para saber quando eventos que se repetem voltam a coincidir, como dois ônibus que saem juntos."
         ),
         valores={"mmc": mmc, "mdc": mdc, "fatoracoes": [{str(p): e for p, e in f.items()} for f in fatoracoes]},
     )
@@ -77,8 +76,8 @@ def resolver_divisores(numero_inteiro: Annotated[int, Field(ge=1, le=10**9)]) ->
     return Resposta(
         materia="matematica",
         titulo="Fatoração e divisores",
-        resultado=f"{valor} = {_produto(fatores)}; {quantidade} divisor{'es' if quantidade > 1 else ''}; {tipo}",
-        formula="N = p^a·q^b·…; quantidade de divisores = (a + 1)·(b + 1)·…",
+        resultado=f"{valor} = {_produto(fatores)}; {quantidade} divisor{'es' if quantidade > 1 else ''}; {valor} {tipo}",
+        formula="N = p^a·q^b·…, em que p, q, … são primos; quantidade de divisores = (a + 1)·(b + 1)·…",
         dados={"N": str(valor)},
         passos=passos,
         explicacao=(
@@ -89,74 +88,74 @@ def resolver_divisores(numero_inteiro: Annotated[int, Field(ge=1, le=10**9)]) ->
     )
 
 
-def resolver_regra_de_tres(relacao: Literal["direta", "inversa"], a1: Numero, b1: Numero, a2: Numero) -> Resposta:
-    """a1 está para b1, assim como a2 está para x."""
-    exigir_positivos(**{"A inicial": a1, "B inicial": b1, "A final": a2})
-    fa1, fb1, fa2 = fracao(a1), fracao(b1), fracao(a2)
-    n = numero
-    if relacao == "direta":
-        x = fb1 * fa2 / fa1
-        formula = "A₁ / A₂ = B₁ / x"
-        conta = [
-            f"{n(a1)} / {n(a2)} = {n(b1)} / x",
-            f"Multiplicando em cruz: {n(a1)}·x = {n(b1)}·{n(a2)}",
-            f"x = {n(b1)}·{n(a2)} / {n(a1)} = {exato(x)}",
-        ]
-        explicacao = "Nas grandezas diretamente proporcionais, quando uma dobra, a outra também dobra: a divisão entre elas não muda."
-    else:
-        x = fb1 * fa1 / fa2
-        formula = "A₁·B₁ = A₂·x"
-        conta = [f"{n(a1)}·{n(b1)} = {n(a2)}·x", f"x = {n(a1)}·{n(b1)} / {n(a2)} = {exato(x)}"]
-        explicacao = "Nas grandezas inversamente proporcionais, quando uma dobra, a outra cai pela metade: o produto entre elas não muda."
-    return Resposta(
-        materia="matematica",
-        titulo="Regra de três simples",
-        resultado=f"x = {exato(x)}",
-        formula=formula,
-        dados={"A₁": n(a1), "B₁": n(b1), "A₂": n(a2)},
-        passos=[f"As grandezas são {relacao}mente proporcionais: {formula}", *conta],
-        explicacao=explicacao,
-        valores={"x": para_float(x)},
-    )
+class Fracao(TypedDict):
+    """Uma grandeza da proporção. O valor procurado fica nulo."""
+
+    cima: Numero | None
+    baixo: Numero | None
 
 
-def resolver_regra_de_tres_composta(
-    valor: Numero,
-    diretas_antes: Lista | None = None,
-    diretas_depois: Lista | None = None,
-    inversas_antes: Lista | None = None,
-    inversas_depois: Lista | None = None,
+def resolver_regra_de_tres(
+    tipo: Literal["simples", "composta"],
+    fracoes: Annotated[list[Fracao], Field(min_length=2, max_length=3)],
+    variavel: Annotated[str, Field(min_length=1, max_length=12, description="Nome da incógnita, como x")],
 ) -> Resposta:
-    """valor é o da grandeza procurada na primeira situação."""
-    da, dd, ia, id_ = (lista or [] for lista in (diretas_antes, diretas_depois, inversas_antes, inversas_depois))
-    if len(da) != len(dd) or len(ia) != len(id_):
-        raise ErroCalculo("Cada grandeza precisa de um valor antes e outro depois, na mesma ordem.")
-    if not da and not ia:
-        raise ErroCalculo("Informe ao menos uma grandeza, direta ou inversa.")
-    if any(v < 1e-12 for v in (valor, *da, *dd, *ia, *id_)):
+    """Resolve A₁/A₂ = B₁/B₂ ou A₁/A₂ = (B₁/B₂)·(C₁/C₂), com a incógnita em qualquer lugar."""
+    composta = tipo == "composta"
+    if len(fracoes) != (3 if composta else 2):
+        raise ErroCalculo("A regra de três simples tem 2 grandezas, e a composta tem 3.")
+    conferir_nome(variavel)
+    valores = [v for f in fracoes for v in (f["cima"], f["baixo"])]
+    if valores.count(None) != 1:
+        raise ErroCalculo("Preencha todos os valores, menos um: o que você procura.")
+    if any(v is not None and v < 1e-12 for v in valores):
         raise ErroCalculo("Todos os valores devem ser maiores que zero.")
-    cima, baixo = [*dd, *ia], [*da, *id_]
-    x: Fraction = fracao(valor) * prod(map(fracao, cima)) / prod(map(fracao, baixo))
-    vezes = "·".join
-    n = numero
+
+    def texto(v: Numero | None) -> str:
+        return variavel if v is None else numero(v)
+
+    def juntar(lado: Literal["cima", "baixo"]) -> tuple[Fraction, bool]:
+        """Produto dos números de um lado das frações da direita e se a incógnita está entre eles."""
+        numeros = [f[lado] for f in fracoes[1:]]
+        return prod((fracao(v) for v in numeros if v is not None), start=Fraction(1)), None in numeros
+
+    def produto(valor: Fraction, tem_variavel: bool) -> str:
+        if not tem_variavel:
+            return numero(valor)
+        return f"{numero(valor)}·{variavel}" if composta else variavel
+
+    frac = [f"{texto(f['cima'])} / {texto(f['baixo'])}" for f in fracoes]
+    passos = [f"Proporção: {frac[0]} = " + ("·".join(f"({f})" for f in frac[1:]) if composta else frac[1])]
+    direita = {lado: juntar(lado) for lado in ("cima", "baixo")}
+    if composta:
+        passos.append(f"Multiplicando as frações: {frac[0]} = {produto(*direita['cima'])} / {produto(*direita['baixo'])}")
+
+    # Em cruz: (cima da esquerda)·(baixo da direita) = (baixo da esquerda)·(cima da direita).
+    esquerda = {
+        lado: (Fraction(1), True) if fracoes[0][lado] is None else (fracao(fracoes[0][lado]), False) for lado in ("cima", "baixo")
+    }
+    com_variavel, conhecidos = [esquerda["cima"], direita["baixo"]], [esquerda["baixo"], direita["cima"]]
+    if not any(tem for _, tem in com_variavel):
+        com_variavel, conhecidos = conhecidos, com_variavel
+    # O fator 1 da própria incógnita não é escrito.
+    fatores = [v for v, tem in com_variavel if not tem or v != 1]
+    divisor = "·".join(map(numero, fatores))
+    dividendo = "·".join(numero(v) for v, _ in conhecidos)
+    x = prod(v for v, _ in conhecidos) / prod(v for v, _ in com_variavel)
+    passos += [
+        f"Multiplicando em cruz: {divisor}·{variavel} = {dividendo}",
+        f"{variavel} = {dividendo} / " + (f"({divisor})" if len(fatores) > 1 else divisor) + f" = {exato(x)}",
+    ]
     return Resposta(
         materia="matematica",
-        titulo="Regra de três composta",
-        resultado=f"x = {exato(x)}",
-        formula="x = valor·(diretas depois)·(inversas antes) / [(diretas antes)·(inversas depois)]",
-        dados={
-            "valor inicial": n(valor),
-            **({"diretas": "; ".join(f"{n(a)} → {n(d)}" for a, d in zip(da, dd))} if da else {}),
-            **({"inversas": "; ".join(f"{n(a)} → {n(d)}" for a, d in zip(ia, id_))} if ia else {}),
-        },
-        passos=[
-            *(f"Direta, de {n(a)} para {n(d)}: multiplica por {n(d)}/{n(a)}" for a, d in zip(da, dd)),
-            *(f"Inversa, de {n(a)} para {n(d)}: a fração inverte, multiplica por {n(a)}/{n(d)}" for a, d in zip(ia, id_)),
-            f"x = {n(valor)}·{vezes(map(n, cima))} / ({vezes(map(n, baixo))}) = {exato(x)}",
-        ],
+        titulo="Regra de três composta" if composta else "Regra de três simples",
+        resultado=f"{variavel} = {exato(x)}",
+        formula="A₁ / A₂ = (B₁ / B₂)·(C₁ / C₂)" if composta else "A₁ / A₂ = B₁ / B₂",
+        dados={f"grandeza {i}": f"{texto(f['cima'])} e {texto(f['baixo'])}" for i, f in enumerate(fracoes, 1)},
+        passos=passos,
         explicacao=(
-            "Compare cada grandeza só com a procurada, imaginando as outras fixas. "
-            "Se as duas aumentam juntas, é direta. Se uma aumenta e a outra diminui, é inversa e a fração é invertida."
+            "Se o termo é diretamente proporcional ao que você quer, escreva os valores dele na mesma ordem da fração da variável. "
+            "Se é inversamente proporcional, inverta a fração: troque o de cima com o de baixo."
         ),
-        valores={"x": para_float(x)},
+        valores={"variavel": variavel, "valor": para_float(x)},
     )

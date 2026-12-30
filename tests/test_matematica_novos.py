@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from app.comum.modelos import ErroCalculo
 from app.main import app
 from app.matematica.analitica import resolver_circunferencia, resolver_conica, resolver_ponto_reta, resolver_retas
-from app.matematica.aritmetica import resolver_mmc_mdc, resolver_regra_de_tres, resolver_regra_de_tres_composta
+from app.matematica.aritmetica import resolver_mmc_mdc, resolver_regra_de_tres
 from app.matematica.complexos import resolver_operacao, resolver_trigonometrica
 from app.matematica.conjuntos import resolver_operacoes, resolver_venn
 from app.matematica.estatistica import resolver_ponderada
@@ -34,17 +34,47 @@ def test_mmc_mdc(numeros):
         assert produto == n
 
 
-def test_regra_de_tres():
-    assert resolver_regra_de_tres("direta", 3, 12, 5).valores["x"] == 20
-    assert resolver_regra_de_tres("inversa", 4, 6, 3).valores["x"] == 8  # 4 pedreiros em 6 dias
-    # 20 caminhões descarregam 160 m³ em 8 h. Quantos descarregam 125 m³ em 5 h?
-    assert resolver_regra_de_tres_composta(20, [160], [125], [8], [5]).valores["x"] == 25
-    with pytest.raises(ErroCalculo):
-        resolver_regra_de_tres("direta", 0, 1, 2)
-    with pytest.raises(ErroCalculo, match="antes e outro depois"):
-        resolver_regra_de_tres_composta(20, [1, 2], [3])
-    with pytest.raises(ErroCalculo, match="ao menos uma"):
-        resolver_regra_de_tres_composta(20)
+def proporcao(*fracoes):
+    return ["composta" if len(fracoes) == 3 else "simples", [{"cima": c, "baixo": b} for c, b in fracoes]]
+
+
+@pytest.mark.parametrize(
+    "fracoes, valor",
+    [
+        ([(None, 12), (5, 3)], 20),
+        ([(None, 6), (4, 3)], 8),  # 4 pedreiros em 6 dias; com 3, a fração é invertida
+        ([(6, None), (3, 4)], 8),
+        # 20 caminhões descarregam 160 m³ em 8 h. Quantos descarregam 125 m³ em 5 h?
+        ([(None, 20), (125, 160), (8, 5)], 25),
+        # 4 artesãs fazem 20 bonecas em 4 dias. Quantas bonecas fazem 8 artesãs em 6 dias?
+        ([(None, 20), (8, 4), (6, 4)], 60),
+        ([(60, 20), (8, 4), (None, 4)], 6),
+        ([(60, 20), (8, None), (6, 4)], 4),
+        ([(3, 2), (1, 2), (None, 1)], 3),
+    ],
+)
+def test_regra_de_tres(fracoes, valor):
+    for nome in ("x", "A", "oi"):
+        r = resolver_regra_de_tres(*proporcao(*fracoes), nome)
+        assert r.valores == {"variavel": nome, "valor": pytest.approx(valor)}
+        assert r.resultado == f"{nome} = {valor}"
+        assert r.passos[-1].startswith(f"{nome} = ") and r.passos[-1].endswith(f" = {valor}")
+
+
+@pytest.mark.parametrize(
+    "tipo, fracoes, variavel, mensagem",
+    [
+        ("composta", [(None, 1), (1, 2)], "x", "2 grandezas"),
+        ("simples", [(None, 1), (1, 2), (1, 2)], "x", "2 grandezas"),
+        ("simples", [(None, 0), (1, 2)], "x", "maiores que zero"),
+        ("simples", [(1, 2), (1, 2)], "x", "menos um"),
+        ("simples", [(None, 1), (None, 2)], "x", "menos um"),
+        ("simples", [(None, 1), (1, 2)], "2x", "nome da variável"),
+    ],
+)
+def test_regra_de_tres_recusa(tipo, fracoes, variavel, mensagem):
+    with pytest.raises(ErroCalculo, match=mensagem):
+        resolver_regra_de_tres(tipo, proporcao(*fracoes)[1], variavel)
 
 
 def test_conjuntos():

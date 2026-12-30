@@ -4,6 +4,7 @@ from fractions import Fraction
 from math import isqrt, sqrt
 
 from app.comum.formato import exato, numero, para_float
+from app.comum.modelos import ErroCalculo
 
 SOBRESCRITOS = {2: "²", 3: "³"}
 
@@ -11,6 +12,12 @@ SOBRESCRITOS = {2: "²", 3: "³"}
 def fracao(x: float) -> Fraction:
     """Valor exato do que foi digitado: 0,1 vira 1/10."""
     return Fraction(str(x))
+
+
+def conferir_nome(nome: str) -> None:
+    """Nome que o aluno dá a um valor procurado: x, oi, dias."""
+    if not (nome[:1].isalpha() and nome.isalnum()):
+        raise ErroCalculo("O nome da variável deve começar com uma letra e ter só letras e números, como x ou dias.")
 
 
 def par_exato(x: Fraction) -> str:

@@ -1,7 +1,12 @@
+import { criarDivisao } from "./divisao.js";
 import { montarFormula } from "./formula.js";
 import { criarMatriz, criarSistema } from "./grades.js";
+import { criarLista } from "./lista.js";
 import { montarModelo } from "./modelo.js";
 import { escreverNumero, lerLista, lerNumero } from "./numeros.js";
+import { criarFormulaPreenchivel } from "./preencher.js";
+import { criarProporcao } from "./proporcao.js";
+import { ehNome, nomearResposta } from "./variavel.js";
 
 const $ = (id) => document.getElementById(id);
 const formulario = $("formulario");
@@ -23,8 +28,9 @@ function criar(tag, atributos = {}, ...filhos) {
 
 // Cada campo devolve { nome, el, ler, escrever }. ler() devolve undefined se estiver vazio.
 function criarCampo(def) {
-  const proprios = { quantidades: criarQuantidades, matriz: criarMatriz, sistema: criarSistema };
+  const proprios = { quantidades: criarQuantidades, matriz: criarMatriz, sistema: criarSistema, proporcao: criarProporcao, divisao: criarDivisao };
   if (proprios[def.tipo]) return proprios[def.tipo](def);
+  if (def.itens) return criarLista(def);
   const id = `campo-${++contador}`;
 
   if (def.tipo === "marcar") {
@@ -48,6 +54,8 @@ function criarCampo(def) {
 
   const conversores = { numero: lerNumero, lista: lerLista };
   const converter = conversores[def.tipo] ?? ((t) => t);
+  // Só os campos com "simbolo" podem ser o valor procurado e receber um nome no lugar do número.
+  const nomeDado = () => (def.simbolo && ehNome(entrada.value) ? entrada.value.trim() : undefined);
   const marcarErro = (mensagem) => {
     aviso.textContent = mensagem;
     aviso.hidden = !mensagem;
@@ -57,13 +65,22 @@ function criarCampo(def) {
 
   return {
     nome: def.nome,
+    entrada,
+    aviso,
     texto: () => entrada.value,
+    simbolos: [def.simbolo ?? []].flat(),
+    nomeDado,
+    recusar(mensagem) {
+      marcarErro(mensagem);
+      entrada.focus();
+    },
     el: criar("div", { className: largo ? "campo largo" : "campo" }, rotulo, entrada, aviso),
     ler() {
       const texto = entrada.value.trim();
       try {
         if (!texto && def.obrigatorio) throw new Error("Preencha este campo.");
         marcarErro("");
+        if (nomeDado()) return undefined;
         return texto ? converter(texto) : undefined;
       } catch (erro) {
         marcarErro(erro.message);
@@ -137,13 +154,16 @@ function tabelaDaMatriz({ matriz, nome_matriz }) {
     criar("table", {}, criar("tbody", {}, ...linhas)));
 }
 
-function mostrarResposta(r) {
+// No formato simples, cada resultado e cada fórmula ficam em uma linha, e os dados digitados não são repetidos.
+function mostrarResposta(r, simples) {
+  const linhas = (texto, className) => (simples ? texto.split("; ") : [texto])
+    .map((linha) => criar("p", { className }, ...montarFormula(linha)));
   const dados = Object.entries(r.dados).map(([k, v]) => `${k} = ${v}`).join("; ");
   const partes = [
-    criar("p", { className: "resultado" }, ...montarFormula(r.resultado)),
-    criar("p", { className: "dados" }, "Dados: ", ...montarFormula(dados)),
+    ...linhas(r.resultado, "resultado"),
+    ...(simples ? [] : [criar("p", { className: "dados" }, "Dados: ", ...montarFormula(dados))]),
     criar("h3", {}, "Fórmula"),
-    criar("p", { className: "texto" }, ...montarFormula(r.formula)),
+    ...linhas(r.formula, "texto"),
     criar("h3", {}, "Passo a passo"),
     criar("ol", { className: "passos" }, ...r.passos.map((p) => criar("li", {}, ...montarFormula(p)))),
   ];
@@ -187,7 +207,9 @@ function abrir() {
       criar("option", { value: endereco(materia, c), selected: c === calculo }, c.titulo)))));
   $("seletor").value = endereco(materia, calculo);
   $("titulo").textContent = calculo.titulo;
-  $("instrucao").replaceChildren(...montarFormula(calculo.instrucao));
+  $("introducao").hidden = !calculo.introducao;
+  $("introducao").replaceChildren(...(calculo.introducao ?? []).map(([termo, texto]) =>
+    criar("p", {}, criar("strong", {}, termo), " ", ...montarFormula(texto))));
   $("resposta").replaceChildren();
   montarFormulario(calculo);
 }
@@ -195,17 +217,24 @@ function abrir() {
 function montarFormulario(calculo) {
   const campos = calculo.campos.map(criarCampo);
   // Campos com "quando" só aparecem para certas opções, como o raio no círculo.
+  const valorDe = (nome) => campos.find((c) => c.nome === nome).ler();
   const atualizarVisiveis = () => calculo.campos.forEach((def, i) => {
+    if (def.quantidade) campos[i].ajustar(def.quantidade.valores[valorDe(def.quantidade.campo)]);
+    if (def.acompanha) campos[i].ajustar(valorDe(def.acompanha));
     if (!def.quando) return;
     const { campo, valores } = def.quando;
-    const escolhido = campos.find((c) => c.nome === campo).ler();
-    campos[i].el.hidden = !valores.includes(escolhido);
+    campos[i].el.hidden = !valores.includes(valorDe(campo));
   });
   const preencher = (valores) => {
     calculo.campos.forEach((def, i) => campos[i].escrever(def.nomes ? valores : valores[def.nome] ?? def.padrao));
     atualizarVisiveis();
     atualizarModelo();
+    atualizarInstrucao();
   };
+
+  // Com "na_formula", os números são digitados na própria fórmula, e não em caixas abaixo dela.
+  const naFormula = campos.filter((c, i) => calculo.na_formula && calculo.campos[i].tipo === "numero");
+  const preenchivel = naFormula.length && criarFormulaPreenchivel(calculo, campos, naFormula);
 
   // A fórmula acompanha a digitação e destaca a letra do campo em uso.
   let emFoco;
@@ -213,14 +242,20 @@ function montarFormulario(calculo) {
     for (const el of $("modelo").querySelectorAll("[data-campo]")) el.classList.toggle("foco", el.dataset.campo === emFoco);
   };
   function atualizarModelo() {
-    if (!calculo.modelo) return;
+    if (preenchivel) preenchivel.atualizar();
+    if (preenchivel || !calculo.modelo) return;
     const texto = (nome) => campos.find((c) => c.nome === nome).texto();
     const tipoDe = (nome) => calculo.campos.find((c) => c.nome === nome).tipo;
     $("modelo").replaceChildren(...montarModelo(calculo.modelo, texto, tipoDe));
     destacar();
   }
-  $("modelo").hidden = !calculo.modelo;
-  formulario.oninput = atualizarModelo;
+  $("modelo").hidden = !calculo.modelo || Boolean(preenchivel);
+  // {variavel}, na instrução, acompanha o nome que o aluno dá à incógnita.
+  const comVariavel = campos.find((c) => c.variavel);
+  const atualizarInstrucao = () => $("instrucao").replaceChildren(
+    ...montarFormula(calculo.instrucao, { trocar: () => [criar("strong", {}, comVariavel?.variavel() ?? "x")] }),
+    calculo.campos.some((c) => c.simbolo) ? "\nNo valor que você procura, você também pode digitar um nome, como x." : "");
+  formulario.oninput = () => { atualizarModelo(); atualizarInstrucao(); };
   formulario.onchange = () => { atualizarVisiveis(); atualizarModelo(); };
   campos.forEach((c) => {
     c.el.addEventListener("focusin", () => { emFoco = c.nome; destacar(); });
@@ -229,9 +264,15 @@ function montarFormulario(calculo) {
   const calcular = criar("button", { type: "submit" }, "Calcular");
   const exemplo = criar("button", { type: "button" }, "Ver exemplo");
   const limpar = criar("button", { type: "button" }, "Limpar");
-  exemplo.addEventListener("click", () => { preencher(calculo.exemplo); formulario.requestSubmit(); });
+  exemplo.addEventListener("click", () => {
+    // Um exemplo próprio para a opção escolhida, quando houver.
+    const { campo, opcoes } = calculo.exemplos ?? {};
+    preencher((campo && opcoes[valorDe(campo)]) ?? calculo.exemplo);
+    formulario.requestSubmit();
+  });
   limpar.addEventListener("click", () => { preencher({}); $("resposta").replaceChildren(); });
-  formulario.replaceChildren(...campos.map((c) => c.el), criar("div", { className: "botoes largo" }, calcular, exemplo, limpar));
+  formulario.replaceChildren(...campos.filter((c) => !naFormula.includes(c)).map((c) => c.el),
+    ...(preenchivel ? [preenchivel.el] : []), criar("div", { className: "botoes largo" }, calcular, exemplo, limpar));
   preencher({});
   formulario.onsubmit = (evento) => {
     evento.preventDefault();
@@ -239,14 +280,21 @@ function montarFormulario(calculo) {
   };
 }
 
+// Dois valores não podem ter o mesmo nome, nem o de um símbolo que já aparece na conta.
+function nomeRepetido(campos) {
+  return campos.find((c) => c.nomeDado?.() && campos.some((outro) => outro !== c
+    && (outro.nomeDado?.() === c.nomeDado() || outro.simbolos?.includes(c.nomeDado()))));
+}
+
 async function enviar(campos, botao) {
   const pedido = atual;
   const corpo = {};
   let primeiroErro;
-  for (const campo of campos.filter((c) => !c.el.hidden)) {
+  const visiveis = campos.filter((c) => !c.el.hidden);
+  for (const campo of visiveis) {
     try {
       const lido = campo.ler();
-      // O sistema linear preenche dois dados de uma vez e por isso não tem nome.
+      // Alguns campos, como o sistema linear, preenchem vários dados de uma vez e por isso não têm nome.
       if (campo.nome) corpo[campo.nome] = lido;
       else Object.assign(corpo, lido);
     } catch (erro) {
@@ -258,6 +306,13 @@ async function enviar(campos, botao) {
     primeiroErro.focus();
     return;
   }
+  const repetido = nomeRepetido(visiveis);
+  if (repetido) {
+    $("resposta").replaceChildren();
+    repetido.recusar(`Escolha outro nome: ${repetido.nomeDado()} já é usado nesta conta.`);
+    return;
+  }
+  const nomeados = visiveis.filter((c) => c.nomeDado?.()).map((c) => ({ simbolos: c.simbolos, nome: c.nomeDado() }));
 
   botao.disabled = true;
   try {
@@ -268,7 +323,7 @@ async function enviar(campos, botao) {
     });
     const conteudo = await r.json();
     if (pedido !== atual) return; // o aluno já trocou de cálculo
-    if (r.ok) mostrarResposta(conteudo);
+    if (r.ok) mostrarResposta(nomearResposta(conteudo, nomeados), pedido.calculo.formato === "simples");
     else mostrarErro(conteudo.erro ?? "Não foi possível calcular. Confira os dados.");
   } catch {
     if (pedido === atual) mostrarErro("Não foi possível falar com o servidor. Verifique se ele está ligado e tente de novo.");

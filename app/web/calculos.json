@@ -7,14 +7,30 @@
       {
         "grupo": "Conhecimentos numéricos",
         "rota": "mmc-mdc",
-        "titulo": "MMC e MDC",
-        "instrucao": "Digite de 2 a 10 números inteiros, separados por ponto e vírgula.",
+        "titulo": "MDC e MMC",
+        "formato": "simples",
+        "introducao": [
+          [
+            "MDC (máximo divisor comum):",
+            "o maior número que divide todos."
+          ],
+          [
+            "MMC (mínimo múltiplo comum):",
+            "o menor número divisível por todos."
+          ]
+        ],
+        "instrucao": "Digite de 2 a 10 números inteiros, um em cada espaço.",
         "campos": [
           {
             "nome": "numeros",
             "rotulo": "Números",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 10,
+              "nome": "número"
+            }
           }
         ],
         "exemplo": {
@@ -23,158 +39,145 @@
             18,
             30
           ]
-        },
-        "modelo": [
-          "MMC e MDC de {numeros:a; b; c||; }"
-        ]
+        }
       },
       {
         "grupo": "Conhecimentos numéricos",
         "rota": "divisores",
         "titulo": "Fatoração e divisores",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Fatoração:",
+            "escrever o número como multiplicação de primos."
+          ],
+          [
+            "Divisores:",
+            "os números que o dividem sem deixar resto."
+          ]
+        ],
         "instrucao": "Digite um número inteiro de 1 a 1 bilhão.",
         "campos": [
           {
             "nome": "numero_inteiro",
-            "rotulo": "Número (N)",
+            "rotulo": "Número",
             "tipo": "numero",
             "obrigatorio": true
           }
         ],
         "exemplo": {
           "numero_inteiro": 360
-        },
-        "modelo": [
-          "{numero_inteiro:N} = p^a·q^b·…",
-          "quantidade de divisores = (a + 1)·(b + 1)·…"
-        ]
+        }
       },
       {
         "grupo": "Conhecimentos numéricos",
         "rota": "regra-de-tres",
-        "titulo": "Regra de três simples",
-        "instrucao": "A₁ está para B₁, assim como A₂ está para x. Direta: as duas aumentam juntas. Inversa: uma aumenta e a outra diminui.",
+        "titulo": "Regra de três",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Direta:",
+            "quando uma grandeza dobra, a outra também dobra."
+          ],
+          [
+            "Inversa:",
+            "quando uma grandeza dobra, a outra cai pela metade."
+          ]
+        ],
+        "instrucao": "Clique nas letras para digitar os valores, sendo {variavel} a que você procura.\nLembre de verificar quais termos são diretamente ou inversamente proporcionais ao que você quer.",
         "campos": [
           {
-            "nome": "relacao",
-            "rotulo": "Relação entre as grandezas",
+            "nome": "tipo",
+            "rotulo": "Tipo",
             "tipo": "escolha",
             "obrigatorio": true,
             "opcoes": [
               [
-                "direta",
-                "Direta"
+                "simples",
+                "Simples"
               ],
               [
-                "inversa",
-                "Inversa"
+                "composta",
+                "Composta"
               ]
             ],
             "linha_propria": true
           },
           {
-            "nome": "a1",
-            "rotulo": "A₁",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "b1",
-            "rotulo": "B₁",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "a2",
-            "rotulo": "A₂",
-            "tipo": "numero",
-            "obrigatorio": true
+            "nomes": [
+              "fracoes",
+              "variavel"
+            ],
+            "rotulo": "Fórmula",
+            "tipo": "proporcao",
+            "obrigatorio": true,
+            "quantidade": {
+              "campo": "tipo",
+              "valores": {
+                "simples": 2,
+                "composta": 3
+              }
+            }
           }
         ],
         "exemplo": {
-          "relacao": "direta",
-          "a1": 3,
-          "b1": 12,
-          "a2": 5
+          "tipo": "simples",
+          "fracoes": [
+            {
+              "cima": null,
+              "baixo": 6
+            },
+            {
+              "cima": 4,
+              "baixo": 3
+            }
+          ],
+          "variavel": "x"
         },
-        "modelo": {
-          "campo": "relacao",
+        "exemplos": {
+          "campo": "tipo",
           "opcoes": {
-            "direta": [
-              "{a1:A₁} / {a2:A₂} = {b1:B₁} / x"
-            ],
-            "inversa": [
-              "{a1:A₁}·{b1:B₁} = {a2:A₂}·x"
-            ]
+            "composta": {
+              "tipo": "composta",
+              "fracoes": [
+                {
+                  "cima": null,
+                  "baixo": 20
+                },
+                {
+                  "cima": 8,
+                  "baixo": 4
+                },
+                {
+                  "cima": 6,
+                  "baixo": 4
+                }
+              ],
+              "variavel": "x"
+            }
           }
         }
-      },
-      {
-        "grupo": "Conhecimentos numéricos",
-        "rota": "regra-de-tres-composta",
-        "titulo": "Regra de três composta",
-        "instrucao": "Informe o valor conhecido da grandeza procurada. As outras entram como diretas ou inversas em relação a ela, na mesma ordem antes e depois.",
-        "campos": [
-          {
-            "nome": "valor",
-            "rotulo": "Valor conhecido da grandeza procurada",
-            "tipo": "numero",
-            "obrigatorio": true,
-            "linha_propria": true
-          },
-          {
-            "nome": "diretas_antes",
-            "rotulo": "Diretas: valores antes",
-            "tipo": "lista",
-            "obrigatorio": false
-          },
-          {
-            "nome": "diretas_depois",
-            "rotulo": "Diretas: valores depois",
-            "tipo": "lista",
-            "obrigatorio": false
-          },
-          {
-            "nome": "inversas_antes",
-            "rotulo": "Inversas: valores antes",
-            "tipo": "lista",
-            "obrigatorio": false
-          },
-          {
-            "nome": "inversas_depois",
-            "rotulo": "Inversas: valores depois",
-            "tipo": "lista",
-            "obrigatorio": false
-          }
-        ],
-        "exemplo": {
-          "valor": 20,
-          "diretas_antes": [
-            160
-          ],
-          "diretas_depois": [
-            125
-          ],
-          "inversas_antes": [
-            8
-          ],
-          "inversas_depois": [
-            5
-          ]
-        },
-        "modelo": [
-          "x = {valor:valor}·({diretas_depois:diretas depois||·})·({inversas_antes:inversas antes||·}) / [({diretas_antes:diretas antes||·})·({inversas_depois:inversas depois||·})]"
-        ]
       },
       {
         "grupo": "Conhecimentos numéricos",
         "rota": "divisao-proporcional",
         "titulo": "Divisão proporcional",
-        "instrucao": "Digite os números separados por ponto e vírgula. Na inversa, quem tem o menor número recebe mais.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Direta:",
+            "quem tem o número maior recebe mais."
+          ],
+          [
+            "Inversa:",
+            "quem tem o número maior recebe menos."
+          ]
+        ],
+        "instrucao": "Digite na fórmula o total e o número de cada parte.\nAs letras são as partes que você procura, e você pode trocar os nomes.",
         "campos": [
           {
             "nome": "tipo",
-            "rotulo": "Divisão",
+            "rotulo": "Tipo",
             "tipo": "escolha",
             "obrigatorio": false,
             "opcoes": [
@@ -186,77 +189,54 @@
                 "inversa",
                 "Inversa"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
-            "nome": "total",
-            "rotulo": "Total a dividir",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "pesos",
-            "rotulo": "Números de cada parte",
-            "tipo": "lista",
-            "obrigatorio": true
+            "nomes": [
+              "total",
+              "pesos",
+              "nomes"
+            ],
+            "rotulo": "Fórmula",
+            "tipo": "divisao",
+            "obrigatorio": true,
+            "acompanha": "tipo"
           }
         ],
         "exemplo": {
           "tipo": "direta",
-          "total": 600,
+          "total": 396,
           "pesos": [
             2,
-            3,
-            5
+            4,
+            6
+          ],
+          "nomes": [
+            "a",
+            "b",
+            "c"
           ]
         },
-        "modelo": {
+        "exemplos": {
           "campo": "tipo",
           "opcoes": {
-            "direta": [
-              "k = {total:total} / ({pesos:n₁ + n₂ + …|| + })",
-              "parte = k·número"
-            ],
-            "inversa": [
-              "k = {total:total} / ({pesos:1 / n₁ + 1 / n₂ + …|| + |1 / })",
-              "parte = k / número"
-            ]
+            "inversa": {
+              "tipo": "inversa",
+              "total": 396,
+              "pesos": [
+                2,
+                4,
+                6
+              ],
+              "nomes": [
+                "a",
+                "b",
+                "c"
+              ]
+            }
           }
         }
-      },
-      {
-        "grupo": "Conhecimentos numéricos",
-        "rota": "porcentagem",
-        "titulo": "Porcentagem",
-        "instrucao": "Preencha 2 dos 3 campos.",
-        "campos": [
-          {
-            "nome": "parte",
-            "rotulo": "Parte",
-            "tipo": "numero",
-            "obrigatorio": false
-          },
-          {
-            "nome": "total",
-            "rotulo": "Total",
-            "tipo": "numero",
-            "obrigatorio": false
-          },
-          {
-            "nome": "taxa",
-            "rotulo": "Porcentagem",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "unidade": "%"
-          }
-        ],
-        "exemplo": {
-          "total": 80,
-          "taxa": 25
-        },
-        "modelo": [
-          "{taxa:p|%} = 100·{parte:parte} / {total:total}"
-        ]
       },
       {
         "grupo": "Conhecimentos numéricos",
@@ -293,7 +273,19 @@
         "grupo": "Conhecimentos numéricos",
         "rota": "juros",
         "titulo": "Juros simples e compostos",
-        "instrucao": "Preencha 3 dos 4 valores, com taxa e tempo no mesmo período.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Simples:",
+            "a taxa incide sempre sobre o capital inicial."
+          ],
+          [
+            "Compostos:",
+            "a taxa incide sobre o valor já corrigido."
+          ]
+        ],
+        "instrucao": "Clique nas letras e preencha 3 dos 4 valores, com taxa e tempo no mesmo período.",
         "campos": [
           {
             "nome": "regime",
@@ -309,42 +301,58 @@
                 "compostos",
                 "Compostos"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "capital",
             "rotulo": "Capital (C)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "R$"
+            "unidade": "R$",
+            "simbolo": "C"
           },
           {
             "nome": "taxa",
             "rotulo": "Taxa (i)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "% por período"
+            "unidade": "% por período",
+            "simbolo": "i"
           },
           {
             "nome": "tempo",
             "rotulo": "Tempo (t)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "períodos"
+            "unidade": "períodos",
+            "simbolo": "t"
           },
           {
             "nome": "montante",
             "rotulo": "Montante (M)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "R$"
+            "unidade": "R$",
+            "simbolo": "M"
           }
         ],
         "exemplo": {
-          "regime": "compostos",
+          "regime": "simples",
           "capital": 1000,
           "taxa": 2,
           "tempo": 12
+        },
+        "exemplos": {
+          "campo": "regime",
+          "opcoes": {
+            "compostos": {
+              "regime": "compostos",
+              "capital": 1000,
+              "taxa": 2,
+              "tempo": 12
+            }
+          }
         },
         "modelo": {
           "campo": "regime",
@@ -360,89 +368,106 @@
       },
       {
         "grupo": "Conhecimentos numéricos",
-        "rota": "pa",
-        "titulo": "Progressão aritmética (PA)",
-        "instrucao": "Preencha 3 dos 4 campos.",
+        "rota": "progressoes",
+        "titulo": "Progressões (PA e PG)",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Aritmética (PA):",
+            "cada termo é o anterior mais a razão."
+          ],
+          [
+            "Geométrica (PG):",
+            "cada termo é o anterior vezes a razão."
+          ]
+        ],
+        "instrucao": "Clique nas letras e preencha 3 dos 4 valores.",
         "campos": [
+          {
+            "nome": "tipo",
+            "rotulo": "Tipo",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "aritmetica",
+                "Aritmética (PA)"
+              ],
+              [
+                "geometrica",
+                "Geométrica (PG)"
+              ]
+            ],
+            "linha_propria": true
+          },
           {
             "nome": "a1",
             "rotulo": "Primeiro termo (a₁)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "a₁"
           },
           {
             "nome": "an",
             "rotulo": "Último termo (aₙ)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "aₙ"
           },
           {
             "nome": "n",
             "rotulo": "Número de termos (n)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "n"
           },
           {
-            "nome": "r",
-            "rotulo": "Razão (r)",
+            "nome": "razao",
+            "rotulo": "Razão",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": [
+              "r",
+              "q"
+            ]
           }
         ],
         "exemplo": {
+          "tipo": "aritmetica",
           "a1": 2,
           "n": 10,
-          "r": 3
+          "razao": 3
         },
-        "modelo": [
-          "{an:aₙ} = {a1:a₁} + ({n:n} - 1)·{r:r}"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos numéricos",
-        "rota": "pg",
-        "titulo": "Progressão geométrica (PG)",
-        "instrucao": "Preencha 3 dos 4 campos.",
-        "campos": [
-          {
-            "nome": "a1",
-            "rotulo": "Primeiro termo (a₁)",
-            "tipo": "numero",
-            "obrigatorio": false
-          },
-          {
-            "nome": "an",
-            "rotulo": "Último termo (aₙ)",
-            "tipo": "numero",
-            "obrigatorio": false
-          },
-          {
-            "nome": "n",
-            "rotulo": "Número de termos (n)",
-            "tipo": "numero",
-            "obrigatorio": false
-          },
-          {
-            "nome": "q",
-            "rotulo": "Razão (q)",
-            "tipo": "numero",
-            "obrigatorio": false
+        "exemplos": {
+          "campo": "tipo",
+          "opcoes": {
+            "geometrica": {
+              "tipo": "geometrica",
+              "a1": 3,
+              "n": 5,
+              "razao": 2
+            }
           }
-        ],
-        "exemplo": {
-          "a1": 3,
-          "n": 5,
-          "q": 2
         },
-        "modelo": [
-          "{an:aₙ} = {a1:a₁}·{q:q}^[{n:n} - 1]"
-        ]
+        "modelo": {
+          "campo": "tipo",
+          "opcoes": {
+            "aritmetica": [
+              "{an:aₙ} = {a1:a₁} + ({n:n} - 1)·{razao:r}"
+            ],
+            "geometrica": [
+              "{an:aₙ} = {a1:a₁}·{razao:q}^[{n:n} - 1]"
+            ]
+          }
+        }
       },
       {
         "grupo": "Conhecimentos numéricos",
         "rota": "combinatoria",
         "titulo": "Análise combinatória",
-        "instrucao": "Use arranjo se a ordem importa e combinação se não importa.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nUse arranjo se a ordem importa e combinação se não importa.",
         "campos": [
           {
             "nome": "tipo",
@@ -558,7 +583,8 @@
         "grupo": "Conhecimentos numéricos",
         "rota": "diagrama-de-venn",
         "titulo": "Diagrama de Venn",
-        "instrucao": "No total de cada conjunto, conte também quem está nos outros. O total geral é opcional.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nNo total de cada conjunto, conte também quem está nos outros. O total geral é opcional.",
         "campos": [
           {
             "nome": "conjuntos",
@@ -675,7 +701,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "geometria-plana",
         "titulo": "Geometria plana",
-        "instrucao": "Escolha a figura e use a mesma unidade em todas as medidas.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscolha a figura e use a mesma unidade em todas as medidas.",
         "campos": [
           {
             "nome": "figura",
@@ -728,7 +755,7 @@
           },
           {
             "nome": "base",
-            "rotulo": "Base (a maior, no trapézio)",
+            "rotulo": "Base",
             "tipo": "numero",
             "obrigatorio": false,
             "quando": {
@@ -844,7 +871,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "geometria-espacial",
         "titulo": "Geometria espacial",
-        "instrucao": "Escolha o sólido e use a mesma unidade em todas as medidas.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscolha o sólido e use a mesma unidade em todas as medidas.",
         "campos": [
           {
             "nome": "figura",
@@ -1020,7 +1048,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "poligonos-regulares",
         "titulo": "Polígonos regulares",
-        "instrucao": "O lado é opcional: preencha se quiser o perímetro e a área.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO lado é opcional: preencha se quiser o perímetro e a área.",
         "campos": [
           {
             "nome": "n",
@@ -1049,25 +1078,29 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "relacao-de-euler",
         "titulo": "Relação de Euler",
-        "instrucao": "Para poliedros convexos. Preencha 2 dos 3 campos.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPara poliedros convexos. Preencha 2 dos 3 valores.",
         "campos": [
           {
             "nome": "vertices",
             "rotulo": "Vértices (V)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "V"
           },
           {
             "nome": "arestas",
             "rotulo": "Arestas (A)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "A"
           },
           {
             "nome": "faces",
             "rotulo": "Faces (F)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "F"
           }
         ],
         "exemplo": {
@@ -1082,20 +1115,26 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "escala",
         "titulo": "Escala",
-        "instrucao": "Preencha 2 dos 3 números. Para a escala 1 : 50000, escreva 50000.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 números. Para a escala 1 : 50000, escreva 50000.",
         "campos": [
           {
             "nome": "desenho",
             "rotulo": "Medida no desenho",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cm"
+            "unidade": "cm",
+            "simbolo": [
+              "Medida no desenho",
+              "Desenho"
+            ]
           },
           {
             "nome": "real",
             "rotulo": "Medida real",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "Medida real"
           },
           {
             "nome": "unidade",
@@ -1120,7 +1159,7 @@
           },
           {
             "nome": "denominador",
-            "rotulo": "Escala 1 :",
+            "rotulo": "Denominador da escala",
             "tipo": "numero",
             "obrigatorio": false
           }
@@ -1138,7 +1177,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "angulos",
         "titulo": "Ângulos",
-        "instrucao": "Mostra o tipo do ângulo, o complemento, o suplemento, o replemento e a medida em radianos.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nMostra o tipo do ângulo, o complemento, o suplemento, o replemento e a medida em radianos.",
         "campos": [
           {
             "nome": "angulo",
@@ -1160,7 +1200,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "setor-circular",
         "titulo": "Setor circular",
-        "instrucao": "Calcula a área e o arco de uma fatia do círculo.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nCalcula a área e o arco de uma fatia do círculo.",
         "campos": [
           {
             "nome": "raio",
@@ -1272,35 +1313,40 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "teorema-de-tales",
         "titulo": "Teorema de Tales",
-        "instrucao": "a e b ficam em uma transversal; c e d, na outra, na mesma ordem. Deixe em branco 1 campo.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\na e b ficam em uma transversal; c e d, na outra, na mesma ordem. Deixe em branco 1 valor.",
         "campos": [
           {
             "nome": "d",
             "rotulo": "Segmento d (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "u"
+            "unidade": "u",
+            "simbolo": "d"
           },
           {
             "nome": "b",
             "rotulo": "Segmento b (b)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "u"
+            "unidade": "u",
+            "simbolo": "b"
           },
           {
             "nome": "c",
             "rotulo": "Segmento c (c)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "u"
+            "unidade": "u",
+            "simbolo": "c"
           },
           {
             "nome": "a",
             "rotulo": "Segmento a (a)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "u"
+            "unidade": "u",
+            "simbolo": "a"
           }
         ],
         "exemplo": {
@@ -1316,7 +1362,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "semelhanca",
         "titulo": "Semelhança de triângulos",
-        "instrucao": "Os dois primeiros lados são correspondentes. Os outros campos são opcionais.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nOs dois primeiros lados são correspondentes. Os outros valores são opcionais.",
         "campos": [
           {
             "nome": "lado1",
@@ -1359,32 +1406,46 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "triangulo-retangulo",
         "titulo": "Triângulo retângulo",
-        "instrucao": "Preencha 2 dos 4 campos.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 4 valores.",
         "campos": [
           {
             "nome": "oposto",
             "rotulo": "Cateto oposto a θ",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": [
+              "cateto oposto",
+              "oposto"
+            ]
           },
           {
             "nome": "adjacente",
             "rotulo": "Cateto adjacente a θ",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": [
+              "cateto adjacente",
+              "adjacente"
+            ]
           },
           {
             "nome": "hipotenusa",
             "rotulo": "Hipotenusa",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": [
+              "hipotenusa",
+              "h"
+            ]
           },
           {
             "nome": "angulo",
             "rotulo": "Ângulo θ",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "graus"
+            "unidade": "graus",
+            "simbolo": "θ"
           }
         ],
         "exemplo": {
@@ -1401,43 +1462,50 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "relacoes-metricas",
         "titulo": "Relações métricas no triângulo retângulo",
-        "instrucao": "Preencha 2 dos 6 campos. A altura e as projeções são medidas em relação à hipotenusa.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 6 valores. A altura e as projeções são medidas em relação à hipotenusa.",
         "campos": [
           {
             "nome": "a",
             "rotulo": "Hipotenusa (a)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "a"
           },
           {
             "nome": "b",
             "rotulo": "Cateto b",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "b"
           },
           {
             "nome": "c",
             "rotulo": "Cateto c",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "c"
           },
           {
             "nome": "h",
             "rotulo": "Altura (h)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "h"
           },
           {
             "nome": "projecao_b",
             "rotulo": "Projeção do cateto b (m)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "m"
           },
           {
             "nome": "projecao_c",
             "rotulo": "Projeção do cateto c (n)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "n"
           }
         ],
         "exemplo": {
@@ -1454,7 +1522,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "lei-dos-cossenos",
         "titulo": "Lei dos cossenos",
-        "instrucao": "Preencha a, b e mais um: o lado c ou o ângulo C, que fica entre a e b.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a, b e mais um: o lado c ou o ângulo C, que fica entre a e b.",
         "campos": [
           {
             "nome": "a",
@@ -1472,14 +1541,16 @@
             "nome": "c",
             "rotulo": "Lado c",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "c"
           },
           {
             "nome": "angulo_c",
             "rotulo": "Ângulo C",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "graus"
+            "unidade": "graus",
+            "simbolo": "C"
           }
         ],
         "exemplo": {
@@ -1495,7 +1566,8 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "lei-dos-senos",
         "titulo": "Lei dos senos",
-        "instrucao": "O ângulo A fica em frente ao lado a.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO ângulo A fica em frente ao lado a.",
         "campos": [
           {
             "nome": "a",
@@ -1631,7 +1703,8 @@
         "grupo": "Conhecimentos de estatística e probabilidade",
         "rota": "probabilidade-de-eventos",
         "titulo": "Probabilidade",
-        "instrucao": "Em P(A), P(B) e P(A ∩ B), use valores de 0 a 1, como 0,25 ou 1/4.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEm P(A), P(B) e P(A ∩ B), use valores de 0 a 1, como 0,25 ou 1/4.",
         "campos": [
           {
             "nome": "tipo",
@@ -1750,7 +1823,8 @@
         "grupo": "Conhecimentos de estatística e probabilidade",
         "rota": "probabilidade-binomial",
         "titulo": "Probabilidade binomial",
-        "instrucao": "Chance de exatamente k sucessos em n tentativas. p vai de 0 a 1.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nChance de exatamente k sucessos em n tentativas. p vai de 0 a 1.",
         "campos": [
           {
             "nome": "n",
@@ -1784,7 +1858,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "primeiro-grau",
         "titulo": "Função do 1º grau",
-        "instrucao": "Preencha x só se quiser calcular f(x).",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha x só se quiser calcular f(x).",
         "campos": [
           {
             "nome": "a",
@@ -1818,7 +1893,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "segundo-grau",
         "titulo": "Equação do 2º grau",
-        "instrucao": "Preencha os três coeficientes. Se faltar um termo na equação, use 0.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os três coeficientes. Se faltar um termo na equação, use 0.",
         "campos": [
           {
             "nome": "a",
@@ -1852,7 +1928,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "inequacao-primeiro-grau",
         "titulo": "Inequação do 1º grau",
-        "instrucao": "Passe tudo para o lado esquerdo e deixe 0 no direito.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPasse tudo para o lado esquerdo e deixe 0 no direito.",
         "campos": [
           {
             "nome": "a",
@@ -1918,7 +1995,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "inequacao-segundo-grau",
         "titulo": "Inequação do 2º grau",
-        "instrucao": "Passe tudo para o lado esquerdo e deixe 0 no direito.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPasse tudo para o lado esquerdo e deixe 0 no direito.",
         "campos": [
           {
             "nome": "a",
@@ -1991,7 +2069,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "equacao-modular",
         "titulo": "Equação modular",
-        "instrucao": "Preencha a, b e c para achar x.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a, b e c para achar x.",
         "campos": [
           {
             "nome": "a",
@@ -2025,7 +2104,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "exponencial",
         "titulo": "Equação exponencial",
-        "instrucao": "Preencha a, b e c para achar x.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a, b e c para achar x.",
         "campos": [
           {
             "nome": "a",
@@ -2060,7 +2140,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "logaritmo",
         "titulo": "Logaritmo",
-        "instrucao": "Calcula o logaritmo em qualquer base.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nCalcula o logaritmo em qualquer base.",
         "campos": [
           {
             "nome": "logaritmando",
@@ -2088,7 +2169,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "funcao-racional",
         "titulo": "Função racional",
-        "instrucao": "Preencha x só se quiser calcular f(x).",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha x só se quiser calcular f(x).",
         "campos": [
           {
             "nome": "a",
@@ -2199,7 +2281,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "ciclo-trigonometrico",
         "titulo": "Ciclo trigonométrico",
-        "instrucao": "Aceita qualquer ângulo, até negativo ou maior que 360°.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nAceita qualquer ângulo, até negativo ou maior que 360°.",
         "campos": [
           {
             "nome": "angulo",
@@ -2222,7 +2305,8 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "funcao-trigonometrica",
         "titulo": "Funções seno e cosseno",
-        "instrucao": "Mostra o período, a imagem e a amplitude. O x está em radianos.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nMostra o período, a imagem e a amplitude. O x está em radianos.",
         "campos": [
           {
             "nome": "funcao",
@@ -2289,7 +2373,8 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "geometria-analitica",
         "titulo": "Geometria analítica",
-        "instrucao": "Distância, ponto médio e reta que passa por A e B.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nDistância, ponto médio e reta que passa por A e B.",
         "campos": [
           {
             "nome": "xa",
@@ -2331,7 +2416,8 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "distancia-ponto-reta",
         "titulo": "Distância de ponto a reta",
-        "instrucao": "Escreva a reta na forma a·x + b·y + c = 0.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva a reta na forma a·x + b·y + c = 0.",
         "campos": [
           {
             "nome": "a",
@@ -2379,7 +2465,8 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "posicao-de-retas",
         "titulo": "Posição entre duas retas",
-        "instrucao": "Escreva cada reta na forma a·x + b·y + c = 0.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva cada reta na forma a·x + b·y + c = 0.",
         "campos": [
           {
             "nome": "a1",
@@ -2435,7 +2522,8 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "reta-por-um-ponto",
         "titulo": "Paralela e perpendicular por um ponto",
-        "instrucao": "Escreva a reta na forma a·x + b·y + c = 0.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva a reta na forma a·x + b·y + c = 0.",
         "campos": [
           {
             "nome": "a",
@@ -2485,7 +2573,8 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "circunferencia",
         "titulo": "Circunferência",
-        "instrucao": "Parta do centro e do raio para achar a equação, ou da equação geral para achar o centro e o raio.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nParta do centro e do raio para achar a equação, ou da equação geral para achar o centro e o raio.",
         "campos": [
           {
             "nome": "forma",
@@ -2753,7 +2842,8 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "binomio-de-newton",
         "titulo": "Binômio de Newton",
-        "instrucao": "Desenvolve a potência. O expoente vai de 0 a 12.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nDesenvolve a potência. O expoente vai de 0 a 12.",
         "campos": [
           {
             "nome": "a",
@@ -2787,7 +2877,8 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "conicas",
         "titulo": "Cônicas",
-        "instrucao": "O centro (ou o vértice da parábola) fica na origem. A hipérbole tem os focos no eixo x.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO centro (ou o vértice da parábola) fica na origem. A hipérbole tem os focos no eixo x.",
         "campos": [
           {
             "nome": "curva",
@@ -2873,7 +2964,8 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "numeros-complexos",
         "titulo": "Operações com complexos",
-        "instrucao": "z = a + b·i e w = c + d·i.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nz = a + b·i e w = c + d·i.",
         "campos": [
           {
             "nome": "operacao",
@@ -2954,7 +3046,8 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "forma-trigonometrica",
         "titulo": "Módulo e forma trigonométrica",
-        "instrucao": "z = a + b·i.",
+        "na_formula": true,
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nz = a + b·i.",
         "campos": [
           {
             "nome": "a",
@@ -3079,21 +3172,24 @@
             "rotulo": "Velocidade média (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           },
           {
             "nome": "d",
             "rotulo": "Deslocamento (ΔS)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "ΔS"
           },
           {
             "nome": "t",
             "rotulo": "Intervalo de tempo (Δt)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "Δt"
           }
         ],
         "exemplo": {
@@ -3177,35 +3273,40 @@
             "rotulo": "Velocidade inicial (v₀)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v₀"
           },
           {
             "nome": "v",
             "rotulo": "Velocidade final (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           },
           {
             "nome": "a",
             "rotulo": "Aceleração (a)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s²"
+            "unidade": "m/s²",
+            "simbolo": "a"
           },
           {
             "nome": "t",
             "rotulo": "Tempo (t)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "t"
           },
           {
             "nome": "d",
             "rotulo": "Deslocamento (ΔS)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "ΔS"
           },
           {
             "nome": "velocidade_em_kmh",
@@ -3293,21 +3394,24 @@
             "rotulo": "Período (T)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "T"
           },
           {
             "nome": "frequencia",
             "rotulo": "Frequência (f)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Hz"
+            "unidade": "Hz",
+            "simbolo": "f"
           },
           {
             "nome": "velocidade",
             "rotulo": "Velocidade (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           }
         ],
         "exemplo": {
@@ -3331,28 +3435,32 @@
             "rotulo": "Força centrípeta (Fc)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "Fc"
           },
           {
             "nome": "m",
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           },
           {
             "nome": "v",
             "rotulo": "Velocidade (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           },
           {
             "nome": "r",
             "rotulo": "Raio da curva (R)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "R"
           }
         ],
         "exemplo": {
@@ -3375,21 +3483,24 @@
             "rotulo": "Força resultante",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "massa",
             "rotulo": "Massa",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           },
           {
             "nome": "aceleracao",
             "rotulo": "Aceleração",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s²"
+            "unidade": "m/s²",
+            "simbolo": "a"
           }
         ],
         "exemplo": {
@@ -3468,21 +3579,24 @@
             "rotulo": "Força (F)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "k",
             "rotulo": "Constante da mola (k)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N/m"
+            "unidade": "N/m",
+            "simbolo": "k"
           },
           {
             "nome": "x",
             "rotulo": "Deformação (x)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "x"
           }
         ],
         "exemplo": {
@@ -3504,21 +3618,24 @@
             "rotulo": "Quantidade de movimento (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg·m/s"
+            "unidade": "kg·m/s",
+            "simbolo": "Q"
           },
           {
             "nome": "m",
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           },
           {
             "nome": "v",
             "rotulo": "Velocidade (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           }
         ],
         "exemplo": {
@@ -3540,21 +3657,24 @@
             "rotulo": "Impulso (I)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N·s"
+            "unidade": "N·s",
+            "simbolo": "I"
           },
           {
             "nome": "f",
             "rotulo": "Força (F)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "t",
             "rotulo": "Intervalo de tempo (Δt)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "Δt"
           }
         ],
         "exemplo": {
@@ -3672,28 +3792,32 @@
             "rotulo": "Força 2 (F₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F₂"
           },
           {
             "nome": "f1",
             "rotulo": "Força 1 (F₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F₁"
           },
           {
             "nome": "d1",
             "rotulo": "Distância da força 1 ao apoio (d₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "d₁"
           },
           {
             "nome": "d2",
             "rotulo": "Distância da força 2 ao apoio (d₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "d₂"
           }
         ],
         "exemplo": {
@@ -3716,21 +3840,24 @@
             "rotulo": "Densidade (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg/m³"
+            "unidade": "kg/m³",
+            "simbolo": "d"
           },
           {
             "nome": "m",
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           },
           {
             "nome": "v",
             "rotulo": "Volume (V)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m³"
+            "unidade": "m³",
+            "simbolo": "V"
           }
         ],
         "exemplo": {
@@ -3752,21 +3879,24 @@
             "rotulo": "Pressão (p)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Pa"
+            "unidade": "Pa",
+            "simbolo": "p"
           },
           {
             "nome": "f",
             "rotulo": "Força (F)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "a",
             "rotulo": "Área (A)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m²"
+            "unidade": "m²",
+            "simbolo": "A"
           }
         ],
         "exemplo": {
@@ -3788,14 +3918,16 @@
             "rotulo": "Pressão do líquido (p)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Pa"
+            "unidade": "Pa",
+            "simbolo": "p"
           },
           {
             "nome": "d",
             "rotulo": "Densidade do líquido (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg/m³"
+            "unidade": "kg/m³",
+            "simbolo": "d"
           },
           {
             "nome": "g",
@@ -3810,7 +3942,8 @@
             "rotulo": "Profundidade (h)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "h"
           }
         ],
         "exemplo": {
@@ -3832,21 +3965,24 @@
             "rotulo": "Empuxo (E)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "E"
           },
           {
             "nome": "d",
             "rotulo": "Densidade do líquido (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg/m³"
+            "unidade": "kg/m³",
+            "simbolo": "d"
           },
           {
             "nome": "v",
             "rotulo": "Volume submerso (V)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m³"
+            "unidade": "m³",
+            "simbolo": "V"
           },
           {
             "nome": "g",
@@ -3876,28 +4012,32 @@
             "rotulo": "Força no êmbolo 2 (F₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F₂"
           },
           {
             "nome": "f1",
             "rotulo": "Força no êmbolo 1 (F₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F₁"
           },
           {
             "nome": "a2",
             "rotulo": "Área do êmbolo 2 (A₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m²"
+            "unidade": "m²",
+            "simbolo": "A₂"
           },
           {
             "nome": "a1",
             "rotulo": "Área do êmbolo 1 (A₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m²"
+            "unidade": "m²",
+            "simbolo": "A₁"
           }
         ],
         "exemplo": {
@@ -3967,21 +4107,24 @@
             "rotulo": "Energia cinética (Ec)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "Ec"
           },
           {
             "nome": "m",
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           },
           {
             "nome": "v",
             "rotulo": "Velocidade (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           }
         ],
         "exemplo": {
@@ -4003,14 +4146,16 @@
             "rotulo": "Energia potencial (Ep)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "Ep"
           },
           {
             "nome": "m",
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           },
           {
             "nome": "g",
@@ -4025,7 +4170,8 @@
             "rotulo": "Altura (h)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "h"
           }
         ],
         "exemplo": {
@@ -4047,21 +4193,24 @@
             "rotulo": "Energia elástica (Eel)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "Eel"
           },
           {
             "nome": "k",
             "rotulo": "Constante da mola (k)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N/m"
+            "unidade": "N/m",
+            "simbolo": "k"
           },
           {
             "nome": "x",
             "rotulo": "Deformação (x)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "x"
           }
         ],
         "exemplo": {
@@ -4106,14 +4255,16 @@
             "rotulo": "Velocidade final",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           },
           {
             "nome": "h",
             "rotulo": "Altura final",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "h"
           },
           {
             "nome": "g",
@@ -4144,28 +4295,32 @@
             "rotulo": "Força (F)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "m1",
             "rotulo": "Massa do corpo 1 (M)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "10^24 kg"
+            "unidade": "10^24 kg",
+            "simbolo": "M"
           },
           {
             "nome": "m2",
             "rotulo": "Massa do corpo 2 (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           },
           {
             "nome": "d",
             "rotulo": "Distância entre os centros (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "10^6 m"
+            "unidade": "10^6 m",
+            "simbolo": "d"
           }
         ],
         "exemplo": {
@@ -4235,25 +4390,29 @@
             "nome": "r1",
             "rotulo": "Raio da órbita 1 (R₁)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "R₁"
           },
           {
             "nome": "t1",
             "rotulo": "Período 1 (T₁)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "T₁"
           },
           {
             "nome": "r2",
             "rotulo": "Raio da órbita 2 (R₂)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "R₂"
           },
           {
             "nome": "t2",
             "rotulo": "Período 2 (T₂)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "T₂"
           }
         ],
         "exemplo": {
@@ -4276,21 +4435,24 @@
             "rotulo": "Corrente (i)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "A"
+            "unidade": "A",
+            "simbolo": "i"
           },
           {
             "nome": "q",
             "rotulo": "Carga (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "C"
+            "unidade": "C",
+            "simbolo": "Q"
           },
           {
             "nome": "t",
             "rotulo": "Intervalo de tempo (Δt)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "Δt"
           }
         ],
         "exemplo": {
@@ -4312,28 +4474,32 @@
             "rotulo": "Tensão (U)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "V"
+            "unidade": "V",
+            "simbolo": "U"
           },
           {
             "nome": "resistencia",
             "rotulo": "Resistência (R)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Ω"
+            "unidade": "Ω",
+            "simbolo": "R"
           },
           {
             "nome": "corrente",
             "rotulo": "Corrente (i)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "A"
+            "unidade": "A",
+            "simbolo": "i"
           },
           {
             "nome": "potencia",
             "rotulo": "Potência (P)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "W"
+            "unidade": "W",
+            "simbolo": "P"
           }
         ],
         "exemplo": {
@@ -4356,28 +4522,32 @@
             "rotulo": "Resistência (R)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Ω"
+            "unidade": "Ω",
+            "simbolo": "R"
           },
           {
             "nome": "rho",
             "rotulo": "Resistividade (ρ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Ω·m"
+            "unidade": "Ω·m",
+            "simbolo": "ρ"
           },
           {
             "nome": "l",
             "rotulo": "Comprimento (L)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "L"
           },
           {
             "nome": "a",
             "rotulo": "Área da seção (A)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m²"
+            "unidade": "m²",
+            "simbolo": "A"
           }
         ],
         "exemplo": {
@@ -4472,21 +4642,24 @@
             "rotulo": "Resistência do circuito (R)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Ω"
+            "unidade": "Ω",
+            "simbolo": "R"
           },
           {
             "nome": "corrente",
             "rotulo": "Corrente (i)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "A"
+            "unidade": "A",
+            "simbolo": "i"
           },
           {
             "nome": "tensao",
             "rotulo": "Tensão nos terminais (U)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "V"
+            "unidade": "V",
+            "simbolo": "U"
           }
         ],
         "exemplo": {
@@ -4510,21 +4683,24 @@
             "rotulo": "Energia (E)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kWh"
+            "unidade": "kWh",
+            "simbolo": "E"
           },
           {
             "nome": "p",
             "rotulo": "Potência (P)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "W"
+            "unidade": "W",
+            "simbolo": "P"
           },
           {
             "nome": "t",
             "rotulo": "Tempo de uso (t)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "h"
+            "unidade": "h",
+            "simbolo": "t"
           }
         ],
         "exemplo": {
@@ -4546,7 +4722,8 @@
             "rotulo": "Força (F)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "k",
@@ -4561,21 +4738,24 @@
             "rotulo": "Carga 1 (q₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "C"
+            "unidade": "C",
+            "simbolo": "q₁"
           },
           {
             "nome": "q2",
             "rotulo": "Carga 2 (q₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "C"
+            "unidade": "C",
+            "simbolo": "q₂"
           },
           {
             "nome": "d",
             "rotulo": "Distância (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "d"
           }
         ],
         "exemplo": {
@@ -4598,7 +4778,8 @@
             "rotulo": "Campo elétrico (E)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N/C"
+            "unidade": "N/C",
+            "simbolo": "E"
           },
           {
             "nome": "k",
@@ -4613,14 +4794,16 @@
             "rotulo": "Carga (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "C"
+            "unidade": "C",
+            "simbolo": "Q"
           },
           {
             "nome": "d",
             "rotulo": "Distância (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "d"
           }
         ],
         "exemplo": {
@@ -4642,7 +4825,8 @@
             "rotulo": "Potencial (V)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "V"
+            "unidade": "V",
+            "simbolo": "V"
           },
           {
             "nome": "k",
@@ -4657,14 +4841,16 @@
             "rotulo": "Carga (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "C"
+            "unidade": "C",
+            "simbolo": "Q"
           },
           {
             "nome": "d",
             "rotulo": "Distância (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "d"
           }
         ],
         "exemplo": {
@@ -4686,21 +4872,24 @@
             "rotulo": "Capacitância (C)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "μF"
+            "unidade": "μF",
+            "simbolo": "C"
           },
           {
             "nome": "tensao",
             "rotulo": "Tensão (U)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "V"
+            "unidade": "V",
+            "simbolo": "U"
           },
           {
             "nome": "carga",
             "rotulo": "Carga (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "μC"
+            "unidade": "μC",
+            "simbolo": "Q"
           }
         ],
         "exemplo": {
@@ -4781,28 +4970,32 @@
             "rotulo": "Força (F)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "q",
             "rotulo": "Carga (q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "C"
+            "unidade": "C",
+            "simbolo": "q"
           },
           {
             "nome": "v",
             "rotulo": "Velocidade (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           },
           {
             "nome": "b",
             "rotulo": "Campo magnético (B)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "T"
+            "unidade": "T",
+            "simbolo": "B"
           },
           {
             "nome": "angulo",
@@ -4833,28 +5026,32 @@
             "rotulo": "Força (F)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "N"
+            "unidade": "N",
+            "simbolo": "F"
           },
           {
             "nome": "b",
             "rotulo": "Campo magnético (B)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "T"
+            "unidade": "T",
+            "simbolo": "B"
           },
           {
             "nome": "i",
             "rotulo": "Corrente (i)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "A"
+            "unidade": "A",
+            "simbolo": "i"
           },
           {
             "nome": "l",
             "rotulo": "Comprimento do fio (L)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "L"
           },
           {
             "nome": "angulo",
@@ -4885,21 +5082,24 @@
             "rotulo": "Campo magnético (B)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "T"
+            "unidade": "T",
+            "simbolo": "B"
           },
           {
             "nome": "i",
             "rotulo": "Corrente (i)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "A"
+            "unidade": "A",
+            "simbolo": "i"
           },
           {
             "nome": "d",
             "rotulo": "Distância ao fio (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "d"
           }
         ],
         "exemplo": {
@@ -4922,7 +5122,8 @@
             "rotulo": "Força eletromotriz induzida (ε)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "V"
+            "unidade": "V",
+            "simbolo": "ε"
           },
           {
             "nome": "n",
@@ -4936,14 +5137,16 @@
             "rotulo": "Variação do fluxo magnético (ΔΦ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Wb"
+            "unidade": "Wb",
+            "simbolo": "ΔΦ"
           },
           {
             "nome": "t",
             "rotulo": "Intervalo de tempo (Δt)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "Δt"
           }
         ],
         "exemplo": {
@@ -4966,26 +5169,30 @@
             "rotulo": "Tensão no secundário (U₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "V"
+            "unidade": "V",
+            "simbolo": "U₂"
           },
           {
             "nome": "u1",
             "rotulo": "Tensão no primário (U₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "V"
+            "unidade": "V",
+            "simbolo": "U₁"
           },
           {
             "nome": "n2",
             "rotulo": "Espiras do secundário (N₂)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "N₂"
           },
           {
             "nome": "n1",
             "rotulo": "Espiras do primário (N₁)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "N₁"
           }
         ],
         "exemplo": {
@@ -5008,21 +5215,24 @@
             "rotulo": "Velocidade (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m/s"
+            "unidade": "m/s",
+            "simbolo": "v"
           },
           {
             "nome": "lambda_",
             "rotulo": "Comprimento de onda (λ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "λ"
           },
           {
             "nome": "f",
             "rotulo": "Frequência (f)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Hz"
+            "unidade": "Hz",
+            "simbolo": "f"
           }
         ],
         "exemplo": {
@@ -5066,7 +5276,8 @@
               "valores": [
                 "pendulo"
               ]
-            }
+            },
+            "simbolo": "L"
           },
           {
             "nome": "g",
@@ -5093,7 +5304,8 @@
               "valores": [
                 "mola"
               ]
-            }
+            },
+            "simbolo": "m"
           },
           {
             "nome": "constante",
@@ -5106,14 +5318,16 @@
               "valores": [
                 "mola"
               ]
-            }
+            },
+            "simbolo": "k"
           },
           {
             "nome": "periodo",
             "rotulo": "Período (T)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "T"
           }
         ],
         "exemplo": {
@@ -5212,14 +5426,16 @@
             "rotulo": "Intensidade do som (I)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "W/m²"
+            "unidade": "W/m²",
+            "simbolo": "I"
           },
           {
             "nome": "nivel",
             "rotulo": "Nível sonoro (β)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "dB"
+            "unidade": "dB",
+            "simbolo": "β"
           }
         ],
         "exemplo": {
@@ -5346,21 +5562,24 @@
             "rotulo": "Distância focal (f)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cm"
+            "unidade": "cm",
+            "simbolo": "f"
           },
           {
             "nome": "objeto",
             "rotulo": "Distância do objeto (p)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cm"
+            "unidade": "cm",
+            "simbolo": "p"
           },
           {
             "nome": "imagem",
             "rotulo": "Distância da imagem (p')",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cm"
+            "unidade": "cm",
+            "simbolo": "p'"
           }
         ],
         "exemplo": {
@@ -5383,7 +5602,8 @@
             "rotulo": "Frequência (f)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "Hz"
+            "unidade": "Hz",
+            "simbolo": "f"
           },
           {
             "nome": "comprimento",
@@ -5420,28 +5640,32 @@
             "rotulo": "Quantidade de calor (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cal"
+            "unidade": "cal",
+            "simbolo": "Q"
           },
           {
             "nome": "m",
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g"
+            "unidade": "g",
+            "simbolo": "m"
           },
           {
             "nome": "c",
             "rotulo": "Calor específico (c)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cal/(g·°C)"
+            "unidade": "cal/(g·°C)",
+            "simbolo": "c"
           },
           {
             "nome": "dt",
             "rotulo": "Variação de temperatura (ΔT)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "°C"
+            "unidade": "°C",
+            "simbolo": "ΔT"
           }
         ],
         "exemplo": {
@@ -5464,21 +5688,24 @@
             "rotulo": "Capacidade térmica (C)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cal/°C"
+            "unidade": "cal/°C",
+            "simbolo": "C"
           },
           {
             "nome": "q",
             "rotulo": "Quantidade de calor (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cal"
+            "unidade": "cal",
+            "simbolo": "Q"
           },
           {
             "nome": "dt",
             "rotulo": "Variação de temperatura (ΔT)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "°C"
+            "unidade": "°C",
+            "simbolo": "ΔT"
           }
         ],
         "exemplo": {
@@ -5500,21 +5727,24 @@
             "rotulo": "Quantidade de calor (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cal"
+            "unidade": "cal",
+            "simbolo": "Q"
           },
           {
             "nome": "m",
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g"
+            "unidade": "g",
+            "simbolo": "m"
           },
           {
             "nome": "l",
             "rotulo": "Calor latente (L)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "cal/g"
+            "unidade": "cal/g",
+            "simbolo": "L"
           }
         ],
         "exemplo": {
@@ -5597,35 +5827,40 @@
             "rotulo": "Fluxo de calor (Φ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "W"
+            "unidade": "W",
+            "simbolo": "Φ"
           },
           {
             "nome": "k",
             "rotulo": "Condutividade térmica (k)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "W/(m·°C)"
+            "unidade": "W/(m·°C)",
+            "simbolo": "k"
           },
           {
             "nome": "a",
             "rotulo": "Área (A)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m²"
+            "unidade": "m²",
+            "simbolo": "A"
           },
           {
             "nome": "dt",
             "rotulo": "Diferença de temperatura (ΔT)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "°C"
+            "unidade": "°C",
+            "simbolo": "ΔT"
           },
           {
             "nome": "e",
             "rotulo": "Espessura (e)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "e"
           }
         ],
         "exemplo": {
@@ -5649,28 +5884,32 @@
             "rotulo": "Variação do comprimento (ΔL)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "ΔL"
           },
           {
             "nome": "l0",
             "rotulo": "Comprimento inicial (L₀)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "m"
+            "unidade": "m",
+            "simbolo": "L₀"
           },
           {
             "nome": "alfa",
             "rotulo": "Coeficiente de dilatação (α)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "°C⁻¹"
+            "unidade": "°C⁻¹",
+            "simbolo": "α"
           },
           {
             "nome": "dt",
             "rotulo": "Variação de temperatura (ΔT)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "°C"
+            "unidade": "°C",
+            "simbolo": "ΔT"
           }
         ],
         "exemplo": {
@@ -5693,42 +5932,48 @@
             "rotulo": "Pressão final (P₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "atm"
+            "unidade": "atm",
+            "simbolo": "P₂"
           },
           {
             "nome": "p1",
             "rotulo": "Pressão inicial (P₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "atm"
+            "unidade": "atm",
+            "simbolo": "P₁"
           },
           {
             "nome": "v1",
             "rotulo": "Volume inicial (V₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "L"
+            "unidade": "L",
+            "simbolo": "V₁"
           },
           {
             "nome": "t2",
             "rotulo": "Temperatura final (T₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "K"
+            "unidade": "K",
+            "simbolo": "T₂"
           },
           {
             "nome": "t1",
             "rotulo": "Temperatura inicial (T₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "K"
+            "unidade": "K",
+            "simbolo": "T₁"
           },
           {
             "nome": "v2",
             "rotulo": "Volume final (V₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "L"
+            "unidade": "L",
+            "simbolo": "V₂"
           }
         ],
         "exemplo": {
@@ -5753,21 +5998,24 @@
             "rotulo": "Calor recebido (Q)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "Q"
           },
           {
             "nome": "trabalho",
             "rotulo": "Trabalho do gás (τ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "τ"
           },
           {
             "nome": "energia_interna",
             "rotulo": "Variação da energia interna (ΔU)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "ΔU"
           }
         ],
         "exemplo": {
@@ -5789,21 +6037,24 @@
             "rotulo": "Calor recebido (Q₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "Q₁"
           },
           {
             "nome": "calor_frio",
             "rotulo": "Calor rejeitado (Q₂)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "Q₂"
           },
           {
             "nome": "trabalho",
             "rotulo": "Trabalho (τ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "J"
+            "unidade": "J",
+            "simbolo": "τ"
           },
           {
             "nome": "t_quente",
@@ -5855,13 +6106,15 @@
             "nome": "massa",
             "rotulo": "Número de massa (A)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "A"
           },
           {
             "nome": "neutrons",
             "rotulo": "Nêutrons (n)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "n"
           },
           {
             "nome": "carga",
@@ -5956,21 +6209,24 @@
             "rotulo": "Quantidade de gás (n)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol"
+            "unidade": "mol",
+            "simbolo": "n"
           },
           {
             "nome": "p",
             "rotulo": "Pressão (P)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "atm"
+            "unidade": "atm",
+            "simbolo": "P"
           },
           {
             "nome": "v",
             "rotulo": "Volume (V)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "L"
+            "unidade": "L",
+            "simbolo": "V"
           },
           {
             "nome": "r",
@@ -5985,7 +6241,8 @@
             "rotulo": "Temperatura (T)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "K"
+            "unidade": "K",
+            "simbolo": "T"
           }
         ],
         "exemplo": {
@@ -6008,14 +6265,16 @@
             "rotulo": "Quantidade de gás (n)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol"
+            "unidade": "mol",
+            "simbolo": "n"
           },
           {
             "nome": "v",
             "rotulo": "Volume (V)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "L"
+            "unidade": "L",
+            "simbolo": "V"
           },
           {
             "nome": "vm",
@@ -6112,20 +6371,23 @@
             "rotulo": "Massa (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g"
+            "unidade": "g",
+            "simbolo": "m"
           },
           {
             "nome": "mol",
             "rotulo": "Quantidade de matéria (n)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol"
+            "unidade": "mol",
+            "simbolo": "n"
           },
           {
             "nome": "particulas",
             "rotulo": "Número de partículas (N)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "N"
           }
         ],
         "exemplo": {
@@ -6431,21 +6693,24 @@
             "rotulo": "Massa do soluto",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g"
+            "unidade": "g",
+            "simbolo": "m"
           },
           {
             "nome": "volume",
             "rotulo": "Volume da solução",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "L"
+            "unidade": "L",
+            "simbolo": "V"
           },
           {
             "nome": "molaridade",
             "rotulo": "Molaridade",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "ℳ"
           }
         ],
         "exemplo": {
@@ -6469,21 +6734,24 @@
             "rotulo": "Título ou pureza (p)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "%"
+            "unidade": "%",
+            "simbolo": "p"
           },
           {
             "nome": "m1",
             "rotulo": "Massa do soluto ou da parte pura (m₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g"
+            "unidade": "g",
+            "simbolo": "m₁"
           },
           {
             "nome": "m",
             "rotulo": "Massa da solução ou da amostra (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g"
+            "unidade": "g",
+            "simbolo": "m"
           }
         ],
         "exemplo": {
@@ -6504,25 +6772,29 @@
             "nome": "c1",
             "rotulo": "Concentração inicial (C₁)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "C₁"
           },
           {
             "nome": "v1",
             "rotulo": "Volume inicial (V₁)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "V₁"
           },
           {
             "nome": "c2",
             "rotulo": "Concentração final (C₂)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "C₂"
           },
           {
             "nome": "v2",
             "rotulo": "Volume final (V₂)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "V₂"
           }
         ],
         "exemplo": {
@@ -6579,14 +6851,16 @@
             "rotulo": "Concentração do ácido (Cₐ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "Cₐ"
           },
           {
             "nome": "va",
             "rotulo": "Volume do ácido (Vₐ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mL"
+            "unidade": "mL",
+            "simbolo": "Vₐ"
           },
           {
             "nome": "x",
@@ -6600,14 +6874,16 @@
             "rotulo": "Concentração da base (Cᵦ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "Cᵦ"
           },
           {
             "nome": "vb",
             "rotulo": "Volume da base (Vᵦ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mL"
+            "unidade": "mL",
+            "simbolo": "Vᵦ"
           },
           {
             "nome": "y",
@@ -6638,21 +6914,24 @@
             "rotulo": "Variação da temperatura (ΔT)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "°C"
+            "unidade": "°C",
+            "simbolo": "ΔT"
           },
           {
             "nome": "k",
             "rotulo": "Constante do solvente (K)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "°C·kg/mol"
+            "unidade": "°C·kg/mol",
+            "simbolo": "K"
           },
           {
             "nome": "w",
             "rotulo": "Molalidade (W)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/kg"
+            "unidade": "mol/kg",
+            "simbolo": "W"
           },
           {
             "nome": "i",
@@ -6682,14 +6961,16 @@
             "rotulo": "Pressão osmótica (π)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "atm"
+            "unidade": "atm",
+            "simbolo": "π"
           },
           {
             "nome": "m",
             "rotulo": "Molaridade (ℳ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "ℳ"
           },
           {
             "nome": "r",
@@ -6704,7 +6985,8 @@
             "rotulo": "Temperatura (T)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "K"
+            "unidade": "K",
+            "simbolo": "T"
           },
           {
             "nome": "i",
@@ -6932,34 +7214,39 @@
             "rotulo": "Massa depositada (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g"
+            "unidade": "g",
+            "simbolo": "m"
           },
           {
             "nome": "molar",
             "rotulo": "Massa molar (M)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g/mol"
+            "unidade": "g/mol",
+            "simbolo": "M"
           },
           {
             "nome": "i",
             "rotulo": "Corrente (i)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "A"
+            "unidade": "A",
+            "simbolo": "i"
           },
           {
             "nome": "t",
             "rotulo": "Tempo (t)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "s"
+            "unidade": "s",
+            "simbolo": "t"
           },
           {
             "nome": "z",
             "rotulo": "Elétrons por íon (z)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "z"
           },
           {
             "nome": "f",
@@ -6990,25 +7277,29 @@
             "nome": "inicial",
             "rotulo": "Quantidade inicial (m₀)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "m₀"
           },
           {
             "nome": "final",
             "rotulo": "Quantidade final (m)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "m"
           },
           {
             "nome": "tempo",
             "rotulo": "Tempo (t)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "t"
           },
           {
             "nome": "meia_vida",
             "rotulo": "Meia-vida (P)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "P"
           }
         ],
         "exemplo": {
@@ -7085,14 +7376,16 @@
             "rotulo": "Velocidade média (v)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/(L·min)"
+            "unidade": "mol/(L·min)",
+            "simbolo": "v"
           },
           {
             "nome": "dc",
             "rotulo": "Variação da concentração (Δ[X])",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "Δ[X]"
           },
           {
             "nome": "a",
@@ -7106,7 +7399,8 @@
             "rotulo": "Intervalo de tempo (Δt)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "min"
+            "unidade": "min",
+            "simbolo": "Δt"
           }
         ],
         "exemplo": {
@@ -7251,21 +7545,24 @@
             "nome": "constante",
             "rotulo": "Constante (Ka ou Kb)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "K"
           },
           {
             "nome": "alfa",
             "rotulo": "Grau de ionização (α)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "%"
+            "unidade": "%",
+            "simbolo": "α"
           },
           {
             "nome": "molaridade",
             "rotulo": "Molaridade (ℳ)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "ℳ"
           }
         ],
         "exemplo": {
@@ -7286,27 +7583,31 @@
             "nome": "ph",
             "rotulo": "pH",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "pH"
           },
           {
             "nome": "poh",
             "rotulo": "pOH",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "pOH"
           },
           {
             "nome": "h",
             "rotulo": "[H⁺]",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "[H⁺]"
           },
           {
             "nome": "oh",
             "rotulo": "[OH⁻]",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "[OH⁻]"
           }
         ],
         "exemplo": {
@@ -7399,13 +7700,15 @@
             "rotulo": "Solubilidade (S)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "simbolo": "S"
           },
           {
             "nome": "kps",
             "rotulo": "Kps",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "Kps"
           }
         ],
         "exemplo": {
@@ -7528,21 +7831,24 @@
             "nome": "n",
             "rotulo": "Número de monômeros (n)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "n"
           },
           {
             "nome": "mp",
             "rotulo": "Massa molar do polímero (Mp)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g/mol"
+            "unidade": "g/mol",
+            "simbolo": "Mp"
           },
           {
             "nome": "mm",
             "rotulo": "Massa molar do monômero (Mm)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "g/mol"
+            "unidade": "g/mol",
+            "simbolo": "Mm"
           }
         ],
         "exemplo": {
@@ -7564,21 +7870,24 @@
             "rotulo": "Concentração (C)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "ppm"
+            "unidade": "ppm",
+            "simbolo": "C"
           },
           {
             "nome": "m1",
             "rotulo": "Massa do soluto (m₁)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "mg"
+            "unidade": "mg",
+            "simbolo": "m₁"
           },
           {
             "nome": "m",
             "rotulo": "Massa da solução (m)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "kg"
+            "unidade": "kg",
+            "simbolo": "m"
           }
         ],
         "exemplo": {
@@ -8771,13 +9080,15 @@
             "nome": "p",
             "rotulo": "Alelo dominante (p)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "p"
           },
           {
             "nome": "q",
             "rotulo": "Alelo recessivo (q)",
             "tipo": "numero",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "simbolo": "q"
           },
           {
             "nome": "recessivos",

@@ -27,14 +27,11 @@ def pedir(rota, **dados):
 
 # rota, dados, parte de "valores" conferida à mão
 CASOS = [
-    ("matematica/porcentagem", {"parte": 20, "total": 80}, {"taxa": 25}),
-    ("matematica/porcentagem", {"parte": 20, "taxa": 25}, {"total": 80}),
-    ("matematica/porcentagem", {"total": 80, "taxa": 25}, {"parte": 20}),
     ("matematica/escala", {"desenho": 4, "denominador": 2500000, "unidade": "km"}, {"real": 100}),
     ("matematica/escala", {"desenho": 5, "real": 10}, {"denominador": 200}),
     ("matematica/escala", {"real": 3, "denominador": 50}, {"desenho": 6}),
-    ("matematica/divisao-proporcional", {"total": 600, "pesos": [2, 3, 5]}, {"partes": [120, 180, 300]}),
-    ("matematica/divisao-proporcional", {"total": 600, "pesos": [2, 3, 6], "tipo": "inversa"}, {"partes": [300, 200, 100]}),
+    ("matematica/divisao-proporcional", {"total": 600, "pesos": [2, 3, 5], "nomes": ["a", "b", "oi"]}, {"partes": [120, 180, 300]}),
+    ("matematica/divisao-proporcional", {"total": 600, "pesos": [2, 3, 6], "nomes": ["a", "b", "c"], "tipo": "inversa"}, {"partes": [300, 200, 100]}),
     ("matematica/divisores", {"numero_inteiro": 360}, {"quantidade": 24, "primo": False}),
     ("matematica/divisores", {"numero_inteiro": 97}, {"quantidade": 2, "primo": True}),
     ("matematica/divisores", {"numero_inteiro": 1}, {"divisores": [1], "primo": False}),
@@ -151,10 +148,10 @@ def test_combustiveis():
 
 
 @pytest.mark.parametrize("rota, dados", [
-    ("matematica/porcentagem", {"parte": 1}),
-    ("matematica/porcentagem", {"parte": 1, "total": 0}),
     ("matematica/escala", {"desenho": 1, "real": 2, "denominador": 3}),
-    ("matematica/divisao-proporcional", {"total": 10, "pesos": [1, 0]}),
+    ("matematica/divisao-proporcional", {"total": 10, "pesos": [1, 0], "nomes": ["a", "b"]}),
+    ("matematica/divisao-proporcional", {"total": 10, "pesos": [1, 2], "nomes": ["a", "a"]}),
+    ("matematica/divisao-proporcional", {"total": 10, "pesos": [1, 2], "nomes": ["a", "2b"]}),
     ("matematica/divisores", {"numero_inteiro": 0}),
     ("matematica/angulos", {"angulo": 400}),
     ("matematica/simetria", {"tipo": "origem", "xs": [1, 2], "ys": [1]}),
@@ -201,3 +198,10 @@ def test_valores_extremos_nao_derrubam_a_api(rota, dados, extremo):
 def test_grupos_das_relacoes_iguais_aos_da_interface():
     for rel in MATEMATICA + FISICA + QUIMICA:
         assert GRUPOS[rel.materia, rel.rota] == rel.grupo
+
+
+def test_divisao_proporcional_mostra_as_fracoes():
+    r = cliente.post("/matematica/divisao-proporcional", json={"total": 396, "pesos": [2, 4, 6], "nomes": ["a", "b", "c"]}).json()
+    assert r["resultado"] == "a = 66; b = 132; c = 198"
+    assert r["passos"][1] == "a / 2 = b / 4 = c / 6 = (a + b + c) / (2 + 4 + 6) = 396 / 12 = 33"
+    assert r["passos"][2] == "a / 2 = 33 ⇒ a = 2·33 ⇒ a = 66"

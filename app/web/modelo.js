@@ -9,6 +9,7 @@
 //   {!variacoes}                fatores dos aumentos e descontos
 import { montarFormula } from "./formula.js";
 import { lerNumero } from "./numeros.js";
+import { ehNome } from "./variavel.js";
 
 function valido(texto) {
   try {
@@ -39,13 +40,16 @@ function variacoes(texto) {
 }
 
 // modelo: lista de linhas, ou { campo, opcoes } quando depende de uma escolha.
-export function montarModelo(modelo, texto, tipoDe) {
+// entradaDe(campo, símbolo, sufixo), quando existe, põe no lugar da letra o espaço em que se digita.
+export function montarModelo(modelo, texto, tipoDe, entradaDe) {
   function trocar(codigo) {
     if (codigo === "!variacoes") return [variacoes(texto("variacoes"))];
     const [referencia, resto = ""] = codigo.split(/:(.*)/s);
     const contar = referencia[0] === "#";
     const campo = contar ? referencia.slice(1) : referencia;
     const [simbolo, sufixo = "", separador = "", prefixo = ""] = resto.split("|");
+    const entrada = entradaDe?.(campo, simbolo, sufixo);
+    if (entrada) return entrada;
     const digitado = texto(campo).trim();
     // Os números da matriz são digitados nela mesma; aqui aparece só a letra.
     if (tipoDe(campo) === "matriz") return [marca(campo, Boolean(digitado), simbolo)];
@@ -55,6 +59,8 @@ export function montarModelo(modelo, texto, tipoDe) {
       return [marca(campo, true, ...montarFormula(contar ? String(lista.length) : lista.map((v) => prefixo + formatar(v) + sufixo).join(separador)))];
     }
     if (digitado && valido(digitado)) return [marca(campo, true, ...montarFormula(formatar(digitado) + sufixo))];
+    // O nome que o aluno deu ao valor procurado.
+    if (tipoDe(campo) === "numero" && ehNome(digitado)) return [marca(campo, true, digitado)];
     return [marca(campo, false, ...montarFormula(simbolo, opcoes))];
   }
   const opcoes = { indices: true, trocar };
