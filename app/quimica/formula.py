@@ -48,11 +48,15 @@ def _contar_parte(parte: str) -> Counter:
     return pilha[0]
 
 
+def normalizar(formula: str) -> str:
+    """Remove espaços, troca H₂O por H2O e usa '·' como ponto de hidratação."""
+    return "".join(formula.split()).translate(_SUBSCRITOS).replace(".", "·")
+
+
 def contar_atomos(formula: str) -> dict[str, int]:
     """Conta os átomos de cada elemento. O ponto separa a água de hidratação."""
-    texto = "".join(formula.split()).translate(_SUBSCRITOS)
     total: Counter = Counter()
-    for i, parte in enumerate(re.split(r"[.·]", texto)):
+    for i, parte in enumerate(normalizar(formula).split("·")):
         coeficiente = re.match(r"[0-9]*", parte).group()
         if i == 0 and coeficiente:
             raise ErroCalculo("Escreva a fórmula sem o coeficiente: H2O em vez de 2H2O.")
@@ -62,3 +66,7 @@ def contar_atomos(formula: str) -> dict[str, int]:
         for simbolo, quantidade in _contar_parte(parte).items():
             total[simbolo] += quantidade * int(coeficiente or 1)
     return dict(total)
+
+
+def calcular_massa_molar(formula: str) -> float:
+    return sum(n * MASSAS[s] for s, n in contar_atomos(formula).items())

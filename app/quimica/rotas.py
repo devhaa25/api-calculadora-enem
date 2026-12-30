@@ -1,8 +1,10 @@
+from typing import Annotated
+
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from app.comum.modelos import Resposta
-from app.quimica import massa_molar
+from app.comum.modelos import Numero, Resposta
+from app.quimica import balanceamento, estequiometria, massa_molar, solucoes
 
 rotas = APIRouter(prefix="/quimica", tags=["Química"])
 
@@ -14,3 +16,97 @@ class EntradaMassaMolar(BaseModel):
 @rotas.post("/massa-molar", summary="Massa molar de uma substância")
 def calcular_massa_molar(entrada: EntradaMassaMolar) -> Resposta:
     return massa_molar.resolver(entrada.formula)
+
+
+Formula = Annotated[str, Field(min_length=1, max_length=100)]
+TextoEquacao = Annotated[str, Field(min_length=1, max_length=300, examples=["H2 + O2 -> H2O"])]
+
+
+class EntradaBalanceamento(BaseModel):
+    equacao: TextoEquacao
+
+
+class Quantidade(BaseModel):
+    substancia: Formula
+    quantidade: Numero
+    unidade: estequiometria.Unidade = Field(description="g, mol ou L (gás nas CNTP)")
+
+
+class EntradaEstequiometria(BaseModel):
+    """Com dois ou mais reagentes em `conhecidos`, o limitante é identificado."""
+
+    equacao: TextoEquacao
+    conhecidos: list[Quantidade] = Field(min_length=1, max_length=12)
+    alvo: Formula = Field(description="Substância procurada")
+    rendimento: Numero = Field(100, description="Rendimento em %")
+
+    model_config = {
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "equacao": "H2 + O2 -> H2O",
+                    "conhecidos": [{"substancia": "H2", "quantidade": 4, "unidade": "g"}],
+                    "alvo": "H2O",
+                }
+            ]
+        }
+    }
+
+
+class EntradaConcentracao(BaseModel):
+    """Informe o soluto e exatamente 2 dos outros 3 dados."""
+
+    soluto: Formula
+    massa: Numero | None = Field(None, description="Massa do soluto (g)")
+    volume: Numero | None = Field(None, description="Volume da solução (L)")
+    molaridade: Numero | None = Field(None, description="Concentração em mol/L")
+
+    model_config = {"json_schema_extra": {"examples": [{"soluto": "NaOH", "massa": 20, "volume": 0.5}]}}
+
+
+class EntradaDiluicao(BaseModel):
+    """Informe exatamente 3 dos 4 dados."""
+
+    c1: Numero | None = Field(None, description="Concentração inicial")
+    v1: Numero | None = Field(None, description="Volume inicial")
+    c2: Numero | None = Field(None, description="Concentração final")
+    v2: Numero | None = Field(None, description="Volume final")
+
+    model_config = {"json_schema_extra": {"examples": [{"c1": 2, "v1": 100, "v2": 400}]}}
+
+
+class EntradaPH(BaseModel):
+    """Informe exatamente 1 dado."""
+
+    ph: Numero | None = None
+    poh: Numero | None = None
+    h: Numero | None = Field(None, description="[H⁺] em mol/L")
+    oh: Numero | None = Field(None, description="[OH⁻] em mol/L")
+
+    model_config = {"json_schema_extra": {"examples": [{"h": 0.001}]}}
+
+
+@rotas.post("/balanceamento", summary="Balanceia uma equação química")
+def calcular_balanceamento(entrada: EntradaBalanceamento) -> Resposta:
+    return balanceamento.resolver(entrada.equacao)
+
+
+@rotas.post("/estequiometria", summary="Quantidades em uma reação, com limitante e rendimento")
+def calcular_estequiometria(entrada: EntradaEstequiometria) -> Resposta:
+    conhecidos = [(q.substancia, q.quantidade, q.unidade) for q in entrada.conhecidos]
+    return estequiometria.resolver(entrada.equacao, conhecidos, entrada.alvo, entrada.rendimento)
+
+
+@rotas.post("/concentracao", summary="Molaridade e concentração comum")
+def calcular_concentracao(entrada: EntradaConcentracao) -> Resposta:
+    return solucoes.resolver_concentracao(**entrada.model_dump())
+
+
+@rotas.post("/diluicao", summary="Diluição de soluções")
+def calcular_diluicao(entrada: EntradaDiluicao) -> Resposta:
+    return solucoes.resolver_diluicao(**entrada.model_dump())
+
+
+@rotas.post("/ph", summary="pH, pOH e concentrações de H⁺ e OH⁻")
+def calcular_ph(entrada: EntradaPH) -> Resposta:
+    return solucoes.resolver_ph(**entrada.model_dump())

@@ -1,8 +1,10 @@
+from typing import Annotated, Literal
+
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
-from app.fisica import muv
+from app.fisica import circuitos, energia, muv, newton
 
 rotas = APIRouter(prefix="/fisica", tags=["Física"])
 
@@ -23,3 +25,88 @@ class EntradaMUV(BaseModel):
 @rotas.post("/muv", summary="Movimento uniformemente variado")
 def calcular_muv(entrada: EntradaMUV) -> Resposta:
     return muv.resolver(**entrada.model_dump())
+
+
+class EntradaSegundaLei(BaseModel):
+    """Informe exatamente 2 dos 3 dados."""
+
+    forca: Numero | None = Field(None, description="Força resultante (N)")
+    massa: Numero | None = Field(None, description="Massa (kg)")
+    aceleracao: Numero | None = Field(None, description="Aceleração (m/s²)")
+
+    model_config = {"json_schema_extra": {"examples": [{"massa": 5, "aceleracao": 3}]}}
+
+
+class EntradaBloco(BaseModel):
+    massa: Numero = Field(description="Massa (kg)")
+    angulo: Numero = Field(0, description="Inclinação do plano em graus; 0 é horizontal")
+    forca: Numero = Field(0, description="Força paralela ao plano (N); positiva aponta para cima dele")
+    atrito: Numero = Field(0, description="Coeficiente de atrito μ")
+    g: Numero = Field(10, description="Gravidade (m/s²)")
+
+
+class EntradaTrabalho(BaseModel):
+    forca: Numero = Field(description="Módulo da força (N)")
+    deslocamento: Numero = Field(description="Módulo do deslocamento (m)")
+    angulo: Numero = Field(0, description="Ângulo entre força e deslocamento, em graus")
+    tempo: Numero | None = Field(None, description="Opcional: tempo (s), para calcular a potência média")
+
+
+class EntradaEnergiaMecanica(BaseModel):
+    """Informe h para achar a velocidade final, ou v para achar a altura final."""
+
+    massa: Numero = Field(description="Massa (kg)")
+    v0: Numero = Field(0, description="Velocidade inicial (m/s)")
+    h0: Numero = Field(0, description="Altura inicial (m)")
+    v: Numero | None = Field(None, description="Velocidade final (m/s)")
+    h: Numero | None = Field(None, description="Altura final (m)")
+    g: Numero = Field(10, description="Gravidade (m/s²)")
+
+    model_config = {"json_schema_extra": {"examples": [{"massa": 2, "h0": 5, "h": 0}]}}
+
+
+class EntradaOhm(BaseModel):
+    """Informe exatamente 2 dos 4 dados."""
+
+    tensao: Numero | None = Field(None, description="Tensão (V)")
+    resistencia: Numero | None = Field(None, description="Resistência (Ω)")
+    corrente: Numero | None = Field(None, description="Corrente (A)")
+    potencia: Numero | None = Field(None, description="Potência (W)")
+
+    model_config = {"json_schema_extra": {"examples": [{"tensao": 12, "resistencia": 4}]}}
+
+
+class EntradaResistores(BaseModel):
+    resistores: Annotated[list[Numero], Field(min_length=1, max_length=20, examples=[[6, 3]])]
+    associacao: Literal["serie", "paralelo"]
+    tensao: Numero | None = Field(None, description="Opcional: tensão total (V)")
+
+
+@rotas.post("/segunda-lei-newton", summary="Força resultante, massa e aceleração")
+def calcular_segunda_lei(entrada: EntradaSegundaLei) -> Resposta:
+    return newton.resolver_segunda_lei(**entrada.model_dump())
+
+
+@rotas.post("/bloco", summary="Bloco com atrito em plano horizontal ou inclinado")
+def calcular_bloco(entrada: EntradaBloco) -> Resposta:
+    return newton.resolver_bloco(**entrada.model_dump())
+
+
+@rotas.post("/trabalho", summary="Trabalho e potência média")
+def calcular_trabalho(entrada: EntradaTrabalho) -> Resposta:
+    return energia.resolver_trabalho(**entrada.model_dump())
+
+
+@rotas.post("/energia-mecanica", summary="Conservação da energia mecânica")
+def calcular_energia_mecanica(entrada: EntradaEnergiaMecanica) -> Resposta:
+    return energia.resolver_energia_mecanica(**entrada.model_dump())
+
+
+@rotas.post("/lei-de-ohm", summary="Tensão, resistência, corrente e potência")
+def calcular_ohm(entrada: EntradaOhm) -> Resposta:
+    return circuitos.resolver_ohm(**entrada.model_dump())
+
+
+@rotas.post("/resistores", summary="Associação em série ou em paralelo")
+def calcular_resistores(entrada: EntradaResistores) -> Resposta:
+    return circuitos.resolver_resistores(**entrada.model_dump())

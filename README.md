@@ -4,9 +4,29 @@ API em Python que resolve cálculos do ensino médio brasileiro e explica cada p
 
 | Matéria | Cálculo disponível | Rota (POST) |
 |---|---|---|
+| Matemática | Função do 1º grau | `/matematica/primeiro-grau` |
 | Matemática | Equação do 2º grau | `/matematica/segundo-grau` |
+| Matemática | Progressão aritmética | `/matematica/pa` |
+| Matemática | Progressão geométrica | `/matematica/pg` |
+| Matemática | Logaritmo | `/matematica/logaritmo` |
+| Matemática | Equação exponencial | `/matematica/exponencial` |
+| Matemática | Triângulo retângulo | `/matematica/triangulo-retangulo` |
+| Matemática | Lei dos cossenos | `/matematica/lei-dos-cossenos` |
+| Matemática | Lei dos senos | `/matematica/lei-dos-senos` |
+| Matemática | Estatística | `/matematica/estatistica` |
 | Física | Movimento uniformemente variado | `/fisica/muv` |
+| Física | 2ª lei de Newton | `/fisica/segunda-lei-newton` |
+| Física | Bloco com atrito, plano horizontal ou inclinado | `/fisica/bloco` |
+| Física | Trabalho e potência | `/fisica/trabalho` |
+| Física | Conservação da energia mecânica | `/fisica/energia-mecanica` |
+| Física | Lei de Ohm e potência elétrica | `/fisica/lei-de-ohm` |
+| Física | Associação de resistores | `/fisica/resistores` |
 | Química | Massa molar | `/quimica/massa-molar` |
+| Química | Balanceamento de equações | `/quimica/balanceamento` |
+| Química | Estequiometria, limitante e rendimento | `/quimica/estequiometria` |
+| Química | Concentração de soluções | `/quimica/concentracao` |
+| Química | Diluição | `/quimica/diluicao` |
+| Química | pH e pOH | `/quimica/ph` |
 | Genética | Cruzamentos mendelianos | `/genetica/cruzamento` |
 
 ## Como rodar

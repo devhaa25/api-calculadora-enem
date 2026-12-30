@@ -1,6 +1,9 @@
 """Formatação de números no padrão brasileiro."""
 
+from fractions import Fraction
 from math import floor, log10
+
+from app.comum.modelos import ErroCalculo
 
 
 def numero(x: float) -> str:
@@ -22,3 +25,14 @@ def numero(x: float) -> str:
 def par(x: float) -> str:
     """Como numero(), com parênteses nos negativos para uso em contas."""
     return f"({numero(x)})" if x < 0 else numero(x)
+
+
+def para_float(valor: Fraction) -> float:
+    """Converte para float, recusando valores que virariam infinito ou zero."""
+    try:
+        convertido = float(valor)
+    except OverflowError:
+        convertido = 0.0
+    if convertido == 0 and valor != 0:
+        raise ErroCalculo("O resultado é grande ou pequeno demais para ser calculado. Use valores menores.")
+    return convertido
