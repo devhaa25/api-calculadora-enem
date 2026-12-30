@@ -29,6 +29,7 @@ export function criarFormulaPreenchivel(calculo, campos, naFormula) {
   const legenda = criar("p", { className: "legenda" });
   const outros = campos.filter((c) => !naFormula.includes(c));
   let desenhada;
+  let usados = new Map(); // campos que aparecem na fórmula atual: nome e símbolo
   let copias = []; // letras repetidas: [entrada original, cópia]
 
   function igualar() {
@@ -55,7 +56,7 @@ export function criarFormulaPreenchivel(calculo, campos, naFormula) {
   }
 
   function desenhar() {
-    const usados = new Map();
+    usados = new Map();
     copias = [];
     const novas = montarModelo(calculo.modelo, texto, (nome) => defDe(nome).tipo, (nome, simbolo, sufixo) => {
       const campo = naFormula.find((c) => c.nome === nome);
@@ -83,6 +84,8 @@ export function criarFormulaPreenchivel(calculo, campos, naFormula) {
         desenhada = fora;
         desenhar();
       }
+      // O que não está na fórmula atual não é enviado.
+      for (const c of naFormula) c.el.hidden = !usados.has(c.nome);
       igualar();
     },
   };

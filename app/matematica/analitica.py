@@ -36,7 +36,7 @@ def resolver_ponto_reta(a: Numero, b: Numero, c: Numero, x0: Numero, y0: Numero)
             f"√(a² + b²) = √({p(fa)}² + {p(fb)}²) = √{numero(dentro)} = {texto_baixo}",
             f"d = {exato(abs(cima)) if '/' not in exato(cima) else numero(abs(cima))} / {numero(baixo)} = {numero(d)}",
         ],
-        explicacao="É a menor distância, medida na perpendicular à reta."
+        explicacao="Use, por exemplo, para achar a altura de um triângulo a partir dos vértices."
         + (" Como deu zero, o ponto pertence à reta." if cima == 0 else ""),
         valores={"distancia": d},
     )
@@ -62,7 +62,7 @@ def resolver_retas(a1: Numero, b1: Numero, c1: Numero, a2: Numero, b2: Numero, c
             f"a₁·a₂ + b₁·b₂ = {p(fa1)}·{p(fa2)} + {p(fb1)}·{p(fb2)} = {exato(escalar)}: "
             + ("deu zero, formam 90°" if escalar == 0 else "não deu zero, não são perpendiculares"),
         ]
-        resultado = f"Retas {posicao}, que se cruzam em {ponto}"
+        resultado = f"Retas {posicao}; ponto de encontro: {ponto}"
         valores["ponto"] = [para_float(x), para_float(y)]
     else:
         iguais = fa1 * fc2 == fa2 * fc1 and fb1 * fc2 == fb2 * fc1
@@ -173,11 +173,11 @@ def resolver_circunferencia(
     return Resposta(
         materia="matematica",
         titulo="Circunferência",
-        resultado=f"Centro {centro}; raio = {texto_r}; {geral if forma == 'centro' else reduzida}",
-        formula="(x - xc)² + (y - yc)² = r²; x² + y² + D·x + E·y + F = 0",
+        resultado=f"Centro {centro}; raio = {texto_r}; {f'equação geral: {geral}' if forma == 'centro' else f'equação reduzida: {reduzida}'}",
+        formula="Equação reduzida: (x - xc)² + (y - yc)² = r²; equação geral: x² + y² + D·x + E·y + F = 0",
         dados=dados,
         passos=passos,
-        explicacao="A circunferência reúne todos os pontos que estão à mesma distância (o raio) do centro. A equação é o teorema de Pitágoras aplicado a essa distância.",
+        explicacao="A equação reduzida é o teorema de Pitágoras aplicado à distância entre o centro e um ponto (x; y) da curva.",
         valores={"centro": [para_float(x), para_float(y)], "raio": r, "geral": [para_float(v) for v in (fd, fe, ff)]},
     )
 
@@ -200,15 +200,15 @@ def resolver_conica(
         return Resposta(
             materia="matematica",
             titulo="Parábola",
-            resultado=f"y² = {soma([(2 * fp, 'x')])}; foco ({exato(foco)}; 0); diretriz {diretriz}",
-            formula="y² = 2·p·x; foco (p/2; 0); diretriz x = -p/2",
+            resultado=f"y² = {soma([(2 * fp, 'x')])}; foco: ({exato(foco)}; 0); diretriz: {diretriz}",
+            formula="y² = 2·p·x; foco: (p/2; 0); diretriz: x = -p/2",
             dados={"p": exato(fp)},
             passos=[
                 f"y² = 2·{par_exato(fp)}·x = {soma([(2 * fp, 'x')])}",
                 f"Foco: p / 2 = {exato(foco)}, no ponto ({exato(foco)}; 0)",
                 f"Diretriz: a reta {diretriz}",
             ],
-            explicacao=f"Todo ponto da parábola está à mesma distância do foco e da diretriz. Aqui ela se abre para a {lado}.",
+            explicacao=f"A parábola se abre para o lado do foco, aqui para a {lado}.",
             valores={"foco": [para_float(foco), 0.0], "diretriz": para_float(-foco)},
         )
     if a is None or b is None:
@@ -219,7 +219,7 @@ def resolver_conica(
         c2, maior, no_x = fa2 + fb2, a, True
         conta = f"c² = a² + b² = {numero(fa2)} + {numero(fb2)} = {numero(c2)}"
         nome, sinal = "Hipérbole", "-"
-        explicacao = "Em todo ponto da hipérbole, a diferença entre as distâncias aos dois focos é sempre 2·a. A excentricidade é maior que 1."
+        explicacao = "A diferença entre as distâncias de um ponto aos focos vale 2·a. A excentricidade é maior que 1."
     else:
         no_x, maior = a >= b, max(a, b)
         c2 = abs(fa2 - fb2)
@@ -230,7 +230,7 @@ def resolver_conica(
         nome, sinal = "Elipse", "+"
         explicacao = (
             "Com a = b, os focos se juntam no centro e a elipse é uma circunferência." if a == b
-            else "Em todo ponto da elipse, a soma das distâncias aos dois focos é sempre igual ao eixo maior. A excentricidade fica entre 0 e 1: quanto maior, mais achatada."
+            else "A soma das distâncias de um ponto aos focos é igual ao eixo maior. A excentricidade fica entre 0 e 1: quanto maior, mais achatada."
         )
     c, texto_c = raiz(c2)
     exc = c / maior

@@ -23,7 +23,7 @@ def test_raizes(a, b, c, raizes):
 def test_vertice_e_passos():
     r = resolver(1, -5, 6)
     assert r.valores["vertice"] == [2.5, -0.25]
-    assert r.resultado == "x₁ = 3 e x₂ = 2"
+    assert r.resultado == "x₁ = 3; x₂ = 2"
     assert "Δ = (-5)² - 4·1·6" in r.passos
 
 

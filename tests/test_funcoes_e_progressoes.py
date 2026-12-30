@@ -4,7 +4,7 @@ import pytest
 
 from app.comum.modelos import ErroCalculo
 from app.matematica import primeiro_grau
-from app.matematica.progressoes import resolver_pa, resolver_pg
+from app.matematica.progressoes import resolver_pa, resolver_pg, resolver_soma
 
 
 def test_primeiro_grau():
@@ -66,3 +66,29 @@ def test_pg_razao_irracional():
 def test_dados_invalidos(resolver, dados):
     with pytest.raises(ErroCalculo):
         resolver(**dados)
+
+
+@pytest.mark.parametrize("dados", [
+    {"tipo": "aritmetica", "a1": 2, "an": 29, "n": 10, "soma": 155},
+    {"tipo": "aritmetica", "a1": 5, "an": -7, "n": 4, "soma": -4},
+    {"tipo": "geometrica", "a1": 3, "razao": 2, "n": 5, "soma": 93},
+    {"tipo": "geometrica", "a1": 8, "razao": -0.5, "n": 4, "soma": 5},
+    {"tipo": "geometrica", "a1": 7, "razao": 1, "n": 6, "soma": 42},
+])
+def test_somatorio_acha_o_que_falta(dados):
+    for falta in set(dados) - {"tipo", "razao"}:
+        v = resolver_soma(**{k: x for k, x in dados.items() if k != falta}).valores
+        assert v[falta] == pytest.approx(dados[falta])
+
+
+@pytest.mark.parametrize("dados", [
+    {"tipo": "aritmetica", "a1": 2, "n": 3},
+    {"tipo": "aritmetica", "a1": 2, "an": -2, "soma": 0},
+    {"tipo": "aritmetica", "a1": 2, "an": 5, "soma": 8},
+    {"tipo": "geometrica", "a1": 2, "n": 3, "soma": 14},
+    {"tipo": "geometrica", "razao": -1, "n": 2, "soma": 0},
+    {"tipo": "geometrica", "a1": 2, "razao": 2, "soma": 13},
+])
+def test_somatorio_recusa(dados):
+    with pytest.raises(ErroCalculo):
+        resolver_soma(**dados)

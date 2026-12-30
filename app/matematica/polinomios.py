@@ -14,6 +14,10 @@ Coeficientes = Annotated[list[Numero], Field(min_length=1, max_length=11)]
 Inteiros = Annotated[list[Annotated[int, Field(ge=-10_000, le=10_000)]], Field(min_length=2, max_length=9)]
 
 
+def indice(n: int) -> str:
+    return "₀₁₂₃₄₅₆₇₈₉"[n]
+
+
 def _sem_zeros(coeficientes: list[Fraction]) -> list[Fraction]:
     """Retira os zeros à esquerda, que não mudam o polinômio."""
     i = 0
@@ -71,13 +75,13 @@ def resolver_divisao(dividendo: Coeficientes, divisor: Coeficientes) -> Resposta
     return Resposta(
         materia="matematica",
         titulo="Divisão de polinômios",
-        resultado=f"Quociente: {tq}; resto: {tr}",
-        formula="P(x) = D(x)·Q(x) + R(x)",
-        dados={"P(x)": polinomio(p), "D(x)": polinomio(d)},
+        resultado=f"Quociente: {tq}; Resto: {tr}",
+        formula="D(x) = d(x)·Q(x) + R(x)",
+        dados={"D(x)": polinomio(p), "d(x)": polinomio(d)},
         passos=[*passos, f"Conferindo: {polinomio(p)} = ({polinomio(d)})·({tq}) + ({tr})"],
         explicacao=(
-            f"A conta usou {metodo}. Pelo teorema do resto, o resto da divisão por x - a é P(a). "
-            + ("Como o resto é zero, a divisão é exata e as raízes do divisor também são raízes de P." if resto == [0] else "O grau do resto é sempre menor que o do divisor.")
+            f"A conta usou {metodo}. Pelo teorema do resto, o resto da divisão por x - a é D(a). "
+            + ("Como o resto é zero, a divisão é exata e as raízes do divisor também são raízes do dividendo." if resto == [0] else "O grau do resto é sempre menor que o do divisor.")
         ),
         valores={"quociente": [para_float(v) for v in quociente], "resto": [para_float(v) for v in resto]},
     )
@@ -133,18 +137,19 @@ def resolver_raizes(coeficientes: Inteiros) -> Resposta:
         else:
             real, imag = -b / (2 * a), sqrt(para_float(-delta)) / para_float(abs(2 * a))
             antes = exato(real) if real else ""
-            novas = [(None, f"{antes} + {numero(imag)}i" if antes else f"{numero(imag)}i"),
-                     (None, f"{antes} - {numero(imag)}i" if antes else f"-{numero(imag)}i")]
+            i = "i" if imag == 1 else f"{numero(imag)}i"
+            novas = [(None, f"{antes} + {i}" if antes else i), (None, f"{antes} - {i}" if antes else f"-{i}")]
             passos.append("Δ negativo: as duas raízes que faltam são complexas")
         raizes += novas
         passos.append(f"x = {novas[0][1]} ou x = {novas[1][1]}")
     elif len(p) > 3:
         completo = False
         passos.append(f"Nenhum divisor é raiz de {polinomio(p)}: as raízes que faltam não são racionais")
+    resultado = "; ".join(f"x{indice(i)} = {t}" for i, (_, t) in enumerate(raizes, 1))
     if completo:
-        resultado = f"Raízes: {'; '.join(t for _, t in raizes)}"
+        pass
     elif raizes:
-        resultado = f"Raízes racionais: {'; '.join(t for _, t in raizes)}. As outras {len(p) - 1} não são racionais"
+        resultado += f"; As outras {len(p) - 1} raízes não são racionais"
     else:
         resultado = "Não há raízes racionais"
     return Resposta(

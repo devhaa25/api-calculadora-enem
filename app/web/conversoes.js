@@ -80,7 +80,9 @@ const TABELAS = {
   ]],
   pressao: ["Pressão", "atm", "Pa", [
     ["atm", "atmosfera", "101325"], ["bar", "bar", "100000"], ["kPa", "quilopascal", "1000"],
-    ["mmHg", "milímetro de mercúrio", "101325/760"], ["Pa", "pascal", "1"],
+    ["mmHg", "milímetro de mercúrio", "101325/760"],
+    // Libra-força por polegada quadrada: 0,45359237·9,80665 / 0,0254².
+    ["psi", "libra por polegada quadrada", "44482216152605/6451600000"], ["Pa", "pascal", "1"],
   ], ["atm", "Muitos exercícios arredondam 1 atm para 10^5 Pa."]],
   energia: ["Energia", "kWh", "J", [
     ["kWh", "quilowatt-hora", "3600000"], ["kcal", "quilocaloria", "4180"], ["cal", "caloria", "4,18"],

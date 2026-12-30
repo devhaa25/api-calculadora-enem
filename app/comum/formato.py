@@ -7,7 +7,7 @@ from app.comum.modelos import ErroCalculo
 
 
 def numero(x: float) -> str:
-    """Formata com até 6 algarismos significativos e vírgula decimal."""
+    """Formata com vírgula decimal e pelo menos 6 algarismos significativos, sem zeros à direita."""
     x = float(x)
     if x == 0:
         return "0"
@@ -15,7 +15,8 @@ def numero(x: float) -> str:
         mantissa, expoente = f"{x:.5e}".split("e")
         mantissa = mantissa.rstrip("0").rstrip(".").replace(".", ",")
         return f"{mantissa}·10^{int(expoente)}"
-    casas = max(0, 5 - floor(log10(abs(x))))
+    # Nos números grandes, 3 casas: a tela arredonda para 2 e assim sabe quando avisar.
+    casas = max(3, 5 - floor(log10(abs(x))))
     texto = f"{x:.{casas}f}"
     if "." in texto:
         texto = texto.rstrip("0").rstrip(".")

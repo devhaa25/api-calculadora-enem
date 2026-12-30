@@ -15,12 +15,24 @@ CALCULOS = {f"/{m['id']}/{c['rota']}": c for m in MATERIAS for c in m["calculos"
 ESPEC = app.openapi()
 
 
+def opcoes_de(campo):
+    """As da lista e as que ficam em botões ao lado dela."""
+    return {valor for valor, _ in campo["opcoes"] + campo.get("botoes", [])}
+
+
+def folhas(no, escolhas=()):
+    """Percorre opções aninhadas (tipo e, dentro dele, termo ou soma) até o que cada combinação guarda."""
+    if isinstance(no, dict) and "opcoes" in no:
+        return [f for opcao, dentro in no["opcoes"].items() for f in folhas(dentro, (*escolhas, (no["campo"], opcao)))]
+    return [(dict(escolhas), no)]
+
+
 def nomes(campo):
     """O sistema linear preenche dois dados da API em um só campo."""
     return campo.get("nomes") or [campo["nome"]]
 
 
-@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/modelo.js", "/formula.js", "/grades.js", "/lista.js", "/proporcao.js", "/variavel.js", "/divisao.js", "/preencher.js", "/estilo.css", "/calculos.json", "/docs"])
+@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/modelo.js", "/formula.js", "/grades.js", "/lista.js", "/proporcao.js", "/variavel.js", "/divisao.js", "/preencher.js", "/conjuntos.js", "/arredondar.js", "/estatistica.js", "/variacoes.js", "/polinomio.js", "/funcoes.js", "/estilo.css", "/calculos.json", "/docs"])
 def test_arquivos_servidos(arquivo):
     assert cliente.get(arquivo).status_code == 200
 
@@ -35,7 +47,7 @@ def test_campos_e_exemplo(rota):
     esquema = ESPEC["components"]["schemas"][ref.split("/")[-1]]
     campos = CALCULOS[rota]["campos"]
     assert {n for c in campos for n in nomes(c)} == set(esquema["properties"])
-    assert {n for c in campos if c["obrigatorio"] for n in nomes(c)} == set(esquema.get("required", []))
+    assert {n for c in campos if c["obrigatorio"] for n in nomes(c) if n not in c.get("opcionais", [])} == set(esquema.get("required", []))
     for campo in campos:
         if "padrao" in campo:
             assert esquema["properties"][campo["nome"]]["default"] == campo["padrao"]
@@ -48,31 +60,38 @@ def test_formula_preenchivel():
     for rota, calculo in CALCULOS.items():
         if "na_formula" not in calculo:
             continue
-        modelo = calculo["modelo"]
-        escolha, opcoes = (modelo["campo"], modelo["opcoes"]) if isinstance(modelo, dict) else (None, {None: modelo})
-        for opcao, linhas in opcoes.items():
-            visiveis = {
-                c["nome"] for c in calculo["campos"]
-                if c["tipo"] == "numero" and ("quando" not in c or c["quando"]["campo"] != escolha or opcao in c["quando"]["valores"])
-            }
-            na_formula = set(re.findall(r"\{(\w+):", " ".join(linhas))) & {c["nome"] for c in calculo["campos"] if c["tipo"] == "numero"}
-            assert na_formula == visiveis, (rota, opcao)
+        numericos = [c for c in calculo["campos"] if c["tipo"] == "numero"]
+        combinacoes = folhas(calculo["modelo"])
+        for escolhas, linhas in combinacoes:
+            na_formula = set(re.findall(r"\{(\w+):", " ".join(linhas))) & {c["nome"] for c in numericos}
+            # Com mais de uma escolha, a própria fórmula decide quais campos aparecem.
+            if len(escolhas) < 2:
+                assert na_formula == {
+                    c["nome"] for c in numericos
+                    if "quando" not in c or c["quando"]["campo"] not in escolhas or escolhas[c["quando"]["campo"]] in c["quando"]["valores"]
+                }, (rota, escolhas)
 
 
 def test_exemplos_por_opcao():
     for rota, calculo in CALCULOS.items():
-        exemplos = calculo.get("exemplos", {"opcoes": {}})
-        for opcao, exemplo in exemplos["opcoes"].items():
-            assert exemplo[exemplos["campo"]] == opcao, rota
+        for escolhas, exemplo in folhas(calculo.get("exemplos", {"opcoes": {}, "campo": ""})):
+            assert {campo: exemplo[campo] for campo in escolhas} == escolhas, rota
             assert cliente.post(rota, json=exemplo).status_code == 200, rota
 
 
 def test_introducoes_e_listas():
     for rota, calculo in CALCULOS.items():
+        por_opcao = calculo.get("por_opcao")
+        if por_opcao:
+            escolha = next(c for c in calculo["campos"] if c["nome"] == por_opcao["campo"])
+            assert set(por_opcao["opcoes"]) <= opcoes_de(escolha), rota
         assert calculo.get("formato", "simples") == "simples", rota
         for termo, texto in calculo.get("introducao", []):
             assert termo.strip() and texto.strip(), rota
         for campo in calculo["campos"]:
+            if campo["tipo"] == "polinomio":
+                assert campo["graus"]["minimo"] <= campo["graus"]["inicial"] <= campo["graus"]["maximo"], rota
+                assert campo["graus"]["minimo"] <= len(calculo["exemplo"][campo["nome"]]) - 1 <= campo["graus"]["maximo"], rota
             if "itens" in campo:
                 assert campo["tipo"] == "lista" and set(campo["itens"]) == {"minimo", "maximo", "nome"}, rota
                 limites = campo["itens"]
@@ -84,16 +103,24 @@ def test_modelo_da_formula(rota):
     calculo = CALCULOS[rota]
     campos = {c["nome"]: c for c in calculo["campos"] if "nome" in c}
     modelo = calculo["modelo"]
-    linhas = modelo
     if isinstance(modelo, dict):
-        assert set(modelo["opcoes"]) == {valor for valor, _ in campos[modelo["campo"]]["opcoes"]}
-        linhas = [linha for opcao in modelo["opcoes"].values() for linha in opcao]
+        assert set(modelo["opcoes"]) == opcoes_de(campos[modelo["campo"]])
+    linhas = [linha for _, folha in folhas(modelo) for linha in folha]
     # O expoente vindo de um campo precisa de parênteses: 2^({n:n}), e não 2^{n:n}.
     assert not re.search(r"\^\{", " ".join(linhas))
     codigos = re.findall(r"\{([^{}]+)\}", " ".join(linhas))
-    usados = {c.split(":")[0].lstrip("#") for c in codigos if c[0] != "!"}
+    usados = {c.split(":")[0].lstrip("#=") for c in codigos if c[0] != "!"}
     # Estes campos não têm um texto que a tela possa colocar na fórmula.
     assert usados <= {n for n, c in campos.items() if c["tipo"] not in ("marcar", "quantidades")}
     if not any(c[0] == "!" for c in codigos):
         # Todo número pedido ao aluno aparece em alguma parte da fórmula.
         assert usados >= {n for n, c in campos.items() if c["tipo"] in ("numero", "lista", "matriz")}
+
+
+def test_nomes_curtos_correspondem_a_grupos():
+    for materia in MATERIAS:
+        curtos = materia.get("nomes_curtos", {})
+        grupos = {c["grupo"] for c in materia["calculos"]}
+        assert curtos.keys() <= grupos
+        no_menu = [curtos.get(g, g) for g in grupos]
+        assert len(set(no_menu)) == len(no_menu)

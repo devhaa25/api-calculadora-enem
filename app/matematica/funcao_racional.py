@@ -30,7 +30,7 @@ def resolver(a: Numero, b: Numero, c: Numero, d: Numero, x: Numero | None = None
         texto = f"zero: x = {exato(zero)}"
     else:
         passos.append("O numerador é constante e diferente de zero: a função não tem zeros")
-        texto = "não tem zeros"
+        texto = "a função não tem zeros"
     resultado = f"Domínio: x ≠ {exato(proibido)}; {texto}"
     dados = {"a": n(a), "b": n(b), "c": n(c), "d": n(d)}
     if x is not None:
@@ -45,6 +45,6 @@ def resolver(a: Numero, b: Numero, c: Numero, d: Numero, x: Numero | None = None
     return Resposta(
         materia="matematica", titulo="Função racional", resultado=resultado, formula="f(x) = (a·x + b) / (c·x + d)",
         dados=dados, passos=passos,
-        explicacao="Função racional é a divisão de dois polinômios. O gráfico se aproxima das assíntotas: nunca toca a vertical. É o caso do custo médio, em que um gasto fixo é dividido por mais unidades.",
+        explicacao="O gráfico se aproxima das assíntotas: nunca toca a vertical. É o caso do custo médio, em que um gasto fixo é dividido por mais unidades.",
         valores=valores,
     )

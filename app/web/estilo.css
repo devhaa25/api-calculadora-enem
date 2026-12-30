@@ -48,9 +48,15 @@ a { color: inherit; text-decoration: none; }
 
 .corpo { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; padding-block: 1.5rem 4rem; align-items: start; }
 #calculos { display: grid; gap: 0.15rem; }
-#calculos h2 { margin: 1rem 0 0.2rem; padding: 0 0.7rem; font-size: 0.9rem; }
-#calculos h2:first-child { margin-top: 0; }
-#calculos a { padding: 0.45rem 0.7rem; border-radius: 6px; color: var(--suave); }
+.pasta summary { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.7rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; line-height: 1.3; list-style: none; cursor: pointer; }
+.pasta summary::-webkit-details-marker { display: none; }
+.pasta summary::before { content: ""; flex: none; width: 0.4rem; height: 0.4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.pasta[open] summary::before { transform: rotate(45deg); }
+.pasta summary:hover { background: var(--papel); }
+.pasta summary .quantos { margin-left: auto; color: var(--suave); font-weight: 400; }
+.pasta.atual:not([open]) summary { box-shadow: inset 3px 0 var(--cor); }
+.pasta[open] { padding-bottom: 0.6rem; }
+#calculos a { display: block; margin: 0.15rem 0 0 1rem; padding: 0.45rem 0.7rem; border-radius: 6px; color: var(--suave); }
 #calculos a:hover { background: var(--papel); color: var(--tinta); }
 #calculos a[aria-current] { background: var(--cor); color: var(--sobre-cor); }
 .seletor { display: none; }
@@ -62,13 +68,13 @@ main { background: var(--papel); border: 2px solid var(--tinta); border-radius: 
 
 #modelo, .caixa { padding: 0.9rem 1.1rem; background: var(--fundo); border-left: 4px solid var(--tinta); font-size: 1.25rem; line-height: 1.9; overflow-x: auto; }
 #modelo { margin-bottom: 1.25rem; }
-#modelo p { margin: 0; }
+#modelo p, .modelo p { margin: 0; }
 #modelo sup, #modelo sub { font-size: 0.75em; line-height: 0; }
 .letra, .valor { padding: 0.05em 0.25em; border-radius: 4px; }
 .letra { border: 1px dashed var(--suave); }
 .valor { border: 1px solid var(--tinta); background: var(--papel); font-weight: 600; }
 .letra:has(.fracao), .valor:has(.fracao) { display: inline-block; vertical-align: middle; }
-#modelo .foco { background: var(--tinta); color: var(--sobre-cor); }
+#modelo .foco, .modelo .foco { background: var(--tinta); color: var(--sobre-cor); }
 .fracao { display: inline-flex; flex-direction: column; margin: 0.15em 0.2em; vertical-align: middle; text-align: center; line-height: 1.35; }
 .fracao > :first-child { padding: 0 0.3em 0.1em; border-bottom: 1.5px solid currentColor; }
 .fracao > :last-child { padding: 0.1em 0.3em 0; }
@@ -78,6 +84,15 @@ main { background: var(--papel); border: 2px solid var(--tinta); border-radius: 
 .tamanhos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.75rem; }
 .tamanho { font-size: 0.9rem; }
 .tamanho select { width: auto; margin-left: 0.25rem; }
+.par-de-matrizes { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; gap: 0 1rem; overflow-x: auto; padding: 2px; }
+.par-de-matrizes .tamanho { display: grid; gap: 0.2rem; }
+.par-de-matrizes .tamanho select { margin-left: 0; }
+.par-de-matrizes .matriz { justify-self: start; }
+.nome-da-matriz { margin: 0; font-size: 0.9rem; font-weight: 600; }
+.sinal-da-operacao { font-size: 1.75rem; font-weight: 700; }
+.matriz-do-resultado { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; overflow-x: auto; font-size: 1.35rem; font-weight: 700; }
+.matriz-do-resultado .matriz { display: table; width: auto; margin: 0; border-collapse: separate; border-spacing: 0.6rem 0.2rem; }
+.matriz-do-resultado .matriz td { padding: 0.1rem 0.3rem; border: 0; text-align: center; }
 .matriz { display: inline-grid; gap: 0.4rem; padding: 0.4rem 0.7rem; border: solid var(--tinta); border-width: 0 2px; border-radius: 10px; }
 .sistema { display: inline-grid; gap: 0.5rem; padding: 0.25rem 0 0.25rem 0.9rem; border-left: 2px solid var(--tinta); border-radius: 10px; }
 .equacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 1.1rem; }
@@ -103,12 +118,55 @@ input:not([type="checkbox"]), select {
 }
 [aria-invalid="true"] { border-color: var(--erro) !important; }
 .aviso { margin: 0.25rem 0 0; color: var(--erro); font-size: 0.875rem; }
+.com-botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.com-botoes select { width: 14rem; }
 .marcar { display: flex; gap: 0.6rem; align-items: center; }
 .marcar input { width: 1.15rem; height: 1.15rem; accent-color: var(--cor); }
 .linha { display: grid; grid-template-columns: 1fr 1fr 5.5rem auto; gap: 0.5rem; margin-bottom: 0.5rem; }
 
 .linha > button { align-self: end; }
 
+.conjuntos { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.calculadora-estatistica { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; max-width: 42rem; padding: 1rem; border: 2px solid var(--tinta); border-radius: 6px; }
+.visor-tabela { position: relative; height: 18.5rem; overflow-y: auto; background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; }
+.visor-tabela table { width: 100%; table-layout: fixed; }
+.visor-tabela th:first-child { width: 2.75rem; }
+.visor-tabela th, .visor-tabela td { padding: 0; border-width: 0 0 1px; font-size: 0.9rem; font-weight: 600; }
+.visor-tabela thead th { position: sticky; top: 0; z-index: 1; padding: 0.5rem 0.25rem; background: var(--linha); }
+.visor-tabela tbody th { color: var(--suave); font-weight: 400; }
+.visor-tabela td { border-left-width: 1px; }
+.visor-tabela input:not([type="checkbox"]) { display: block; min-height: 2.6rem; padding: 0.3rem 0.5rem; text-align: right; font-size: 1.1rem; font-variant-numeric: tabular-nums; background: none; border: 0; border-radius: 0; }
+.visor-tabela input:focus { outline: 2px solid var(--tinta); outline-offset: -2px; background: var(--papel); }
+.visor-tabela .ativa th { color: var(--tinta); font-weight: 700; }
+.visor-tabela [aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--erro); }
+.calculadora-estatistica + .aviso { margin-top: 0.6rem; }
+.teclado { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; align-content: space-between; }
+.teclado button { min-height: 3rem; padding: 0; font-size: 1.2rem; touch-action: manipulation; }
+.teclado .operacao { background: var(--fundo); border-color: var(--suave); font-weight: 600; font-size: 1rem; }
+.teclado .dupla { grid-column: span 2; }
+.teclado button:active { background: var(--tinta); border-color: var(--tinta); color: var(--sobre-cor); }
+.valor-inicial { max-width: 14rem; }
+.polinomio { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.termo { white-space: nowrap; }
+.polinomio + .aviso + .botoes { margin-top: 0.75rem; }
+.generico .chave { stroke-width: 4; }
+.generico .letra-da-chave { font-size: 24px; }
+.titulo-lista { margin: 1rem 0 0.4rem; font-size: 0.9rem; font-weight: 600; }
+.variacoes { display: grid; gap: 0.6rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.variacoes li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.segmento { display: inline-flex; }
+.segmento button { border-color: var(--suave); }
+.segmento button:first-child { border-radius: 6px 0 0 6px; }
+.segmento button:last-child { margin-left: -1px; border-radius: 0 6px 6px 0; }
+.segmento button[aria-pressed="true"] { background: var(--cor); border-color: var(--cor); color: var(--sobre-cor); }
+.porcento { display: inline-flex; align-items: center; gap: 0.35rem; }
+.porcento input:not([type="checkbox"]) { width: 5.5rem; text-align: center; }
+.variacoes .remover { padding: 0 0.9rem; color: var(--suave); }
+.variacoes ~ .caixa { margin-top: 1rem; }
+.etapas { margin-top: 1rem; }
+.etapas th { text-align: left; font-weight: 400; }
+.etapas td { text-align: right; font-variant-numeric: tabular-nums; }
+.etapas tr:last-child > * { font-weight: 700; }
 .itens { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
 .itens li { display: flex; }
 .itens input:not([type="checkbox"]) { width: 6.5rem; text-align: center; }
@@ -135,6 +193,7 @@ input:not([type="checkbox"]), select {
 .preencher sub { display: inline-block; vertical-align: -0.9em; font-size: 0.85em; line-height: 1; }
 /* Com vários espaços vazios, basta um aviso: os outros ficam com a borda vermelha. */
 .caixa .aviso:not([hidden]) ~ .aviso { display: none; }
+.equacao-inteira { display: inline-block; margin-right: 1em; white-space: nowrap; }
 .preencher sup { display: inline-block; vertical-align: 1.1em; font-size: 0.85em; line-height: 1; }
 .caixa > .legenda { margin: 0.75rem 0 0; line-height: 1.5; }
 .caixa .aviso { margin-top: 0.75rem; }
@@ -157,8 +216,42 @@ button:disabled { opacity: 0.6; cursor: wait; }
 
 #resposta:not(:empty) { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--linha); }
 .resultado { margin: 0; font-size: 1.35rem; font-weight: 600; line-height: 1.35; color: var(--cor); overflow-wrap: anywhere; }
+.arredondado { margin-left: 0.6rem; color: var(--suave); font-size: 0.8rem; font-weight: 400; vertical-align: middle; }
+.trocar-pi { min-height: 2.25rem; margin-top: 0.6rem; padding: 0.25rem 0.8rem; font-size: 0.9rem; }
 .dados { margin: 0.5rem 0 0; color: var(--suave); overflow-wrap: anywhere; }
 .erro { margin: 0; color: var(--erro); font-weight: 600; }
+.grafico { max-width: 37.5rem; margin: 1.25rem 0 0; }
+.grafico svg { display: block; width: 100%; height: auto; background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; }
+.grafico text { fill: var(--tinta); font-size: 15px; text-anchor: middle; paint-order: stroke; stroke: var(--fundo); stroke-width: 4px; stroke-linejoin: round; }
+.grafico figcaption { margin-top: 0.5rem; color: var(--suave); font-size: 0.95rem; }
+.grafico .botoes { margin-top: 0.75rem; }
+.grafico button[aria-pressed="true"] { background: var(--cor); border-color: var(--cor); color: var(--sobre-cor); }
+.malha path { stroke: var(--linha); stroke-width: 1; opacity: 0.6; }
+.eixo { fill: none; stroke: var(--suave); stroke-width: 1.5; }
+.curva { fill: none; stroke: var(--tinta); stroke-width: 3; }
+.curva.segunda { stroke: var(--suave); stroke-width: 2.5; stroke-dasharray: 9 5; }
+.curva.terceira { stroke: var(--suave); stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.solucao { fill: none; stroke: var(--tinta); stroke-width: 7; opacity: 0.45; }
+.grafico .item { display: inline-block; margin-right: 1.25rem; }
+.grafico svg.amostra { display: inline-block; width: 2.1rem; height: 0.65rem; background: none; border: 0; border-radius: 0; }
+.grafico .numeros text { fill: var(--suave); font-size: 13px; }
+.grafico .nome { font-size: 17px; font-weight: 700; }
+.ponto { fill: var(--tinta); stroke: var(--tinta); stroke-width: 2; }
+.ponto.vazado { fill: var(--papel); }
+.ponto-linha { fill: var(--tinta); }
+.grafico .nome-media { font-weight: 600; }
+.traco.escondido.media { stroke: var(--tinta); stroke-width: 2; }
+.contorno, .traco { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.traco.cheio { fill: var(--papel); }
+.generico { grid-column: 1 / -1; width: 100%; max-width: 26rem; margin: 0; }
+.grafico figcaption p { margin: 0 0 0.4rem; }
+.sombra { fill: var(--linha); }
+.sombra.clara { fill: var(--papel); }
+.traco.fatia { fill: var(--linha); }
+.traco.escondido { stroke: var(--suave); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.pintura ellipse { fill: var(--linha); }
+.grafico .conjunto { font-size: 20px; font-weight: 700; }
+.pintura ~ text { stroke: none; }
 .passos { margin: 0; padding-left: 1.75rem; }
 .passos li { padding: 0.4rem 0 0.4rem 0.4rem; border-bottom: 1px solid var(--linha); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .passos li::marker { color: var(--cor); font-weight: 600; }
@@ -178,5 +271,14 @@ th { color: var(--cor); }
   .caixa { padding-inline: 0.75rem; }
   .preencher { font-size: 1.05rem; }
   .preencher input:not([type="checkbox"]) { min-width: 2.4rem; padding-inline: 0.1rem; }
+  .par-de-matrizes { --celula: 2.1rem; column-gap: 0.5rem; }
+  .par-de-matrizes .matriz { gap: 0.25rem; padding-inline: 0.4rem; }
+  .par-de-matrizes .tamanhos { gap: 0.3rem; }
+  .variacoes li { flex-wrap: nowrap; gap: 0.4rem; }
+  .segmento button { padding-inline: 0.35rem; font-size: 0.875rem; }
+  .porcento input:not([type="checkbox"]) { width: 3.5rem; padding-inline: 0.2rem; }
+  .variacoes .remover { min-width: 2.25rem; padding: 0; }
+  .calculadora-estatistica { grid-template-columns: minmax(0, 1fr); padding: 0.6rem; }
+  .visor-tabela { height: 14rem; }
   .linha { grid-template-columns: 1fr 1fr; padding-bottom: 0.5rem; border-bottom: 1px solid var(--linha); }
 }

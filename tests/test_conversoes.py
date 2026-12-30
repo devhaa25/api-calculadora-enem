@@ -27,6 +27,8 @@ UNIDADES = [
     ("tempo", "1,5", "h", "min", "1,5 h = 90 min"),
     ("densidade", "2,7", "g/cm³", "kg/m³", "2,7 g/cm³ = 2700 kg/m³"),
     ("pressao", "760", "mmHg", "atm", "760 mmHg = 1 atm"),
+    ("pressao", "1", "psi", "Pa", "1 psi ≈ 6894,75729317 Pa"),
+    ("pressao", "1", "atm", "psi", "1 atm ≈ 14,6959487755 psi"),
     ("energia", "2", "kWh", "J", "2 kWh = 7200000 J"),
     ("energia", "500", "kcal", "kJ", "500 kcal = 2090 kJ"),
     ("potencia", "2", "cv", "W", "2 cv = 1471 W"),

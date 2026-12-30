@@ -43,8 +43,10 @@ def test_juros(regime, montante, falta):
 
 
 def test_variacoes():
-    v = resolver_variacoes(200, [10, -10]).valores
-    assert v == {"final": 198, "variacao_total": -1}
+    r = resolver_variacoes(200, [10, -10])
+    assert (r.valores["final"], r.valores["variacao_total"]) == (198, -1)
+    assert r.valores["etapas"] == [["Valor inicial", "R$ 200,00"], ["Aumento de 10%", "R$ 220,00"], ["Desconto de 10%", "R$ 198,00"]]
+    assert r.resultado == "Valor final = R$ 198,00; Variação total: desconto de 1%"
     assert resolver_variacoes(200, [-100]).valores["final"] == 0
 
 
@@ -69,6 +71,8 @@ def test_operacoes_com_matrizes():
     a, b = [[1, 2], [3, 4]], [[5, 6], [7, 8]]
     assert resolver_operacao("multiplicacao", a, b).valores["matriz"] == [["19", "22"], ["43", "50"]]
     assert resolver_operacao("multiplicacao", [[1, 2, 3]], [[1], [2], [3]]).valores["matriz"] == [["14"]]
+    assert resolver_operacao("subtracao", a, b).resultado == "A - B = [-4 -4; -4 -4]"
+    assert resolver_determinante([[1, 2], [2, 4]]).resultado == "det A = 0; A matriz não tem inversa"
     assert resolver_operacao("soma", a, b).valores["matriz"] == [["6", "8"], ["10", "12"]]
     assert resolver_operacao("subtracao", a, b).valores["matriz"] == [["-4", "-4"], ["-4", "-4"]]
 

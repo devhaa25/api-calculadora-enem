@@ -6,10 +6,11 @@
 //   {campo:símbolo|sufixo|sep}  lista: cada item com o sufixo, unidos pelo separador
 //   {campo:símbolo|sufixo|sep|prefixo}  o mesmo, com algo antes de cada item, como "1 / "
 //   {#campo:símbolo}            quantidade de itens da lista
+//   {=campo:símbolo}            conjunto: os itens da lista entre chaves, {4, 5, 6}
 //   {!variacoes}                fatores dos aumentos e descontos
 import { montarFormula } from "./formula.js";
 import { lerNumero } from "./numeros.js";
-import { ehNome } from "./variavel.js";
+import { ehNome, separarLinhas } from "./variavel.js";
 
 function valido(texto) {
   try {
@@ -32,6 +33,13 @@ function marca(campo, preenchido, ...conteudo) {
   return el;
 }
 
+// Com decimais, a vírgula já está ocupada: {0,5; 1}.
+function conjunto(campo, simbolo, texto) {
+  const lista = itens(texto);
+  const separador = lista.some((v) => v.includes(",")) ? "; " : ", ";
+  return ["{", marca(campo, Boolean(lista.length), lista.length ? lista.join(separador) : simbolo), "}"];
+}
+
 function variacoes(texto) {
   const lista = itens(texto);
   if (!lista.length) return marca("variacoes", false, "(1 + i₁)·(1 + i₂)·…");
@@ -45,6 +53,7 @@ export function montarModelo(modelo, texto, tipoDe, entradaDe) {
   function trocar(codigo) {
     if (codigo === "!variacoes") return [variacoes(texto("variacoes"))];
     const [referencia, resto = ""] = codigo.split(/:(.*)/s);
+    if (referencia[0] === "=") return conjunto(referencia.slice(1), resto, texto(referencia.slice(1)));
     const contar = referencia[0] === "#";
     const campo = contar ? referencia.slice(1) : referencia;
     const [simbolo, sufixo = "", separador = "", prefixo = ""] = resto.split("|");
@@ -64,10 +73,19 @@ export function montarModelo(modelo, texto, tipoDe, entradaDe) {
     return [marca(campo, false, ...montarFormula(simbolo, opcoes))];
   }
   const opcoes = { indices: true, trocar };
-  const linhas = Array.isArray(modelo) ? modelo : modelo.opcoes[texto(modelo.campo)];
+  // Uma opção pode depender de outra escolha, como o termo geral ou a soma, na PA e na PG.
+  let linhas = modelo;
+  while (!Array.isArray(linhas)) linhas = linhas.opcoes[texto(linhas.campo)];
   return linhas.map((linha) => {
     const p = document.createElement("p");
-    p.append(...montarFormula(linha, opcoes));
+    // Várias equações na mesma linha: em telas estreitas, a quebra acontece entre elas, e não no meio.
+    const equacoes = entradaDe ? separarLinhas(linha) : [linha];
+    p.append(...(equacoes.length > 1 ? equacoes.map((e) => {
+      const el = document.createElement("span");
+      el.className = "equacao-inteira";
+      el.append(...montarFormula(e, opcoes));
+      return el;
+    }) : montarFormula(linha, opcoes)));
     return p;
   });
 }

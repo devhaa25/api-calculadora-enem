@@ -27,21 +27,18 @@ def pedir(rota, **dados):
 
 # rota, dados, parte de "valores" conferida à mão
 CASOS = [
-    ("matematica/escala", {"desenho": 4, "denominador": 2500000, "unidade": "km"}, {"real": 100}),
-    ("matematica/escala", {"desenho": 5, "real": 10}, {"denominador": 200}),
-    ("matematica/escala", {"real": 3, "denominador": 50}, {"desenho": 6}),
     ("matematica/divisao-proporcional", {"total": 600, "pesos": [2, 3, 5], "nomes": ["a", "b", "oi"]}, {"partes": [120, 180, 300]}),
     ("matematica/divisao-proporcional", {"total": 600, "pesos": [2, 3, 6], "nomes": ["a", "b", "c"], "tipo": "inversa"}, {"partes": [300, 200, 100]}),
     ("matematica/divisores", {"numero_inteiro": 360}, {"quantidade": 24, "primo": False}),
     ("matematica/divisores", {"numero_inteiro": 97}, {"quantidade": 2, "primo": True}),
     ("matematica/divisores", {"numero_inteiro": 1}, {"divisores": [1], "primo": False}),
-    ("matematica/angulos", {"angulo": 60}, {"complemento": 30, "suplemento": 120, "replemento": 300, "radianos": pi / 3}),
-    ("matematica/semelhanca", {"lado1": 3, "lado2": 4.5, "outro_lado": 4, "area1": 6}, {"k": 1.5, "lado": 6, "area": 13.5}),
-    ("matematica/simetria", {"tipo": "eixo_x", "xs": [1, 0], "ys": [2, 0]}, {"pontos": [[1, -2], [0, 0]]}),
-    ("matematica/simetria", {"tipo": "bissetriz", "xs": [1], "ys": [2]}, {"pontos": [[2, 1]]}),
-    ("matematica/relacao-de-euler", {"vertices": 8, "faces": 6}, {"arestas": 12, "soma_dos_angulos": 2160}),
-    ("matematica/relacao-de-euler", {"arestas": 30, "faces": 12}, {"vertices": 20}),
-    ("matematica/tabela-de-frequencias", {"valores": [3, 0, 2, 1], "frequencias": [3, 5, 4, 8]}, {"n": 20, "media": 1.25, "mediana": 1, "modas": [1], "variancia": 0.9875}),
+    ("matematica/geometria-plana", {"figura": "poligono", "n": 8, "lado": 2}, {"soma": 1080, "diagonais": 20, "perimetro": 16}),
+    ("matematica/geometria-espacial", {"figura": "euler", "vertices": 8, "faces": 6}, {"arestas": 12, "soma_dos_angulos": 2160}),
+    ("matematica/geometria-espacial", {"figura": "euler", "arestas": 30, "faces": 12}, {"vertices": 20}),
+    ("matematica/estatistica", {"valores": [1, 1, 4], "frequencias": [2, 1, 3]}, {"n": 6, "media": 2.5, "modas": [], "amplitude": 3, "linhas": [[1, 3], [4, 3]]}),
+    ("matematica/estatistica", {"valores": [7, 5, 8], "frequencias": [2.5, 2.5, 5]}, {"media": 7, "linhas": [[5, 2.5], [7, 2.5], [8, 5]]}),
+    ("matematica/estatistica", {"valores": [9, 2, 2]}, {"mediana": 2, "linhas": [[2, 2], [9, 1]]}),
+    ("matematica/estatistica", {"valores": [3, 0, 2, 1], "frequencias": [3, 5, 4, 8]}, {"n": 20, "media": 1.25, "mediana": 1, "modas": [1], "variancia": 0.9875}),
     ("matematica/funcao-racional", {"a": 2, "b": -4, "c": 1, "d": 3, "x": 7}, {"proibido": -3, "assintota_horizontal": 2, "zero": 2, "f_x": 1}),
     ("matematica/reta-por-um-ponto", {"a": 2, "b": -1, "c": 3, "x0": 1, "y0": 4}, {"paralela": [2, -1, 2], "perpendicular": [-1, -2, 9]}),
     ("fisica/notacao-cientifica", {"valor": 0.00045}, {"mantissa": 4.5, "expoente": -4, "ordem": -3}),
@@ -112,15 +109,15 @@ def test_solidos_novos(figura, medidas, volume, area):
     assert (valores["Volume"], valores["Área total"]) == pytest.approx((volume, area))
 
 
-CAMPOS = {"a": "a", "b": "b", "c": "c", "h": "h", "m": "projecao_b", "n": "projecao_c"}
-MEDIDAS = {"a": 5, "b": 3, "c": 4, "h": 2.4, "m": 1.8, "n": 3.2}
+MEDIDAS = {"h": 5, "a": 3, "b": 4, "altura": 2.4, "m": 1.8, "n": 3.2, "angulo": 36.86989764584402}
 
 
 @pytest.mark.parametrize("par", [(x, y) for i, x in enumerate(MEDIDAS) for y in list(MEDIDAS)[i + 1:]])
-def test_relacoes_metricas_com_qualquer_par(par):
-    valores = pedir("matematica/relacoes-metricas", **{CAMPOS[k]: MEDIDAS[k] for k in par})["valores"]
-    if set(par) == {"a", "h"}:  # não dá para saber qual projeção é a maior
-        assert sorted(valores.values()) == pytest.approx(sorted(MEDIDAS.values()))
+def test_triangulo_retangulo_com_qualquer_par(par):
+    valores = pedir("matematica/triangulo-retangulo", **{k: MEDIDAS[k] for k in par})["valores"]
+    if set(par) == {"h", "altura"}:  # não dá para saber qual projeção é a maior
+        assert sorted([valores["m"], valores["n"]]) == pytest.approx([1.8, 3.2])
+        assert sorted([valores["a"], valores["b"]]) == pytest.approx([3, 4])
     else:
         assert valores == pytest.approx(MEDIDAS)
 
@@ -148,19 +145,17 @@ def test_combustiveis():
 
 
 @pytest.mark.parametrize("rota, dados", [
-    ("matematica/escala", {"desenho": 1, "real": 2, "denominador": 3}),
     ("matematica/divisao-proporcional", {"total": 10, "pesos": [1, 0], "nomes": ["a", "b"]}),
     ("matematica/divisao-proporcional", {"total": 10, "pesos": [1, 2], "nomes": ["a", "a"]}),
     ("matematica/divisao-proporcional", {"total": 10, "pesos": [1, 2], "nomes": ["a", "2b"]}),
     ("matematica/divisores", {"numero_inteiro": 0}),
-    ("matematica/angulos", {"angulo": 400}),
-    ("matematica/simetria", {"tipo": "origem", "xs": [1, 2], "ys": [1]}),
-    ("matematica/relacao-de-euler", {"vertices": 1, "faces": 2}),
-    ("matematica/relacoes-metricas", {"a": 3, "b": 4}),
-    ("matematica/relacoes-metricas", {"a": 5, "h": 4}),
-    ("matematica/relacoes-metricas", {"b": 2, "h": 3}),
-    ("matematica/tabela-de-frequencias", {"valores": [1, 1], "frequencias": [2, 3]}),
-    ("matematica/tabela-de-frequencias", {"valores": [1, 2], "frequencias": [0, 0]}),
+    ("matematica/geometria-espacial", {"figura": "euler", "vertices": 1, "faces": 2}),
+    ("matematica/geometria-plana", {"figura": "poligono", "lado": 2}),
+    ("matematica/triangulo-retangulo", {"h": 3, "a": 4}),
+    ("matematica/triangulo-retangulo", {"h": 5, "altura": 4}),
+    ("matematica/triangulo-retangulo", {"a": 2, "altura": 3}),
+    ("matematica/estatistica", {"valores": [1, 2], "frequencias": [2]}),
+    ("matematica/estatistica", {"valores": [1, 2], "frequencias": [0, 0]}),
     ("matematica/funcao-racional", {"a": 1, "b": 2, "c": 2, "d": 4}),
     ("matematica/funcao-racional", {"a": 1, "b": 0, "c": 1, "d": -3, "x": 3}),
     ("matematica/reta-por-um-ponto", {"a": 0, "b": 0, "c": 1, "x0": 1, "y0": 1}),

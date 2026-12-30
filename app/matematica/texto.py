@@ -1,7 +1,7 @@
 """Escrita de números exatos, polinômios e raízes nos passos de Matemática."""
 
 from fractions import Fraction
-from math import isqrt, sqrt
+from math import isqrt, pi, sqrt
 
 from app.comum.formato import exato, numero, para_float
 from app.comum.modelos import ErroCalculo
@@ -18,6 +18,19 @@ def conferir_nome(nome: str) -> None:
     """Nome que o aluno dá a um valor procurado: x, oi, dias."""
     if not (nome[:1].isalpha() and nome.isalnum()):
         raise ErroCalculo("O nome da variável deve começar com uma letra e ter só letras e números, como x ou dias.")
+
+
+def em_pi(valor: float) -> str:
+    """Múltiplo de π: 45π, 4/3·π. Se o número que multiplica π não for exato, ele vem em decimal."""
+    vezes = valor / pi
+    exata = Fraction(vezes).limit_denominator(1000)
+    if abs(exata - Fraction(vezes)) > abs(vezes) * 1e-12:
+        texto = numero(vezes)
+    elif exata == 1:
+        return "π"
+    else:
+        texto = exato(exata)
+    return f"{texto}·π" if "/" in texto or "^" in texto else f"{texto}π"
 
 
 def par_exato(x: Fraction) -> str:

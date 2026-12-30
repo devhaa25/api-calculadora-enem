@@ -82,7 +82,7 @@ export function criarMatriz(def) {
 
   function desenhar() {
     const [m, n] = tamanho();
-    grade.style.gridTemplateColumns = `repeat(${n}, minmax(2.75rem, 4.5rem))`;
+    grade.style.gridTemplateColumns = `repeat(${n}, minmax(var(--celula, 2.75rem), 4.5rem))`;
     grade.replaceChildren(...faixa(m).flatMap((i) => faixa(n).map((j) => celulas.celula(i, j))));
   }
   linhas.select.addEventListener("change", desenhar);
@@ -91,6 +91,13 @@ export function criarMatriz(def) {
 
   return {
     nome: def.nome,
+    linhas, colunas, grade, tamanho,
+    aviso: celulas.aviso,
+    mudarTamanho(m, n) {
+      linhas.select.value = m;
+      colunas.select.value = n;
+      desenhar();
+    },
     // Só interessa à fórmula do topo saber se a matriz está completa.
     texto: () => (posicoes().flat().every(([i, j]) => celulas.celula(i, j).value.trim()) ? "completa" : ""),
     el: criar("fieldset", "grade largo", criar("legend", "", def.rotulo),
@@ -102,6 +109,61 @@ export function criarMatriz(def) {
       colunas.select.value = valores?.[0].length ?? 2;
       desenhar();
       valores?.forEach((linha, i) => linha.forEach((v, j) => { celulas.celula(i, j).value = escreverNumero(v); }));
+    },
+  };
+}
+
+// Duas matrizes lado a lado, com o sinal da operação entre elas. def.nomes: os dois dados da API.
+const SINAIS = { soma: "+", subtracao: "-", multiplicacao: "×" };
+
+export function criarParDeMatrizes(def) {
+  const [a, b] = def.nomes.map((nome, i) => criarMatriz({ nome, rotulo: `Matriz ${"AB"[i]}`, maximo: def.maximo }));
+  const sinal = criar("span", "sinal-da-operacao");
+  let operacao = "soma";
+
+  // Na soma e na subtração, os tamanhos são iguais; na multiplicação, as colunas de A são as linhas de B.
+  function combinar(mudou, outra) {
+    const [m, n] = mudou.tamanho();
+    const [p, q] = outra.tamanho();
+    if (operacao !== "multiplicacao") outra.mudarTamanho(m, n);
+    else if (mudou === a) outra.mudarTamanho(n, q);
+    else outra.mudarTamanho(p, m);
+  }
+  for (const [mudou, outra] of [[a, b], [b, a]]) {
+    for (const { select } of [mudou.linhas, mudou.colunas]) select.addEventListener("change", () => combinar(mudou, outra));
+  }
+
+  const cabecalho = (matriz, i) => {
+    const el = criar("div", "", criar("p", "nome-da-matriz", `Matriz ${"AB"[i]}`), criar("div", "tamanhos", matriz.linhas.el, matriz.colunas.el));
+    for (const [seletor, nome] of [[matriz.linhas, "linhas"], [matriz.colunas, "colunas"]]) seletor.select.setAttribute("aria-label", `Matriz ${"AB"[i]}: ${nome}`);
+    return el;
+  };
+  return {
+    el: criar("fieldset", "grade largo", criar("legend", "so-leitor", def.rotulo),
+      criar("div", "par-de-matrizes", cabecalho(a, 0), criar("span"), cabecalho(b, 1), a.grade, sinal, b.grade), a.aviso, b.aviso),
+    ajustar(nova) {
+      operacao = nova;
+      sinal.textContent = SINAIS[nova];
+      combinar(a, b);
+    },
+    ler() {
+      // As duas são lidas antes de avisar, para marcar todos os espaços vazios.
+      const lidas = [a, b].map((matriz) => {
+        try {
+          return { valor: matriz.ler() };
+        } catch (erro) {
+          return { erro };
+        }
+      });
+      const falha = lidas.find((l) => l.erro);
+      if (falha) {
+        if (lidas.every((l) => l.erro)) b.aviso.hidden = true;
+        throw falha.erro;
+      }
+      return { [a.nome]: lidas[0].valor, [b.nome]: lidas[1].valor };
+    },
+    escrever(valores) {
+      [a, b].forEach((matriz) => matriz.escrever(valores[matriz.nome]));
     },
   };
 }

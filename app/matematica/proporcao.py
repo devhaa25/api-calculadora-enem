@@ -1,4 +1,4 @@
-"""Escala e divisão em partes proporcionais."""
+"""Divisão em partes proporcionais."""
 
 from typing import Annotated, Literal
 
@@ -10,54 +10,6 @@ from app.comum.validacao import exigir_positivos
 from app.matematica.texto import conferir_nome, fracao, par_exato
 
 n = numero
-EM_CM = {"cm": 1, "m": 100, "km": 100_000}
-
-
-def resolver_escala(
-    desenho: Numero | None = None, real: Numero | None = None, unidade: Literal["cm", "m", "km"] = "m",
-    denominador: Numero | None = None,
-) -> Resposta:
-    """Escala 1 : denominador. A medida do desenho é sempre em cm."""
-    if [desenho, real, denominador].count(None) != 1:
-        raise ErroCalculo("Informe exatamente 2 destes 3 dados: medida no desenho, medida real e escala.")
-    exigir_positivos(**{"medida no desenho": desenho, "medida real": real, "escala": denominador})
-    cm = EM_CM[unidade]
-    dados = {}
-    if desenho is not None:
-        dados["desenho"] = f"{n(desenho)} cm"
-    if real is not None:
-        dados["real"] = f"{n(real)} {unidade}"
-    if denominador is not None:
-        dados["escala"] = f"1 : {n(denominador)}"
-    passos = []
-    if real is not None:
-        real_cm = fracao(real) * cm
-        if cm > 1:
-            passos.append(f"Tudo na mesma unidade: {n(real)} {unidade} = {n(real)}·{cm} = {n(real_cm)} cm")
-    if denominador is None:
-        denominador = para_float(real_cm / fracao(desenho))
-        resultado = f"Escala 1 : {n(denominador)}"
-        passos.append(f"E = {n(desenho)} / {n(real_cm)} = 1 / {n(denominador)}")
-    elif real is None:
-        real_cm = fracao(desenho) * fracao(denominador)
-        real = para_float(real_cm / cm)
-        resultado = f"Medida real = {n(real)} {unidade}"
-        passos.append(f"Medida real = {n(desenho)}·{n(denominador)} = {n(real_cm)} cm")
-        if cm > 1:
-            passos.append(f"Em {unidade}: {n(real_cm)} / {cm} = {n(real)} {unidade}")
-    else:
-        desenho = para_float(real_cm / fracao(denominador))
-        resultado = f"Medida no desenho = {n(desenho)} cm"
-        passos.append(f"Desenho = {n(real_cm)} / {n(denominador)} = {n(desenho)} cm")
-    passos.append(
-        f"1 cm no desenho vale {n(denominador)} cm na realidade; 1 cm² vale {n(denominador)}² = {n(denominador ** 2)} cm²"
-    )
-    return Resposta(
-        materia="matematica", titulo="Escala", resultado=resultado, formula="E = medida no desenho / medida real",
-        dados=dados, passos=passos,
-        explicacao="A escala compara o desenho com a realidade, na mesma unidade. As áreas variam com o quadrado da escala, e os volumes, com o cubo.",
-        valores={"desenho": desenho, "real": real, "denominador": denominador},
-    )
 
 
 def resolver_divisao_proporcional(

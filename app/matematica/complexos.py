@@ -84,6 +84,6 @@ def resolver_trigonometrica(a: Numero, b: Numero) -> Resposta:
             f"O ângulo com esse cosseno e esse seno é θ = {g}",
             f"Conjugado: {_z(fa, -fb)}",
         ],
-        explicacao="No plano de Argand-Gauss, z é o ponto (a; b). O módulo é a distância até a origem e o argumento é o ângulo com o eixo real, medido no sentido anti-horário.",
+        explicacao="No plano de Argand-Gauss, z é o ponto (a; b). O argumento é medido a partir do eixo real positivo, no sentido anti-horário.",
         valores={"modulo": r, "argumento": angulo},
     )

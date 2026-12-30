@@ -9,6 +9,7 @@ from pydantic import Field
 from app.comum.formato import exato, numero
 from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.comum.validacao import exigir_positivos
+from app.matematica.texto import em_pi
 
 NOMES = {
     3: "Triângulo", 4: "Quadrado", 5: "Pentágono", 6: "Hexágono", 7: "Heptágono", 8: "Octógono",
@@ -29,7 +30,7 @@ def resolver_poligono(n: Annotated[int, Field(ge=3, le=1000)], lado: Numero | No
         f"Cada ângulo externo: 360° / {n} = {exato(externo)}°",
         f"Diagonais: {n}·({n} - 3) / 2 = {diagonais}",
     ]
-    resultado = f"S = {soma}°; ângulo interno = {exato(interno)}°; ângulo externo = {exato(externo)}°; {diagonais} diagonais"
+    resultado = f"Soma dos ângulos internos: S = {soma}°; ângulo interno = {exato(interno)}°; ângulo externo = {exato(externo)}°; {diagonais} diagonais"
     valores = {"soma": soma, "interno": float(interno), "externo": float(externo), "diagonais": diagonais}
     if lado is not None:
         exigir_positivos(lado=lado)
@@ -68,15 +69,16 @@ def resolver_setor(raio: Numero, angulo: Numero) -> Resposta:
     return Resposta(
         materia="matematica",
         titulo="Setor circular",
-        resultado=f"Área = {numero(area)} u²; arco = {numero(arco)} u",
+        resultado=f"Área = {em_pi(area)} u²; arco = {em_pi(arco)} u",
+        resultado_decimal=f"Área = {numero(area)} u²; arco = {numero(arco)} u",
         formula="Área = θ·π·r² / 360°; arco = θ·2·π·r / 360°",
         dados={"r": r, "θ": f"{g}°"},
         passos=[
             f"Parte da volta completa: {g} / 360 = {exato(parte)}",
-            f"Área = {g}·π·{r}² / 360 = {numero(area)} u²",
-            f"Arco = {g}·2·π·{r} / 360 = {numero(arco)} u",
-            f"Perímetro do setor: arco + 2·r = {numero(arco)} + 2·{r} = {numero(arco + 2 * raio)} u",
+            f"Área = {g}·π·{r}² / 360 = {em_pi(area)} u² ≈ {numero(area)} u²",
+            f"Arco = {g}·2·π·{r} / 360 = {em_pi(arco)} u ≈ {numero(arco)} u",
+            f"Perímetro do setor: arco + 2·r = {em_pi(arco)} + 2·{r} ≈ {numero(arco + 2 * raio)} u",
         ],
-        explicacao="O setor é uma fatia do círculo. A área e o arco são proporcionais ao ângulo: é uma regra de três com a volta de 360°. A letra u representa a unidade usada no raio.",
+        explicacao="A área e o arco são proporcionais ao ângulo: é uma regra de três com a volta de 360°. A letra u representa a unidade usada no raio.",
         valores={"area": area, "arco": arco, "perimetro": arco + 2 * raio},
     )

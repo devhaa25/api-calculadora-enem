@@ -25,6 +25,8 @@ class Resposta(BaseModel):
     materia: str
     titulo: str
     resultado: str
+    # Quando o resultado traz π, o mesmo texto em decimal, para a tela oferecer a troca.
+    resultado_decimal: str | None = None
     formula: str
     dados: dict[str, str]
     passos: list[str]

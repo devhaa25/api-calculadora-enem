@@ -6,6 +6,7 @@ from math import hypot, pi, sqrt
 from app.comum.formato import exato, numero, par
 from app.comum.modelos import ErroCalculo, Resposta
 from app.comum.validacao import exigir_positivos
+from app.matematica.texto import em_pi
 
 # Cada função devolve (nome, fórmula, conta com os valores, resultado, dimensão).
 # A dimensão é 1 para comprimento, 2 para área e 3 para volume.
@@ -171,16 +172,25 @@ def resolver_figura(figuras: dict, figura: str, **medidas: float | None) -> Resp
         raise ErroCalculo("O raio menor deve ser menor que o raio da base.")
     resultados: list[Medida] = calcular(**usadas)
 
-    def com_unidade(valor: float, dimensao: int) -> str:
-        return f"{n(valor)} {['u', 'u²', 'u³'][dimensao - 1]}"
+    def com_unidade(valor: float, dimensao: int, com_pi: bool = False) -> str:
+        return f"{em_pi(valor) if com_pi else n(valor)} {['u', 'u²', 'u³'][dimensao - 1]}"
+
+    def escrever(em_decimal: bool) -> str:
+        return "; ".join(f"{r[0]} = {com_unidade(r[3], r[4], not em_decimal and 'π' in r[1])}" for r in resultados)
+
+    def passo(nome: str, formula: str, conta: str, valor: float, dimensao: int) -> str:
+        decimal = com_unidade(valor, dimensao)
+        final = f"{com_unidade(valor, dimensao, True)} ≈ {decimal}" if "π" in formula else decimal
+        return f"{nome} = {formula} = {conta} = {final}"
 
     return Resposta(
         materia="matematica",
         titulo=nome,
-        resultado="; ".join(f"{r[0]} = {com_unidade(r[3], r[4])}" for r in resultados),
+        resultado=escrever(em_decimal=False),
+        resultado_decimal=escrever(em_decimal=True) if any("π" in r[1] for r in resultados) else None,
         formula="; ".join(f"{r[0]} = {r[1]}" for r in resultados),
         dados={m.replace("_", " "): n(v) for m, v in usadas.items()},
-        passos=[f"{r[0]} = {r[1]} = {r[2]} = {com_unidade(r[3], r[4])}" for r in resultados],
+        passos=[passo(*r) for r in resultados],
         explicacao=f"{explicacao} A letra u representa a unidade usada nas medidas, como cm ou m.",
         valores={r[0]: r[3] for r in resultados},
     )
@@ -218,8 +228,8 @@ def resolver_dois_pontos(xa: float, ya: float, xb: float, yb: float) -> Resposta
     return Resposta(
         materia="matematica",
         titulo="Distância, ponto médio e reta",
-        resultado=f"d = {n(distancia)}; M = ({n(mx)}; {n(my)}); reta: {reta}",
-        formula="d = √[(xb - xa)² + (yb - ya)²]; m = (yb - ya) / (xb - xa); y = m·x + k",
+        resultado=f"Distância: d = {n(distancia)}; ponto médio: M = ({n(mx)}; {n(my)}); reta: {reta}",
+        formula="d = √[(xb - xa)² + (yb - ya)²]; M = ((xa + xb) / 2; (ya + yb) / 2); m = (yb - ya) / (xb - xa); y = m·x + k",
         dados={"A": f"({n(xa)}; {n(ya)})", "B": f"({n(xb)}; {n(yb)})"},
         passos=passos,
         explicacao="A distância vem do teorema de Pitágoras. O coeficiente angular mostra quanto y varia quando x aumenta 1 unidade.",

@@ -14,7 +14,7 @@ from app.main import app
 from app.matematica.analitica import resolver_circunferencia, resolver_conica, resolver_ponto_reta, resolver_retas
 from app.matematica.aritmetica import resolver_mmc_mdc, resolver_regra_de_tres
 from app.matematica.complexos import resolver_operacao, resolver_trigonometrica
-from app.matematica.conjuntos import resolver_operacoes, resolver_venn
+from app.matematica.conjuntos import resolver as resolver_conjuntos
 from app.matematica.estatistica import resolver_ponderada
 from app.matematica.eventos import resolver as resolver_eventos
 from app.matematica.inequacoes import resolver_modular, resolver_primeiro_grau, resolver_segundo_grau
@@ -78,24 +78,26 @@ def test_regra_de_tres_recusa(tipo, fracoes, variavel, mensagem):
 
 
 def test_conjuntos():
-    v = resolver_operacoes([1, 2, 2, 3], [3, 4]).valores
-    assert v == {"uniao": [1, 2, 3, 4], "intersecao": [3], "so_a": [1, 2], "so_b": [4]}
-    assert "A ∩ B = ∅" in resolver_operacoes([1], [2]).resultado
-    assert "A ⊂ B" in resolver_operacoes([1], [1, 2]).explicacao
+    v = resolver_conjuntos([[1, 2, 2, 3], [3, 4]]).valores
+    assert (v["uniao"], v["intersecao"], v["so"]) == ([1, 2, 3, 4], [3], {"A": [1, 2], "B": [4]})
+    assert v["diagrama"] == {"conjuntos": ["A", "B"], "regioes": {"A": [1, 2], "AB": [3], "B": [4]}}
+    assert "A ∩ B = ∅" in resolver_conjuntos([[1], [2]]).resultado
+    assert "A ∪ B = {4, 5, 6}" in resolver_conjuntos([[4, 5], [5, 6]]).resultado
+    assert "A ∪ B = {0,5; 1}" in resolver_conjuntos([[0.5], [1]]).resultado
+    assert "A ⊂ B" in resolver_conjuntos([[1], [1, 2]]).explicacao
 
 
-def test_venn():
-    assert resolver_venn("dois", 30, 25, 10, total=50).valores["nenhum"] == 5
-    v = resolver_venn("tres", 109, 203, 28, 162, 25, 41, 5, total=500).valores
-    assert v["uniao"] == 385 and v["nenhum"] == 115
-    assert sum(v["regioes"].values()) == 385
-    assert v["regioes"]["só A"] == 61
-    with pytest.raises(ErroCalculo, match="contradizem"):
-        resolver_venn("dois", 5, 5, 6)
-    with pytest.raises(ErroCalculo, match="total"):
-        resolver_venn("dois", 5, 5, 0, total=9)
-    with pytest.raises(ErroCalculo, match="três conjuntos"):
-        resolver_venn("tres", 5, 5, 0)
+def test_tres_ou_mais_conjuntos():
+    r = resolver_conjuntos([[1, 2, 3, 4], [3, 4, 5], [4, 5, 6]])
+    assert r.resultado == "A ∪ B ∪ C = {1, 2, 3, 4, 5, 6}; A ∩ B ∩ C = {4}; Só em A = {1, 2}; Só em B = ∅; Só em C = {6}"
+    assert r.valores["diagrama"]["regioes"] == {"A": [1, 2], "AB": [3], "ABC": [4], "BC": [5], "C": [6]}
+    assert r.passos[-1].endswith("= 4 + 3 + 3 - 2 - 1 - 2 + 1 = 6")
+    assert [s for s, _ in r.valores["legenda"]] == ["∅"]
+    seis = resolver_conjuntos([[1, n] for n in range(2, 8)]).valores
+    assert seis["intersecao"] == [1] and len(seis["uniao"]) == 7
+    for quantos in (1, 7):
+        with pytest.raises(ErroCalculo, match="2 a 6"):
+            resolver_conjuntos([[1]] * quantos)
 
 
 @pytest.mark.parametrize(
@@ -290,8 +292,8 @@ def test_raizes_de_polinomio(p, raizes):
 
 
 def test_raizes_complexas_e_nao_racionais():
-    assert resolver_raizes([1, 0, 0, -1]).resultado == "Raízes: 1; -0,5 + 0,866025i; -0,5 - 0,866025i"
-    assert resolver_raizes([1, 0, 1]).resultado == "Raízes: 1i; -1i"
+    assert resolver_raizes([1, 0, 0, -1]).resultado == "x₁ = 1; x₂ = -0,5 + 0,866025i; x₃ = -0,5 - 0,866025i"
+    assert resolver_raizes([1, 0, 1]).resultado == "x₁ = i; x₂ = -i"
     assert not resolver_raizes([1, 0, 0, -2]).valores["completo"]
     with pytest.raises(ErroCalculo):
         resolver_raizes([0, 5])

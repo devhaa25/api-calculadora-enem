@@ -37,7 +37,7 @@ def resolver(a: float, b: float, c: float) -> Resposta:
         q = -(b + raiz) / 2 if b >= 0 else -(b - raiz) / 2
         x1, x2 = (c / q, q / a) if b >= 0 else (q / a, c / q)
         raizes = [x1 + 0.0, x2 + 0.0]
-        resultado = f"x₁ = {numero(x1)} e x₂ = {numero(x2)}"
+        resultado = f"x₁ = {numero(x1)}; x₂ = {numero(x2)}"
         passos += [
             "x = (-b ± √Δ) / (2·a)",
             f"x₁ = ({numero(-b)} + {numero(raiz)}) / (2·{par(a)}) = {numero(x1)}",
@@ -56,7 +56,7 @@ def resolver(a: float, b: float, c: float) -> Resposta:
         materia="matematica",
         titulo="Equação do 2º grau",
         resultado=resultado,
-        formula="x = (-b ± √Δ) / (2·a), com Δ = b² - 4·a·c",
+        formula="x = (-b ± √Δ) / (2·a); Δ = b² - 4·a·c",
         dados={"a": numero(a), "b": numero(b), "c": numero(c)},
         passos=passos,
         explicacao=explicacao,

@@ -38,7 +38,7 @@ def resolver_logaritmo(logaritmando: float, base: float = 10) -> Resposta:
             f"Mudança para a base 10: x = log({n}) / log({b})",
             f"x = {numero(log(logaritmando, 10))} / {par(log(base, 10))} = {numero(x)}",
         ],
-        explicacao="O logaritmo é o expoente a que se eleva a base para obter o logaritmando.",
+        explicacao="Use para descobrir um expoente desconhecido. Quando a base não aparece escrita, ela é 10.",
         valores={"logaritmo": x},
     )
 

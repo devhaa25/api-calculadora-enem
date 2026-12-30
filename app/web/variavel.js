@@ -40,3 +40,18 @@ export function nomearResposta(resposta, nomeados) {
   }
   return { ...resposta, passos, resultado };
 }
+
+// Corta em cada "; " que esteja fora de parênteses, colchetes e chaves: (2; 3) e {1; 2} ficam inteiros.
+export function separarLinhas(texto) {
+  const linhas = [""];
+  let nivel = 0;
+  for (let i = 0; i < texto.length; i++) {
+    if ("([{".includes(texto[i])) nivel++;
+    else if (")]}".includes(texto[i])) nivel = Math.max(0, nivel - 1);
+    if (!nivel && texto.startsWith("; ", i)) {
+      linhas.push("");
+      i++;
+    } else linhas[linhas.length - 1] += texto[i];
+  }
+  return linhas;
+}

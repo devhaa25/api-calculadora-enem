@@ -112,7 +112,7 @@ def resolver_modular(a: Numero, b: Numero, c: Numero) -> Resposta:
         for lado, x in zip((fc, -fc), solucoes):
             passos.append(f"{dentro} = {exato(lado)}, então x = {exato(x)}")
         textos = [exato(x) for x in solucoes]
-        resultado = f"x = {textos[0]}" if c == 0 else f"x₁ = {textos[0]} e x₂ = {textos[1]}"
+        resultado = f"x = {textos[0]}" if c == 0 else f"x₁ = {textos[0]}; x₂ = {textos[1]}"
     return Resposta(
         materia="matematica",
         titulo="Equação modular",
@@ -120,6 +120,6 @@ def resolver_modular(a: Numero, b: Numero, c: Numero) -> Resposta:
         formula="|a·x + b| = c, então a·x + b = c ou a·x + b = -c",
         dados={"a": exato(fa), "b": exato(fb), "c": exato(fc)},
         passos=passos,
-        explicacao="O módulo é a distância até o zero. Dois números opostos estão à mesma distância, por isso há dois casos.",
+        explicacao="Dois números opostos estão à mesma distância do zero, por isso há dois casos.",
         valores={"solucoes": [para_float(x) for x in solucoes]},
     )

@@ -25,11 +25,11 @@ def resolver_contagem(
             dados["repetições"] = "; ".join(map(str, repeticoes))
             titulo, formula = "Permutação com repetição", "P = n! / (a!·b!·...)"
             conta = f"P = {n}! / ({'·'.join(f'{r}!' for r in repeticoes)}) = {numero(total)}"
-            explicacao = "Conta as ordens possíveis dos n elementos. Divide-se pelos fatoriais porque trocar elementos iguais não cria uma ordem nova."
+            explicacao = "Use em anagramas com letras repetidas. Divide-se pelos fatoriais porque trocar elementos iguais não cria uma ordem nova."
         else:
             titulo, formula = "Permutação simples", "Pₙ = n!"
             conta = f"P = {n}! = {numero(total)}"
-            explicacao = "Conta de quantas formas é possível ordenar todos os n elementos."
+            explicacao = "Use quando todos os elementos entram e só muda a ordem, como em filas e anagramas sem letras repetidas."
         passos = [formula, conta]
     else:
         if p is None or not 0 <= p <= n:
@@ -40,7 +40,7 @@ def resolver_contagem(
         if tipo == "arranjo":
             total, titulo, formula = arranjos, "Arranjo simples", "A(n,p) = n! / (n - p)!"
             passos = [formula, f"A({n},{p}) = {n}! / ({n} - {p})! = {fatores} = {numero(total)}"]
-            explicacao = "No arranjo, a ordem importa: escolher A e depois B é diferente de escolher B e depois A."
+            explicacao = "Escolher A e depois B é diferente de escolher B e depois A, como nos lugares de um pódio."
         else:
             total, titulo, formula = comb(n, p), "Combinação simples", "C(n,p) = n! / [p!·(n - p)!]"
             passos = [
@@ -48,7 +48,7 @@ def resolver_contagem(
                 f"n! / (n - p)! = {fatores} = {numero(arranjos)}",
                 f"C({n},{p}) = {numero(arranjos)} / {p}! = {numero(arranjos)} / {numero(factorial(p))} = {numero(total)}",
             ]
-            explicacao = "Na combinação, a ordem não importa: o grupo A e B é o mesmo que B e A."
+            explicacao = "O grupo A e B é o mesmo que B e A. Por isso se divide por p!, o número de ordens de cada grupo."
     return Resposta(
         materia="matematica", titulo=titulo, resultado=f"{numero(total)} possibilidades", formula=formula,
         dados=dados, passos=passos, explicacao=explicacao, valores={"total": total},
@@ -74,6 +74,6 @@ def resolver_binomial(n: int, k: int, p: float) -> Resposta:
             f"Formas de distribuir os sucessos: C({n},{k}) = {numero(comb(n, k))}",
             f"P = {numero(comb(n, k))}·{numero(p)}^{k}·{numero(q)}^{n - k} = {numero(resultado)}",
         ],
-        explicacao=f"É a chance de obter exatamente {k} sucesso(s) em {n} tentativa(s) independentes, todas com a mesma probabilidade p.",
+        explicacao=f"Use quando as tentativas são independentes e têm todas a mesma probabilidade p. Aqui, são exatamente {k} sucesso(s) em {n} tentativa(s).",
         valores={"probabilidade": resultado},
     )

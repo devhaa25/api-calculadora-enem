@@ -8,7 +8,7 @@ from typing import Annotated
 from pydantic import Field
 
 from app.comum.formato import numero, par
-from app.comum.modelos import ErroCalculo, Lista, Resposta
+from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
 
 ITENS_EXIBIDOS = 15
 Frequencias = Annotated[list[Annotated[int, Field(ge=0, le=10**6)]], Field(min_length=1, max_length=20)]
@@ -20,7 +20,7 @@ def _juntar(itens: list[str], separador: str) -> str:
     return separador.join(itens)
 
 
-def resolver(valores: list[float]) -> Resposta:
+def _resolver_lista(valores: list[float]) -> Resposta:
     if not valores:
         raise ErroCalculo("Informe pelo menos um valor.")
     # Frações exatas evitam erros como 0,1 + 0,2 = 0,30000000000000004.
@@ -92,8 +92,8 @@ def resolver_ponderada(valores: Lista, pesos: Lista) -> Resposta:
         formula="média = (x₁·p₁ + x₂·p₂ + … + xₙ·pₙ) / (p₁ + p₂ + … + pₙ)",
         dados={"valores": "; ".join(map(numero, valores)), "pesos": "; ".join(map(numero, pesos))},
         passos=[
-            f"Cada valor vezes o seu peso: {' + '.join(f'{par(x)}·{numero(y)}' for x, y in zip(v, p))} = {numero(soma)}",
-            f"Soma dos pesos: {' + '.join(map(numero, p))} = {numero(total)}",
+            f"Cada valor vezes o seu peso: {_juntar([f'{par(x)}·{numero(y)}' for x, y in zip(v, p)], ' + ')} = {numero(soma)}",
+            f"Soma dos pesos: {_juntar([numero(y) for y in p], ' + ')} = {numero(total)}",
             f"Média = {numero(soma)} / {numero(total)} = {numero(media)}",
         ],
         explicacao="O peso diz quantas vezes cada valor conta. Com todos os pesos iguais, o resultado é a média comum.",
@@ -149,12 +149,12 @@ def resolver_tabela(valores: Lista, frequencias: Frequencias) -> Resposta:
         formula="média = Σ(x·f) / Σf; variância = Σ[f·(x - média)²] / Σf",
         dados={"valores": "; ".join(map(numero, valores)), "frequências": "; ".join(map(str, frequencias))},
         passos=[
-            f"Total de dados: n = {' + '.join(str(f) for _, f in linhas)} = {n}",
-            f"Média = ({' + '.join(f'{par(v)}·{f}' for v, f in linhas)}) / {n} = {numero(soma)} / {n} = {numero(media)}",
-            "Frequência acumulada: " + "; ".join(f"até {numero(v)}, {a}" for (v, _), a in zip(linhas, acumuladas)),
+            f"Total de dados: n = {_juntar([str(f) for _, f in linhas], ' + ')} = {n}",
+            f"Média = ({_juntar([f'{par(v)}·{f}' for v, f in linhas], ' + ')}) / {n} = {numero(soma)} / {n} = {numero(media)}",
+            "Frequência acumulada: " + _juntar([f"até {numero(v)}, {a}" for (v, _), a in zip(linhas, acumuladas)], "; "),
             passo_mediana,
             f"Moda (maior frequência, {maior}): {texto_moda}",
-            f"Variância = ({' + '.join(f'{f}·({numero(v)} - {par(media)})²' for v, f in linhas)}) / {n} = {numero(variancia)}",
+            f"Variância = ({_juntar([f'{f}·({numero(v)} - {par(media)})²' for v, f in linhas], ' + ')}) / {n} = {numero(variancia)}",
             f"Desvio padrão = √{numero(variancia)} = {numero(desvio)}",
         ],
         explicacao=(
@@ -166,3 +166,42 @@ def resolver_tabela(valores: Lista, frequencias: Frequencias) -> Resposta:
             "variancia": float(variancia), "desvio_padrao": desvio,
         },
     )
+
+
+def resolver(
+    valores: Annotated[list[Numero], Field(min_length=1, max_length=1000)],
+    frequencias: Annotated[list[Numero], Field(max_length=1000)] | None = None,
+) -> Resposta:
+    """Sem frequências, cada valor conta uma vez. Com frequências decimais, elas são pesos, e só a média faz sentido."""
+    if frequencias is None:
+        r = _resolver_lista(valores)
+        tabela = Counter(valores)
+    else:
+        if len(frequencias) != len(valores):
+            raise ErroCalculo("Informe uma frequência para cada valor, na mesma ordem.")
+        if any(f < 0 for f in frequencias) or not any(frequencias):
+            raise ErroCalculo("As frequências não podem ser negativas, e pelo menos uma deve ser maior que zero.")
+        # Um valor repetido em duas linhas soma as frequências das duas.
+        tabela = Counter()
+        for v, f in zip(valores, frequencias):
+            tabela[v] += f
+        if any(f != int(f) for f in frequencias):
+            r = resolver_ponderada(valores, frequencias)
+            r.explicacao = "Com números decimais na segunda coluna, eles são pesos: dizem quanto cada valor conta. Nesse caso, só a média é calculada."
+            r.valores["linhas"] = sorted([v, f] for v, f in tabela.items() if f)
+            return r
+        r = resolver_tabela(list(tabela), [int(f) for f in tabela.values()])
+    linhas = sorted([v, int(f)] for v, f in tabela.items() if f)
+    menor, maior, n = linhas[0][0], linhas[-1][0], sum(f for _, f in linhas)
+    amplitude = Fraction(str(maior)) - Fraction(str(menor))
+    modas = r.valores["modas"]
+    moda = _juntar([numero(m) for m in modas], " e ") if modas else "não há"
+    r.titulo = "Estatística"
+    r.resultado = "; ".join([
+        f"Média = {numero(r.valores['media'])}", f"Mediana = {numero(r.valores['mediana'])}", f"Moda: {moda}",
+        f"Desvio padrão = {numero(r.valores['desvio_padrao'])}", f"Variância = {numero(r.valores['variancia'])}",
+        f"Amplitude = {numero(amplitude)}", f"Quantidade de dados: n = {n}",
+    ])
+    r.passos.append(f"Amplitude = maior - menor = {numero(maior)} - {par(menor)} = {numero(amplitude)}")
+    r.valores |= {"n": n, "amplitude": float(amplitude), "linhas": linhas}
+    return r

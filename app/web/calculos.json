@@ -66,7 +66,7 @@
           }
         ],
         "exemplo": {
-          "numero_inteiro": 360
+          "numero_inteiro": 60
         }
       },
       {
@@ -242,32 +242,36 @@
         "grupo": "Conhecimentos numéricos",
         "rota": "variacoes-percentuais",
         "titulo": "Aumentos e descontos",
-        "instrucao": "Escreva os descontos com sinal negativo: 10; -10.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Aumento de i%:",
+            "multiplica o valor por 1 + i / 100."
+          ],
+          [
+            "Desconto de i%:",
+            "multiplica o valor por 1 - i / 100."
+          ]
+        ],
+        "instrucao": "Adicione uma linha para cada variação. Cada uma é calculada sobre o valor que já mudou.",
         "campos": [
           {
-            "nome": "valor",
-            "rotulo": "Valor inicial",
-            "tipo": "numero",
-            "obrigatorio": true,
-            "unidade": "R$"
-          },
-          {
-            "nome": "variacoes",
-            "rotulo": "Variações em %, separadas por ponto e vírgula",
-            "tipo": "lista",
+            "nomes": [
+              "valor",
+              "variacoes"
+            ],
+            "rotulo": "Valor inicial e variações",
+            "tipo": "variacoes",
             "obrigatorio": true
           }
         ],
         "exemplo": {
-          "valor": 200,
+          "valor": 100,
           "variacoes": [
             10,
             -10
           ]
-        },
-        "modelo": [
-          "valor final = {valor:valor inicial}·{!variacoes}"
-        ]
+        }
       },
       {
         "grupo": "Conhecimentos numéricos",
@@ -339,18 +343,18 @@
         ],
         "exemplo": {
           "regime": "simples",
-          "capital": 1000,
-          "taxa": 2,
-          "tempo": 12
+          "capital": 100,
+          "taxa": 10,
+          "tempo": 2
         },
         "exemplos": {
           "campo": "regime",
           "opcoes": {
             "compostos": {
               "regime": "compostos",
-              "capital": 1000,
-              "taxa": 2,
-              "tempo": 12
+              "capital": 100,
+              "taxa": 10,
+              "tempo": 2
             }
           }
         },
@@ -398,8 +402,24 @@
                 "geometrica",
                 "Geométrica (PG)"
               ]
-            ],
-            "linha_propria": true
+            ]
+          },
+          {
+            "nome": "calcular",
+            "rotulo": "O que calcular",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "padrao": "termo",
+            "opcoes": [
+              [
+                "termo",
+                "Termo geral"
+              ],
+              [
+                "soma",
+                "Somatório"
+              ]
+            ]
           },
           {
             "nome": "a1",
@@ -431,34 +451,112 @@
               "r",
               "q"
             ]
+          },
+          {
+            "nome": "soma",
+            "rotulo": "Soma dos n primeiros termos",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "Sₙ"
           }
         ],
         "exemplo": {
           "tipo": "aritmetica",
           "a1": 2,
-          "n": 10,
-          "razao": 3
+          "n": 5,
+          "razao": 3,
+          "calcular": "termo"
         },
         "exemplos": {
           "campo": "tipo",
           "opcoes": {
+            "aritmetica": {
+              "campo": "calcular",
+              "opcoes": {
+                "termo": {
+                  "tipo": "aritmetica",
+                  "a1": 2,
+                  "n": 5,
+                  "razao": 3,
+                  "calcular": "termo"
+                },
+                "soma": {
+                  "tipo": "aritmetica",
+                  "calcular": "soma",
+                  "a1": 2,
+                  "an": 14,
+                  "n": 5
+                }
+              }
+            },
             "geometrica": {
-              "tipo": "geometrica",
-              "a1": 3,
-              "n": 5,
-              "razao": 2
+              "campo": "calcular",
+              "opcoes": {
+                "termo": {
+                  "tipo": "geometrica",
+                  "a1": 3,
+                  "n": 4,
+                  "razao": 2,
+                  "calcular": "termo"
+                },
+                "soma": {
+                  "tipo": "geometrica",
+                  "calcular": "soma",
+                  "a1": 3,
+                  "n": 4,
+                  "razao": 2
+                }
+              }
             }
           }
         },
         "modelo": {
           "campo": "tipo",
           "opcoes": {
-            "aritmetica": [
-              "{an:aₙ} = {a1:a₁} + ({n:n} - 1)·{razao:r}"
-            ],
-            "geometrica": [
-              "{an:aₙ} = {a1:a₁}·{razao:q}^[{n:n} - 1]"
-            ]
+            "aritmetica": {
+              "campo": "calcular",
+              "opcoes": {
+                "termo": [
+                  "{an:aₙ} = {a1:a₁} + ({n:n} - 1)·{razao:r}"
+                ],
+                "soma": [
+                  "{soma:Sₙ} = ({a1:a₁} + {an:aₙ})·{n:n} / 2"
+                ]
+              }
+            },
+            "geometrica": {
+              "campo": "calcular",
+              "opcoes": {
+                "termo": [
+                  "{an:aₙ} = {a1:a₁}·{razao:q}^[{n:n} - 1]"
+                ],
+                "soma": [
+                  "{soma:Sₙ} = {a1:a₁}·({razao:q}^[{n:n}] - 1) / ({razao:q} - 1)"
+                ]
+              }
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "calcular",
+          "opcoes": {
+            "soma": {
+              "introducao": [
+                [
+                  "Somatório (Sₙ):",
+                  "a soma dos n primeiros termos da progressão."
+                ],
+                [
+                  "Aritmética (PA):",
+                  "cada termo é o anterior mais a razão."
+                ],
+                [
+                  "Geométrica (PG):",
+                  "cada termo é o anterior vezes a razão."
+                ]
+              ],
+              "instrucao": "Clique nas letras e preencha 3 dos 4 valores. Na PG, a razão precisa ser informada."
+            }
           }
         }
       },
@@ -466,8 +564,23 @@
         "grupo": "Conhecimentos numéricos",
         "rota": "combinatoria",
         "titulo": "Análise combinatória",
+        "formato": "simples",
         "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nUse arranjo se a ordem importa e combinação se não importa.",
+        "introducao": [
+          [
+            "Combinação:",
+            "escolher parte dos elementos, sem importar a ordem."
+          ],
+          [
+            "Arranjo:",
+            "escolher parte dos elementos, importando a ordem."
+          ],
+          [
+            "Permutação:",
+            "ordenar todos os elementos."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.",
         "campos": [
           {
             "nome": "tipo",
@@ -523,8 +636,22 @@
         ],
         "exemplo": {
           "tipo": "combinacao",
-          "n": 10,
-          "p": 3
+          "n": 5,
+          "p": 2
+        },
+        "exemplos": {
+          "campo": "tipo",
+          "opcoes": {
+            "arranjo": {
+              "tipo": "arranjo",
+              "n": 5,
+              "p": 2
+            },
+            "permutacao": {
+              "tipo": "permutacao",
+              "n": 4
+            }
+          }
         },
         "modelo": {
           "campo": "tipo",
@@ -546,162 +673,62 @@
         "grupo": "Conhecimentos numéricos",
         "rota": "conjuntos",
         "titulo": "Operações com conjuntos",
+        "formato": "simples",
+        "introducao": [
+          [
+            "União (A ∪ B):",
+            "o que está em A, em B ou nos dois."
+          ],
+          [
+            "Interseção (A ∩ B):",
+            "só o que está nos dois ao mesmo tempo."
+          ],
+          [
+            "Diferença (A - B):",
+            "o que está em A e não está em B."
+          ]
+        ],
         "instrucao": "Digite os elementos de cada conjunto, separados por ponto e vírgula.",
         "campos": [
           {
-            "nome": "a",
-            "rotulo": "Conjunto A",
-            "tipo": "lista",
-            "obrigatorio": true
-          },
-          {
-            "nome": "b",
-            "rotulo": "Conjunto B",
-            "tipo": "lista",
-            "obrigatorio": true
-          }
-        ],
-        "exemplo": {
-          "a": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "b": [
-            3,
-            4,
-            5
-          ]
-        },
-        "modelo": [
-          "A: {a:a₁; a₂; …||; }",
-          "B: {b:b₁; b₂; …||; }"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos numéricos",
-        "rota": "diagrama-de-venn",
-        "titulo": "Diagrama de Venn",
-        "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nNo total de cada conjunto, conte também quem está nos outros. O total geral é opcional.",
-        "campos": [
-          {
             "nome": "conjuntos",
-            "rotulo": "Quantos conjuntos",
-            "tipo": "escolha",
-            "obrigatorio": true,
-            "opcoes": [
-              [
-                "dois",
-                "Dois"
-              ],
-              [
-                "tres",
-                "Três"
-              ]
-            ],
-            "linha_propria": true
-          },
-          {
-            "nome": "a",
-            "rotulo": "Total de A",
-            "tipo": "numero",
+            "rotulo": "Elementos de cada conjunto",
+            "tipo": "conjuntos",
             "obrigatorio": true
-          },
-          {
-            "nome": "b",
-            "rotulo": "Total de B",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "ab",
-            "rotulo": "A e B",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "c",
-            "rotulo": "Total de C",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "quando": {
-              "campo": "conjuntos",
-              "valores": [
-                "tres"
-              ]
-            }
-          },
-          {
-            "nome": "ac",
-            "rotulo": "A e C",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "quando": {
-              "campo": "conjuntos",
-              "valores": [
-                "tres"
-              ]
-            }
-          },
-          {
-            "nome": "bc",
-            "rotulo": "B e C",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "quando": {
-              "campo": "conjuntos",
-              "valores": [
-                "tres"
-              ]
-            }
-          },
-          {
-            "nome": "abc",
-            "rotulo": "A, B e C",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "quando": {
-              "campo": "conjuntos",
-              "valores": [
-                "tres"
-              ]
-            }
-          },
-          {
-            "nome": "total",
-            "rotulo": "Total geral (opcional)",
-            "tipo": "numero",
-            "obrigatorio": false
           }
         ],
         "exemplo": {
-          "conjuntos": "dois",
-          "a": 30,
-          "b": 25,
-          "ab": 10,
-          "total": 50
-        },
-        "modelo": {
-          "campo": "conjuntos",
-          "opcoes": {
-            "dois": [
-              "n(A ∪ B) = {a:n(A)} + {b:n(B)} - {ab:n(A ∩ B)}",
-              "nenhum = {total:total} - n(A ∪ B)"
+          "conjuntos": [
+            [
+              1,
+              2,
+              3,
+              4
             ],
-            "tres": [
-              "n(A ∪ B ∪ C) = {a:n(A)} + {b:n(B)} + {c:n(C)} - {ab:n(A ∩ B)} - {ac:n(A ∩ C)} - {bc:n(B ∩ C)} + {abc:n(A ∩ B ∩ C)}",
-              "nenhum = {total:total} - n(A ∪ B ∪ C)"
+            [
+              3,
+              4,
+              5
             ]
-          }
+          ]
         }
       },
       {
         "grupo": "Conhecimentos geométricos",
         "rota": "geometria-plana",
         "titulo": "Geometria plana",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Área:",
+            "a medida da superfície da figura."
+          ],
+          [
+            "Perímetro:",
+            "o comprimento do contorno da figura."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscolha a figura e use a mesma unidade em todas as medidas.",
         "campos": [
           {
@@ -738,6 +765,12 @@
                 "circulo",
                 "Círculo"
               ]
+            ],
+            "botoes": [
+              [
+                "poligono",
+                "Polígono regular"
+              ]
             ]
           },
           {
@@ -749,7 +782,8 @@
               "campo": "figura",
               "valores": [
                 "quadrado",
-                "hexagono"
+                "hexagono",
+                "poligono"
               ]
             }
           },
@@ -828,13 +862,62 @@
                 "circulo"
               ]
             }
+          },
+          {
+            "nome": "n",
+            "rotulo": "Número de lados (n)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "figura",
+              "valores": [
+                "poligono"
+              ]
+            }
           }
         ],
         "exemplo": {
-          "figura": "trapezio",
-          "base": 10,
-          "base_menor": 6,
-          "altura": 4
+          "figura": "quadrado",
+          "lado": 5
+        },
+        "exemplos": {
+          "campo": "figura",
+          "opcoes": {
+            "retangulo": {
+              "figura": "retangulo",
+              "base": 4,
+              "altura": 3
+            },
+            "triangulo": {
+              "figura": "triangulo",
+              "base": 6,
+              "altura": 4
+            },
+            "trapezio": {
+              "figura": "trapezio",
+              "base": 10,
+              "base_menor": 6,
+              "altura": 4
+            },
+            "losango": {
+              "figura": "losango",
+              "diagonal_maior": 8,
+              "diagonal_menor": 6
+            },
+            "hexagono": {
+              "figura": "hexagono",
+              "lado": 2
+            },
+            "circulo": {
+              "figura": "circulo",
+              "raio": 3
+            },
+            "poligono": {
+              "figura": "poligono",
+              "n": 6,
+              "lado": 2
+            }
+          }
         },
         "modelo": {
           "campo": "figura",
@@ -863,7 +946,31 @@
             "circulo": [
               "Área = π·{raio:raio}²",
               "Comprimento = 2·π·{raio:raio}"
+            ],
+            "poligono": [
+              "S = 180°·({n:n} - 2)",
+              "Diagonais = {n:n}·({n:n} - 3) / 2",
+              "Perímetro = {n:n}·{lado:lado}"
             ]
+          }
+        },
+        "por_opcao": {
+          "campo": "figura",
+          "opcoes": {
+            "poligono": {
+              "titulo": "Geometria plana - Polígono regular",
+              "introducao": [
+                [
+                  "Polígono regular:",
+                  "tem todos os lados e todos os ângulos iguais."
+                ],
+                [
+                  "Diagonal:",
+                  "segmento que liga dois vértices não vizinhos."
+                ]
+              ],
+              "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO lado é opcional: preencha se quiser o perímetro e a área."
+            }
           }
         }
       },
@@ -871,7 +978,18 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "geometria-espacial",
         "titulo": "Geometria espacial",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Volume:",
+            "a medida do espaço que o sólido ocupa."
+          ],
+          [
+            "Área total:",
+            "a medida de toda a superfície do sólido."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscolha o sólido e use a mesma unidade em todas as medidas.",
         "campos": [
           {
@@ -915,6 +1033,12 @@
               [
                 "esfera",
                 "Esfera"
+              ]
+            ],
+            "botoes": [
+              [
+                "euler",
+                "Relação de Euler"
               ]
             ]
           },
@@ -1001,12 +1125,101 @@
                 "tronco_de_cone"
               ]
             }
+          },
+          {
+            "nome": "vertices",
+            "rotulo": "Vértices (V)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "V",
+            "quando": {
+              "campo": "figura",
+              "valores": [
+                "euler"
+              ]
+            }
+          },
+          {
+            "nome": "arestas",
+            "rotulo": "Arestas (A)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "A",
+            "quando": {
+              "campo": "figura",
+              "valores": [
+                "euler"
+              ]
+            }
+          },
+          {
+            "nome": "faces",
+            "rotulo": "Faces (F)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "F",
+            "quando": {
+              "campo": "figura",
+              "valores": [
+                "euler"
+              ]
+            }
           }
         ],
         "exemplo": {
-          "figura": "cone",
-          "raio": 3,
-          "altura": 4
+          "figura": "cubo",
+          "lado": 3
+        },
+        "exemplos": {
+          "campo": "figura",
+          "opcoes": {
+            "paralelepipedo": {
+              "figura": "paralelepipedo",
+              "comprimento": 6,
+              "largura": 3,
+              "altura": 2
+            },
+            "cilindro": {
+              "figura": "cilindro",
+              "raio": 3,
+              "altura": 5
+            },
+            "cone": {
+              "figura": "cone",
+              "raio": 3,
+              "altura": 4
+            },
+            "piramide": {
+              "figura": "piramide",
+              "lado": 6,
+              "altura": 4
+            },
+            "prisma_triangular": {
+              "figura": "prisma_triangular",
+              "lado": 2,
+              "altura": 5
+            },
+            "prisma_hexagonal": {
+              "figura": "prisma_hexagonal",
+              "lado": 2,
+              "altura": 5
+            },
+            "tronco_de_cone": {
+              "figura": "tronco_de_cone",
+              "raio": 6,
+              "raio_menor": 3,
+              "altura": 4
+            },
+            "esfera": {
+              "figura": "esfera",
+              "raio": 6
+            },
+            "euler": {
+              "figura": "euler",
+              "vertices": 8,
+              "faces": 6
+            }
+          }
         },
         "modelo": {
           "campo": "figura",
@@ -1040,168 +1253,54 @@
             ],
             "tronco_de_cone": [
               "Volume = π·{altura:altura}·({raio:R}² + {raio:R}·{raio_menor:r} + {raio_menor:r}²) / 3"
+            ],
+            "euler": [
+              "{vertices:V} - {arestas:A} + {faces:F} = 2"
             ]
+          }
+        },
+        "por_opcao": {
+          "campo": "figura",
+          "opcoes": {
+            "euler": {
+              "titulo": "Geometria espacial - Relação de Euler",
+              "introducao": [
+                [
+                  "Vértices (V):",
+                  "os pontos em que as arestas se encontram."
+                ],
+                [
+                  "Arestas (A):",
+                  "os segmentos em que duas faces se encontram."
+                ],
+                [
+                  "Faces (F):",
+                  "os polígonos que formam a superfície."
+                ]
+              ],
+              "instrucao": "Clique nas letras da fórmula para digitar os valores.",
+              "sem_dica_de_nome": true
+            }
           }
         }
       },
       {
         "grupo": "Conhecimentos geométricos",
-        "rota": "poligonos-regulares",
-        "titulo": "Polígonos regulares",
-        "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO lado é opcional: preencha se quiser o perímetro e a área.",
-        "campos": [
-          {
-            "nome": "n",
-            "rotulo": "Número de lados (n)",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "lado",
-            "rotulo": "Lado (opcional)",
-            "tipo": "numero",
-            "obrigatorio": false
-          }
-        ],
-        "exemplo": {
-          "n": 8,
-          "lado": 2
-        },
-        "modelo": [
-          "S = 180°·({n:n} - 2)",
-          "Diagonais = {n:n}·({n:n} - 3) / 2",
-          "Perímetro = {n:n}·{lado:lado}"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos geométricos",
-        "rota": "relacao-de-euler",
-        "titulo": "Relação de Euler",
-        "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPara poliedros convexos. Preencha 2 dos 3 valores.",
-        "campos": [
-          {
-            "nome": "vertices",
-            "rotulo": "Vértices (V)",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "V"
-          },
-          {
-            "nome": "arestas",
-            "rotulo": "Arestas (A)",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "A"
-          },
-          {
-            "nome": "faces",
-            "rotulo": "Faces (F)",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "F"
-          }
-        ],
-        "exemplo": {
-          "vertices": 8,
-          "faces": 6
-        },
-        "modelo": [
-          "{vertices:V} - {arestas:A} + {faces:F} = 2"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos geométricos",
-        "rota": "escala",
-        "titulo": "Escala",
-        "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 números. Para a escala 1 : 50000, escreva 50000.",
-        "campos": [
-          {
-            "nome": "desenho",
-            "rotulo": "Medida no desenho",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "unidade": "cm",
-            "simbolo": [
-              "Medida no desenho",
-              "Desenho"
-            ]
-          },
-          {
-            "nome": "real",
-            "rotulo": "Medida real",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "Medida real"
-          },
-          {
-            "nome": "unidade",
-            "rotulo": "Unidade da medida real",
-            "tipo": "escolha",
-            "obrigatorio": false,
-            "opcoes": [
-              [
-                "cm",
-                "cm"
-              ],
-              [
-                "m",
-                "m"
-              ],
-              [
-                "km",
-                "km"
-              ]
-            ],
-            "padrao": "m"
-          },
-          {
-            "nome": "denominador",
-            "rotulo": "Denominador da escala",
-            "tipo": "numero",
-            "obrigatorio": false
-          }
-        ],
-        "exemplo": {
-          "desenho": 4,
-          "unidade": "km",
-          "denominador": 2500000
-        },
-        "modelo": [
-          "1 / {denominador:E} = {desenho:desenho} / {real:medida real}"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos geométricos",
-        "rota": "angulos",
-        "titulo": "Ângulos",
-        "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nMostra o tipo do ângulo, o complemento, o suplemento, o replemento e a medida em radianos.",
-        "campos": [
-          {
-            "nome": "angulo",
-            "rotulo": "Ângulo (x)",
-            "tipo": "numero",
-            "obrigatorio": true,
-            "unidade": "graus"
-          }
-        ],
-        "exemplo": {
-          "angulo": 60
-        },
-        "modelo": [
-          "complemento = 90° - {angulo:x|°}",
-          "suplemento = 180° - {angulo:x|°}"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos geométricos",
         "rota": "setor-circular",
         "titulo": "Setor circular",
+        "formato": "simples",
         "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nCalcula a área e o arco de uma fatia do círculo.",
+        "introducao": [
+          [
+            "Setor circular:",
+            "a fatia do círculo entre dois raios."
+          ],
+          [
+            "Arco:",
+            "a parte da circunferência que limita a fatia."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.",
         "campos": [
           {
             "nome": "raio",
@@ -1228,92 +1327,16 @@
       },
       {
         "grupo": "Conhecimentos geométricos",
-        "rota": "simetria",
-        "titulo": "Simetria no plano",
-        "instrucao": "Digite as coordenadas dos pontos na mesma ordem, separadas por ponto e vírgula.",
-        "campos": [
-          {
-            "nome": "tipo",
-            "rotulo": "Simetria em relação",
-            "tipo": "escolha",
-            "obrigatorio": true,
-            "opcoes": [
-              [
-                "eixo_x",
-                "Ao eixo x"
-              ],
-              [
-                "eixo_y",
-                "Ao eixo y"
-              ],
-              [
-                "origem",
-                "À origem"
-              ],
-              [
-                "bissetriz",
-                "À reta y = x"
-              ]
-            ],
-            "linha_propria": true
-          },
-          {
-            "nome": "xs",
-            "rotulo": "x dos pontos",
-            "tipo": "lista",
-            "obrigatorio": true
-          },
-          {
-            "nome": "ys",
-            "rotulo": "y dos pontos",
-            "tipo": "lista",
-            "obrigatorio": true
-          }
-        ],
-        "exemplo": {
-          "tipo": "eixo_y",
-          "xs": [
-            1,
-            4,
-            4
-          ],
-          "ys": [
-            1,
-            1,
-            3
-          ]
-        },
-        "modelo": {
-          "campo": "tipo",
-          "opcoes": {
-            "eixo_x": [
-              "(x; y) → (x; -y)",
-              "x: {xs:x₁; x₂; …||; }",
-              "y: {ys:y₁; y₂; …||; }"
-            ],
-            "eixo_y": [
-              "(x; y) → (-x; y)",
-              "x: {xs:x₁; x₂; …||; }",
-              "y: {ys:y₁; y₂; …||; }"
-            ],
-            "origem": [
-              "(x; y) → (-x; -y)",
-              "x: {xs:x₁; x₂; …||; }",
-              "y: {ys:y₁; y₂; …||; }"
-            ],
-            "bissetriz": [
-              "(x; y) → (y; x)",
-              "x: {xs:x₁; x₂; …||; }",
-              "y: {ys:y₁; y₂; …||; }"
-            ]
-          }
-        }
-      },
-      {
-        "grupo": "Conhecimentos geométricos",
         "rota": "teorema-de-tales",
         "titulo": "Teorema de Tales",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Teorema de Tales:",
+            "retas paralelas cortam transversais em partes proporcionais."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\na e b ficam em uma transversal; c e d, na outra, na mesma ordem. Deixe em branco 1 valor.",
         "campos": [
           {
@@ -1350,9 +1373,9 @@
           }
         ],
         "exemplo": {
-          "a": 4,
-          "b": 6,
-          "c": 10
+          "a": 2,
+          "b": 4,
+          "c": 3
         },
         "modelo": [
           "{a:a} / {b:b} = {c:c} / {d:d}"
@@ -1360,84 +1383,98 @@
       },
       {
         "grupo": "Conhecimentos geométricos",
-        "rota": "semelhanca",
-        "titulo": "Semelhança de triângulos",
-        "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nOs dois primeiros lados são correspondentes. Os outros valores são opcionais.",
-        "campos": [
-          {
-            "nome": "lado1",
-            "rotulo": "Lado do triângulo 1",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "lado2",
-            "rotulo": "Lado correspondente no triângulo 2",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "outro_lado",
-            "rotulo": "Outro lado do triângulo 1",
-            "tipo": "numero",
-            "obrigatorio": false
-          },
-          {
-            "nome": "area1",
-            "rotulo": "Área do triângulo 1",
-            "tipo": "numero",
-            "obrigatorio": false
-          }
-        ],
-        "exemplo": {
-          "lado1": 3,
-          "lado2": 4.5,
-          "outro_lado": 4,
-          "area1": 6
-        },
-        "modelo": [
-          "k = {lado2:L₂} / {lado1:L₁}",
-          "outro lado de 2 = k·{outro_lado:outro lado de 1}",
-          "área 2 = k²·{area1:área 1}"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos geométricos",
         "rota": "triangulo-retangulo",
         "titulo": "Triângulo retângulo",
+        "formato": "simples",
         "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 4 valores.",
+        "introducao": [
+          [
+            "Hipotenusa (h):",
+            "o maior lado, em frente ao ângulo reto."
+          ],
+          [
+            "Catetos (a e b):",
+            "os dois lados que formam o ângulo reto."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores.",
         "campos": [
           {
-            "nome": "oposto",
-            "rotulo": "Cateto oposto a θ",
-            "tipo": "numero",
+            "nome": "modo",
+            "rotulo": "O que usar",
+            "tipo": "escolha",
             "obrigatorio": false,
-            "simbolo": [
-              "cateto oposto",
-              "oposto"
+            "linha_propria": true,
+            "opcoes": [
+              [
+                "hipotenusa",
+                "Hipotenusa (Pitágoras)"
+              ],
+              [
+                "seno",
+                "Seno"
+              ],
+              [
+                "cosseno",
+                "Cosseno"
+              ],
+              [
+                "tangente",
+                "Tangente"
+              ],
+              [
+                "metricas",
+                "Relações métricas"
+              ]
             ]
           },
           {
-            "nome": "adjacente",
-            "rotulo": "Cateto adjacente a θ",
+            "nome": "h",
+            "rotulo": "Hipotenusa (h)",
             "tipo": "numero",
             "obrigatorio": false,
-            "simbolo": [
-              "cateto adjacente",
-              "adjacente"
-            ]
+            "simbolo": "h",
+            "quando": {
+              "campo": "modo",
+              "valores": [
+                "hipotenusa",
+                "seno",
+                "cosseno",
+                "metricas"
+              ]
+            }
           },
           {
-            "nome": "hipotenusa",
-            "rotulo": "Hipotenusa",
+            "nome": "a",
+            "rotulo": "Cateto a",
             "tipo": "numero",
             "obrigatorio": false,
-            "simbolo": [
-              "hipotenusa",
-              "h"
-            ]
+            "simbolo": "a",
+            "quando": {
+              "campo": "modo",
+              "valores": [
+                "hipotenusa",
+                "seno",
+                "tangente",
+                "metricas"
+              ]
+            }
+          },
+          {
+            "nome": "b",
+            "rotulo": "Cateto b",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "b",
+            "quando": {
+              "campo": "modo",
+              "valores": [
+                "hipotenusa",
+                "cosseno",
+                "tangente",
+                "metricas"
+              ]
+            }
           },
           {
             "nome": "angulo",
@@ -1445,84 +1482,167 @@
             "tipo": "numero",
             "obrigatorio": false,
             "unidade": "graus",
-            "simbolo": "θ"
+            "simbolo": "θ",
+            "quando": {
+              "campo": "modo",
+              "valores": [
+                "seno",
+                "cosseno",
+                "tangente"
+              ]
+            }
+          },
+          {
+            "nome": "altura",
+            "rotulo": "Altura relativa à hipotenusa (altura)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "altura",
+            "quando": {
+              "campo": "modo",
+              "valores": [
+                "metricas"
+              ]
+            }
+          },
+          {
+            "nome": "m",
+            "rotulo": "Projeção do cateto a (m)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "m",
+            "quando": {
+              "campo": "modo",
+              "valores": [
+                "metricas"
+              ]
+            }
+          },
+          {
+            "nome": "n",
+            "rotulo": "Projeção do cateto b (n)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "n",
+            "quando": {
+              "campo": "modo",
+              "valores": [
+                "metricas"
+              ]
+            }
           }
         ],
         "exemplo": {
-          "hipotenusa": 10,
-          "angulo": 30
+          "modo": "hipotenusa",
+          "a": 3,
+          "b": 4
         },
-        "modelo": [
-          "sen {angulo:θ|°} = {oposto:cateto oposto} / {hipotenusa:hipotenusa}",
-          "cos {angulo:θ|°} = {adjacente:cateto adjacente} / {hipotenusa:hipotenusa}",
-          "tg {angulo:θ|°} = {oposto:cateto oposto} / {adjacente:cateto adjacente}"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos geométricos",
-        "rota": "relacoes-metricas",
-        "titulo": "Relações métricas no triângulo retângulo",
-        "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 6 valores. A altura e as projeções são medidas em relação à hipotenusa.",
-        "campos": [
-          {
-            "nome": "a",
-            "rotulo": "Hipotenusa (a)",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "a"
-          },
-          {
-            "nome": "b",
-            "rotulo": "Cateto b",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "b"
-          },
-          {
-            "nome": "c",
-            "rotulo": "Cateto c",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "c"
-          },
-          {
-            "nome": "h",
-            "rotulo": "Altura (h)",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "h"
-          },
-          {
-            "nome": "projecao_b",
-            "rotulo": "Projeção do cateto b (m)",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "m"
-          },
-          {
-            "nome": "projecao_c",
-            "rotulo": "Projeção do cateto c (n)",
-            "tipo": "numero",
-            "obrigatorio": false,
-            "simbolo": "n"
+        "modelo": {
+          "campo": "modo",
+          "opcoes": {
+            "hipotenusa": [
+              "{h:h}² = {a:a}² + {b:b}²"
+            ],
+            "seno": [
+              "sen {angulo:θ|°} = {a:a} / {h:h}"
+            ],
+            "cosseno": [
+              "cos {angulo:θ|°} = {b:b} / {h:h}"
+            ],
+            "tangente": [
+              "tg {angulo:θ|°} = {a:a} / {b:b}"
+            ],
+            "metricas": [
+              "{a:a}² = {h:h}·{m:m}; {b:b}² = {h:h}·{n:n}",
+              "{altura:altura}² = {m:m}·{n:n}; {h:h}·{altura:altura} = {a:a}·{b:b}"
+            ]
           }
-        ],
-        "exemplo": {
-          "b": 3,
-          "c": 4
         },
-        "modelo": [
-          "{b:b}² = {a:a}·{projecao_b:m} e {c:c}² = {a:a}·{projecao_c:n}",
-          "{h:h}² = {projecao_b:m}·{projecao_c:n}",
-          "{a:a}·{h:h} = {b:b}·{c:c}"
-        ]
+        "exemplos": {
+          "campo": "modo",
+          "opcoes": {
+            "hipotenusa": {
+              "modo": "hipotenusa",
+              "a": 3,
+              "b": 4
+            },
+            "seno": {
+              "modo": "seno",
+              "angulo": 30,
+              "h": 10
+            },
+            "cosseno": {
+              "modo": "cosseno",
+              "angulo": 60,
+              "h": 10
+            },
+            "tangente": {
+              "modo": "tangente",
+              "angulo": 60,
+              "b": 10
+            },
+            "metricas": {
+              "modo": "metricas",
+              "a": 3,
+              "b": 4
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "modo",
+          "opcoes": {
+            "seno": {
+              "introducao": [
+                [
+                  "Seno de θ:",
+                  "o cateto oposto dividido pela hipotenusa."
+                ]
+              ]
+            },
+            "cosseno": {
+              "introducao": [
+                [
+                  "Cosseno de θ:",
+                  "o cateto adjacente dividido pela hipotenusa."
+                ]
+              ]
+            },
+            "tangente": {
+              "introducao": [
+                [
+                  "Tangente de θ:",
+                  "o cateto oposto dividido pelo adjacente."
+                ]
+              ]
+            },
+            "metricas": {
+              "introducao": [
+                [
+                  "Altura:",
+                  "vai do ângulo reto até a hipotenusa, formando 90° com ela."
+                ],
+                [
+                  "Projeções (m e n):",
+                  "as partes em que a altura divide a hipotenusa."
+                ]
+              ],
+              "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 6 valores."
+            }
+          }
+        }
       },
       {
         "grupo": "Conhecimentos geométricos",
         "rota": "lei-dos-cossenos",
         "titulo": "Lei dos cossenos",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Lei dos cossenos:",
+            "relaciona os três lados e um ângulo de um triângulo."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a, b e mais um: o lado c ou o ângulo C, que fica entre a e b.",
         "campos": [
           {
@@ -1554,9 +1674,9 @@
           }
         ],
         "exemplo": {
-          "a": 5,
-          "b": 8,
-          "angulo_c": 60
+          "a": 3,
+          "b": 4,
+          "angulo_c": 90
         },
         "modelo": [
           "{c:c}² = {a:a}² + {b:b}² - 2·{a:a}·{b:b}·cos {angulo_c:C|°}"
@@ -1566,144 +1686,148 @@
         "grupo": "Conhecimentos geométricos",
         "rota": "lei-dos-senos",
         "titulo": "Lei dos senos",
+        "formato": "simples",
         "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO ângulo A fica em frente ao lado a.",
+        "introducao": [
+          [
+            "Lei dos senos:",
+            "cada lado é proporcional ao seno do ângulo oposto."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 6: um lado e dois ângulos, ou dois lados e o ângulo em frente a um deles. Cada ângulo fica em frente ao lado de mesma letra.",
         "campos": [
           {
             "nome": "a",
             "rotulo": "Lado a",
             "tipo": "numero",
-            "obrigatorio": true
+            "obrigatorio": false,
+            "simbolo": "a"
           },
           {
             "nome": "angulo_a",
             "rotulo": "Ângulo A",
             "tipo": "numero",
-            "obrigatorio": true,
-            "unidade": "graus"
+            "obrigatorio": false,
+            "unidade": "graus",
+            "simbolo": "A"
+          },
+          {
+            "nome": "b",
+            "rotulo": "Lado b",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "b"
           },
           {
             "nome": "angulo_b",
             "rotulo": "Ângulo B",
             "tipo": "numero",
-            "obrigatorio": true,
-            "unidade": "graus"
+            "obrigatorio": false,
+            "unidade": "graus",
+            "simbolo": "B"
+          },
+          {
+            "nome": "c",
+            "rotulo": "Lado c",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "simbolo": "c"
+          },
+          {
+            "nome": "angulo_c",
+            "rotulo": "Ângulo C",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "graus",
+            "simbolo": "C"
           }
         ],
         "exemplo": {
-          "a": 10,
+          "a": 5,
           "angulo_a": 30,
-          "angulo_b": 45
+          "angulo_b": 90
         },
         "modelo": [
-          "{a:a} / sen {angulo_a:A|°} = b / sen {angulo_b:B|°} = c / sen C"
+          "{a:a} / sen {angulo_a:A|°} = {b:b} / sen {angulo_b:B|°} = {c:c} / sen {angulo_c:C|°}"
         ]
       },
       {
         "grupo": "Conhecimentos de estatística e probabilidade",
         "rota": "estatistica",
         "titulo": "Estatística",
-        "instrucao": "Média, mediana, moda e desvio padrão.",
-        "campos": [
-          {
-            "nome": "valores",
-            "rotulo": "Valores, separados por ponto e vírgula",
-            "tipo": "lista",
-            "obrigatorio": true
-          }
-        ],
-        "exemplo": {
-          "valores": [
-            7,
-            8.5,
-            8.5,
-            9,
-            6
+        "formato": "simples",
+        "introducao": [
+          [
+            "Média:",
+            "a soma dos valores dividida pela quantidade deles."
+          ],
+          [
+            "Mediana:",
+            "o valor do meio, com os dados em ordem."
+          ],
+          [
+            "Moda:",
+            "o valor que mais aparece."
+          ],
+          [
+            "Amplitude:",
+            "a diferença entre o maior e o menor valor."
+          ],
+          [
+            "Variância:",
+            "a média dos quadrados das distâncias de cada valor até a média."
+          ],
+          [
+            "Desvio padrão:",
+            "a raiz quadrada da variância; quanto maior, mais espalhados os dados."
           ]
-        },
-        "modelo": [
-          "média = ({valores:x₁ + x₂ + … + xₙ|| + }) / {#valores:n}"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos de estatística e probabilidade",
-        "rota": "tabela-de-frequencias",
-        "titulo": "Tabela de frequências",
-        "instrucao": "Digite cada valor uma vez e, na mesma ordem, quantas vezes ele aparece. Separe com ponto e vírgula.",
+        ],
+        "instrucao": "Digite um valor por linha. A frequência é opcional: quantas vezes o valor aparece ou o peso dele. Em branco, vale 1.",
         "campos": [
           {
-            "nome": "valores",
-            "rotulo": "Valores (x)",
-            "tipo": "lista",
-            "obrigatorio": true
-          },
-          {
-            "nome": "frequencias",
-            "rotulo": "Frequências (f)",
-            "tipo": "lista",
+            "nomes": [
+              "valores",
+              "frequencias"
+            ],
+            "opcionais": [
+              "frequencias"
+            ],
+            "rotulo": "Calculadora estatística",
+            "tipo": "estatistica",
             "obrigatorio": true
           }
         ],
         "exemplo": {
           "valores": [
-            0,
             1,
-            2,
-            3
+            3,
+            5,
+            7
           ],
           "frequencias": [
-            5,
-            8,
+            1,
             4,
-            3
+            1,
+            2
           ]
-        },
-        "modelo": [
-          "média = (x₁·f₁ + x₂·f₂ + …) / ({frequencias:f₁ + f₂ + …|| + })",
-          "valores: {valores:x₁; x₂; …||; }"
-        ]
-      },
-      {
-        "grupo": "Conhecimentos de estatística e probabilidade",
-        "rota": "media-ponderada",
-        "titulo": "Média ponderada",
-        "instrucao": "Digite os valores e os pesos na mesma ordem, separados por ponto e vírgula.",
-        "campos": [
-          {
-            "nome": "valores",
-            "rotulo": "Valores",
-            "tipo": "lista",
-            "obrigatorio": true
-          },
-          {
-            "nome": "pesos",
-            "rotulo": "Pesos",
-            "tipo": "lista",
-            "obrigatorio": true
-          }
-        ],
-        "exemplo": {
-          "valores": [
-            7,
-            5,
-            8
-          ],
-          "pesos": [
-            2,
-            3,
-            5
-          ]
-        },
-        "modelo": [
-          "média = (x₁·p₁ + x₂·p₂ + …) / ({pesos:p₁ + p₂ + …|| + })",
-          "valores: {valores:x₁; x₂; …||; }"
-        ]
+        }
       },
       {
         "grupo": "Conhecimentos de estatística e probabilidade",
         "rota": "probabilidade-de-eventos",
         "titulo": "Probabilidade",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Probabilidade:",
+            "a medida da chance de um evento ocorrer, de 0 a 1."
+          ],
+          [
+            "Eventos independentes:",
+            "um não altera a chance do outro."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEm P(A), P(B) e P(A ∩ B), use valores de 0 a 1, como 0,25 ou 1/4.",
         "campos": [
           {
@@ -1798,8 +1922,29 @@
         ],
         "exemplo": {
           "tipo": "simples",
-          "favoraveis": 2,
+          "favoraveis": 3,
           "total": 6
+        },
+        "exemplos": {
+          "campo": "tipo",
+          "opcoes": {
+            "uniao": {
+              "tipo": "uniao",
+              "p_a": 0.5,
+              "p_b": 0.4,
+              "p_ab": 0.2
+            },
+            "independentes": {
+              "tipo": "independentes",
+              "p_a": 0.5,
+              "p_b": 0.4
+            },
+            "condicional": {
+              "tipo": "condicional",
+              "p_b": 0.4,
+              "p_ab": 0.2
+            }
+          }
         },
         "modelo": {
           "campo": "tipo",
@@ -1823,8 +1968,15 @@
         "grupo": "Conhecimentos de estatística e probabilidade",
         "rota": "probabilidade-binomial",
         "titulo": "Probabilidade binomial",
+        "formato": "simples",
         "na_formula": true,
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nChance de exatamente k sucessos em n tentativas. p vai de 0 a 1.",
+        "introducao": [
+          [
+            "Probabilidade binomial:",
+            "a chance de ter k sucessos em n tentativas iguais."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\np vai de 0 a 1.",
         "campos": [
           {
             "nome": "n",
@@ -1846,8 +1998,8 @@
           }
         ],
         "exemplo": {
-          "n": 5,
-          "k": 3,
+          "n": 4,
+          "k": 1,
           "p": 0.5
         },
         "modelo": [
@@ -1858,7 +2010,18 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "primeiro-grau",
         "titulo": "Função do 1º grau",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Função do 1º grau:",
+            "tem a forma f(x) = a·x + b, com a ≠ 0."
+          ],
+          [
+            "Raiz:",
+            "o valor de x que faz f(x) = 0."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha x só se quiser calcular f(x).",
         "campos": [
           {
@@ -1893,7 +2056,18 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "segundo-grau",
         "titulo": "Equação do 2º grau",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Equação do 2º grau:",
+            "tem a forma a·x² + b·x + c = 0, com a ≠ 0."
+          ],
+          [
+            "Raízes:",
+            "os valores de x que tornam a igualdade verdadeira."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os três coeficientes. Se faltar um termo na equação, use 0.",
         "campos": [
           {
@@ -1928,7 +2102,14 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "inequacao-primeiro-grau",
         "titulo": "Inequação do 1º grau",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Inequação do 1º grau:",
+            "desigualdade em que o maior expoente de x é 1."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPasse tudo para o lado esquerdo e deixe 0 no direito.",
         "campos": [
           {
@@ -1973,6 +2154,26 @@
           "b": 6,
           "sinal": "maior"
         },
+        "exemplos": {
+          "campo": "sinal",
+          "opcoes": {
+            "maior_igual": {
+              "a": -2,
+              "b": 6,
+              "sinal": "maior_igual"
+            },
+            "menor": {
+              "a": -2,
+              "b": 6,
+              "sinal": "menor"
+            },
+            "menor_igual": {
+              "a": -2,
+              "b": 6,
+              "sinal": "menor_igual"
+            }
+          }
+        },
         "modelo": {
           "campo": "sinal",
           "opcoes": {
@@ -1995,7 +2196,14 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "inequacao-segundo-grau",
         "titulo": "Inequação do 2º grau",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Inequação do 2º grau:",
+            "desigualdade em que o maior expoente de x é 2."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPasse tudo para o lado esquerdo e deixe 0 no direito.",
         "campos": [
           {
@@ -2045,7 +2253,30 @@
           "a": 1,
           "b": -5,
           "c": 6,
-          "sinal": "menor"
+          "sinal": "maior"
+        },
+        "exemplos": {
+          "campo": "sinal",
+          "opcoes": {
+            "maior_igual": {
+              "a": 1,
+              "b": -5,
+              "c": 6,
+              "sinal": "maior_igual"
+            },
+            "menor": {
+              "a": 1,
+              "b": -5,
+              "c": 6,
+              "sinal": "menor"
+            },
+            "menor_igual": {
+              "a": 1,
+              "b": -5,
+              "c": 6,
+              "sinal": "menor_igual"
+            }
+          }
         },
         "modelo": {
           "campo": "sinal",
@@ -2069,7 +2300,18 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "equacao-modular",
         "titulo": "Equação modular",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Módulo:",
+            "a distância de um número até o zero."
+          ],
+          [
+            "Equação modular:",
+            "tem a incógnita dentro de um módulo."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a, b e c para achar x.",
         "campos": [
           {
@@ -2104,7 +2346,14 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "exponencial",
         "titulo": "Equação exponencial",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Equação exponencial:",
+            "tem a incógnita no expoente."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a, b e c para achar x.",
         "campos": [
           {
@@ -2140,7 +2389,14 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "logaritmo",
         "titulo": "Logaritmo",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Logaritmo:",
+            "o expoente que se dá à base para obter o logaritmando."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nCalcula o logaritmo em qualquer base.",
         "campos": [
           {
@@ -2169,7 +2425,18 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "funcao-racional",
         "titulo": "Função racional",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Função racional:",
+            "a divisão de um polinômio por outro."
+          ],
+          [
+            "Assíntota:",
+            "reta de que o gráfico se aproxima cada vez mais."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha x só se quiser calcular f(x).",
         "campos": [
           {
@@ -2218,50 +2485,74 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "divisao-de-polinomios",
         "titulo": "Divisão de polinômios",
-        "instrucao": "Digite os coeficientes do maior grau para o menor, separados por ponto e vírgula. Use 0 nos termos que faltam: x² - 4 é 1; 0; -4.",
+        "instrucao": "Digite um coeficiente em cada espaço. Se faltar um termo, deixe 0.",
         "campos": [
           {
             "nome": "dividendo",
-            "rotulo": "Coeficientes do dividendo P(x)",
-            "tipo": "lista",
-            "obrigatorio": true
+            "rotulo": "Dividendo",
+            "tipo": "polinomio",
+            "obrigatorio": true,
+            "letra": "D",
+            "graus": {
+              "minimo": 1,
+              "maximo": 10,
+              "inicial": 2
+            }
           },
           {
             "nome": "divisor",
-            "rotulo": "Coeficientes do divisor D(x)",
-            "tipo": "lista",
-            "obrigatorio": true
+            "rotulo": "Divisor",
+            "tipo": "polinomio",
+            "obrigatorio": true,
+            "letra": "d",
+            "graus": {
+              "minimo": 1,
+              "maximo": 10,
+              "inicial": 1
+            }
           }
         ],
         "exemplo": {
           "dividendo": [
             1,
-            -6,
-            11,
-            -6
+            5,
+            9
           ],
           "divisor": [
             1,
-            -2
+            2
           ]
         },
-        "modelo": [
-          "P(x) = D(x)·Q(x) + R(x)",
-          "P: {dividendo:aₙ; …; a₁; a₀||; }",
-          "D: {divisor:bₙ; …; b₁; b₀||; }"
+        "formato": "simples",
+        "introducao": [
+          [
+            "Divisão de polinômios:",
+            "acha Q(x) e R(x), com D(x) = d(x)·Q(x) + R(x)."
+          ],
+          [
+            "Resto R(x):",
+            "o que sobra; se for 0, a divisão é exata."
+          ]
         ]
       },
       {
         "grupo": "Conhecimentos algébricos",
         "rota": "raizes-de-polinomio",
         "titulo": "Raízes de um polinômio",
-        "instrucao": "Digite os coeficientes do maior grau para o menor, separados por ponto e vírgula. Use 0 nos termos que faltam: x² - 4 é 1; 0; -4. Aqui eles devem ser inteiros.",
+        "instrucao": "Digite um coeficiente em cada espaço. Se faltar um termo, deixe 0. Os coeficientes devem ser inteiros.",
         "campos": [
           {
             "nome": "coeficientes",
-            "rotulo": "Coeficientes",
-            "tipo": "lista",
-            "obrigatorio": true
+            "rotulo": "Polinômio",
+            "tipo": "polinomio",
+            "obrigatorio": true,
+            "letra": "P",
+            "inteiros": true,
+            "graus": {
+              "minimo": 1,
+              "maximo": 8,
+              "inicial": 3
+            }
           }
         ],
         "exemplo": {
@@ -2272,16 +2563,30 @@
             -6
           ]
         },
-        "modelo": [
-          "aₙ·x^[n] + … + a₁·x + a₀ = 0",
-          "Coeficientes: {coeficientes:aₙ; …; a₁; a₀||; }"
+        "formato": "simples",
+        "introducao": [
+          [
+            "Raiz de um polinômio:",
+            "valor de x que faz P(x) = 0."
+          ]
         ]
       },
       {
         "grupo": "Conhecimentos algébricos",
         "rota": "ciclo-trigonometrico",
         "titulo": "Ciclo trigonométrico",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Ciclo trigonométrico:",
+            "circunferência de raio 1 com centro na origem."
+          ],
+          [
+            "Radiano:",
+            "o ângulo cujo arco tem o mesmo comprimento do raio."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nAceita qualquer ângulo, até negativo ou maior que 360°.",
         "campos": [
           {
@@ -2305,7 +2610,22 @@
         "grupo": "Conhecimentos algébricos",
         "rota": "funcao-trigonometrica",
         "titulo": "Funções seno e cosseno",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Período:",
+            "o menor intervalo em que a função se repete."
+          ],
+          [
+            "Imagem:",
+            "todos os valores que f(x) pode ter."
+          ],
+          [
+            "Amplitude:",
+            "metade da distância entre o máximo e o mínimo."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nMostra o período, a imagem e a amplitude. O x está em radianos.",
         "campos": [
           {
@@ -2353,9 +2673,20 @@
         ],
         "exemplo": {
           "funcao": "seno",
-          "a": 1,
+          "a": 2,
           "b": 3,
           "c": 2
+        },
+        "exemplos": {
+          "campo": "funcao",
+          "opcoes": {
+            "cosseno": {
+              "funcao": "cosseno",
+              "a": 2,
+              "b": 3,
+              "c": 2
+            }
+          }
         },
         "modelo": {
           "campo": "funcao",
@@ -2373,7 +2704,18 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "geometria-analitica",
         "titulo": "Geometria analítica",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Distância (d):",
+            "o comprimento do segmento AB."
+          ],
+          [
+            "Ponto médio (M):",
+            "o ponto que divide o segmento AB ao meio."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nDistância, ponto médio e reta que passa por A e B.",
         "campos": [
           {
@@ -2402,10 +2744,10 @@
           }
         ],
         "exemplo": {
-          "xa": 1,
-          "ya": 2,
-          "xb": 4,
-          "yb": 6
+          "xa": 3,
+          "ya": 1,
+          "xb": 9,
+          "yb": 9
         },
         "modelo": [
           "d = √[({xb:x_B} - {xa:x_A})² + ({yb:y_B} - {ya:y_A})²]",
@@ -2416,7 +2758,14 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "distancia-ponto-reta",
         "titulo": "Distância de ponto a reta",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Distância:",
+            "o menor caminho do ponto até a reta, na perpendicular."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva a reta na forma a·x + b·y + c = 0.",
         "campos": [
           {
@@ -2465,7 +2814,22 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "posicao-de-retas",
         "titulo": "Posição entre duas retas",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Paralelas:",
+            "nunca se cruzam."
+          ],
+          [
+            "Concorrentes:",
+            "cruzam-se em um único ponto."
+          ],
+          [
+            "Perpendiculares:",
+            "cruzam-se formando 90°."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva cada reta na forma a·x + b·y + c = 0.",
         "campos": [
           {
@@ -2508,10 +2872,10 @@
         "exemplo": {
           "a1": 2,
           "b1": 1,
-          "c1": -5,
+          "c1": -7,
           "a2": 1,
           "b2": -2,
-          "c2": 0
+          "c2": 4
         },
         "modelo": [
           "{a1:a₁}·x + {b1:b₁}·y + {c1:c₁} = 0",
@@ -2522,7 +2886,18 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "reta-por-um-ponto",
         "titulo": "Paralela e perpendicular por um ponto",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Paralela:",
+            "tem a mesma inclinação da reta dada."
+          ],
+          [
+            "Perpendicular:",
+            "cruza a reta dada formando 90°."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva a reta na forma a·x + b·y + c = 0.",
         "campos": [
           {
@@ -2557,11 +2932,11 @@
           }
         ],
         "exemplo": {
-          "a": 2,
-          "b": -1,
-          "c": 3,
-          "x0": 1,
-          "y0": 4
+          "a": 1,
+          "b": 2,
+          "c": -4,
+          "x0": 2,
+          "y0": 3
         },
         "modelo": [
           "reta: {a:a}·x + {b:b}·y + {c:c} = 0",
@@ -2573,7 +2948,18 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "circunferencia",
         "titulo": "Circunferência",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Circunferência:",
+            "os pontos do plano à mesma distância do centro."
+          ],
+          [
+            "Raio:",
+            "a distância do centro a qualquer ponto dela."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nParta do centro e do raio para achar a equação, ou da equação geral para achar o centro e o raio.",
         "campos": [
           {
@@ -2667,10 +3053,21 @@
           }
         ],
         "exemplo": {
-          "forma": "geral",
-          "d": -4,
-          "e": 6,
-          "f": -12
+          "forma": "centro",
+          "xc": 2,
+          "yc": 3,
+          "raio": 5
+        },
+        "exemplos": {
+          "campo": "forma",
+          "opcoes": {
+            "geral": {
+              "forma": "geral",
+              "d": -4,
+              "e": -6,
+              "f": -12
+            }
+          }
         },
         "modelo": {
           "campo": "forma",
@@ -2688,7 +3085,18 @@
         "grupo": "Conhecimentos algébricos/geométricos",
         "rota": "sistema-linear",
         "titulo": "Sistema linear",
-        "instrucao": "Digite os números que multiplicam cada incógnita e o valor depois do igual. Para subtrair, use número negativo. Se uma incógnita não aparecer, use 0.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Sistema linear:",
+            "equações do 1º grau que devem valer ao mesmo tempo."
+          ],
+          [
+            "Solução:",
+            "os valores que tornam todas as equações verdadeiras."
+          ]
+        ],
+        "instrucao": "Digite os números que multiplicam cada incógnita e o valor depois do igual.\nPara subtrair, use número negativo. Se uma incógnita não aparecer, use 0.",
         "campos": [
           {
             "nomes": [
@@ -2715,16 +3123,33 @@
             5,
             1
           ]
-        },
-        "modelo": [
-          "x = D_x / D; y = D_y / D; …"
-        ]
+        }
       },
       {
         "grupo": "Fora da matriz do ENEM",
         "rota": "matrizes",
         "titulo": "Operações com matrizes",
-        "instrucao": "Escolha a operação e o tamanho das matrizes e digite os números dentro delas.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Soma e subtração:",
+            "cada número com o que está na mesma posição da outra matriz."
+          ]
+        ],
+        "instrucao": "Digite os números dentro das matrizes.",
+        "por_opcao": {
+          "campo": "operacao",
+          "opcoes": {
+            "multiplicacao": {
+              "introducao": [
+                [
+                  "Multiplicação:",
+                  "cada linha de A vezes cada coluna de B, somando os produtos."
+                ]
+              ]
+            }
+          }
+        },
         "campos": [
           {
             "nome": "operacao",
@@ -2748,22 +3173,19 @@
             "linha_propria": true
           },
           {
-            "nome": "a",
-            "rotulo": "Matriz A",
-            "tipo": "matriz",
+            "nomes": [
+              "a",
+              "b"
+            ],
+            "rotulo": "Matrizes A e B",
+            "tipo": "par_de_matrizes",
             "obrigatorio": true,
-            "maximo": 5
-          },
-          {
-            "nome": "b",
-            "rotulo": "Matriz B",
-            "tipo": "matriz",
-            "obrigatorio": true,
-            "maximo": 5
+            "maximo": 5,
+            "acompanha": "operacao"
           }
         ],
         "exemplo": {
-          "operacao": "multiplicacao",
+          "operacao": "soma",
           "a": [
             [
               1,
@@ -2776,27 +3198,64 @@
           ],
           "b": [
             [
-              5,
-              6
+              2,
+              1
             ],
             [
-              7,
-              8
+              3,
+              5
             ]
           ]
         },
-        "modelo": {
+        "exemplos": {
           "campo": "operacao",
           "opcoes": {
-            "soma": [
-              "{a:A} + {b:B}"
-            ],
-            "subtracao": [
-              "{a:A} - {b:B}"
-            ],
-            "multiplicacao": [
-              "{a:A} × {b:B}"
-            ]
+            "subtracao": {
+              "operacao": "subtracao",
+              "a": [
+                [
+                  6,
+                  8
+                ],
+                [
+                  9,
+                  7
+                ]
+              ],
+              "b": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            "multiplicacao": {
+              "operacao": "multiplicacao",
+              "a": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "b": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  5
+                ]
+              ]
+            }
           }
         }
       },
@@ -2804,11 +3263,22 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "determinante",
         "titulo": "Determinante e inversa",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Determinante:",
+            "número calculado com os elementos de uma matriz quadrada."
+          ],
+          [
+            "Matriz inversa (A⁻¹):",
+            "multiplicada por A, dá a matriz identidade."
+          ]
+        ],
         "instrucao": "Escolha a ordem e digite os números dentro da matriz.",
         "campos": [
           {
             "nome": "matriz",
-            "rotulo": "Matriz",
+            "rotulo": "Matriz A",
             "tipo": "matriz",
             "obrigatorio": true,
             "maximo": 3,
@@ -2818,31 +3288,28 @@
         "exemplo": {
           "matriz": [
             [
-              2,
-              1,
-              1
-            ],
-            [
-              1,
               3,
-              2
+              5
             ],
             [
               1,
-              0,
-              0
+              2
             ]
           ]
-        },
-        "modelo": [
-          "det {matriz:A}"
-        ]
+        }
       },
       {
         "grupo": "Fora da matriz do ENEM",
         "rota": "binomio-de-newton",
         "titulo": "Binômio de Newton",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Binômio de Newton:",
+            "a potência de uma soma de dois termos, desenvolvida."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nDesenvolve a potência. O expoente vai de 0 a 12.",
         "campos": [
           {
@@ -2867,7 +3334,7 @@
         "exemplo": {
           "a": 1,
           "b": 2,
-          "n": 4
+          "n": 3
         },
         "modelo": [
           "({a:a}·x + {b:b})^[{n:n}]"
@@ -2877,7 +3344,22 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "conicas",
         "titulo": "Cônicas",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Elipse:",
+            "a soma das distâncias aos dois focos é constante."
+          ],
+          [
+            "Hipérbole:",
+            "a diferença das distâncias aos dois focos é constante."
+          ],
+          [
+            "Parábola:",
+            "a distância ao foco é igual à distância à diretriz."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO centro (ou o vértice da parábola) fica na origem. A hipérbole tem os focos no eixo x.",
         "campos": [
           {
@@ -2945,6 +3427,20 @@
           "a": 5,
           "b": 3
         },
+        "exemplos": {
+          "campo": "curva",
+          "opcoes": {
+            "hiperbole": {
+              "curva": "hiperbole",
+              "a": 4,
+              "b": 3
+            },
+            "parabola": {
+              "curva": "parabola",
+              "p": 4
+            }
+          }
+        },
         "modelo": {
           "campo": "curva",
           "opcoes": {
@@ -2964,7 +3460,18 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "numeros-complexos",
         "titulo": "Operações com complexos",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Número complexo:",
+            "tem a forma a + b·i, com parte real a e imaginária b."
+          ],
+          [
+            "Unidade imaginária (i):",
+            "o número cujo quadrado é -1."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nz = a + b·i e w = c + d·i.",
         "campos": [
           {
@@ -3018,11 +3525,37 @@
           }
         ],
         "exemplo": {
-          "operacao": "divisao",
-          "a": 3,
-          "b": 4,
+          "operacao": "soma",
+          "a": 4,
+          "b": 1,
           "c": 1,
-          "d": 2
+          "d": 3
+        },
+        "exemplos": {
+          "campo": "operacao",
+          "opcoes": {
+            "subtracao": {
+              "operacao": "subtracao",
+              "a": 5,
+              "b": 4,
+              "c": 1,
+              "d": 3
+            },
+            "multiplicacao": {
+              "operacao": "multiplicacao",
+              "a": 3,
+              "b": 2,
+              "c": 2,
+              "d": 4
+            },
+            "divisao": {
+              "operacao": "divisao",
+              "a": 4,
+              "b": 7,
+              "c": 2,
+              "d": 1
+            }
+          }
         },
         "modelo": {
           "campo": "operacao",
@@ -3046,7 +3579,18 @@
         "grupo": "Fora da matriz do ENEM",
         "rota": "forma-trigonometrica",
         "titulo": "Módulo e forma trigonométrica",
+        "formato": "simples",
         "na_formula": true,
+        "introducao": [
+          [
+            "Módulo (|z|):",
+            "a distância de z até a origem do plano."
+          ],
+          [
+            "Argumento (θ):",
+            "o ângulo entre o eixo real positivo e z."
+          ]
+        ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nz = a + b·i.",
         "campos": [
           {
@@ -3076,6 +3620,15 @@
     "id": "fisica",
     "sigla": "FIS",
     "nome": "Física",
+    "nomes_curtos": {
+      "Conhecimentos básicos e fundamentais": "Conhecimentos básicos",
+      "O movimento, o equilíbrio e a descoberta de leis físicas": "Movimento e equilíbrio",
+      "Energia, trabalho e potência": "Energia e trabalho",
+      "A Mecânica e o funcionamento do Universo": "Mecânica e Universo",
+      "Fenômenos Elétricos e Magnéticos": "Eletricidade e magnetismo",
+      "Oscilações, ondas, óptica e radiação": "Ondas e óptica",
+      "O calor e os fenômenos térmicos": "Calor"
+    },
     "calculos": [
       {
         "grupo": "Conhecimentos básicos e fundamentais",
@@ -6089,6 +6642,15 @@
     "id": "quimica",
     "sigla": "QUI",
     "nome": "Química",
+    "nomes_curtos": {
+      "Representação das transformações químicas": "Representação das transformações",
+      "Materiais, suas propriedades e usos": "Materiais",
+      "Transformações químicas e energia": "Transformações e energia",
+      "Dinâmica das transformações químicas": "Dinâmica das transformações",
+      "Transformação Química e Equilíbrio": "Equilíbrio químico",
+      "Relações da Química com as tecnologias, a sociedade e o meio ambiente": "Química e sociedade",
+      "Energias químicas no cotidiano": "Energia no cotidiano"
+    },
     "calculos": [
       {
         "grupo": "Transformações químicas",

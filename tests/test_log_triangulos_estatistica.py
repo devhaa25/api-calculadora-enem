@@ -18,10 +18,29 @@ def test_exponencial(a, b, c, x):
     assert resolver_exponencial(a, b, c).valores["x"] == pytest.approx(x)
 
 
-@pytest.mark.parametrize("nomes", list(combinations(["oposto", "adjacente", "hipotenusa", "angulo"], 2)))
-def test_retangulo_com_qualquer_dupla(nomes):
-    triangulo = {"oposto": 3, "adjacente": 4, "hipotenusa": 5, "angulo": 36.86989764584402}
-    assert resolver_retangulo(**{n: triangulo[n] for n in nomes}).valores == pytest.approx(triangulo)
+RETANGULO = {"a": 3, "b": 4, "h": 5, "angulo": 36.86989764584402, "altura": 2.4, "m": 1.8, "n": 3.2}
+LETRAS_DO_MODO = {"hipotenusa": "a b h", "seno": "a h angulo", "cosseno": "b h angulo", "tangente": "a b angulo", "metricas": "a b h altura m n"}
+
+
+@pytest.mark.parametrize("modo", LETRAS_DO_MODO)
+def test_retangulo_por_modo(modo):
+    letras = LETRAS_DO_MODO[modo].split()
+    for dupla in combinations(letras, 2):
+        if set(dupla) == {"h", "altura"}:
+            continue  # não dá para saber qual projeção é a maior
+        r = resolver_retangulo(modo=modo, **{k: RETANGULO[k] for k in dupla})
+        assert r.valores == pytest.approx(RETANGULO), dupla
+        # Só aparecem no resultado as letras da fórmula escolhida.
+        assert r.resultado.count(" = ") == len(letras) - 2
+    with pytest.raises(ErroCalculo):
+        resolver_retangulo(modo=modo, h=5)
+
+
+def test_retangulo_com_angulos_conhecidos():
+    assert resolver_retangulo(modo="seno", angulo=30, h=10).resultado == "a = 5"
+    assert resolver_retangulo(modo="cosseno", angulo=60, h=10).resultado == "b = 5"
+    assert "tg 60° = √3 = 1,73205" in resolver_retangulo(modo="tangente", angulo=60, b=10).passos
+    assert resolver_retangulo(modo="hipotenusa", a=3, b=4).passos[-1] == "h = √25 = 5"
 
 
 def test_cossenos_com_tres_lados():
@@ -36,6 +55,35 @@ def test_senos():
     v = resolver_senos(6, 60, 60).valores
     assert v["lados"] == pytest.approx((6, 6, 6))
     assert v["area"] == pytest.approx(15.588457)
+
+
+TRIANGULO = {"a": 10, "b": 20, "c": 300**0.5, "angulo_a": 30, "angulo_b": 90, "angulo_c": 60}
+
+
+@pytest.mark.parametrize("nomes", list(combinations(TRIANGULO, 3)))
+def test_senos_com_qualquer_trio(nomes):
+    dados = {n: TRIANGULO[n] for n in nomes}
+    lados, angulos = [n for n in nomes if len(n) == 1], [n for n in nomes if len(n) > 1]
+    entre_os_lados = len(lados) == 2 and angulos[0][-1] not in lados
+    if len(lados) in (0, 3) or entre_os_lados:
+        with pytest.raises(ErroCalculo):
+            resolver_senos(**dados)
+        return
+    v = resolver_senos(**dados).valores
+    solucoes = [v, v["segunda_solucao"]] if "segunda_solucao" in v else [v]
+    # Um dos triângulos encontrados é o original, e todos respeitam a lei dos senos.
+    esperado = (10, 20, 300**0.5)
+    assert any(s["lados"] == pytest.approx(esperado) for s in solucoes)
+
+
+def test_senos_com_duas_solucoes():
+    r = resolver_senos(a=10, b=16, angulo_a=30)
+    assert "1ª solução" in r.resultado and "2ª solução" in r.resultado
+    primeiro, segundo = r.valores["angulos"], r.valores["segunda_solucao"]["angulos"]
+    assert primeiro[1] + segundo[1] == pytest.approx(180)
+    for dados in [{"a": 5, "b": 20, "angulo_a": 30}, {"a": 5, "b": 5, "angulo_a": 120}]:
+        with pytest.raises(ErroCalculo, match="Não existe"):
+            resolver_senos(**dados)
 
 
 @pytest.mark.parametrize(
@@ -61,10 +109,10 @@ def test_estatistica_exata_e_lista_longa():
         lambda: resolver_exponencial(1, 2, -4),
         lambda: resolver_exponencial(0, 2, 4),
         lambda: resolver_exponencial(1e-300, 2, 1e12),
-        lambda: resolver_retangulo(oposto=5, hipotenusa=5),
-        lambda: resolver_retangulo(oposto=5, angulo=90),
-        lambda: resolver_retangulo(oposto=5),
-        lambda: resolver_retangulo(oposto=0, adjacente=1),
+        lambda: resolver_retangulo(a=5, h=5),
+        lambda: resolver_retangulo(a=5, angulo=90),
+        lambda: resolver_retangulo(a=5),
+        lambda: resolver_retangulo(a=0, b=1),
         lambda: resolver_cossenos(1, 2, 3),
         lambda: resolver_cossenos(1, 2),
         lambda: resolver_cossenos(1, 2, 2, 60),

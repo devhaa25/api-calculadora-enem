@@ -1,6 +1,7 @@
 """O nome que o aluno dá ao valor procurado, trocado na resposta pelo navegador."""
 
 import json
+import re
 import shutil
 import subprocess
 from itertools import combinations
@@ -24,11 +25,14 @@ ALVOS = [(rota, f["nome"]) for rota, c in CALCULOS.items() for f in c["campos"] 
 COMPLETOS = {
     "/matematica/progressoes": {"tipo": "aritmetica", "a1": 2, "an": 29, "n": 10, "razao": 3},
     "/matematica/lei-dos-cossenos": {"a": 5, "b": 8, "c": 7, "angulo_c": 60},
-    "/matematica/relacoes-metricas": {"a": 5, "b": 3, "c": 4, "h": 2.4, "projecao_b": 1.8, "projecao_c": 3.2},
+    "/matematica/lei-dos-senos": {"a": 10, "b": 20, "c": 17.32050807568877, "angulo_a": 30, "angulo_b": 90, "angulo_c": 60},
     "/fisica/muv": {"v0": 20, "v": 10, "a": -10, "t": 1, "d": 15},
     "/fisica/lei-de-ohm": {"tensao": 12, "resistencia": 4, "corrente": 3, "potencia": 36},
     "/quimica/particulas-do-atomo": {"elemento": "Fe", "massa": 56, "neutrons": 30, "carga": 3},
 }
+EULER = {"figura": "euler", "vertices": 8, "arestas": 12, "faces": 6}
+SOMATORIO = {"tipo": "aritmetica", "calcular": "soma", "a1": 2, "an": 29, "n": 10, "soma": 155}
+TRIANGULO = {"a": 3, "b": 4, "h": 5, "angulo": 36.86989764584402, "altura": 2.4, "m": 1.8, "n": 3.2}
 MOLA = {"sistema": "mola", "massa": 1, "constante": 4, "periodo": 3.14159265}
 
 ROTEIRO = """
@@ -60,12 +64,20 @@ def resolver_para(rota, alvo):
     completo = COMPLETOS.get(rota)
     if rota == "/fisica/periodo-de-oscilacao" and alvo in MOLA:
         completo = MOLA
+    if rota == "/matematica/progressoes" and alvo == "soma":
+        completo = SOMATORIO
+    if rota == "/matematica/geometria-espacial":
+        completo = EULER
+    if rota == "/matematica/triangulo-retangulo":
+        modo = "metricas" if alvo in ("altura", "m", "n") else "seno" if alvo == "angulo" else "hipotenusa"
+        usados = next(set(re.findall(r"{(\w+):", " ".join(linhas))) for m, linhas in calculo["modelo"]["opcoes"].items() if m == modo)
+        completo = {"modo": modo, **{k: v for k, v in TRIANGULO.items() if k in usados}}
     if completo is None:
         completo = {**cliente.post(rota, json=exemplo).json()["valores"], **exemplo}
     entradas = {f["nome"] for f in calculo["campos"]}
     fixos = {k: v for k, v in completo.items() if k in entradas and k not in campos}
     outros = [c for c in campos if c != alvo and c in completo]
-    quantos = 2 if completo is MOLA else sum(c in exemplo for c in campos)
+    quantos = 2 if completo in (MOLA, EULER) else sum(c in exemplo for c in campos)
     for dados in combinations(outros, min(quantos, len(outros))):
         r = cliente.post(rota, json={**fixos, **{c: completo[c] for c in dados}})
         if r.status_code == 200:

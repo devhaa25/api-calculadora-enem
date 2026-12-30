@@ -69,14 +69,14 @@ def resolver_determinante(matriz: list[list[float]]) -> Resposta:
     valores: dict = {"determinante": para_float(det)}
     if det:
         inversa = [[(-1) ** (i + j) * _det(_menor(m, j, i)) / det for j in range(n)] for i in range(n)]
-        passos.append(f"Como det ≠ 0, a inversa existe: transposta da matriz dos cofatores dividida por det = {_texto(inversa)}")
-        valores |= {"matriz": _para_tabela(inversa), "nome_matriz": "Matriz inversa"}
+        passos.append(f"Como det ≠ 0, a inversa existe: A⁻¹ é a transposta da matriz dos cofatores, dividida por det")
+        valores |= {"matriz": _para_tabela(inversa), "nome_matriz": "A⁻¹"}
         explicacao = "O determinante é diferente de zero, então a matriz tem inversa."
     else:
         explicacao = "O determinante é zero, então a matriz não tem inversa."
     return Resposta(
-        materia="matematica", titulo="Determinante e inversa", resultado=f"det = {exato(det)}",
-        formula="Ordem 2: det = a·d - b·c; ordem 3: regra de Sarrus",
+        materia="matematica", titulo="Determinante e inversa", resultado=f"det A = {exato(det)}" + ("" if det else "; A matriz não tem inversa"),
+        formula="Ordem 2: det = a·d - b·c; Ordem 3: regra de Sarrus",
         dados={"matriz": _texto(m)}, passos=passos, explicacao=explicacao, valores=valores,
     )
 
@@ -108,10 +108,11 @@ def resolver_operacao(
             passos.append(f"Linha {i + 1}: {contas}")
         titulo = "Soma de matrizes" if s == 1 else "Subtração de matrizes"
         formula, explicacao = f"cᵢⱼ = aᵢⱼ {op} bᵢⱼ", "Opera-se cada elemento com o que está na mesma posição da outra matriz."
+    nome = {"soma": "A + B", "subtracao": "A - B", "multiplicacao": "A × B"}[operacao]
     return Resposta(
-        materia="matematica", titulo=titulo, resultado=f"Resultado: {_texto(r)}", formula=formula,
+        materia="matematica", titulo=titulo, resultado=f"{nome} = {_texto(r)}", formula=formula,
         dados={"A": _texto(ma), "B": _texto(mb)}, passos=passos, explicacao=explicacao,
-        valores={"matriz": _para_tabela(r), "nome_matriz": "Matriz resultado"},
+        valores={"matriz": _para_tabela(r), "nome_matriz": nome},
     )
 
 
@@ -147,7 +148,7 @@ def resolver_sistema(coeficientes: list[list[float]], termos: list[float]) -> Re
             solucao[letra] = dj / det
             passos += _passos_det(trocada, f"D{letra}")
             passos.append(f"{letra} = D{letra} / D = {exato(dj)} / {_par(det)} = {exato(solucao[letra])}")
-        resultado = ", ".join(f"{k} = {exato(v)}" for k, v in solucao.items())
+        resultado = "; ".join(f"{k} = {exato(v)}" for k, v in solucao.items())
         classe = "possível e determinado (SPD): tem uma única solução"
         valores["solucao"] = {k: para_float(v) for k, v in solucao.items()}
     elif _posto(a) == _posto([linha + [t] for linha, t in zip(a, b)]):
@@ -162,7 +163,7 @@ def resolver_sistema(coeficientes: list[list[float]], termos: list[float]) -> Re
 
     return Resposta(
         materia="matematica", titulo="Sistema linear", resultado=resultado,
-        formula="Regra de Cramer: x = Dx / D, y = Dy / D, z = Dz / D" if n == 3 else "Regra de Cramer: x = Dx / D, y = Dy / D",
+        formula="Regra de Cramer: x = Dx / D; y = Dy / D; z = Dz / D" if n == 3 else "Regra de Cramer: x = Dx / D; y = Dy / D",
         dados={f"equação {i}": equacao(linha, t) for i, (linha, t) in enumerate(zip(a, b), 1)},
         passos=passos,
         explicacao=f"O sistema é {classe}. D é o determinante dos coeficientes; em Dx, a coluna de x é trocada pelos termos independentes.",

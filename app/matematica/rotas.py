@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from app.comum.modelos import Numero, Resposta
+from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.comum.registro import registrar, registrar_relacoes
 from app.matematica import (
     analitica,
@@ -70,14 +70,16 @@ class EntradaExponencial(BaseModel):
 
 
 class EntradaTrianguloRetangulo(BaseModel):
-    """Informe exatamente 2 dos 4 dados."""
+    """Com `modo`, 2 dos valores da fórmula escolhida; sem ele, 2 dos 7 valores."""
 
-    oposto: Numero | None = Field(None, description="Cateto oposto ao ângulo")
-    adjacente: Numero | None = Field(None, description="Cateto adjacente ao ângulo")
-    hipotenusa: Numero | None = None
-    angulo: Numero | None = Field(None, description="Ângulo agudo em graus")
-
-    model_config = {"json_schema_extra": {"examples": [{"hipotenusa": 10, "angulo": 30}]}}
+    modo: Literal["hipotenusa", "seno", "cosseno", "tangente", "metricas"] | None = None
+    a: Numero | None = Field(None, description="Cateto oposto a θ")
+    b: Numero | None = Field(None, description="Cateto adjacente a θ")
+    h: Numero | None = Field(None, description="Hipotenusa")
+    angulo: Numero | None = Field(None, description="Ângulo agudo θ, em graus")
+    altura: Numero | None = Field(None, description="Altura relativa à hipotenusa")
+    m: Numero | None = Field(None, description="Projeção do cateto a sobre a hipotenusa")
+    n: Numero | None = Field(None, description="Projeção do cateto b sobre a hipotenusa")
 
 
 class EntradaCossenos(BaseModel):
@@ -92,13 +94,14 @@ class EntradaCossenos(BaseModel):
 
 
 class EntradaSenos(BaseModel):
-    a: Numero
-    angulo_a: Numero = Field(description="Ângulo oposto ao lado a, em graus")
-    angulo_b: Numero = Field(description="Outro ângulo, em graus")
+    """Informe 3 dos 6 valores, com pelo menos um lado e um ângulo."""
 
-
-class EntradaEstatistica(BaseModel):
-    valores: Annotated[list[Numero], Field(min_length=1, max_length=1000, examples=[[7, 8, 8, 9]])]
+    a: Numero | None = None
+    b: Numero | None = None
+    c: Numero | None = None
+    angulo_a: Numero | None = Field(None, description="Ângulo em frente ao lado a, em graus")
+    angulo_b: Numero | None = Field(None, description="Ângulo em frente ao lado b, em graus")
+    angulo_c: Numero | None = Field(None, description="Ângulo em frente ao lado c, em graus")
 
 
 @rotas.post("/logaritmo", summary="Logaritmo em qualquer base")
@@ -111,7 +114,7 @@ def calcular_exponencial(entrada: EntradaExponencial) -> Resposta:
     return exponencial_log.resolver_exponencial(entrada.a, entrada.b, entrada.c)
 
 
-@rotas.post("/triangulo-retangulo", summary="Seno, cosseno, tangente e Pitágoras")
+@rotas.post("/triangulo-retangulo", summary="Pitágoras, seno, cosseno, tangente e relações métricas")
 def calcular_triangulo_retangulo(entrada: EntradaTrianguloRetangulo) -> Resposta:
     return triangulos.resolver_retangulo(**entrada.model_dump())
 
@@ -121,14 +124,9 @@ def calcular_cossenos(entrada: EntradaCossenos) -> Resposta:
     return triangulos.resolver_cossenos(**entrada.model_dump())
 
 
-@rotas.post("/lei-dos-senos", summary="Triângulo com 1 lado, o ângulo oposto e outro ângulo")
+@rotas.post("/lei-dos-senos", summary="Triângulo com 3 dos 6 valores")
 def calcular_senos(entrada: EntradaSenos) -> Resposta:
     return triangulos.resolver_senos(**entrada.model_dump())
-
-
-@rotas.post("/estatistica", summary="Média, mediana, moda e desvio padrão")
-def calcular_estatistica(entrada: EntradaEstatistica) -> Resposta:
-    return estatistica.resolver(entrada.valores)
 
 
 class EntradaContagem(BaseModel):
@@ -191,7 +189,7 @@ class EntradaSistema(BaseModel):
 class EntradaFiguraPlana(BaseModel):
     """As medidas necessárias dependem da figura."""
 
-    figura: Literal["quadrado", "retangulo", "triangulo", "trapezio", "losango", "hexagono", "circulo"]
+    figura: Literal["quadrado", "retangulo", "triangulo", "trapezio", "losango", "hexagono", "circulo", "poligono"]
     lado: Numero | None = None
     base: Numero | None = Field(None, description="Base, ou base maior do trapézio")
     base_menor: Numero | None = None
@@ -199,6 +197,7 @@ class EntradaFiguraPlana(BaseModel):
     diagonal_maior: Numero | None = None
     diagonal_menor: Numero | None = None
     raio: Numero | None = None
+    n: int | None = Field(None, ge=3, le=1000, description="Número de lados do polígono regular")
 
     model_config = {"json_schema_extra": {"examples": [{"figura": "circulo", "raio": 5}]}}
 
@@ -206,13 +205,16 @@ class EntradaFiguraPlana(BaseModel):
 class EntradaSolido(BaseModel):
     """As medidas necessárias dependem do sólido."""
 
-    figura: Literal["cubo", "paralelepipedo", "cilindro", "cone", "piramide", "esfera", "prisma_triangular", "prisma_hexagonal", "tronco_de_cone"]
+    figura: Literal["cubo", "paralelepipedo", "cilindro", "cone", "piramide", "esfera", "prisma_triangular", "prisma_hexagonal", "tronco_de_cone", "euler"]
     lado: Numero | None = Field(None, description="Aresta do cubo ou lado da base da pirâmide ou do prisma")
     comprimento: Numero | None = None
     largura: Numero | None = None
     raio: Numero | None = None
     raio_menor: Numero | None = Field(None, description="Raio menor do tronco de cone")
     altura: Numero | None = None
+    vertices: figuras.Contagem | None = Field(None, description="Relação de Euler: 2 dos 3 valores")
+    arestas: figuras.Contagem | None = None
+    faces: figuras.Contagem | None = None
 
     model_config = {"json_schema_extra": {"examples": [{"figura": "cilindro", "raio": 3, "altura": 10}]}}
 
@@ -261,12 +263,19 @@ def calcular_sistema(entrada: EntradaSistema) -> Resposta:
 
 @rotas.post("/geometria-plana", summary="Área e perímetro")
 def calcular_figura_plana(entrada: EntradaFiguraPlana) -> Resposta:
-    return geometria.resolver_figura(geometria.PLANAS, **entrada.model_dump())
+    if entrada.figura == "poligono":
+        if entrada.n is None:
+            raise ErroCalculo("Informe o número de lados do polígono.")
+        return poligonos.resolver_poligono(entrada.n, entrada.lado)
+    return geometria.resolver_figura(geometria.PLANAS, **entrada.model_dump(exclude={"n"}))
 
 
 @rotas.post("/geometria-espacial", summary="Volume e área total")
 def calcular_solido(entrada: EntradaSolido) -> Resposta:
-    return geometria.resolver_figura(geometria.ESPACIAIS, **entrada.model_dump())
+    contagens = {"vertices", "arestas", "faces"}
+    if entrada.figura == "euler":
+        return figuras.resolver_euler(**entrada.model_dump(include=contagens))
+    return geometria.resolver_figura(geometria.ESPACIAIS, **entrada.model_dump(exclude=contagens))
 
 
 @rotas.post("/geometria-analitica", summary="Distância, ponto médio e reta por dois pontos")
@@ -277,27 +286,19 @@ def calcular_dois_pontos(entrada: EntradaDoisPontos) -> Resposta:
 registrar_relacoes(rotas, relacoes.RELACOES)
 for rota, titulo, funcao in [
     ("divisores", "Fatoração, divisores e números primos", aritmetica.resolver_divisores),
-    ("escala", "Escala de mapas, plantas e maquetes", proporcao.resolver_escala),
     ("progressoes", "Progressão aritmética (PA) ou geométrica (PG)", progressoes.resolver),
     ("divisao-proporcional", "Divisão em partes proporcionais", proporcao.resolver_divisao_proporcional),
-    ("angulos", "Complemento, suplemento e radianos", figuras.resolver_angulos),
-    ("semelhanca", "Semelhança e congruência de triângulos", figuras.resolver_semelhanca),
-    ("simetria", "Reflexão de pontos e figuras no plano", figuras.resolver_simetria),
-    ("relacao-de-euler", "Vértices, arestas e faces de um poliedro", figuras.resolver_euler),
-    ("relacoes-metricas", "Altura e projeções no triângulo retângulo", figuras.resolver_relacoes_metricas),
-    ("tabela-de-frequencias", "Média, mediana, moda e desvio de dados agrupados", estatistica.resolver_tabela),
+    ("estatistica", "Média, mediana, moda e desvio, com frequências ou pesos", estatistica.resolver),
     ("funcao-racional", "Domínio, assíntotas e zero", funcao_racional.resolver),
     ("reta-por-um-ponto", "Reta paralela e perpendicular por um ponto", analitica.resolver_reta_por_ponto),
     ("mmc-mdc", "MDC e MMC por fatoração", aritmetica.resolver_mmc_mdc),
     ("regra-de-tres", "Regra de três simples ou composta", aritmetica.resolver_regra_de_tres),
-    ("conjuntos", "União, interseção e diferença", conjuntos.resolver_operacoes),
-    ("diagrama-de-venn", "Problemas com dois ou três conjuntos", conjuntos.resolver_venn),
+    ("conjuntos", "Operações com conjuntos e diagrama de Venn", conjuntos.resolver),
     ("inequacao-primeiro-grau", "Resolve a·x + b > 0 e semelhantes", inequacoes.resolver_primeiro_grau),
     ("inequacao-segundo-grau", "Resolve a·x² + b·x + c > 0 e semelhantes", inequacoes.resolver_segundo_grau),
     ("equacao-modular", "Resolve |a·x + b| = c", inequacoes.resolver_modular),
     ("ciclo-trigonometrico", "Seno, cosseno e tangente de qualquer ângulo", trigonometria.resolver_ciclo),
     ("funcao-trigonometrica", "Período, imagem e amplitude", trigonometria.resolver_funcao),
-    ("poligonos-regulares", "Ângulos, diagonais e área", poligonos.resolver_poligono),
     ("setor-circular", "Área e comprimento do arco", poligonos.resolver_setor),
     ("distancia-ponto-reta", "Distância de um ponto a uma reta", analitica.resolver_ponto_reta),
     ("posicao-de-retas", "Retas paralelas, concorrentes ou perpendiculares", analitica.resolver_retas),
@@ -305,7 +306,6 @@ for rota, titulo, funcao in [
     ("conicas", "Elipse, hipérbole e parábola", analitica.resolver_conica),
     ("probabilidade-de-eventos", "Simples, união, eventos independentes e condicional", eventos.resolver),
     ("binomio-de-newton", "Desenvolve (a·x + b)^n", polinomios.resolver_newton),
-    ("media-ponderada", "Média com pesos", estatistica.resolver_ponderada),
     ("divisao-de-polinomios", "Método da chave e Briot-Ruffini", polinomios.resolver_divisao),
     ("raizes-de-polinomio", "Raízes racionais e Bhaskara", polinomios.resolver_raizes),
     ("numeros-complexos", "Soma, subtração, multiplicação e divisão", complexos.resolver_operacao),

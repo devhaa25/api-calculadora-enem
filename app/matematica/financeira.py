@@ -88,7 +88,7 @@ def resolver_variacoes(valor: float, variacoes: list[float]) -> Resposta:
     if not variacoes or any(v < -100 for v in variacoes):
         raise ErroCalculo("Informe ao menos uma variação. Um desconto não pode passar de 100%.")
     atual, acumulado = Fraction(str(valor)), Fraction(1)
-    passos = []
+    passos, etapas = [], [["Valor inicial", dinheiro(valor)]]
     for v in variacoes:
         fator = 1 + Fraction(str(v)) / 100
         novo = atual * fator
@@ -97,15 +97,19 @@ def resolver_variacoes(valor: float, variacoes: list[float]) -> Resposta:
             f"{nome} de {numero(abs(v))}%: {dinheiro(para_float(atual))} × {numero(para_float(fator))} = {dinheiro(para_float(novo))}"
         )
         atual, acumulado = novo, acumulado * fator
+        etapas.append([f"{nome} de {numero(abs(v))}%", dinheiro(para_float(novo))])
     total = (acumulado - 1) * 100
-    passos.append(f"Fator acumulado = {numero(para_float(acumulado))}, ou seja, variação total de {numero(para_float(total))}%")
+    percentual = numero(para_float(abs(total)))
+    variacao = "nenhuma" if total == 0 else f"{'aumento' if total > 0 else 'desconto'} de {percentual}%"
+    passos.append(f"Fator acumulado = {numero(para_float(acumulado))}")
+    passos.append(f"Variação total: ({numero(para_float(acumulado))} - 1)·100 = {numero(para_float(total))}%")
     return Resposta(
         materia="matematica",
         titulo="Variações percentuais sucessivas",
-        resultado=f"Valor final = {dinheiro(para_float(atual))} (variação total de {numero(para_float(total))}%)",
-        formula="Valor final = valor inicial × (1 + i₁)·(1 + i₂)·...",
+        resultado=f"Valor final = {dinheiro(para_float(atual))}; Variação total: {variacao}",
+        formula="Valor final = valor inicial × (1 + i₁)·(1 + i₂)·…, com i negativo nos descontos",
         dados={"valor inicial": dinheiro(valor), "variações": "; ".join(f"{numero(v)}%" for v in variacoes)},
         passos=passos,
         explicacao="Cada porcentagem incide sobre o valor já alterado. Por isso, as porcentagens não podem ser simplesmente somadas.",
-        valores={"final": para_float(atual), "variacao_total": para_float(total)},
+        valores={"final": para_float(atual), "variacao_total": para_float(total), "etapas": etapas},
     )
