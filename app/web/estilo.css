@@ -60,6 +60,7 @@ main { background: var(--papel); border: 2px solid var(--tinta); border-radius: 
 .letra, .valor { padding: 0.05em 0.25em; border-radius: 4px; }
 .letra { border: 1px dashed var(--suave); }
 .valor { border: 1px solid var(--tinta); background: var(--papel); font-weight: 600; }
+.letra:has(.fracao), .valor:has(.fracao) { display: inline-block; vertical-align: middle; }
 #modelo .foco { background: var(--tinta); color: var(--sobre-cor); }
 .fracao { display: inline-flex; flex-direction: column; margin: 0.15em 0.2em; vertical-align: middle; text-align: center; line-height: 1.35; }
 .fracao > :first-child { padding: 0 0.3em 0.1em; border-bottom: 1.5px solid currentColor; }

@@ -1,0 +1,75 @@
+"""Escrita de números exatos, polinômios e raízes nos passos de Matemática."""
+
+from fractions import Fraction
+from math import isqrt, sqrt
+
+from app.comum.formato import exato, numero, para_float
+
+SOBRESCRITOS = {2: "²", 3: "³"}
+
+
+def fracao(x: float) -> Fraction:
+    """Valor exato do que foi digitado: 0,1 vira 1/10."""
+    return Fraction(str(x))
+
+
+def par_exato(x: Fraction) -> str:
+    """Como exato(), com parênteses nos negativos e nas frações."""
+    texto = exato(x)
+    return f"({texto})" if x < 0 or "/" in texto else texto
+
+
+def potencia(base: str, expoente: int) -> str:
+    if expoente == 0:
+        return ""
+    if expoente == 1:
+        return base
+    return base + SOBRESCRITOS.get(expoente, f"^{expoente}")
+
+
+def soma(termos: list[tuple[Fraction, str]]) -> str:
+    """Junta (coeficiente, parte literal): [(1, 'x²'), (-3, 'x'), (2, '')] vira 'x² - 3x + 2'."""
+    texto = ""
+    for coeficiente, letra in termos:
+        if coeficiente == 0:
+            continue
+        modulo = exato(abs(coeficiente))
+        if letra:
+            modulo = "" if abs(coeficiente) == 1 else f"({modulo})" if "/" in modulo else modulo
+        if texto:
+            texto += " - " if coeficiente < 0 else " + "
+        elif coeficiente < 0:
+            texto = "-"
+        texto += modulo + letra
+    return texto or "0"
+
+
+def polinomio(coeficientes: list[Fraction], letra: str = "x") -> str:
+    """Os coeficientes vão do maior grau para o menor."""
+    grau = len(coeficientes) - 1
+    return soma([(c, potencia(letra, grau - i)) for i, c in enumerate(coeficientes)])
+
+
+def raiz_exata(x: Fraction) -> Fraction | None:
+    """Raiz quadrada quando ela é racional, como √(9/4) = 3/2."""
+    cima, baixo = isqrt(x.numerator), isqrt(x.denominator)
+    return Fraction(cima, baixo) if cima**2 == x.numerator and baixo**2 == x.denominator else None
+
+
+def raiz(x: Fraction) -> tuple[float, str]:
+    """Valor de √x e o texto dele."""
+    certa = raiz_exata(x)
+    valor = sqrt(para_float(x)) if certa is None else para_float(certa)
+    return valor, numero(valor) if certa is None else exato(certa)
+
+
+def raizes_segundo_grau(a: Fraction, b: Fraction, delta: Fraction) -> list[tuple[float, str]]:
+    """Raízes em ordem crescente, com o texto de cada uma. Exige Δ > 0."""
+    certa = raiz_exata(delta)
+    if certa is not None:
+        exatas = sorted(((-b - certa) / (2 * a), (-b + certa) / (2 * a)))
+        return [(para_float(x), exato(x)) for x in exatas]
+    # Soma números de mesmo sinal para não perder precisão; a outra raiz vem do produto c/a.
+    c = (b * b - delta) / (4 * a)
+    q = -(float(b) + (1 if b >= 0 else -1) * sqrt(para_float(delta))) / 2
+    return [(x, numero(x)) for x in sorted((q / float(a), float(c) / q))]

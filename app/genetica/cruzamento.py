@@ -11,7 +11,7 @@ from app.comum.modelos import ErroCalculo, Resposta
 MAX_GENES = 4
 
 
-def _ler_genotipo(texto: str) -> list[str]:
+def ler_genotipo(texto: str, limite: int = MAX_GENES) -> list[str]:
     """Separa 'AaBb' em ['Aa', 'Bb'], com o alelo dominante primeiro."""
     texto = "".join(texto.split())
     if not texto or len(texto) % 2 or not (texto.isascii() and texto.isalpha()):
@@ -20,12 +20,12 @@ def _ler_genotipo(texto: str) -> list[str]:
     genes = [p[0].upper() for p in pares]
     if any(p[0].upper() != p[1].upper() for p in pares) or len(set(genes)) != len(genes):
         raise ErroCalculo("Cada gene deve ter duas letras iguais (AA, Aa ou aa) e aparecer uma só vez.")
-    if len(pares) > MAX_GENES:
-        raise ErroCalculo(f"O limite é de {MAX_GENES} genes por cruzamento.")
+    if len(pares) > limite:
+        raise ErroCalculo(f"O limite é de {limite} genes por cruzamento.")
     return sorted(pares, key=str.upper)
 
 
-def _gametas(pares: list[str]) -> list[str]:
+def listar_gametas(pares: list[str]) -> list[str]:
     # dict.fromkeys remove repetidos: AA produz só o gameta A.
     return ["".join(g) for g in product(*(dict.fromkeys(p) for p in pares))]
 
@@ -55,11 +55,11 @@ class Prole:
 
 
 def cruzar(genotipo1: str, genotipo2: str) -> Prole:
-    pares1, pares2 = _ler_genotipo(genotipo1), _ler_genotipo(genotipo2)
+    pares1, pares2 = ler_genotipo(genotipo1), ler_genotipo(genotipo2)
     if [p[0].upper() for p in pares1] != [p[0].upper() for p in pares2]:
         raise ErroCalculo("Os dois indivíduos precisam ter os mesmos genes.")
 
-    gametas1, gametas2 = _gametas(pares1), _gametas(pares2)
+    gametas1, gametas2 = listar_gametas(pares1), listar_gametas(pares2)
     quadro = [[_descendente(g1, g2) for g2 in gametas2] for g1 in gametas1]
 
     contagem = Counter(genotipo for linha in quadro for genotipo in linha)

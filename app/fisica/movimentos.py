@@ -1,6 +1,7 @@
-"""Lançamentos, movimento circular e colisões."""
+"""Lançamentos, movimento circular, colisões e encontro de móveis."""
 
 from math import cos, hypot, pi, radians, sin, sqrt
+from typing import Literal
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Numero, Resposta
@@ -100,4 +101,42 @@ def resolver_colisao(m1: Numero, v1: Numero, m2: Numero, v2: Numero = 0, restitu
         ],
         explicacao=f"A colisão é {tipo}. A quantidade de movimento sempre se conserva; a energia cinética só se conserva na colisão perfeitamente elástica.",
         valores={"v1": f1, "v2": f2, "quantidade_de_movimento": q, "energia_perdida": perdida},
+    )
+
+
+def resolver_encontro(
+    v1: Numero, s2: Numero, v2: Numero, s1: Numero = 0, unidades: Literal["m", "km"] = "m"
+) -> Resposta:
+    """Dois móveis em movimento uniforme na mesma reta; o sinal da velocidade dá o sentido."""
+    distancia, tempo, rapidez = ("m", "s", "m/s") if unidades == "m" else ("km", "h", "km/h")
+    if s1 == s2:
+        raise ErroCalculo("Os móveis já estão na mesma posição. Informe posições iniciais diferentes.")
+    if v1 == v2:
+        raise ErroCalculo("Com velocidades iguais e no mesmo sentido, a distância entre os móveis não muda e eles nunca se encontram.")
+    t = (s2 - s1) / (v1 - v2)
+    if t < 0:
+        raise ErroCalculo("Com essas velocidades, os móveis se afastam e não se encontram. Confira os sinais.")
+    posicao = s1 + v1 * t
+    if v1 == 0 or v2 == 0:
+        explicacao = "Um dos móveis está parado, então a velocidade relativa é a do outro."
+    elif (v1 > 0) != (v2 > 0):
+        explicacao = "Em sentidos opostos, a velocidade relativa é a soma dos módulos das velocidades."
+    else:
+        explicacao = "No mesmo sentido, a velocidade relativa é a diferença entre os módulos das velocidades."
+    return Resposta(
+        materia="fisica", titulo="Encontro de dois móveis", resultado=f"t = {n(t)} {tempo}; posição = {n(posicao)} {distancia}",
+        formula="S = S₀ + v·t; no encontro, S₁ = S₂",
+        dados={
+            "S₀₁": f"{n(s1)} {distancia}", "v₁": f"{n(v1)} {rapidez}",
+            "S₀₂": f"{n(s2)} {distancia}", "v₂": f"{n(v2)} {rapidez}",
+        },
+        passos=[
+            f"Móvel 1: S₁ = {n(s1)} + {par(v1)}·t",
+            f"Móvel 2: S₂ = {n(s2)} + {par(v2)}·t",
+            f"No encontro, S₁ = S₂: {n(s1)} + {par(v1)}·t = {n(s2)} + {par(v2)}·t",
+            f"t = (S₀₂ - S₀₁) / (v₁ - v₂) = ({n(s2)} - {par(s1)}) / ({n(v1)} - {par(v2)}) = {n(t)} {tempo}",
+            f"Posição do encontro: S = {n(s1)} + {par(v1)}·{n(t)} = {n(posicao)} {distancia}",
+        ],
+        explicacao=f"Os móveis se encontram quando ocupam a mesma posição no mesmo instante. {explicacao}",
+        valores={"tempo": t, "posicao": posicao},
     )

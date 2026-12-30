@@ -5,7 +5,9 @@ from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
 from app.comum.registro import registrar, registrar_relacoes
-from app.quimica import balanceamento, estequiometria, massa_molar, nox, relacoes, solucoes, transformacoes
+from app.quimica import (
+    atomo, balanceamento, composicao, entalpia, equilibrio_ionico, estequiometria, massa_molar, nox, relacoes, solucoes, transformacoes,
+)
 
 rotas = APIRouter(prefix="/quimica", tags=["Química"])
 
@@ -121,3 +123,13 @@ registrar(rotas, "lei-da-velocidade", "Lei da velocidade", transformacoes.resolv
 registrar(rotas, "equilibrio-quimico", "Constante de equilíbrio", transformacoes.resolver_equilibrio)
 registrar(rotas, "pilha", "Diferença de potencial de uma pilha", transformacoes.resolver_pilha)
 registrar(rotas, "meia-vida", "Meia-vida", transformacoes.resolver_meia_vida)
+registrar(rotas, "quantidade-de-materia", "Massa, mol e número de partículas", composicao.resolver_quantidade)
+registrar(rotas, "composicao-percentual", "Composição percentual", composicao.resolver_composicao)
+registrar(rotas, "formula-minima", "Fórmula mínima e molecular", composicao.resolver_formula_minima)
+registrar(rotas, "particulas-do-atomo", "Partículas do átomo", atomo.resolver_particulas)
+registrar(rotas, "distribuicao-eletronica", "Distribuição eletrônica", atomo.resolver_distribuicao)
+registrar(rotas, "emissoes-radioativas", "Emissões alfa e beta", atomo.resolver_emissoes)
+registrar(rotas, "energia-de-ligacao", "Entalpia por energias de ligação", entalpia.resolver_ligacoes)
+registrar(rotas, "lei-de-hess", "Lei de Hess", entalpia.resolver_hess)
+registrar(rotas, "produto-de-solubilidade", "Produto de solubilidade", equilibrio_ionico.resolver_kps)
+registrar(rotas, "constante-de-ionizacao", "Constante de ionização", equilibrio_ionico.resolver_ostwald)

@@ -136,6 +136,179 @@
         ]
       },
       {
+        "grupo": "Funções e equações",
+        "rota": "inequacao-primeiro-grau",
+        "titulo": "Inequação do 1º grau",
+        "instrucao": "Passe tudo para o lado esquerdo e deixe 0 no direito.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "sinal",
+            "rotulo": "Sinal",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "maior",
+                "> 0"
+              ],
+              [
+                "maior_igual",
+                "≥ 0"
+              ],
+              [
+                "menor",
+                "< 0"
+              ],
+              [
+                "menor_igual",
+                "≤ 0"
+              ]
+            ]
+          }
+        ],
+        "exemplo": {
+          "a": -2,
+          "b": 6,
+          "sinal": "maior"
+        },
+        "modelo": {
+          "campo": "sinal",
+          "opcoes": {
+            "maior": [
+              "{a:a}·x + {b:b} > 0"
+            ],
+            "maior_igual": [
+              "{a:a}·x + {b:b} ≥ 0"
+            ],
+            "menor": [
+              "{a:a}·x + {b:b} < 0"
+            ],
+            "menor_igual": [
+              "{a:a}·x + {b:b} ≤ 0"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Funções e equações",
+        "rota": "inequacao-segundo-grau",
+        "titulo": "Inequação do 2º grau",
+        "instrucao": "Passe tudo para o lado esquerdo e deixe 0 no direito.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "c",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "sinal",
+            "rotulo": "Sinal",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "maior",
+                "> 0"
+              ],
+              [
+                "maior_igual",
+                "≥ 0"
+              ],
+              [
+                "menor",
+                "< 0"
+              ],
+              [
+                "menor_igual",
+                "≤ 0"
+              ]
+            ]
+          }
+        ],
+        "exemplo": {
+          "a": 1,
+          "b": -5,
+          "c": 6,
+          "sinal": "menor"
+        },
+        "modelo": {
+          "campo": "sinal",
+          "opcoes": {
+            "maior": [
+              "{a:a}·x² + {b:b}·x + {c:c} > 0"
+            ],
+            "maior_igual": [
+              "{a:a}·x² + {b:b}·x + {c:c} ≥ 0"
+            ],
+            "menor": [
+              "{a:a}·x² + {b:b}·x + {c:c} < 0"
+            ],
+            "menor_igual": [
+              "{a:a}·x² + {b:b}·x + {c:c} ≤ 0"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Funções e equações",
+        "rota": "equacao-modular",
+        "titulo": "Equação modular",
+        "instrucao": "Preencha a, b e c para achar x.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "c",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a": 2,
+          "b": -1,
+          "c": 5
+        },
+        "modelo": [
+          "|{a:a}·x + {b:b}| = {c:c}"
+        ]
+      },
+      {
         "grupo": "Sequências",
         "rota": "pa",
         "titulo": "Progressão aritmética (PA)",
@@ -333,6 +506,96 @@
         "modelo": [
           "{a:a} / sen {angulo_a:A|°} = b / sen {angulo_b:B|°} = c / sen C"
         ]
+      },
+      {
+        "grupo": "Trigonometria",
+        "rota": "ciclo-trigonometrico",
+        "titulo": "Ciclo trigonométrico",
+        "instrucao": "Aceita qualquer ângulo, até negativo ou maior que 360°.",
+        "campos": [
+          {
+            "nome": "angulo",
+            "rotulo": "Ângulo θ",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "graus"
+          }
+        ],
+        "exemplo": {
+          "angulo": 150
+        },
+        "modelo": [
+          "sen {angulo:θ|°}",
+          "cos {angulo:θ|°}",
+          "tg {angulo:θ|°}"
+        ]
+      },
+      {
+        "grupo": "Trigonometria",
+        "rota": "funcao-trigonometrica",
+        "titulo": "Funções seno e cosseno",
+        "instrucao": "Mostra o período, a imagem e a amplitude. O x está em radianos.",
+        "campos": [
+          {
+            "nome": "funcao",
+            "rotulo": "Função",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "seno",
+                "Seno"
+              ],
+              [
+                "cosseno",
+                "Cosseno"
+              ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "c",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "d",
+            "rotulo": "d",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 0
+          }
+        ],
+        "exemplo": {
+          "funcao": "seno",
+          "a": 1,
+          "b": 3,
+          "c": 2
+        },
+        "modelo": {
+          "campo": "funcao",
+          "opcoes": {
+            "seno": [
+              "f(x) = {a:a} + {b:b}·sen ({c:c}·x + {d:d})"
+            ],
+            "cosseno": [
+              "f(x) = {a:a} + {b:b}·cos ({c:c}·x + {d:d})"
+            ]
+          }
+        }
       },
       {
         "grupo": "Geometria",
@@ -683,6 +946,368 @@
         ]
       },
       {
+        "grupo": "Geometria",
+        "rota": "poligonos-regulares",
+        "titulo": "Polígonos regulares",
+        "instrucao": "O lado é opcional: preencha se quiser o perímetro e a área.",
+        "campos": [
+          {
+            "nome": "n",
+            "rotulo": "Número de lados (n)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "lado",
+            "rotulo": "Lado (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "n": 8,
+          "lado": 2
+        },
+        "modelo": [
+          "S = 180°·({n:n} - 2)",
+          "Diagonais = {n:n}·({n:n} - 3) / 2",
+          "Perímetro = {n:n}·{lado:lado}"
+        ]
+      },
+      {
+        "grupo": "Geometria",
+        "rota": "setor-circular",
+        "titulo": "Setor circular",
+        "instrucao": "Calcula a área e o arco de uma fatia do círculo.",
+        "campos": [
+          {
+            "nome": "raio",
+            "rotulo": "Raio (r)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "angulo",
+            "rotulo": "Ângulo central (θ)",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "graus"
+          }
+        ],
+        "exemplo": {
+          "raio": 6,
+          "angulo": 60
+        },
+        "modelo": [
+          "Área = {angulo:θ|°}·π·{raio:r}² / 360°",
+          "Arco = {angulo:θ|°}·2·π·{raio:r} / 360°"
+        ]
+      },
+      {
+        "grupo": "Geometria",
+        "rota": "distancia-ponto-reta",
+        "titulo": "Distância de ponto a reta",
+        "instrucao": "Escreva a reta na forma a·x + b·y + c = 0.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "c",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "x0",
+            "rotulo": "x do ponto",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "y0",
+            "rotulo": "y do ponto",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a": 3,
+          "b": 4,
+          "c": -5,
+          "x0": 2,
+          "y0": 6
+        },
+        "modelo": [
+          "d = (|{a:a}·{x0:x₀} + {b:b}·{y0:y₀} + {c:c}|) / √({a:a}² + {b:b}²)"
+        ]
+      },
+      {
+        "grupo": "Geometria",
+        "rota": "posicao-de-retas",
+        "titulo": "Posição entre duas retas",
+        "instrucao": "Escreva cada reta na forma a·x + b·y + c = 0.",
+        "campos": [
+          {
+            "nome": "a1",
+            "rotulo": "a₁",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b1",
+            "rotulo": "b₁",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c1",
+            "rotulo": "c₁",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "a2",
+            "rotulo": "a₂",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b2",
+            "rotulo": "b₂",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c2",
+            "rotulo": "c₂",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a1": 2,
+          "b1": 1,
+          "c1": -5,
+          "a2": 1,
+          "b2": -2,
+          "c2": 0
+        },
+        "modelo": [
+          "{a1:a₁}·x + {b1:b₁}·y + {c1:c₁} = 0",
+          "{a2:a₂}·x + {b2:b₂}·y + {c2:c₂} = 0"
+        ]
+      },
+      {
+        "grupo": "Geometria",
+        "rota": "circunferencia",
+        "titulo": "Circunferência",
+        "instrucao": "Parta do centro e do raio para achar a equação, ou da equação geral para achar o centro e o raio.",
+        "campos": [
+          {
+            "nome": "forma",
+            "rotulo": "O que você tem",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "centro",
+                "Centro e raio"
+              ],
+              [
+                "geral",
+                "Equação geral"
+              ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "xc",
+            "rotulo": "x do centro",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "forma",
+              "valores": [
+                "centro"
+              ]
+            }
+          },
+          {
+            "nome": "yc",
+            "rotulo": "y do centro",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "forma",
+              "valores": [
+                "centro"
+              ]
+            }
+          },
+          {
+            "nome": "raio",
+            "rotulo": "Raio",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "forma",
+              "valores": [
+                "centro"
+              ]
+            }
+          },
+          {
+            "nome": "d",
+            "rotulo": "D",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "forma",
+              "valores": [
+                "geral"
+              ]
+            }
+          },
+          {
+            "nome": "e",
+            "rotulo": "E",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "forma",
+              "valores": [
+                "geral"
+              ]
+            }
+          },
+          {
+            "nome": "f",
+            "rotulo": "F",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "forma",
+              "valores": [
+                "geral"
+              ]
+            }
+          }
+        ],
+        "exemplo": {
+          "forma": "geral",
+          "d": -4,
+          "e": 6,
+          "f": -12
+        },
+        "modelo": {
+          "campo": "forma",
+          "opcoes": {
+            "centro": [
+              "(x - {xc:x_c})² + (y - {yc:y_c})² = {raio:r}²"
+            ],
+            "geral": [
+              "x² + y² + {d:D}·x + {e:E}·y + {f:F} = 0"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Geometria",
+        "rota": "conicas",
+        "titulo": "Cônicas",
+        "instrucao": "O centro (ou o vértice da parábola) fica na origem. A hipérbole tem os focos no eixo x.",
+        "campos": [
+          {
+            "nome": "curva",
+            "rotulo": "Curva",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "elipse",
+                "Elipse"
+              ],
+              [
+                "hiperbole",
+                "Hipérbole"
+              ],
+              [
+                "parabola",
+                "Parábola"
+              ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "curva",
+              "valores": [
+                "elipse",
+                "hiperbole"
+              ]
+            }
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "curva",
+              "valores": [
+                "elipse",
+                "hiperbole"
+              ]
+            }
+          },
+          {
+            "nome": "p",
+            "rotulo": "p (distância do foco à diretriz)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "curva",
+              "valores": [
+                "parabola"
+              ]
+            }
+          }
+        ],
+        "exemplo": {
+          "curva": "elipse",
+          "a": 5,
+          "b": 3
+        },
+        "modelo": {
+          "campo": "curva",
+          "opcoes": {
+            "elipse": [
+              "x² / {a:a}² + y² / {b:b}² = 1"
+            ],
+            "hiperbole": [
+              "x² / {a:a}² - y² / {b:b}² = 1"
+            ],
+            "parabola": [
+              "y² = 2·{p:p}·x"
+            ]
+          }
+        }
+      },
+      {
         "grupo": "Matrizes e sistemas",
         "rota": "matrizes",
         "titulo": "Operações com matrizes",
@@ -831,7 +1456,10 @@
             5,
             1
           ]
-        }
+        },
+        "modelo": [
+          "x = D_x / D; y = D_y / D; …"
+        ]
       },
       {
         "grupo": "Contagem e probabilidade",
@@ -974,6 +1602,121 @@
         ]
       },
       {
+        "grupo": "Contagem e probabilidade",
+        "rota": "probabilidade-de-eventos",
+        "titulo": "Probabilidade de eventos",
+        "instrucao": "Use valores de 0 a 1, como 0,25 ou 1/4.",
+        "campos": [
+          {
+            "nome": "tipo",
+            "rotulo": "O que calcular",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "uniao",
+                "A ou B (união)"
+              ],
+              [
+                "independentes",
+                "A e B, independentes"
+              ],
+              [
+                "condicional",
+                "A, sabendo que B ocorreu"
+              ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "p_a",
+            "rotulo": "P(A)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "tipo",
+              "valores": [
+                "uniao",
+                "independentes"
+              ]
+            }
+          },
+          {
+            "nome": "p_b",
+            "rotulo": "P(B)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "p_ab",
+            "rotulo": "P(A ∩ B)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "tipo",
+              "valores": [
+                "uniao",
+                "condicional"
+              ]
+            }
+          }
+        ],
+        "exemplo": {
+          "tipo": "uniao",
+          "p_a": 0.5,
+          "p_b": 0.4,
+          "p_ab": 0.2
+        },
+        "modelo": {
+          "campo": "tipo",
+          "opcoes": {
+            "uniao": [
+              "P(A ∪ B) = {p_a:P(A)} + {p_b:P(B)} - {p_ab:P(A ∩ B)}"
+            ],
+            "independentes": [
+              "P(A ∩ B) = {p_a:P(A)}·{p_b:P(B)}"
+            ],
+            "condicional": [
+              "P(A|B) = {p_ab:P(A ∩ B)} / {p_b:P(B)}"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Contagem e probabilidade",
+        "rota": "binomio-de-newton",
+        "titulo": "Binômio de Newton",
+        "instrucao": "Desenvolve a potência. O expoente vai de 0 a 12.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "n",
+            "rotulo": "n (expoente)",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a": 1,
+          "b": 2,
+          "n": 4
+        },
+        "modelo": [
+          "({a:a}·x + {b:b})^[{n:n}]"
+        ]
+      },
+      {
         "grupo": "Estatística e finanças",
         "rota": "estatistica",
         "titulo": "Estatística",
@@ -1098,6 +1841,508 @@
         "modelo": [
           "valor final = {valor:valor inicial}·{!variacoes}"
         ]
+      },
+      {
+        "grupo": "Estatística e finanças",
+        "rota": "media-ponderada",
+        "titulo": "Média ponderada",
+        "instrucao": "Digite os valores e os pesos na mesma ordem, separados por ponto e vírgula.",
+        "campos": [
+          {
+            "nome": "valores",
+            "rotulo": "Valores",
+            "tipo": "lista",
+            "obrigatorio": true
+          },
+          {
+            "nome": "pesos",
+            "rotulo": "Pesos",
+            "tipo": "lista",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "valores": [
+            7,
+            5,
+            8
+          ],
+          "pesos": [
+            2,
+            3,
+            5
+          ]
+        },
+        "modelo": [
+          "média = (x₁·p₁ + x₂·p₂ + …) / ({pesos:p₁ + p₂ + …|| + })",
+          "valores: {valores:x₁; x₂; …||; }"
+        ]
+      },
+      {
+        "grupo": "Aritmética e proporção",
+        "rota": "mmc-mdc",
+        "titulo": "MMC e MDC",
+        "instrucao": "Digite de 2 a 10 números inteiros, separados por ponto e vírgula.",
+        "campos": [
+          {
+            "nome": "numeros",
+            "rotulo": "Números",
+            "tipo": "lista",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "numeros": [
+            12,
+            18,
+            30
+          ]
+        },
+        "modelo": [
+          "MMC e MDC de {numeros:a; b; c||; }"
+        ]
+      },
+      {
+        "grupo": "Aritmética e proporção",
+        "rota": "regra-de-tres",
+        "titulo": "Regra de três simples",
+        "instrucao": "A₁ está para B₁, assim como A₂ está para x. Direta: as duas aumentam juntas. Inversa: uma aumenta e a outra diminui.",
+        "campos": [
+          {
+            "nome": "relacao",
+            "rotulo": "Relação entre as grandezas",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "direta",
+                "Direta"
+              ],
+              [
+                "inversa",
+                "Inversa"
+              ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "a1",
+            "rotulo": "A₁",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b1",
+            "rotulo": "B₁",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "a2",
+            "rotulo": "A₂",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "relacao": "direta",
+          "a1": 3,
+          "b1": 12,
+          "a2": 5
+        },
+        "modelo": {
+          "campo": "relacao",
+          "opcoes": {
+            "direta": [
+              "{a1:A₁} / {a2:A₂} = {b1:B₁} / x"
+            ],
+            "inversa": [
+              "{a1:A₁}·{b1:B₁} = {a2:A₂}·x"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Aritmética e proporção",
+        "rota": "regra-de-tres-composta",
+        "titulo": "Regra de três composta",
+        "instrucao": "Informe o valor conhecido da grandeza procurada. As outras entram como diretas ou inversas em relação a ela, na mesma ordem antes e depois.",
+        "campos": [
+          {
+            "nome": "valor",
+            "rotulo": "Valor conhecido da grandeza procurada",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "linha_propria": true
+          },
+          {
+            "nome": "diretas_antes",
+            "rotulo": "Diretas: valores antes",
+            "tipo": "lista",
+            "obrigatorio": false
+          },
+          {
+            "nome": "diretas_depois",
+            "rotulo": "Diretas: valores depois",
+            "tipo": "lista",
+            "obrigatorio": false
+          },
+          {
+            "nome": "inversas_antes",
+            "rotulo": "Inversas: valores antes",
+            "tipo": "lista",
+            "obrigatorio": false
+          },
+          {
+            "nome": "inversas_depois",
+            "rotulo": "Inversas: valores depois",
+            "tipo": "lista",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "valor": 20,
+          "diretas_antes": [
+            160
+          ],
+          "diretas_depois": [
+            125
+          ],
+          "inversas_antes": [
+            8
+          ],
+          "inversas_depois": [
+            5
+          ]
+        },
+        "modelo": [
+          "x = {valor:valor}·({diretas_depois:diretas depois||·})·({inversas_antes:inversas antes||·}) / [({diretas_antes:diretas antes||·})·({inversas_depois:inversas depois||·})]"
+        ]
+      },
+      {
+        "grupo": "Conjuntos",
+        "rota": "conjuntos",
+        "titulo": "Operações com conjuntos",
+        "instrucao": "Digite os elementos de cada conjunto, separados por ponto e vírgula.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "Conjunto A",
+            "tipo": "lista",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "Conjunto B",
+            "tipo": "lista",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "b": [
+            3,
+            4,
+            5
+          ]
+        },
+        "modelo": [
+          "A: {a:a₁; a₂; …||; }",
+          "B: {b:b₁; b₂; …||; }"
+        ]
+      },
+      {
+        "grupo": "Conjuntos",
+        "rota": "diagrama-de-venn",
+        "titulo": "Diagrama de Venn",
+        "instrucao": "No total de cada conjunto, conte também quem está nos outros. O total geral é opcional.",
+        "campos": [
+          {
+            "nome": "conjuntos",
+            "rotulo": "Quantos conjuntos",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "dois",
+                "Dois"
+              ],
+              [
+                "tres",
+                "Três"
+              ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "a",
+            "rotulo": "Total de A",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "Total de B",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "ab",
+            "rotulo": "A e B",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "Total de C",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "conjuntos",
+              "valores": [
+                "tres"
+              ]
+            }
+          },
+          {
+            "nome": "ac",
+            "rotulo": "A e C",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "conjuntos",
+              "valores": [
+                "tres"
+              ]
+            }
+          },
+          {
+            "nome": "bc",
+            "rotulo": "B e C",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "conjuntos",
+              "valores": [
+                "tres"
+              ]
+            }
+          },
+          {
+            "nome": "abc",
+            "rotulo": "A, B e C",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "conjuntos",
+              "valores": [
+                "tres"
+              ]
+            }
+          },
+          {
+            "nome": "total",
+            "rotulo": "Total geral (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "conjuntos": "dois",
+          "a": 30,
+          "b": 25,
+          "ab": 10,
+          "total": 50
+        },
+        "modelo": {
+          "campo": "conjuntos",
+          "opcoes": {
+            "dois": [
+              "n(A ∪ B) = {a:n(A)} + {b:n(B)} - {ab:n(A ∩ B)}",
+              "nenhum = {total:total} - n(A ∪ B)"
+            ],
+            "tres": [
+              "n(A ∪ B ∪ C) = {a:n(A)} + {b:n(B)} + {c:n(C)} - {ab:n(A ∩ B)} - {ac:n(A ∩ C)} - {bc:n(B ∩ C)} + {abc:n(A ∩ B ∩ C)}",
+              "nenhum = {total:total} - n(A ∪ B ∪ C)"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Polinômios e complexos",
+        "rota": "divisao-de-polinomios",
+        "titulo": "Divisão de polinômios",
+        "instrucao": "Digite os coeficientes do maior grau para o menor, separados por ponto e vírgula. Use 0 nos termos que faltam: x² - 4 é 1; 0; -4.",
+        "campos": [
+          {
+            "nome": "dividendo",
+            "rotulo": "Coeficientes do dividendo P(x)",
+            "tipo": "lista",
+            "obrigatorio": true
+          },
+          {
+            "nome": "divisor",
+            "rotulo": "Coeficientes do divisor D(x)",
+            "tipo": "lista",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "dividendo": [
+            1,
+            -6,
+            11,
+            -6
+          ],
+          "divisor": [
+            1,
+            -2
+          ]
+        },
+        "modelo": [
+          "P(x) = D(x)·Q(x) + R(x)",
+          "P: {dividendo:aₙ; …; a₁; a₀||; }",
+          "D: {divisor:bₙ; …; b₁; b₀||; }"
+        ]
+      },
+      {
+        "grupo": "Polinômios e complexos",
+        "rota": "raizes-de-polinomio",
+        "titulo": "Raízes de um polinômio",
+        "instrucao": "Digite os coeficientes do maior grau para o menor, separados por ponto e vírgula. Use 0 nos termos que faltam: x² - 4 é 1; 0; -4. Aqui eles devem ser inteiros.",
+        "campos": [
+          {
+            "nome": "coeficientes",
+            "rotulo": "Coeficientes",
+            "tipo": "lista",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "coeficientes": [
+            1,
+            -6,
+            11,
+            -6
+          ]
+        },
+        "modelo": [
+          "aₙ·x^[n] + … + a₁·x + a₀ = 0",
+          "Coeficientes: {coeficientes:aₙ; …; a₁; a₀||; }"
+        ]
+      },
+      {
+        "grupo": "Polinômios e complexos",
+        "rota": "numeros-complexos",
+        "titulo": "Operações com complexos",
+        "instrucao": "z = a + b·i e w = c + d·i.",
+        "campos": [
+          {
+            "nome": "operacao",
+            "rotulo": "Operação",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "soma",
+                "z + w"
+              ],
+              [
+                "subtracao",
+                "z - w"
+              ],
+              [
+                "multiplicacao",
+                "z · w"
+              ],
+              [
+                "divisao",
+                "z ÷ w"
+              ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "c",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "d",
+            "rotulo": "d",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "operacao": "divisao",
+          "a": 3,
+          "b": 4,
+          "c": 1,
+          "d": 2
+        },
+        "modelo": {
+          "campo": "operacao",
+          "opcoes": {
+            "soma": [
+              "({a:a} + {b:b}·i) + ({c:c} + {d:d}·i)"
+            ],
+            "subtracao": [
+              "({a:a} + {b:b}·i) - ({c:c} + {d:d}·i)"
+            ],
+            "multiplicacao": [
+              "({a:a} + {b:b}·i)·({c:c} + {d:d}·i)"
+            ],
+            "divisao": [
+              "({a:a} + {b:b}·i) / ({c:c} + {d:d}·i)"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Polinômios e complexos",
+        "rota": "forma-trigonometrica",
+        "titulo": "Módulo e forma trigonométrica",
+        "instrucao": "z = a + b·i.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a (parte real)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b (parte imaginária)",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a": 1,
+          "b": 1
+        },
+        "modelo": [
+          "|z| = √({a:a}² + {b:b}²)"
+        ]
       }
     ]
   },
@@ -1158,7 +2403,12 @@
           "v0": 20,
           "a": -10,
           "d": 15
-        }
+        },
+        "modelo": [
+          "{v:v} = {v0:v₀} + {a:a}·{t:t}",
+          "{d:ΔS} = {v0:v₀}·{t:t} + {a:a}·{t:t}² / 2",
+          "{v:v}² = {v0:v₀}² + 2·{a:a}·{d:ΔS}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1191,7 +2441,10 @@
         "exemplo": {
           "massa": 5,
           "aceleracao": 3
-        }
+        },
+        "modelo": [
+          "{forca:F} = {massa:m}·{aceleracao:a}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1242,7 +2495,13 @@
           "massa": 3,
           "angulo": 30,
           "atrito": 0.2
-        }
+        },
+        "modelo": [
+          "P_x = {massa:m}·{g:g}·sen {angulo:θ|°}",
+          "N = {massa:m}·{g:g}·cos {angulo:θ|°}",
+          "F_[at] = {atrito:μ}·N",
+          "a = (|{forca:F} - P_x| - F_[at]) / {massa:m}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1285,7 +2544,11 @@
           "deslocamento": 4,
           "angulo": 60,
           "tempo": 5
-        }
+        },
+        "modelo": [
+          "τ = {forca:F}·{deslocamento:d}·cos {angulo:θ|°}",
+          "P = τ / {tempo:t}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1343,7 +2606,10 @@
           "massa": 2,
           "h0": 5,
           "h": 0
-        }
+        },
+        "modelo": [
+          "{massa:m}·{v0:v₀}² / 2 + {massa:m}·{g:g}·{h0:h₀} = {massa:m}·{v:v}² / 2 + {massa:m}·{g:g}·{h:h}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1376,7 +2642,10 @@
         "exemplo": {
           "d": 100,
           "t": 8
-        }
+        },
+        "modelo": [
+          "{v:v} = {d:ΔS} / {t:Δt}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1409,7 +2678,10 @@
         "exemplo": {
           "m": 2,
           "v": 15
-        }
+        },
+        "modelo": [
+          "{q:Q} = {m:m}·{v:v}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1442,7 +2714,10 @@
         "exemplo": {
           "f": 50,
           "t": 0.2
-        }
+        },
+        "modelo": [
+          "{i:I} = {f:F}·{t:Δt}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1475,7 +2750,10 @@
         "exemplo": {
           "k": 200,
           "x": 0.1
-        }
+        },
+        "modelo": [
+          "{f:F} = {k:k}·{x:x}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1516,7 +2794,11 @@
           "m1": 6,
           "m2": 70,
           "d": 6.4
-        }
+        },
+        "modelo": [
+          "{f:F} = G·{m1:M}·{m2:m} / {d:d}²",
+          "G = 66,7 nas unidades destes campos"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1559,7 +2841,14 @@
         "exemplo": {
           "v0": 20,
           "angulo": 30
-        }
+        },
+        "modelo": [
+          "v₀ₓ = {v0:v₀}·cos {angulo:θ|°}",
+          "v₀ᵧ = {v0:v₀}·sen {angulo:θ|°}",
+          "altura máxima = {altura:h₀} + v₀ᵧ² / (2·{g:g})",
+          "t = (v₀ᵧ + √(v₀ᵧ² + 2·{g:g}·{altura:h₀})) / {g:g}",
+          "alcance = v₀ₓ·t"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1599,7 +2888,12 @@
         "exemplo": {
           "raio": 2,
           "periodo": 4
-        }
+        },
+        "modelo": [
+          "{velocidade:v} = 2·π·{raio:R} / {periodo:T}",
+          "{frequencia:f} = 1 / {periodo:T}",
+          "a = {velocidade:v}² / {raio:R}"
+        ]
       },
       {
         "grupo": "Mecânica",
@@ -1650,6 +2944,215 @@
           "m2": 4,
           "v2": 0,
           "restituicao": 0
+        },
+        "modelo": [
+          "{m1:m₁}·{v1:v₁} + {m2:m₂}·{v2:v₂} = {m1:m₁}·v₁' + {m2:m₂}·v₂'",
+          "{restituicao:e} = (v₂' - v₁') / ({v1:v₁} - {v2:v₂})"
+        ]
+      },
+      {
+        "grupo": "Mecânica",
+        "rota": "alavanca",
+        "titulo": "Equilíbrio de uma alavanca",
+        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "campos": [
+          {
+            "nome": "f2",
+            "rotulo": "Força 2 (F₂)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "N"
+          },
+          {
+            "nome": "f1",
+            "rotulo": "Força 1 (F₁)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "N"
+          },
+          {
+            "nome": "d1",
+            "rotulo": "Distância da força 1 ao apoio (d₁)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m"
+          },
+          {
+            "nome": "d2",
+            "rotulo": "Distância da força 2 ao apoio (d₂)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m"
+          }
+        ],
+        "exemplo": {
+          "f1": 300,
+          "d1": 2,
+          "d2": 1.5
+        },
+        "modelo": [
+          "{f1:F₁}·{d1:d₁} = {f2:F₂}·{d2:d₂}"
+        ]
+      },
+      {
+        "grupo": "Mecânica",
+        "rota": "encontro-de-moveis",
+        "titulo": "Encontro de dois móveis",
+        "instrucao": "Movimento uniforme na mesma reta. Use velocidade negativa para quem se move no sentido contrário.",
+        "campos": [
+          {
+            "nome": "unidades",
+            "rotulo": "Unidades",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "padrao": "m",
+            "opcoes": [
+              [
+                "m",
+                "Metros e m/s"
+              ],
+              [
+                "km",
+                "Quilômetros e km/h"
+              ]
+            ]
+          },
+          {
+            "nome": "s1",
+            "rotulo": "Posição inicial do móvel 1 (S₀₁)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 0
+          },
+          {
+            "nome": "v1",
+            "rotulo": "Velocidade do móvel 1 (v₁)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "s2",
+            "rotulo": "Posição inicial do móvel 2 (S₀₂)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "v2",
+            "rotulo": "Velocidade do móvel 2 (v₂)",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "unidades": "km",
+          "s1": 0,
+          "v1": 80,
+          "s2": 300,
+          "v2": -70
+        },
+        "modelo": [
+          "S₁ = {s1:S₀₁} + {v1:v₁}·t",
+          "S₂ = {s2:S₀₂} + {v2:v₂}·t",
+          "No encontro, S₁ = S₂"
+        ]
+      },
+      {
+        "grupo": "Mecânica",
+        "rota": "periodo-de-oscilacao",
+        "titulo": "Pêndulo simples e massa-mola",
+        "instrucao": "Deixe em branco 1 campo, exceto a gravidade.",
+        "campos": [
+          {
+            "nome": "sistema",
+            "rotulo": "Sistema",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "pendulo",
+                "Pêndulo simples"
+              ],
+              [
+                "mola",
+                "Massa-mola"
+              ]
+            ]
+          },
+          {
+            "nome": "comprimento",
+            "rotulo": "Comprimento do fio (L)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m",
+            "quando": {
+              "campo": "sistema",
+              "valores": [
+                "pendulo"
+              ]
+            }
+          },
+          {
+            "nome": "g",
+            "rotulo": "Gravidade (g)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s²",
+            "padrao": 10,
+            "quando": {
+              "campo": "sistema",
+              "valores": [
+                "pendulo"
+              ]
+            }
+          },
+          {
+            "nome": "massa",
+            "rotulo": "Massa (m)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "kg",
+            "quando": {
+              "campo": "sistema",
+              "valores": [
+                "mola"
+              ]
+            }
+          },
+          {
+            "nome": "constante",
+            "rotulo": "Constante da mola (k)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "N/m",
+            "quando": {
+              "campo": "sistema",
+              "valores": [
+                "mola"
+              ]
+            }
+          },
+          {
+            "nome": "periodo",
+            "rotulo": "Período (T)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "s"
+          }
+        ],
+        "exemplo": {
+          "sistema": "pendulo",
+          "comprimento": 2.5
+        },
+        "modelo": {
+          "campo": "sistema",
+          "opcoes": {
+            "pendulo": [
+              "{periodo:T} = 2·π·√({comprimento:L} / {g:g})"
+            ],
+            "mola": [
+              "{periodo:T} = 2·π·√({massa:m} / {constante:k})"
+            ]
+          }
         }
       },
       {
@@ -1683,7 +3186,10 @@
         "exemplo": {
           "m": 540,
           "v": 0.2
-        }
+        },
+        "modelo": [
+          "{d:d} = {m:m} / {v:V}"
+        ]
       },
       {
         "grupo": "Hidrostática",
@@ -1716,7 +3222,10 @@
         "exemplo": {
           "f": 600,
           "a": 0.03
-        }
+        },
+        "modelo": [
+          "{p:p} = {f:F} / {a:A}"
+        ]
       },
       {
         "grupo": "Hidrostática",
@@ -1757,7 +3266,10 @@
         "exemplo": {
           "d": 1000,
           "h": 5
-        }
+        },
+        "modelo": [
+          "{p:p} = {d:d}·{g:g}·{h:h}"
+        ]
       },
       {
         "grupo": "Hidrostática",
@@ -1798,7 +3310,10 @@
         "exemplo": {
           "d": 1000,
           "v": 0.02
-        }
+        },
+        "modelo": [
+          "{e:E} = {d:d}·{v:V}·{g:g}"
+        ]
       },
       {
         "grupo": "Hidrostática",
@@ -1839,7 +3354,10 @@
           "f1": 100,
           "a1": 0.01,
           "a2": 0.5
-        }
+        },
+        "modelo": [
+          "{f1:F₁} / {a1:A₁} = {f2:F₂} / {a2:A₂}"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -1880,7 +3398,10 @@
           "m": 200,
           "c": 1,
           "dt": 30
-        }
+        },
+        "modelo": [
+          "{q:Q} = {m:m}·{c:c}·{dt:ΔT}"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -1913,7 +3434,10 @@
         "exemplo": {
           "m": 50,
           "l": 80
-        }
+        },
+        "modelo": [
+          "{q:Q} = {m:m}·{l:L}"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -1954,7 +3478,10 @@
           "l0": 10,
           "alfa": 1.2e-05,
           "dt": 50
-        }
+        },
+        "modelo": [
+          "{dl:ΔL} = {l0:L₀}·{alfa:α}·{dt:ΔT}"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -2011,7 +3538,10 @@
           "t1": 300,
           "v2": 3,
           "t2": 450
-        }
+        },
+        "modelo": [
+          "{p1:P₁}·{v1:V₁} / {t1:T₁} = {p2:P₂}·{v2:V₂} / {t2:T₂}"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -2043,7 +3573,10 @@
         ],
         "exemplo": {
           "celsius": 25
-        }
+        },
+        "modelo": [
+          "{celsius:C} / 5 = ({fahrenheit:F} - 32) / 9 = ({kelvin:K} - 273) / 5"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -2101,7 +3634,10 @@
           "m2": 300,
           "c2": 1,
           "t2": 20
-        }
+        },
+        "modelo": [
+          "{m1:m₁}·{c1:c₁}·(T_f - {t1:T₁}) + {m2:m₂}·{c2:c₂}·(T_f - {t2:T₂}) = 0"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -2134,7 +3670,10 @@
         "exemplo": {
           "calor": 500,
           "trabalho": 200
-        }
+        },
+        "modelo": [
+          "{energia_interna:ΔU} = {calor:Q} - {trabalho:τ}"
+        ]
       },
       {
         "grupo": "Termologia",
@@ -2183,7 +3722,64 @@
           "calor_frio": 700,
           "t_quente": 500,
           "t_fria": 300
-        }
+        },
+        "modelo": [
+          "{calor_quente:Q₁} = {trabalho:τ} + {calor_frio:Q₂}",
+          "η = {trabalho:τ} / {calor_quente:Q₁}",
+          "η_[Carnot] = 1 - {t_fria:T₂} / {t_quente:T₁}"
+        ]
+      },
+      {
+        "grupo": "Termologia",
+        "rota": "conducao-de-calor",
+        "titulo": "Condução de calor",
+        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "campos": [
+          {
+            "nome": "fluxo",
+            "rotulo": "Fluxo de calor (Φ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "W"
+          },
+          {
+            "nome": "k",
+            "rotulo": "Condutividade térmica (k)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "W/(m·°C)"
+          },
+          {
+            "nome": "a",
+            "rotulo": "Área (A)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m²"
+          },
+          {
+            "nome": "dt",
+            "rotulo": "Diferença de temperatura (ΔT)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "°C"
+          },
+          {
+            "nome": "e",
+            "rotulo": "Espessura (e)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m"
+          }
+        ],
+        "exemplo": {
+          "k": 0.8,
+          "a": 2,
+          "dt": 15,
+          "e": 0.004
+        },
+        "modelo": [
+          "{fluxo:Φ} = {k:k}·{a:A}·{dt:ΔT} / {e:e}"
+        ]
       },
       {
         "grupo": "Óptica e ondas",
@@ -2216,7 +3812,10 @@
         "exemplo": {
           "v": 340,
           "f": 680
-        }
+        },
+        "modelo": [
+          "{v:v} = {lambda_:λ}·{f:f}"
+        ]
       },
       {
         "grupo": "Óptica e ondas",
@@ -2249,7 +3848,11 @@
         "exemplo": {
           "foco": 20,
           "objeto": 30
-        }
+        },
+        "modelo": [
+          "1 / {foco:f} = 1 / {objeto:p} + 1 / {imagem:p'}",
+          "A = -{imagem:p'} / {objeto:p}"
+        ]
       },
       {
         "grupo": "Óptica e ondas",
@@ -2281,7 +3884,38 @@
           "n1": 1,
           "n2": 1.5,
           "angulo": 30
-        }
+        },
+        "modelo": [
+          "{n1:n₁}·sen {angulo:θ₁|°} = {n2:n₂}·sen θ₂"
+        ]
+      },
+      {
+        "grupo": "Óptica e ondas",
+        "rota": "nivel-sonoro",
+        "titulo": "Nível sonoro (decibéis)",
+        "instrucao": "Preencha só 1 campo. Para 10^-5 W/m², escreva 10^-5.",
+        "campos": [
+          {
+            "nome": "intensidade",
+            "rotulo": "Intensidade do som (I)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "W/m²"
+          },
+          {
+            "nome": "nivel",
+            "rotulo": "Nível sonoro (β)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "dB"
+          }
+        ],
+        "exemplo": {
+          "intensidade": 1e-05
+        },
+        "modelo": [
+          "{nivel:β} = 10·log ({intensidade:I} / 10^-12)"
+        ]
       },
       {
         "grupo": "Eletricidade",
@@ -2321,7 +3955,11 @@
         "exemplo": {
           "tensao": 12,
           "resistencia": 4
-        }
+        },
+        "modelo": [
+          "{tensao:U} = {resistencia:R}·{corrente:i}",
+          "{potencia:P} = {tensao:U}·{corrente:i}"
+        ]
       },
       {
         "grupo": "Eletricidade",
@@ -2366,6 +4004,19 @@
           ],
           "associacao": "paralelo",
           "tensao": 12
+        },
+        "modelo": {
+          "campo": "associacao",
+          "opcoes": {
+            "serie": [
+              "R_[eq] = {resistores:R₁ + R₂ + …|| + }",
+              "i = {tensao:U} / R_[eq]"
+            ],
+            "paralelo": [
+              "1 / R_[eq] = {resistores:1 / R₁ + 1 / R₂ + …|| + |1 / }",
+              "i = {tensao:U} / R_[eq]"
+            ]
+          }
         }
       },
       {
@@ -2415,7 +4066,10 @@
           "q1": 2e-06,
           "q2": 3e-06,
           "d": 0.3
-        }
+        },
+        "modelo": [
+          "{f:F} = {k:k}·{q1:q₁}·{q2:q₂} / {d:d}²"
+        ]
       },
       {
         "grupo": "Eletricidade",
@@ -2456,7 +4110,10 @@
         "exemplo": {
           "q": 4e-06,
           "d": 0.2
-        }
+        },
+        "modelo": [
+          "{e:E} = {k:k}·{q:Q} / {d:d}²"
+        ]
       },
       {
         "grupo": "Eletricidade",
@@ -2497,7 +4154,10 @@
         "exemplo": {
           "q": 4e-06,
           "d": 0.2
-        }
+        },
+        "modelo": [
+          "{v:V} = {k:k}·{q:Q} / {d:d}"
+        ]
       },
       {
         "grupo": "Eletricidade",
@@ -2530,7 +4190,99 @@
         "exemplo": {
           "p": 5500,
           "t": 15
-        }
+        },
+        "modelo": [
+          "{e:E} = {p:P}·{t:t} / 1000"
+        ]
+      },
+      {
+        "grupo": "Eletricidade",
+        "rota": "gerador-real",
+        "titulo": "Gerador elétrico real",
+        "instrucao": "Preencha E, r e mais 1 campo.",
+        "campos": [
+          {
+            "nome": "fem",
+            "rotulo": "Força eletromotriz (E)",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "V"
+          },
+          {
+            "nome": "resistencia_interna",
+            "rotulo": "Resistência interna (r)",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "Ω"
+          },
+          {
+            "nome": "resistencia_externa",
+            "rotulo": "Resistência do circuito (R)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "Ω"
+          },
+          {
+            "nome": "corrente",
+            "rotulo": "Corrente (i)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "A"
+          },
+          {
+            "nome": "tensao",
+            "rotulo": "Tensão nos terminais (U)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "V"
+          }
+        ],
+        "exemplo": {
+          "fem": 12,
+          "resistencia_interna": 1,
+          "resistencia_externa": 5
+        },
+        "modelo": [
+          "{tensao:U} = {fem:E} - {resistencia_interna:r}·{corrente:i}",
+          "{corrente:i} = {fem:E} / ({resistencia_externa:R} + {resistencia_interna:r})"
+        ]
+      },
+      {
+        "grupo": "Eletricidade",
+        "rota": "capacitor",
+        "titulo": "Capacitor",
+        "instrucao": "Preencha 2 dos 3 campos. A energia armazenada também é calculada.",
+        "campos": [
+          {
+            "nome": "capacitancia",
+            "rotulo": "Capacitância (C)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "μF"
+          },
+          {
+            "nome": "tensao",
+            "rotulo": "Tensão (U)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "V"
+          },
+          {
+            "nome": "carga",
+            "rotulo": "Carga (Q)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "μC"
+          }
+        ],
+        "exemplo": {
+          "capacitancia": 50,
+          "tensao": 12
+        },
+        "modelo": [
+          "{carga:Q} = {capacitancia:C}·{tensao:U}",
+          "Ep = {carga:Q}·{tensao:U} / 2"
+        ]
       },
       {
         "grupo": "Magnetismo",
@@ -2579,7 +4331,10 @@
           "q": 2e-06,
           "v": 50000,
           "b": 0.4
-        }
+        },
+        "modelo": [
+          "{f:F} = {q:q}·{v:v}·{b:B}·sen {angulo:θ|°}"
+        ]
       },
       {
         "grupo": "Magnetismo",
@@ -2628,7 +4383,10 @@
           "b": 0.5,
           "i": 4,
           "l": 0.3
-        }
+        },
+        "modelo": [
+          "{f:F} = {b:B}·{i:i}·{l:L}·sen {angulo:θ|°}"
+        ]
       },
       {
         "grupo": "Magnetismo",
@@ -2661,7 +4419,97 @@
         "exemplo": {
           "i": 10,
           "d": 0.05
-        }
+        },
+        "modelo": [
+          "{b:B} = μ₀·{i:i} / (2·π·{d:d})",
+          "μ₀ = 4·π·10^-7 T·m/A"
+        ]
+      },
+      {
+        "grupo": "Magnetismo",
+        "rota": "inducao-eletromagnetica",
+        "titulo": "Indução eletromagnética",
+        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "campos": [
+          {
+            "nome": "fem",
+            "rotulo": "Força eletromotriz induzida (ε)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "V"
+          },
+          {
+            "nome": "n",
+            "rotulo": "Número de espiras (N)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 1
+          },
+          {
+            "nome": "fluxo",
+            "rotulo": "Variação do fluxo magnético (ΔΦ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "Wb"
+          },
+          {
+            "nome": "t",
+            "rotulo": "Intervalo de tempo (Δt)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "s"
+          }
+        ],
+        "exemplo": {
+          "n": 200,
+          "fluxo": 0.03,
+          "t": 0.5
+        },
+        "modelo": [
+          "{fem:ε} = {n:N}·{fluxo:ΔΦ} / {t:Δt}"
+        ]
+      },
+      {
+        "grupo": "Magnetismo",
+        "rota": "transformador",
+        "titulo": "Transformador",
+        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "campos": [
+          {
+            "nome": "u2",
+            "rotulo": "Tensão no secundário (U₂)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "V"
+          },
+          {
+            "nome": "u1",
+            "rotulo": "Tensão no primário (U₁)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "V"
+          },
+          {
+            "nome": "n2",
+            "rotulo": "Espiras do secundário (N₂)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "n1",
+            "rotulo": "Espiras do primário (N₁)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "u1": 120,
+          "n1": 1000,
+          "n2": 100
+        },
+        "modelo": [
+          "{u1:U₁} / {n1:N₁} = {u2:U₂} / {n2:N₂}"
+        ]
       }
     ]
   },
@@ -2685,7 +4533,10 @@
         ],
         "exemplo": {
           "formula": "Ca(OH)2"
-        }
+        },
+        "modelo": [
+          "M({formula:fórmula}) = Σ (nº de átomos × massa atômica)"
+        ]
       },
       {
         "grupo": "Substâncias e reações",
@@ -2776,7 +4627,122 @@
         ],
         "exemplo": {
           "formula": "KMnO4"
-        }
+        },
+        "modelo": [
+          "Σ (nº de átomos × NOX) = {carga:carga}"
+        ]
+      },
+      {
+        "grupo": "Substâncias e reações",
+        "rota": "quantidade-de-materia",
+        "titulo": "Massa, mol e partículas",
+        "instrucao": "Preencha a fórmula e só mais 1 campo. Para o número de partículas, escreva 3,01*10^23.",
+        "campos": [
+          {
+            "nome": "formula",
+            "rotulo": "Fórmula",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "massa",
+            "rotulo": "Massa (m)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "g"
+          },
+          {
+            "nome": "mol",
+            "rotulo": "Quantidade de matéria (n)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol"
+          },
+          {
+            "nome": "particulas",
+            "rotulo": "Número de partículas (N)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "formula": "H2O",
+          "massa": 36
+        },
+        "modelo": [
+          "{mol:n} = {massa:m} / M({formula:fórmula})",
+          "{particulas:N} = {mol:n}·6,02·10^23"
+        ]
+      },
+      {
+        "grupo": "Substâncias e reações",
+        "rota": "composicao-percentual",
+        "titulo": "Composição percentual",
+        "instrucao": "A massa da amostra é opcional: com ela, sai também a massa de cada elemento.",
+        "campos": [
+          {
+            "nome": "formula",
+            "rotulo": "Fórmula",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "massa",
+            "rotulo": "Massa da amostra (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "g"
+          }
+        ],
+        "exemplo": {
+          "formula": "CaCO3",
+          "massa": 50
+        },
+        "modelo": [
+          "% do elemento = 100·(massa do elemento em 1 mol) / M({formula:fórmula})",
+          "Massa do elemento na amostra = %·{massa:m} / 100"
+        ]
+      },
+      {
+        "grupo": "Substâncias e reações",
+        "rota": "formula-minima",
+        "titulo": "Fórmula mínima e molecular",
+        "instrucao": "Informe os elementos e as porcentagens (ou massas) na mesma ordem, separados por ponto e vírgula. Com a massa molar, sai também a fórmula molecular.",
+        "campos": [
+          {
+            "nome": "elementos",
+            "rotulo": "Elementos",
+            "tipo": "texto",
+            "obrigatorio": true,
+            "linha_propria": true
+          },
+          {
+            "nome": "massas",
+            "rotulo": "Porcentagens ou massas",
+            "tipo": "lista",
+            "obrigatorio": true
+          },
+          {
+            "nome": "massa_molar",
+            "rotulo": "Massa molar (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "g/mol"
+          }
+        ],
+        "exemplo": {
+          "elementos": "C; H; O",
+          "massas": [
+            40,
+            6.7,
+            53.3
+          ],
+          "massa_molar": 180
+        },
+        "modelo": [
+          "nº de mols de cada elemento = {massas:% ou massa||; } / massa atômica",
+          "molecular = mínima × ({massa_molar:M} / M da mínima)"
+        ]
       },
       {
         "grupo": "Soluções",
@@ -2816,7 +4782,11 @@
           "soluto": "NaOH",
           "massa": 20,
           "volume": 0.5
-        }
+        },
+        "modelo": [
+          "{molaridade:ℳ} = {massa:m} / (M({soluto:soluto})·{volume:V})",
+          "C = {massa:m} / {volume:V}"
+        ]
       },
       {
         "grupo": "Soluções",
@@ -2853,7 +4823,10 @@
           "c1": 2,
           "v1": 100,
           "v2": 400
-        }
+        },
+        "modelo": [
+          "{c1:C₁}·{v1:V₁} = {c2:C₂}·{v2:V₂}"
+        ]
       },
       {
         "grupo": "Soluções",
@@ -2890,7 +4863,12 @@
         ],
         "exemplo": {
           "h": 0.001
-        }
+        },
+        "modelo": [
+          "{ph:pH} = -log {h:[H⁺]}",
+          "{poh:pOH} = -log {oh:[OH⁻]}",
+          "{ph:pH} + {poh:pOH} = 14"
+        ]
       },
       {
         "grupo": "Soluções",
@@ -2931,7 +4909,10 @@
           "k": 0.52,
           "w": 1,
           "i": 2
-        }
+        },
+        "modelo": [
+          "{dt:ΔT} = {k:K}·{w:W}·{i:i}"
+        ]
       },
       {
         "grupo": "Soluções",
@@ -2980,7 +4961,10 @@
           "m": 0.15,
           "t": 310,
           "i": 2
-        }
+        },
+        "modelo": [
+          "{pressao:π} = {m:ℳ}·{r:R}·{t:T}·{i:i}"
+        ]
       },
       {
         "grupo": "Soluções",
@@ -3010,7 +4994,148 @@
             200,
             100
           ]
-        }
+        },
+        "modelo": [
+          "C = (C₁·V₁ + C₂·V₂ + …) / ({volumes:V₁ + V₂ + …|| + })",
+          "C₁; C₂; … = {concentracoes:concentrações||; }"
+        ]
+      },
+      {
+        "grupo": "Soluções",
+        "rota": "titulacao",
+        "titulo": "Titulação ácido-base",
+        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos. Use a mesma unidade nos dois volumes.",
+        "campos": [
+          {
+            "nome": "ca",
+            "rotulo": "Concentração do ácido (Cₐ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol/L"
+          },
+          {
+            "nome": "va",
+            "rotulo": "Volume do ácido (Vₐ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mL"
+          },
+          {
+            "nome": "x",
+            "rotulo": "H⁺ por ácido (x)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 1
+          },
+          {
+            "nome": "cb",
+            "rotulo": "Concentração da base (Cᵦ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol/L"
+          },
+          {
+            "nome": "vb",
+            "rotulo": "Volume da base (Vᵦ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mL"
+          },
+          {
+            "nome": "y",
+            "rotulo": "OH⁻ por base (y)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 1
+          }
+        ],
+        "exemplo": {
+          "va": 25,
+          "x": 2,
+          "cb": 0.1,
+          "vb": 50
+        },
+        "modelo": [
+          "{ca:Cₐ}·{va:Vₐ}·{x:x} = {cb:Cᵦ}·{vb:Vᵦ}·{y:y}"
+        ]
+      },
+      {
+        "grupo": "Soluções",
+        "rota": "produto-de-solubilidade",
+        "titulo": "Produto de solubilidade (Kps)",
+        "instrucao": "Preencha a solubilidade ou o Kps. x e y são os índices da fórmula do sal: em PbI₂, x = 1 e y = 2.",
+        "campos": [
+          {
+            "nome": "cations",
+            "rotulo": "Cátions por fórmula (x)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 1
+          },
+          {
+            "nome": "anions",
+            "rotulo": "Ânions por fórmula (y)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 1
+          },
+          {
+            "nome": "solubilidade",
+            "rotulo": "Solubilidade (S)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol/L"
+          },
+          {
+            "nome": "kps",
+            "rotulo": "Kps",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "cations": 1,
+          "anions": 2,
+          "solubilidade": 0.001
+        },
+        "modelo": [
+          "{kps:Kps} = ({cations:x}·{solubilidade:S})^[{cations:x}]·({anions:y}·{solubilidade:S})^[{anions:y}]"
+        ]
+      },
+      {
+        "grupo": "Soluções",
+        "rota": "constante-de-ionizacao",
+        "titulo": "Constante de ionização (Ostwald)",
+        "instrucao": "Preencha 2 dos 3 campos. Vale para ácidos e bases fracos. Para potências de 10, escreva 1,8*10^-5.",
+        "campos": [
+          {
+            "nome": "constante",
+            "rotulo": "Constante (Ka ou Kb)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "alfa",
+            "rotulo": "Grau de ionização (α)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "%"
+          },
+          {
+            "nome": "molaridade",
+            "rotulo": "Molaridade (ℳ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol/L"
+          }
+        ],
+        "exemplo": {
+          "alfa": 2,
+          "molaridade": 0.05
+        },
+        "modelo": [
+          "{constante:K} = ({alfa:α|%})²·{molaridade:ℳ} / (1 - {alfa:α|%})"
+        ]
       },
       {
         "grupo": "Gases",
@@ -3059,7 +5184,10 @@
           "p": 2,
           "v": 12.3,
           "t": 300
-        }
+        },
+        "modelo": [
+          "{p:P}·{v:V} = {n:n}·{r:R}·{t:T}"
+        ]
       },
       {
         "grupo": "Reações",
@@ -3100,7 +5228,10 @@
           "dc": 0.6,
           "a": 2,
           "t": 10
-        }
+        },
+        "modelo": [
+          "{v:v} = {dc:Δ[X]} / ({a:a}·{t:Δt})"
+        ]
       },
       {
         "grupo": "Reações",
@@ -3129,7 +5260,11 @@
             -394,
             -286
           ]
-        }
+        },
+        "modelo": [
+          "ΔH = ΣH(produtos) - ΣH(reagentes)",
+          "H, na ordem da equação = {entalpias:H₁; H₂; …||; }"
+        ]
       },
       {
         "grupo": "Reações",
@@ -3167,7 +5302,12 @@
             2,
             1
           ]
-        }
+        },
+        "modelo": [
+          "v = {k:k}·[A]^a·[B]^b·…",
+          "[A]; [B]; … = {concentracoes:concentrações||; }",
+          "a; b; … = {ordens:ordens||; }"
+        ]
       },
       {
         "grupo": "Reações",
@@ -3195,7 +5335,105 @@
             2,
             4
           ]
-        }
+        },
+        "modelo": [
+          "a A + b B ⇌ c C + d D",
+          "Kc = [C]^c·[D]^d / ([A]^a·[B]^b)",
+          "Concentrações, na ordem da equação = {concentracoes:[A]; [B]; [C]; [D]||; }"
+        ]
+      },
+      {
+        "grupo": "Reações",
+        "rota": "energia-de-ligacao",
+        "titulo": "Entalpia por energias de ligação",
+        "instrucao": "Conte as ligações pela equação balanceada. Informe quantidades e energias na mesma ordem, separadas por ponto e vírgula.",
+        "campos": [
+          {
+            "nome": "quantidades_rompidas",
+            "rotulo": "Ligações rompidas: quantidades",
+            "tipo": "lista",
+            "obrigatorio": true
+          },
+          {
+            "nome": "energias_rompidas",
+            "rotulo": "Ligações rompidas: energias",
+            "tipo": "lista",
+            "obrigatorio": true,
+            "unidade": "kJ/mol"
+          },
+          {
+            "nome": "quantidades_formadas",
+            "rotulo": "Ligações formadas: quantidades",
+            "tipo": "lista",
+            "obrigatorio": true
+          },
+          {
+            "nome": "energias_formadas",
+            "rotulo": "Ligações formadas: energias",
+            "tipo": "lista",
+            "obrigatorio": true,
+            "unidade": "kJ/mol"
+          }
+        ],
+        "exemplo": {
+          "quantidades_rompidas": [
+            1,
+            1
+          ],
+          "energias_rompidas": [
+            436,
+            243
+          ],
+          "quantidades_formadas": [
+            2
+          ],
+          "energias_formadas": [
+            432
+          ]
+        },
+        "modelo": [
+          "ΔH = Σ (quantidade × energia) das rompidas - Σ (quantidade × energia) das formadas",
+          "Rompidas: ({quantidades_rompidas:quantidades||; }) × ({energias_rompidas:energias||; })",
+          "Formadas: ({quantidades_formadas:quantidades||; }) × ({energias_formadas:energias||; })"
+        ]
+      },
+      {
+        "grupo": "Reações",
+        "rota": "lei-de-hess",
+        "titulo": "Lei de Hess",
+        "instrucao": "Informe o ΔH de cada equação e o fator aplicado a ela: 1 mantém, -1 inverte, 2 dobra. Separe com ponto e vírgula.",
+        "campos": [
+          {
+            "nome": "entalpias",
+            "rotulo": "ΔH das equações",
+            "tipo": "lista",
+            "obrigatorio": true,
+            "unidade": "kJ"
+          },
+          {
+            "nome": "fatores",
+            "rotulo": "Fatores",
+            "tipo": "lista",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "entalpias": [
+            -394,
+            -286,
+            -891
+          ],
+          "fatores": [
+            1,
+            2,
+            -1
+          ]
+        },
+        "modelo": [
+          "ΔH = f₁·ΔH₁ + f₂·ΔH₂ + …",
+          "ΔH₁; ΔH₂; … = {entalpias:entalpias||; }",
+          "f₁; f₂; … = {fatores:fatores||; }"
+        ]
       },
       {
         "grupo": "Eletroquímica",
@@ -3251,7 +5489,10 @@
           "i": 10,
           "t": 1930,
           "z": 2
-        }
+        },
+        "modelo": [
+          "{m:m} = {molar:M}·{i:i}·{t:t} / ({z:z}·{f:F})"
+        ]
       },
       {
         "grupo": "Eletroquímica",
@@ -3291,7 +5532,12 @@
           "potencial1": -0.76,
           "especie2": "Cu",
           "potencial2": 0.34
-        }
+        },
+        "modelo": [
+          "ΔE° = E°(maior) - E°(menor)",
+          "E°({especie1:espécie 1}) = {potencial1:E₁}",
+          "E°({especie2:espécie 2}) = {potencial2:E₂}"
+        ]
       },
       {
         "grupo": "Radioatividade",
@@ -3328,7 +5574,135 @@
           "inicial": 80,
           "tempo": 15,
           "meia_vida": 5
-        }
+        },
+        "modelo": [
+          "{final:m} = {inicial:m₀} / 2^[{tempo:t} / {meia_vida:P}]"
+        ]
+      },
+      {
+        "grupo": "Radioatividade",
+        "rota": "emissoes-radioativas",
+        "titulo": "Emissões alfa e beta",
+        "instrucao": "Para achar o núcleo final, preencha α e β. Para contar as emissões, preencha o elemento e a massa finais.",
+        "campos": [
+          {
+            "nome": "elemento",
+            "rotulo": "Elemento inicial (símbolo ou Z)",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "massa",
+            "rotulo": "Massa inicial (A)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "alfas",
+            "rotulo": "Emissões alfa (α)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "betas",
+            "rotulo": "Emissões beta (β)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "elemento_final",
+            "rotulo": "Elemento final (símbolo ou Z')",
+            "tipo": "texto",
+            "obrigatorio": false
+          },
+          {
+            "nome": "massa_final",
+            "rotulo": "Massa final (A')",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "elemento": "Th",
+          "massa": 232,
+          "elemento_final": "Pb",
+          "massa_final": 208
+        },
+        "modelo": [
+          "{massa:A} = {massa_final:A'} + 4·{alfas:α}",
+          "Z = Z' + 2·{alfas:α} - {betas:β}"
+        ]
+      },
+      {
+        "grupo": "Estrutura atômica",
+        "rota": "particulas-do-atomo",
+        "titulo": "Partículas do átomo",
+        "instrucao": "Preencha o elemento (símbolo ou número atômico) e o número de massa ou o de nêutrons. A carga é 0 no átomo neutro.",
+        "campos": [
+          {
+            "nome": "elemento",
+            "rotulo": "Elemento (símbolo ou Z)",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "massa",
+            "rotulo": "Número de massa (A)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "neutrons",
+            "rotulo": "Nêutrons (n)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "carga",
+            "rotulo": "Carga do íon",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 0
+          }
+        ],
+        "exemplo": {
+          "elemento": "Fe",
+          "massa": 56,
+          "carga": 3
+        },
+        "modelo": [
+          "{massa:A} = Z + {neutrons:n}",
+          "elétrons = Z - {carga:carga}"
+        ]
+      },
+      {
+        "grupo": "Estrutura atômica",
+        "rota": "distribuicao-eletronica",
+        "titulo": "Distribuição eletrônica",
+        "instrucao": "Escreva o símbolo ou o número atômico. Para íons, informe a carga: 2 para Fe²⁺, -1 para Cl⁻.",
+        "campos": [
+          {
+            "nome": "elemento",
+            "rotulo": "Elemento (símbolo ou Z)",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "carga",
+            "rotulo": "Carga do íon",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 0
+          }
+        ],
+        "exemplo": {
+          "elemento": "Fe",
+          "carga": 2
+        },
+        "modelo": [
+          "elétrons = Z - {carga:carga}",
+          "1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p"
+        ]
       }
     ]
   },
@@ -3359,7 +5733,10 @@
         "exemplo": {
           "genotipo1": "AaBb",
           "genotipo2": "AaBb"
-        }
+        },
+        "modelo": [
+          "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
+        ]
       },
       {
         "grupo": "Leis de Mendel",
@@ -3408,7 +5785,255 @@
           "genotipo1": "Aa",
           "genotipo2": "Aa",
           "tipo": "incompleta"
+        },
+        "modelo": {
+          "campo": "tipo",
+          "opcoes": {
+            "incompleta": [
+              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
+            ],
+            "codominancia": [
+              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
+            ],
+            "letal_dominante": [
+              "P = combinações favoráveis / combinações que sobrevivem"
+            ],
+            "letal_recessivo": [
+              "P = combinações favoráveis / combinações que sobrevivem"
+            ]
+          }
         }
+      },
+      {
+        "grupo": "Leis de Mendel",
+        "rota": "gametas",
+        "titulo": "Tipos de gametas",
+        "instrucao": "Duas letras por gene, até 10 genes. Preencha o indivíduo 2 para ver as combinações do cruzamento.",
+        "campos": [
+          {
+            "nome": "genotipo",
+            "rotulo": "Indivíduo 1",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "genotipo2",
+            "rotulo": "Indivíduo 2 (opcional)",
+            "tipo": "texto",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "genotipo": "AaBbCc",
+          "genotipo2": "AaBbCc"
+        },
+        "modelo": [
+          "tipos de gametas = 2^n, com n = número de pares heterozigotos",
+          "combinações = gametas do {genotipo:indivíduo 1} × gametas do {genotipo2:indivíduo 2}"
+        ]
+      },
+      {
+        "grupo": "Leis de Mendel",
+        "rota": "descendencia",
+        "titulo": "Probabilidade na descendência",
+        "instrucao": "Informe a chance de cada filho ter a característica, como 1/4 em Aa × Aa. Escolha o sexo só se a pergunta pedir menina ou menino.",
+        "campos": [
+          {
+            "nome": "chance",
+            "rotulo": "Chance em cada filho (p)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "filhos",
+            "rotulo": "Total de filhos (n)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "afetados",
+            "rotulo": "Filhos com a característica (k)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "condicao",
+            "rotulo": "Condição",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              [
+                "qualquer_ordem",
+                "Exatamente k, em qualquer ordem"
+              ],
+              [
+                "ordem_definida",
+                "Exatamente k, em uma ordem definida"
+              ],
+              [
+                "ao_menos",
+                "Ao menos k"
+              ]
+            ]
+          },
+          {
+            "nome": "sexo",
+            "rotulo": "Sexo desses filhos",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              [
+                "indiferente",
+                "Não importa"
+              ],
+              [
+                "menina",
+                "Menina"
+              ],
+              [
+                "menino",
+                "Menino"
+              ]
+            ]
+          }
+        ],
+        "exemplo": {
+          "chance": 0.25,
+          "filhos": 3,
+          "afetados": 1,
+          "condicao": "qualquer_ordem",
+          "sexo": "indiferente"
+        },
+        "modelo": {
+          "campo": "condicao",
+          "opcoes": {
+            "qualquer_ordem": [
+              "P = C({filhos:n}, {afetados:k})·p^[{afetados:k}]·(1 - p)^[{filhos:n} - {afetados:k}]",
+              "p = {chance:chance em cada filho}, multiplicada por 1/2 se o sexo importar"
+            ],
+            "ordem_definida": [
+              "P = p^[{afetados:k}]·(1 - p)^[{filhos:n} - {afetados:k}]",
+              "p = {chance:chance em cada filho}, multiplicada por 1/2 se o sexo importar"
+            ],
+            "ao_menos": [
+              "P = 1 - [P(0) + P(1) + … + P({afetados:k} - 1)]",
+              "P(i) = C({filhos:n}, i)·p^i·(1 - p)^[{filhos:n} - i]",
+              "p = {chance:chance em cada filho}, multiplicada por 1/2 se o sexo importar"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "Leis de Mendel",
+        "rota": "alelos-multiplos",
+        "titulo": "Alelos múltiplos (coelhos)",
+        "instrucao": "Escolha o genótipo dos dois coelhos. Entre parênteses está a pelagem de cada um.",
+        "campos": [
+          {
+            "nome": "genotipo1",
+            "rotulo": "Coelho 1",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "C/C",
+                "CC (selvagem)"
+              ],
+              [
+                "C/cch",
+                "Ccᶜʰ (selvagem)"
+              ],
+              [
+                "C/ch",
+                "Ccʰ (selvagem)"
+              ],
+              [
+                "C/c",
+                "Cc (selvagem)"
+              ],
+              [
+                "cch/cch",
+                "cᶜʰcᶜʰ (chinchila)"
+              ],
+              [
+                "cch/ch",
+                "cᶜʰcʰ (chinchila)"
+              ],
+              [
+                "cch/c",
+                "cᶜʰc (chinchila)"
+              ],
+              [
+                "ch/ch",
+                "cʰcʰ (himalaia)"
+              ],
+              [
+                "ch/c",
+                "cʰc (himalaia)"
+              ],
+              [
+                "c/c",
+                "cc (albino)"
+              ]
+            ]
+          },
+          {
+            "nome": "genotipo2",
+            "rotulo": "Coelho 2",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "C/C",
+                "CC (selvagem)"
+              ],
+              [
+                "C/cch",
+                "Ccᶜʰ (selvagem)"
+              ],
+              [
+                "C/ch",
+                "Ccʰ (selvagem)"
+              ],
+              [
+                "C/c",
+                "Cc (selvagem)"
+              ],
+              [
+                "cch/cch",
+                "cᶜʰcᶜʰ (chinchila)"
+              ],
+              [
+                "cch/ch",
+                "cᶜʰcʰ (chinchila)"
+              ],
+              [
+                "cch/c",
+                "cᶜʰc (chinchila)"
+              ],
+              [
+                "ch/ch",
+                "cʰcʰ (himalaia)"
+              ],
+              [
+                "ch/c",
+                "cʰc (himalaia)"
+              ],
+              [
+                "c/c",
+                "cc (albino)"
+              ]
+            ]
+          }
+        ],
+        "exemplo": {
+          "genotipo1": "C/ch",
+          "genotipo2": "cch/c"
+        },
+        "modelo": [
+          "Dominância: C > c^[ch] > c^[h] > c",
+          "P = combinações favoráveis / total de combinações dos gametas"
+        ]
       },
       {
         "grupo": "Interação e ligação",
@@ -3461,6 +6086,27 @@
           "genotipo1": "AaBb",
           "genotipo2": "AaBb",
           "tipo": "epistasia_recessiva"
+        },
+        "modelo": {
+          "campo": "tipo",
+          "opcoes": {
+            "complementares": [
+              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
+            ],
+            "epistasia_recessiva": [
+              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
+            ],
+            "epistasia_dominante": [
+              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
+            ],
+            "duplicados": [
+              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
+            ],
+            "quantitativa": [
+              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})",
+              "número máximo de fenótipos = 2·n + 1"
+            ]
+          }
         }
       },
       {
@@ -3508,7 +6154,12 @@
         "exemplo": {
           "arranjo": "cis",
           "taxa": 20
-        }
+        },
+        "modelo": [
+          "{taxa:taxa|%} = {recombinantes:recombinantes} / ({parentais:parentais} + {recombinantes:recombinantes})",
+          "cada gameta parental = (100% - {taxa:taxa|%}) / 2",
+          "cada gameta recombinante = {taxa:taxa|%} / 2"
+        ]
       },
       {
         "grupo": "Interação e ligação",
@@ -3542,7 +6193,60 @@
           "ab": 17,
           "bc": 5,
           "ac": 12
-        }
+        },
+        "modelo": [
+          "maior distância = soma das outras duas",
+          "A-B = {ab:AB}; B-C = {bc:BC}; A-C = {ac:AC}"
+        ]
+      },
+      {
+        "grupo": "Interação e ligação",
+        "rota": "heranca-quantitativa",
+        "titulo": "Herança quantitativa",
+        "instrucao": "Informe os valores extremos (como os de aabb e AABB) e o número de pares de genes ou o de fenótipos.",
+        "campos": [
+          {
+            "nome": "minimo",
+            "rotulo": "Valor mínimo",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "maximo",
+            "rotulo": "Valor máximo",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "genes",
+            "rotulo": "Pares de genes (n)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "fenotipos",
+            "rotulo": "Número de fenótipos",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "alelos",
+            "rotulo": "Alelos aditivos do indivíduo (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "minimo": 1500,
+          "maximo": 2500,
+          "genes": 2,
+          "alelos": 2
+        },
+        "modelo": [
+          "{fenotipos:fenótipos} = 2·{genes:n} + 1",
+          "efeito de cada alelo = ({maximo:máximo} - {minimo:mínimo}) / (2·{genes:n})",
+          "valor = {minimo:mínimo} + {alelos:alelos aditivos}·efeito"
+        ]
       },
       {
         "grupo": "Grupos sanguíneos e sexo",
@@ -3580,7 +6284,11 @@
           "pai": "Bi",
           "rh_mae": "rr",
           "rh_pai": "Rr"
-        }
+        },
+        "modelo": [
+          "P = casos favoráveis / (alelos da {mae:mãe} × alelos do {pai:pai})",
+          "P(ABO e Rh) = P(ABO)·P(Rh)"
+        ]
       },
       {
         "grupo": "Grupos sanguíneos e sexo",
@@ -3621,6 +6329,99 @@
           "mae": "XAXa",
           "pai": "XAY",
           "heranca": "recessiva"
+        },
+        "modelo": [
+          "filha = X da {mae:mãe} + X do {pai:pai}",
+          "filho homem = X da {mae:mãe} + Y do {pai:pai}",
+          "P(afetado) = [P(entre as filhas) + P(entre os filhos homens)] / 2"
+        ]
+      },
+      {
+        "grupo": "Grupos sanguíneos e sexo",
+        "rota": "influenciada-pelo-sexo",
+        "titulo": "Influenciada pelo sexo e restrita ao Y",
+        "instrucao": "Na calvície, C é dominante nos homens e recessivo nas mulheres: use CC, Cc ou cc.",
+        "campos": [
+          {
+            "nome": "tipo",
+            "rotulo": "Tipo de herança",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "linha_propria": true,
+            "opcoes": [
+              [
+                "influenciada",
+                "Influenciada pelo sexo (calvície)"
+              ],
+              [
+                "restrita_y",
+                "Restrita ao cromossomo Y"
+              ]
+            ]
+          },
+          {
+            "nome": "mae",
+            "rotulo": "Mãe",
+            "tipo": "texto",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "tipo",
+              "valores": [
+                "influenciada"
+              ]
+            }
+          },
+          {
+            "nome": "pai",
+            "rotulo": "Pai",
+            "tipo": "texto",
+            "obrigatorio": false,
+            "quando": {
+              "campo": "tipo",
+              "valores": [
+                "influenciada"
+              ]
+            }
+          },
+          {
+            "nome": "pai_afetado",
+            "rotulo": "O pai tem a característica?",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              [
+                "sim",
+                "Sim"
+              ],
+              [
+                "nao",
+                "Não"
+              ]
+            ],
+            "quando": {
+              "campo": "tipo",
+              "valores": [
+                "restrita_y"
+              ]
+            }
+          }
+        ],
+        "exemplo": {
+          "tipo": "influenciada",
+          "mae": "Cc",
+          "pai": "Cc"
+        },
+        "modelo": {
+          "campo": "tipo",
+          "opcoes": {
+            "influenciada": [
+              "P(afetado) = [P(entre as filhas) + P(entre os filhos homens)] / 2"
+            ],
+            "restrita_y": [
+              "filha = X da mãe + X do pai",
+              "filho homem = X da mãe + Y do pai"
+            ]
+          }
         }
       },
       {
@@ -3663,6 +6464,160 @@
         "exemplo": {
           "recessivos": 0.04,
           "populacao": 1000
+        },
+        "modelo": [
+          "{p:p} + {q:q} = 1",
+          "{p:p}² + 2·{p:p}·{q:q} + {q:q}² = 1",
+          "{recessivos:aa} = {q:q}²",
+          "{dominantes:(AA + Aa)} = 1 - {q:q}²",
+          "indivíduos = frequência·{populacao:população}"
+        ]
+      },
+      {
+        "grupo": "DNA e proteínas",
+        "rota": "sintese-proteica",
+        "titulo": "Transcrição e tradução",
+        "instrucao": "Escreva as bases, com ou sem espaços e hifens. A fita molde é lida no sentido 3' → 5'; a codificante e o RNAm, no sentido 5' → 3'.",
+        "campos": [
+          {
+            "nome": "sequencia",
+            "rotulo": "Sequência de bases",
+            "tipo": "texto",
+            "obrigatorio": true,
+            "linha_propria": true
+          },
+          {
+            "nome": "fita",
+            "rotulo": "A sequência é",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              [
+                "molde",
+                "Fita molde do DNA"
+              ],
+              [
+                "codificante",
+                "Fita codificante do DNA"
+              ],
+              [
+                "rnam",
+                "RNAm"
+              ]
+            ]
+          },
+          {
+            "nome": "inicio",
+            "rotulo": "Ler a partir",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              [
+                "primeira_base",
+                "Da primeira base"
+              ],
+              [
+                "aug",
+                "Do primeiro AUG"
+              ]
+            ]
+          }
+        ],
+        "exemplo": {
+          "sequencia": "TAC AAA CCG ATT",
+          "fita": "molde",
+          "inicio": "primeira_base"
+        },
+        "modelo": {
+          "campo": "fita",
+          "opcoes": {
+            "molde": [
+              "DNA → RNAm: A → U, T → A, C → G, G → C",
+              "aminoácidos = bases traduzidas / 3"
+            ],
+            "codificante": [
+              "DNA → RNAm: T → U; A, C e G não mudam",
+              "aminoácidos = bases traduzidas / 3"
+            ],
+            "rnam": [
+              "aminoácidos = bases traduzidas / 3"
+            ]
+          }
+        }
+      },
+      {
+        "grupo": "DNA e proteínas",
+        "rota": "chargaff",
+        "titulo": "Regra de Chargaff",
+        "instrucao": "Informe a porcentagem de uma das bases em um DNA de fita dupla. Com o total de bases das duas fitas, saem também as quantidades.",
+        "campos": [
+          {
+            "nome": "base",
+            "rotulo": "Base conhecida",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "A",
+                "Adenina (A)"
+              ],
+              [
+                "T",
+                "Timina (T)"
+              ],
+              [
+                "C",
+                "Citosina (C)"
+              ],
+              [
+                "G",
+                "Guanina (G)"
+              ]
+            ]
+          },
+          {
+            "nome": "porcentagem",
+            "rotulo": "Porcentagem dessa base",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "%"
+          },
+          {
+            "nome": "total",
+            "rotulo": "Total de bases (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "base": "C",
+          "porcentagem": 20,
+          "total": 1000
+        },
+        "modelo": {
+          "campo": "base",
+          "opcoes": {
+            "A": [
+              "T = A = {porcentagem:porcentagem de A|%}",
+              "C = G = 50% - {porcentagem:porcentagem de A|%}",
+              "quantidade = porcentagem·{total:total de bases}"
+            ],
+            "T": [
+              "A = T = {porcentagem:porcentagem de T|%}",
+              "C = G = 50% - {porcentagem:porcentagem de T|%}",
+              "quantidade = porcentagem·{total:total de bases}"
+            ],
+            "C": [
+              "G = C = {porcentagem:porcentagem de C|%}",
+              "A = T = 50% - {porcentagem:porcentagem de C|%}",
+              "quantidade = porcentagem·{total:total de bases}"
+            ],
+            "G": [
+              "C = G = {porcentagem:porcentagem de G|%}",
+              "A = T = 50% - {porcentagem:porcentagem de G|%}",
+              "quantidade = porcentagem·{total:total de bases}"
+            ]
+          }
         }
       }
     ]

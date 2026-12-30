@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
 from app.comum.registro import registrar, registrar_relacoes
-from app.fisica import circuitos, energia, movimentos, muv, newton, optica, relacoes, termologia
+from app.fisica import circuitos, energia, movimentos, muv, newton, optica, oscilacoes, relacoes, termologia
 
 rotas = APIRouter(prefix="/fisica", tags=["Física"])
 
@@ -123,3 +123,8 @@ registrar(rotas, "primeira-lei-termodinamica", "1ª lei da termodinâmica", term
 registrar(rotas, "maquina-termica", "Rendimento de máquina térmica", termologia.resolver_maquina)
 registrar(rotas, "espelhos-e-lentes", "Espelhos esféricos e lentes", optica.resolver_imagem)
 registrar(rotas, "refracao", "Refração e reflexão total", optica.resolver_refracao)
+registrar(rotas, "encontro-de-moveis", "Encontro de dois móveis", movimentos.resolver_encontro)
+registrar(rotas, "periodo-de-oscilacao", "Pêndulo simples e sistema massa-mola", oscilacoes.resolver_mhs)
+registrar(rotas, "nivel-sonoro", "Nível sonoro em decibéis", oscilacoes.resolver_nivel_sonoro)
+registrar(rotas, "gerador-real", "Gerador elétrico real", circuitos.resolver_gerador)
+registrar(rotas, "capacitor", "Carga e energia de um capacitor", circuitos.resolver_capacitor)

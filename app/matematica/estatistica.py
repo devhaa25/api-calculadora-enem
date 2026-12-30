@@ -5,7 +5,7 @@ from fractions import Fraction
 from math import sqrt
 
 from app.comum.formato import numero, par
-from app.comum.modelos import ErroCalculo, Resposta
+from app.comum.modelos import ErroCalculo, Lista, Resposta
 
 ITENS_EXIBIDOS = 15
 
@@ -70,4 +70,28 @@ def resolver(valores: list[float]) -> Resposta:
             "media": float(media), "mediana": float(mediana), "modas": [float(m) for m in modas],
             "variancia": float(variancia), "desvio_padrao": desvio,
         },
+    )
+
+
+def resolver_ponderada(valores: Lista, pesos: Lista) -> Resposta:
+    if len(valores) != len(pesos):
+        raise ErroCalculo("Informe um peso para cada valor, na mesma ordem.")
+    if any(p < 0 for p in pesos) or not any(pesos):
+        raise ErroCalculo("Os pesos não podem ser negativos, e pelo menos um deve ser maior que zero.")
+    v, p = ([Fraction(str(x)) for x in lista] for lista in (valores, pesos))
+    soma, total = sum(x * y for x, y in zip(v, p)), sum(p)
+    media = soma / total
+    return Resposta(
+        materia="matematica",
+        titulo="Média ponderada",
+        resultado=f"Média = {numero(media)}",
+        formula="média = (x₁·p₁ + x₂·p₂ + … + xₙ·pₙ) / (p₁ + p₂ + … + pₙ)",
+        dados={"valores": "; ".join(map(numero, valores)), "pesos": "; ".join(map(numero, pesos))},
+        passos=[
+            f"Cada valor vezes o seu peso: {' + '.join(f'{par(x)}·{numero(y)}' for x, y in zip(v, p))} = {numero(soma)}",
+            f"Soma dos pesos: {' + '.join(map(numero, p))} = {numero(total)}",
+            f"Média = {numero(soma)} / {numero(total)} = {numero(media)}",
+        ],
+        explicacao="O peso diz quantas vezes cada valor conta. Com todos os pesos iguais, o resultado é a média comum.",
+        valores={"media": float(media)},
     )

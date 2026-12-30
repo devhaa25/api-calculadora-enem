@@ -4,6 +4,7 @@
 //   {campo:símbolo}             símbolo enquanto o campo está vazio, valor depois
 //   {campo:símbolo|sufixo}      sufixo junto ao valor, como ° ou %
 //   {campo:símbolo|sufixo|sep}  lista: cada item com o sufixo, unidos pelo separador
+//   {campo:símbolo|sufixo|sep|prefixo}  o mesmo, com algo antes de cada item, como "1 / "
 //   {#campo:símbolo}            quantidade de itens da lista
 //   {!variacoes}                fatores dos aumentos e descontos
 import { montarFormula } from "./formula.js";
@@ -44,14 +45,14 @@ export function montarModelo(modelo, texto, tipoDe) {
     const [referencia, resto = ""] = codigo.split(/:(.*)/s);
     const contar = referencia[0] === "#";
     const campo = contar ? referencia.slice(1) : referencia;
-    const [simbolo, sufixo = "", separador = ""] = resto.split("|");
+    const [simbolo, sufixo = "", separador = "", prefixo = ""] = resto.split("|");
     const digitado = texto(campo).trim();
     // Os números da matriz são digitados nela mesma; aqui aparece só a letra.
     if (tipoDe(campo) === "matriz") return [marca(campo, Boolean(digitado), simbolo)];
     if (tipoDe(campo) === "lista") {
       const lista = itens(digitado);
-      if (!lista.length) return [marca(campo, false, simbolo)];
-      return [marca(campo, true, ...montarFormula(contar ? String(lista.length) : lista.map((v) => formatar(v) + sufixo).join(separador)))];
+      if (!lista.length) return [marca(campo, false, ...montarFormula(simbolo, opcoes))];
+      return [marca(campo, true, ...montarFormula(contar ? String(lista.length) : lista.map((v) => prefixo + formatar(v) + sufixo).join(separador)))];
     }
     if (digitado && valido(digitado)) return [marca(campo, true, ...montarFormula(formatar(digitado) + sufixo))];
     return [marca(campo, false, ...montarFormula(simbolo, opcoes))];

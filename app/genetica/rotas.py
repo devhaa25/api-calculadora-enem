@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
 from app.comum.registro import registrar
-from app.genetica import cruzamento, hardy_weinberg, interacoes, ligada_ao_sexo, sangue
+from app.genetica import cruzamento, descendencia, hardy_weinberg, herancas, interacoes, ligada_ao_sexo, molecular, sangue
 
 rotas = APIRouter(prefix="/genetica", tags=["Genética"])
 
@@ -71,3 +71,10 @@ registrar(rotas, "dominancia-e-letais", "Dominância incompleta, codominância e
 registrar(rotas, "interacao-genica", "Interação gênica e herança quantitativa", interacoes.resolver_interacao)
 registrar(rotas, "ligacao-genica", "Ligação gênica e permutação", interacoes.resolver_ligacao)
 registrar(rotas, "mapa-genico", "Mapa gênico", interacoes.resolver_mapa)
+registrar(rotas, "gametas", "Tipos de gametas e combinações possíveis", descendencia.resolver_gametas)
+registrar(rotas, "descendencia", "Probabilidade na descendência", descendencia.resolver_descendencia)
+registrar(rotas, "heranca-quantitativa", "Herança quantitativa: efeito de cada alelo", herancas.resolver_quantitativa)
+registrar(rotas, "alelos-multiplos", "Alelos múltiplos: pelagem de coelhos", herancas.resolver_alelos_multiplos)
+registrar(rotas, "influenciada-pelo-sexo", "Herança influenciada pelo sexo e restrita ao Y", herancas.resolver_sexo)
+registrar(rotas, "sintese-proteica", "Transcrição e tradução", molecular.resolver_sintese)
+registrar(rotas, "chargaff", "Regra de Chargaff", molecular.resolver_chargaff)

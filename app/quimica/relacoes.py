@@ -36,4 +36,10 @@ RELACOES = [
          "É a pressão que impede a passagem do solvente pela membrana semipermeável. Aplicar pressão maior que ela é a osmose reversa, usada para dessalinizar a água.",
          [Var("pressao", "Pressão osmótica", "π", "atm", -1), Var("m", "Molaridade", "ℳ", "mol/L", 1), R, T, FATOR],
          {"m": 0.15, "t": 310, "i": 2}, instrucao=KELVIN),
+    _rel("Soluções", "titulacao", "Titulação ácido-base", "Cₐ = Cᵦ·Vᵦ·y / (Vₐ·x)",
+         "No ponto de equivalência, os mols de H⁺ do ácido são iguais aos de OH⁻ da base: Cₐ·Vₐ·x = Cᵦ·Vᵦ·y. x é o número de H⁺ ionizáveis do ácido (1 no HCl, 2 no H2SO4) e y, o de OH⁻ da base (1 no NaOH, 2 no Ca(OH)2). O índice a indica o ácido e o β, a base.",
+         [Var("ca", "Concentração do ácido", "Cₐ", "mol/L", -1), Var("va", "Volume do ácido", "Vₐ", "mL", -1),
+          Var("x", "H⁺ por ácido", "x", "", -1, padrao=1), Var("cb", "Concentração da base", "Cᵦ", "mol/L", 1),
+          Var("vb", "Volume da base", "Vᵦ", "mL", 1), Var("y", "OH⁻ por base", "y", "", 1, padrao=1)],
+         {"va": 25, "x": 2, "cb": 0.1, "vb": 50}, instrucao="Deixe em branco 1 campo, entre os que não vêm preenchidos."),
 ]

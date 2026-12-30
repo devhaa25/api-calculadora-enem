@@ -15,6 +15,7 @@ ESPERADOS = {
     "gases": 3, "ondas": 0.5, "lei-de-coulomb": 0.6, "campo-eletrico": 900000, "potencial-eletrico": 180000,
     "energia-eletrica": 82.5, "forca-magnetica-carga": 0.04, "forca-magnetica-fio": 0.6, "campo-de-um-fio": 4e-5,
     "clapeyron": 1, "velocidade-media-reacao": 0.03, "eletrolise": 6.35, "coligativas": 1.04, "pressao-osmotica": 7.626,
+    "titulacao": 0.1, "alavanca": 400, "conducao-de-calor": 6000, "inducao-eletromagnetica": 12, "transformador": 12,
 }
 
 

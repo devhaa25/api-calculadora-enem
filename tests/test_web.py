@@ -43,10 +43,10 @@ def test_campos_e_exemplo(rota):
     assert r.status_code == 200, r.text
 
 
-@pytest.mark.parametrize("rota", [r for r in CALCULOS if r.startswith("/matematica/") and r != "/matematica/sistema-linear"])
+@pytest.mark.parametrize("rota", [r for r, c in CALCULOS.items() if "modelo" in c])
 def test_modelo_da_formula(rota):
     calculo = CALCULOS[rota]
-    campos = {c["nome"]: c for c in calculo["campos"]}
+    campos = {c["nome"]: c for c in calculo["campos"] if "nome" in c}
     modelo = calculo["modelo"]
     linhas = modelo
     if isinstance(modelo, dict):
@@ -54,7 +54,8 @@ def test_modelo_da_formula(rota):
         linhas = [linha for opcao in modelo["opcoes"].values() for linha in opcao]
     codigos = re.findall(r"\{([^{}]+)\}", " ".join(linhas))
     usados = {c.split(":")[0].lstrip("#") for c in codigos if c[0] != "!"}
-    assert usados <= set(campos)
+    # Estes campos não têm um texto que a tela possa colocar na fórmula.
+    assert usados <= {n for n, c in campos.items() if c["tipo"] not in ("marcar", "quantidades")}
     if not any(c[0] == "!" for c in codigos):
-        # Todo dado pedido ao aluno aparece em alguma parte da fórmula.
-        assert usados == {n for n, c in campos.items() if c["tipo"] != "escolha"}
+        # Todo número pedido ao aluno aparece em alguma parte da fórmula.
+        assert usados >= {n for n, c in campos.items() if c["tipo"] in ("numero", "lista", "matriz")}

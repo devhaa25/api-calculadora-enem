@@ -1,10 +1,10 @@
-"""Lei de Ohm, potência elétrica e associação de resistores."""
+"""Lei de Ohm, potência elétrica, associação de resistores, gerador real e capacitor."""
 
 from math import sqrt
 from typing import Literal
 
 from app.comum.formato import numero
-from app.comum.modelos import ErroCalculo, Resposta
+from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.comum.validacao import exigir_positivos
 
 UNIDADES = {"U": "V", "R": "Ω", "i": "A", "P": "W"}
@@ -107,4 +107,99 @@ def resolver_resistores(
         passos=passos,
         explicacao=explicacao,
         valores=valores,
+    )
+
+
+def resolver_gerador(
+    fem: Numero, resistencia_interna: Numero, resistencia_externa: Numero | None = None,
+    corrente: Numero | None = None, tensao: Numero | None = None,
+) -> Resposta:
+    if [resistencia_externa, corrente, tensao].count(None) != 2:
+        raise ErroCalculo("Informe exatamente 1 destes dados: resistência do circuito, corrente ou tensão nos terminais.")
+    exigir_positivos(
+        fem=fem, resistencia_interna=resistencia_interna, resistencia_externa=resistencia_externa,
+        corrente=corrente, tensao=tensao,
+    )
+    n, r = numero, resistencia_interna
+    dados = {"E": f"{n(fem)} V", "r": f"{n(r)} Ω"}
+    if resistencia_externa is not None:
+        dados["R"] = f"{n(resistencia_externa)} Ω"
+        corrente = fem / (resistencia_externa + r)
+        tensao = resistencia_externa * corrente
+        passos = [
+            f"Corrente: i = E / (R + r) = {n(fem)} / ({n(resistencia_externa)} + {n(r)}) = {n(corrente)} A",
+            f"Tensão nos terminais: U = E - r·i = {n(fem)} - {n(r)}·{n(corrente)} = {n(tensao)} V",
+        ]
+    elif corrente is not None:
+        dados["i"] = f"{n(corrente)} A"
+        tensao = fem - r * corrente
+        if tensao <= 1e-12 * fem:
+            raise ErroCalculo(f"A corrente deve ser menor que a de curto-circuito, E / r = {n(fem / r)} A.")
+        resistencia_externa = tensao / corrente
+        passos = [
+            f"Tensão nos terminais: U = E - r·i = {n(fem)} - {n(r)}·{n(corrente)} = {n(tensao)} V",
+            f"Resistência do circuito: R = U / i = {n(tensao)} / {n(corrente)} = {n(resistencia_externa)} Ω",
+        ]
+    else:
+        dados["U"] = f"{n(tensao)} V"
+        if tensao >= fem:
+            raise ErroCalculo("A tensão nos terminais deve ser menor que a força eletromotriz, pois parte dela se perde no gerador.")
+        corrente = (fem - tensao) / r
+        resistencia_externa = tensao / corrente
+        passos = [
+            f"U = E - r·i, então i = (E - U) / r = ({n(fem)} - {n(tensao)}) / {n(r)} = {n(corrente)} A",
+            f"Resistência do circuito: R = U / i = {n(tensao)} / {n(corrente)} = {n(resistencia_externa)} Ω",
+        ]
+    total, util, dissipada, rendimento = fem * corrente, tensao * corrente, r * corrente**2, tensao / fem
+    passos += [
+        f"Potência total: Pt = E·i = {n(fem)}·{n(corrente)} = {n(total)} W",
+        f"Potência útil: Pu = U·i = {n(tensao)}·{n(corrente)} = {n(util)} W",
+        f"Potência dissipada no gerador: Pd = r·i² = {n(r)}·{n(corrente)}² = {n(dissipada)} W",
+        f"Rendimento: η = U / E = {n(tensao)} / {n(fem)} = {n(rendimento * 100)}%",
+    ]
+    achados = {"i": f"{n(corrente)} A", "U": f"{n(tensao)} V", "R": f"{n(resistencia_externa)} Ω"}
+    resultado = "; ".join(f"{nome} = {valor}" for nome, valor in achados.items() if nome not in dados)
+    return Resposta(
+        materia="fisica", titulo="Gerador elétrico real", resultado=f"{resultado}; η = {n(rendimento * 100)}%",
+        formula="U = E - r·i; i = E / (R + r); η = U / E", dados=dados, passos=passos,
+        explicacao=(
+            "Uma pilha ou bateria real tem resistência interna, que transforma parte da energia em calor. "
+            "Por isso a tensão nos terminais é menor que a força eletromotriz E e diminui quando a corrente aumenta."
+        ),
+        valores={
+            "corrente": corrente, "tensao": tensao, "resistencia_externa": resistencia_externa, "potencia_total": total,
+            "potencia_util": util, "potencia_dissipada": dissipada, "rendimento": rendimento,
+        },
+    )
+
+
+def resolver_capacitor(capacitancia: Numero | None = None, tensao: Numero | None = None, carga: Numero | None = None) -> Resposta:
+    """Capacitância em μF e carga em μC; a energia sai em joules."""
+    n = numero
+    informados = {"C": (capacitancia, "μF"), "U": (tensao, "V"), "Q": (carga, "μC")}
+    dados = {nome: f"{n(v)} {unidade}" for nome, (v, unidade) in informados.items() if v is not None}
+    if len(dados) != 2:
+        raise ErroCalculo("Informe exatamente 2 dos 3 dados: capacitância, tensão e carga.")
+    exigir_positivos(capacitancia=capacitancia, tensao=tensao, carga=carga)
+    if carga is None:
+        carga = capacitancia * tensao
+        resultado, conta = f"Q = {n(carga)} μC", f"Q = {n(capacitancia)}·{n(tensao)}"
+    elif tensao is None:
+        tensao = carga / capacitancia
+        resultado, conta = f"U = {n(tensao)} V", f"U = Q / C = {n(carga)} / {n(capacitancia)}"
+    else:
+        capacitancia = carga / tensao
+        resultado, conta = f"C = {n(capacitancia)} μF", f"C = Q / U = {n(carga)} / {n(tensao)}"
+    energia = carga * tensao / 2 * 1e-6
+    return Resposta(
+        materia="fisica", titulo="Capacitor", resultado=f"{resultado}; energia = {n(energia)} J",
+        formula="Q = C·U; Ep = Q·U / 2", dados=dados,
+        passos=[
+            "Q = C·U (com C em μF e U em V, a carga sai em μC)",
+            f"{conta} = {resultado.split(' = ')[1]}",
+            f"Energia em μJ: Ep = Q·U / 2 = {n(carga)}·{n(tensao)} / 2 = {n(carga * tensao / 2)} μJ",
+            f"Em joules (1 μJ = 10^-6 J): Ep = {n(energia)} J",
+        ],
+        explicacao="O capacitor guarda cargas iguais e opostas em duas placas, e com elas energia elétrica. A capacitância diz quanta carga ele armazena para cada volt. O flash das câmeras e o desfibrilador usam essa energia.",
+        valores={"capacitancia": capacitancia, "tensao": tensao, "carga": carga, "energia": energia},
     )

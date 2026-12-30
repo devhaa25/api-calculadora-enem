@@ -4,17 +4,27 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
+from app.comum.registro import registrar
 from app.matematica import (
+    analitica,
+    aritmetica,
     combinatoria,
+    complexos,
+    conjuntos,
     estatistica,
+    eventos,
     exponencial_log,
     financeira,
     geometria,
+    inequacoes,
     matrizes,
+    poligonos,
+    polinomios,
     primeiro_grau,
     progressoes,
     segundo_grau,
     triangulos,
+    trigonometria,
 )
 
 rotas = APIRouter(prefix="/matematica", tags=["Matemática"])
@@ -297,3 +307,31 @@ def calcular_solido(entrada: EntradaSolido) -> Resposta:
 @rotas.post("/geometria-analitica", summary="Distância, ponto médio e reta por dois pontos")
 def calcular_dois_pontos(entrada: EntradaDoisPontos) -> Resposta:
     return geometria.resolver_dois_pontos(entrada.xa, entrada.ya, entrada.xb, entrada.yb)
+
+
+for rota, titulo, funcao in [
+    ("mmc-mdc", "MMC e MDC por fatoração", aritmetica.resolver_mmc_mdc),
+    ("regra-de-tres", "Regra de três simples, direta ou inversa", aritmetica.resolver_regra_de_tres),
+    ("regra-de-tres-composta", "Regra de três com várias grandezas", aritmetica.resolver_regra_de_tres_composta),
+    ("conjuntos", "União, interseção e diferença", conjuntos.resolver_operacoes),
+    ("diagrama-de-venn", "Problemas com dois ou três conjuntos", conjuntos.resolver_venn),
+    ("inequacao-primeiro-grau", "Resolve a·x + b > 0 e semelhantes", inequacoes.resolver_primeiro_grau),
+    ("inequacao-segundo-grau", "Resolve a·x² + b·x + c > 0 e semelhantes", inequacoes.resolver_segundo_grau),
+    ("equacao-modular", "Resolve |a·x + b| = c", inequacoes.resolver_modular),
+    ("ciclo-trigonometrico", "Seno, cosseno e tangente de qualquer ângulo", trigonometria.resolver_ciclo),
+    ("funcao-trigonometrica", "Período, imagem e amplitude", trigonometria.resolver_funcao),
+    ("poligonos-regulares", "Ângulos, diagonais e área", poligonos.resolver_poligono),
+    ("setor-circular", "Área e comprimento do arco", poligonos.resolver_setor),
+    ("distancia-ponto-reta", "Distância de um ponto a uma reta", analitica.resolver_ponto_reta),
+    ("posicao-de-retas", "Retas paralelas, concorrentes ou perpendiculares", analitica.resolver_retas),
+    ("circunferencia", "Equação, centro e raio", analitica.resolver_circunferencia),
+    ("conicas", "Elipse, hipérbole e parábola", analitica.resolver_conica),
+    ("probabilidade-de-eventos", "União, eventos independentes e condicional", eventos.resolver),
+    ("binomio-de-newton", "Desenvolve (a·x + b)^n", polinomios.resolver_newton),
+    ("media-ponderada", "Média com pesos", estatistica.resolver_ponderada),
+    ("divisao-de-polinomios", "Método da chave e Briot-Ruffini", polinomios.resolver_divisao),
+    ("raizes-de-polinomio", "Raízes racionais e Bhaskara", polinomios.resolver_raizes),
+    ("numeros-complexos", "Soma, subtração, multiplicação e divisão", complexos.resolver_operacao),
+    ("forma-trigonometrica", "Módulo e argumento de um número complexo", complexos.resolver_trigonometrica),
+]:
+    registrar(rotas, rota, titulo, funcao)
