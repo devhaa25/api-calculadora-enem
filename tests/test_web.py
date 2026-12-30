@@ -1,6 +1,7 @@
 """Garante que a interface e a API descrevam os mesmos cálculos."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -14,7 +15,12 @@ CALCULOS = {f"/{m['id']}/{c['rota']}": c for m in MATERIAS for c in m["calculos"
 ESPEC = app.openapi()
 
 
-@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/estilo.css", "/calculos.json", "/docs"])
+def nomes(campo):
+    """O sistema linear preenche dois dados da API em um só campo."""
+    return campo.get("nomes") or [campo["nome"]]
+
+
+@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/modelo.js", "/formula.js", "/grades.js", "/estilo.css", "/calculos.json", "/docs"])
 def test_arquivos_servidos(arquivo):
     assert cliente.get(arquivo).status_code == 200
 
@@ -28,10 +34,27 @@ def test_campos_e_exemplo(rota):
     ref = ESPEC["paths"][rota]["post"]["requestBody"]["content"]["application/json"]["schema"]["$ref"]
     esquema = ESPEC["components"]["schemas"][ref.split("/")[-1]]
     campos = CALCULOS[rota]["campos"]
-    assert {c["nome"] for c in campos} == set(esquema["properties"])
-    assert {c["nome"] for c in campos if c["obrigatorio"]} == set(esquema.get("required", []))
+    assert {n for c in campos for n in nomes(c)} == set(esquema["properties"])
+    assert {n for c in campos if c["obrigatorio"] for n in nomes(c)} == set(esquema.get("required", []))
     for campo in campos:
         if "padrao" in campo:
             assert esquema["properties"][campo["nome"]]["default"] == campo["padrao"]
     r = cliente.post(rota, json=CALCULOS[rota]["exemplo"])
     assert r.status_code == 200, r.text
+
+
+@pytest.mark.parametrize("rota", [r for r in CALCULOS if r.startswith("/matematica/") and r != "/matematica/sistema-linear"])
+def test_modelo_da_formula(rota):
+    calculo = CALCULOS[rota]
+    campos = {c["nome"]: c for c in calculo["campos"]}
+    modelo = calculo["modelo"]
+    linhas = modelo
+    if isinstance(modelo, dict):
+        assert set(modelo["opcoes"]) == {valor for valor, _ in campos[modelo["campo"]]["opcoes"]}
+        linhas = [linha for opcao in modelo["opcoes"].values() for linha in opcao]
+    codigos = re.findall(r"\{([^{}]+)\}", " ".join(linhas))
+    usados = {c.split(":")[0].lstrip("#") for c in codigos if c[0] != "!"}
+    assert usados <= set(campos)
+    if not any(c[0] == "!" for c in codigos):
+        # Todo dado pedido ao aluno aparece em alguma parte da fórmula.
+        assert usados == {n for n, c in campos.items() if c["tipo"] != "escolha"}

@@ -25,14 +25,18 @@ h3 { margin: 1.5rem 0 0.4rem; font-size: 1rem; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--cor); outline-offset: 2px; }
 
-#inicio { max-width: 41rem; margin: 0 auto; padding: 2.5rem 1.25rem; text-align: center; background: none; border: 0; }
-#inicio p { margin: 1.75rem 0 1.25rem; }
-#areas { display: grid; gap: 0.75rem; }
-#areas a { padding: 1.1rem 1rem; background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; }
-#areas a:hover { background: var(--tinta); color: var(--sobre-cor); }
-#areas strong { display: block; font-size: 1.7rem; line-height: 1.2; }
-#areas span { font-size: 0.95rem; color: var(--suave); }
-#areas a:hover span { color: inherit; }
+#inicio { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem; background: none; border: 0; }
+#inicio p { margin: 1rem 0 1.75rem; }
+.menu { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
+#areas { display: grid; gap: 1.25rem; }
+#areas a { padding: 0; }
+#areas strong { display: grid; place-items: center; width: 7rem; height: 5rem; font-size: 1.7rem; background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; }
+#areas a:hover strong { background: var(--tinta); color: var(--sobre-cor); }
+#areas span { display: block; margin-top: 0.3rem; }
+#abrir-simples { display: grid; justify-items: center; gap: 0.6rem; margin: 1.5rem 12% 0 0; padding: 0.75rem; font-size: 1.1rem; font-weight: 600; background: none; border: 2px solid transparent; }
+#abrir-simples:hover { border-color: var(--tinta); }
+/* O fundo branco da imagem some sobre a cor da página. */
+#abrir-simples img { mix-blend-mode: multiply; width: clamp(6.5rem, 26vw, 10rem); height: auto; }
 .voltar { display: inline-block; padding: 0.4rem 0; color: var(--suave); }
 .voltar:hover { color: var(--tinta); text-decoration: underline; }
 #falha:empty { display: none; }
@@ -50,12 +54,36 @@ a { color: inherit; text-decoration: none; }
 main { background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; padding: 1.75rem; }
 #instrucao { margin: 0.4rem 0 1.25rem; color: var(--suave); max-width: 60ch; }
 
+#modelo { margin-bottom: 1.25rem; padding: 0.9rem 1.1rem; background: var(--fundo); border-left: 4px solid var(--tinta); font-size: 1.25rem; line-height: 1.9; overflow-x: auto; }
+#modelo p { margin: 0; }
+#modelo sup, #modelo sub { font-size: 0.75em; line-height: 0; }
+.letra, .valor { padding: 0.05em 0.25em; border-radius: 4px; }
+.letra { border: 1px dashed var(--suave); }
+.valor { border: 1px solid var(--tinta); background: var(--papel); font-weight: 600; }
+#modelo .foco { background: var(--tinta); color: var(--sobre-cor); }
+.fracao { display: inline-flex; flex-direction: column; margin: 0.15em 0.2em; vertical-align: middle; text-align: center; line-height: 1.35; }
+.fracao > :first-child { padding: 0 0.3em 0.1em; border-bottom: 1.5px solid currentColor; }
+.fracao > :last-child { padding: 0.1em 0.3em 0; }
+#modelo .fracao { line-height: 1.6; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
+
+.tamanhos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.75rem; }
+.tamanho { font-size: 0.9rem; }
+.tamanho select { width: auto; margin-left: 0.25rem; }
+.matriz { display: inline-grid; gap: 0.4rem; padding: 0.4rem 0.7rem; border: solid var(--tinta); border-width: 0 2px; border-radius: 10px; }
+.sistema { display: inline-grid; gap: 0.5rem; padding: 0.25rem 0 0.25rem 0.9rem; border-left: 2px solid var(--tinta); border-radius: 10px; }
+.equacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 1.1rem; }
+.parcela { display: inline-flex; align-items: center; gap: 0.35rem; }
+input.celula:not([type="checkbox"]) { padding: 0.4rem 0.25rem; text-align: center; }
+.parcela input.celula:not([type="checkbox"]) { width: 3.5rem; }
+
 form { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; align-items: start; }
 .largo { grid-column: 1 / -1; }
+.largo > select { max-width: 14rem; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .campo label, legend { display: block; margin-bottom: 0.25rem; padding: 0; font-size: 0.9rem; font-weight: 600; }
 .unidade { font-weight: 400; color: var(--suave); }
-input:not([type="checkbox"]), select, textarea {
+input:not([type="checkbox"]), select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.45rem 0.7rem;

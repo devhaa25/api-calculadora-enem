@@ -57,7 +57,7 @@ def resolver_energia_mecanica(
     total = cinetica0 + potencial0
     dados = {"m": f"{numero(massa)} kg", "v₀": f"{numero(v0)} m/s", "h₀": f"{numero(h0)} m", "g": f"{numero(g)} m/s²"}
     passos = [
-        f"Energia cinética inicial: Ec = m·v₀²/2 = {numero(massa)}·{numero(v0)}²/2 = {numero(cinetica0)} J",
+        f"Energia cinética inicial: Ec = m·v₀² / 2 = {numero(massa)}·{numero(v0)}² / 2 = {numero(cinetica0)} J",
         f"Energia potencial inicial: Ep = m·g·h₀ = {numero(massa)}·{numero(g)}·{numero(h0)} = {numero(potencial0)} J",
         f"Energia mecânica: Em = Ec + Ep = {numero(total)} J (constante)",
     ]
@@ -82,7 +82,7 @@ def resolver_energia_mecanica(
         h = h0 + (v0**2 - v**2) / (2 * g)
         cinetica, potencial = massa * v**2 / 2, massa * g * h
         passos += [
-            f"No estado final: Ec = {numero(massa)}·{numero(v)}²/2 = {numero(cinetica)} J",
+            f"No estado final: Ec = {numero(massa)}·{numero(v)}² / 2 = {numero(cinetica)} J",
             f"Ep = Em - Ec = {numero(potencial)} J",
             f"h = Ep / (m·g) = {numero(h)} m",
         ]
@@ -91,7 +91,7 @@ def resolver_energia_mecanica(
         materia="fisica",
         titulo="Conservação da energia mecânica",
         resultado=resultado,
-        formula="m·v₀²/2 + m·g·h₀ = m·v²/2 + m·g·h",
+        formula="m·v₀² / 2 + m·g·h₀ = m·v² / 2 + m·g·h",
         dados=dados,
         passos=passos,
         explicacao=(

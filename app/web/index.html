@@ -7,13 +7,54 @@
   <title>Calculadora Ensino Médio</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="simples.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="simples.js"></script>
 </head>
 <body>
   <main id="inicio" hidden>
     <h1>Calculadora Ensino Médio</h1>
     <p>Selecione a área do conhecimento para abrir sua interface dedicada:</p>
-    <nav id="areas" aria-label="Áreas do conhecimento"></nav>
+    <div class="menu">
+      <nav id="areas" aria-label="Áreas do conhecimento"></nav>
+      <button type="button" id="abrir-simples" aria-haspopup="dialog">
+        <img src="calculadora.png" alt="" width="330" height="424">
+        Calculadora
+      </button>
+    </div>
+    <dialog id="simples" class="simples" aria-labelledby="simples-titulo" tabindex="-1" autofocus>
+      <div class="simples-topo">
+        <h2 id="simples-titulo">Calculadora</h2>
+        <button type="button" id="fechar-simples">Fechar</button>
+      </div>
+      <div class="visor">
+        <div id="simples-conta"></div>
+        <div id="simples-resultado" aria-live="polite">0</div>
+      </div>
+      <div id="simples-teclas">
+        <button type="button" class="operacao" data-tecla="limpar" aria-label="Limpar tudo">C</button>
+        <button type="button" class="operacao" aria-label="Abrir parêntese">(</button>
+        <button type="button" class="operacao" aria-label="Fechar parêntese">)</button>
+        <button type="button" class="operacao" data-tecla="apagar" aria-label="Apagar o último">⌫</button>
+        <button type="button">7</button>
+        <button type="button">8</button>
+        <button type="button">9</button>
+        <button type="button" class="operacao" aria-label="Dividir">÷</button>
+        <button type="button">4</button>
+        <button type="button">5</button>
+        <button type="button">6</button>
+        <button type="button" class="operacao" aria-label="Vezes">×</button>
+        <button type="button">1</button>
+        <button type="button">2</button>
+        <button type="button">3</button>
+        <button type="button" class="operacao" aria-label="Menos">−</button>
+        <button type="button">0</button>
+        <button type="button" aria-label="Vírgula">,</button>
+        <button type="button" class="operacao" aria-label="Por cento">%</button>
+        <button type="button" class="operacao" aria-label="Mais">+</button>
+        <button type="button" class="igual" aria-label="Calcular">=</button>
+      </div>
+    </dialog>
   </main>
   <div id="area" hidden>
     <header>
@@ -26,6 +67,7 @@
       <main>
         <h2 id="titulo"></h2>
         <p id="instrucao"></p>
+        <section id="modelo" aria-label="Fórmula" hidden></section>
         <form id="formulario" novalidate autocomplete="off"></form>
         <div id="resposta" aria-live="polite"></div>
       </main>

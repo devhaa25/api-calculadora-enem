@@ -75,8 +75,8 @@ def resolver_resistores(
         inverso = sum(1 / r for r in resistores)
         equivalente = 1 / inverso
         passos = [
-            "Em paralelo: 1/Req = 1/R₁ + 1/R₂ + ...",
-            f"1/Req = {' + '.join(f'1/{t}' for t in textos)} = {numero(inverso)}",
+            "Em paralelo: 1 / Req = 1 / R₁ + 1 / R₂ + ...",
+            f"1 / Req = {' + '.join(f'1 / {t}' for t in textos)} = {numero(inverso)}",
             f"Req = 1 / {numero(inverso)} = {numero(equivalente)} Ω",
         ]
         explicacao = "Em paralelo, a tensão é a mesma em todos os resistores e a corrente se divide entre eles."
@@ -102,7 +102,7 @@ def resolver_resistores(
         materia="fisica",
         titulo=f"Resistores em {'série' if serie else 'paralelo'}",
         resultado=resultado,
-        formula="Req = R₁ + R₂ + ..." if serie else "1/Req = 1/R₁ + 1/R₂ + ...",
+        formula="Req = R₁ + R₂ + ..." if serie else "1 / Req = 1 / R₁ + 1 / R₂ + ...",
         dados=dados,
         passos=passos,
         explicacao=explicacao,

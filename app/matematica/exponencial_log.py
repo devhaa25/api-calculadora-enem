@@ -57,7 +57,7 @@ def resolver_exponencial(a: float, b: float, c: float) -> Resposta:
         materia="matematica",
         titulo="Equação exponencial",
         resultado=f"x = {numero(x)}",
-        formula="a·b^x = c ⇒ x = log(c/a) / log(b)",
+        formula="a·b^x = c ⇒ x = log(c / a) / log(b)",
         dados={"a": numero(a), "b": numero(b), "c": numero(c)},
         passos=[
             f"{numero(a)}·{numero(b)}^x = {numero(c)}",

@@ -8,7 +8,7 @@
         "grupo": "Funções e equações",
         "rota": "primeiro-grau",
         "titulo": "Função do 1º grau",
-        "instrucao": "Para f(x) = a·x + b. Preencha x se quiser calcular f(x).",
+        "instrucao": "Preencha x só se quiser calcular f(x).",
         "campos": [
           {
             "nome": "a",
@@ -33,13 +33,16 @@
           "a": 2,
           "b": -6,
           "x": 5
-        }
+        },
+        "modelo": [
+          "f({x:x}) = {a:a}·{x:x} + {b:b}"
+        ]
       },
       {
         "grupo": "Funções e equações",
         "rota": "segundo-grau",
         "titulo": "Equação do 2º grau",
-        "instrucao": "Para a·x² + b·x + c = 0.",
+        "instrucao": "Preencha os três coeficientes. Se faltar um termo na equação, use 0.",
         "campos": [
           {
             "nome": "a",
@@ -64,13 +67,16 @@
           "a": 1,
           "b": -5,
           "c": 6
-        }
+        },
+        "modelo": [
+          "{a:a}·x² + {b:b}·x + {c:c} = 0"
+        ]
       },
       {
         "grupo": "Funções e equações",
         "rota": "exponencial",
         "titulo": "Equação exponencial",
-        "instrucao": "Para a·b^x = c.",
+        "instrucao": "Preencha a, b e c para achar x.",
         "campos": [
           {
             "nome": "a",
@@ -96,7 +102,10 @@
           "a": 3,
           "b": 2,
           "c": 24
-        }
+        },
+        "modelo": [
+          "{a:a}·{b:b}^[x] = {c:c}"
+        ]
       },
       {
         "grupo": "Funções e equações",
@@ -121,7 +130,10 @@
         "exemplo": {
           "logaritmando": 8,
           "base": 2
-        }
+        },
+        "modelo": [
+          "log_[{base:base}] ({logaritmando:logaritmando}) = x"
+        ]
       },
       {
         "grupo": "Sequências",
@@ -158,7 +170,10 @@
           "a1": 2,
           "n": 10,
           "r": 3
-        }
+        },
+        "modelo": [
+          "{an:aₙ} = {a1:a₁} + ({n:n} - 1)·{r:r}"
+        ]
       },
       {
         "grupo": "Sequências",
@@ -195,7 +210,10 @@
           "a1": 3,
           "n": 5,
           "q": 2
-        }
+        },
+        "modelo": [
+          "{an:aₙ} = {a1:a₁}·{q:q}^[{n:n} - 1]"
+        ]
       },
       {
         "grupo": "Trigonometria",
@@ -232,7 +250,12 @@
         "exemplo": {
           "hipotenusa": 10,
           "angulo": 30
-        }
+        },
+        "modelo": [
+          "sen {angulo:θ|°} = {oposto:cateto oposto} / {hipotenusa:hipotenusa}",
+          "cos {angulo:θ|°} = {adjacente:cateto adjacente} / {hipotenusa:hipotenusa}",
+          "tg {angulo:θ|°} = {oposto:cateto oposto} / {adjacente:cateto adjacente}"
+        ]
       },
       {
         "grupo": "Trigonometria",
@@ -270,7 +293,10 @@
           "a": 5,
           "b": 8,
           "angulo_c": 60
-        }
+        },
+        "modelo": [
+          "{c:c}² = {a:a}² + {b:b}² - 2·{a:a}·{b:b}·cos {angulo_c:C|°}"
+        ]
       },
       {
         "grupo": "Trigonometria",
@@ -303,7 +329,10 @@
           "a": 10,
           "angulo_a": 30,
           "angulo_b": 45
-        }
+        },
+        "modelo": [
+          "{a:a} / sen {angulo_a:A|°} = b / sen {angulo_b:B|°} = c / sen C"
+        ]
       },
       {
         "grupo": "Geometria",
@@ -442,6 +471,36 @@
           "base": 10,
           "base_menor": 6,
           "altura": 4
+        },
+        "modelo": {
+          "campo": "figura",
+          "opcoes": {
+            "quadrado": [
+              "Área = {lado:lado}²",
+              "Perímetro = 4·{lado:lado}"
+            ],
+            "retangulo": [
+              "Área = {base:base}·{altura:altura}",
+              "Perímetro = 2·({base:base} + {altura:altura})"
+            ],
+            "triangulo": [
+              "Área = {base:base}·{altura:altura} / 2"
+            ],
+            "trapezio": [
+              "Área = ({base:base maior} + {base_menor:base menor})·{altura:altura} / 2"
+            ],
+            "losango": [
+              "Área = {diagonal_maior:diagonal maior}·{diagonal_menor:diagonal menor} / 2"
+            ],
+            "hexagono": [
+              "Área = 3·{lado:lado}²·√3 / 2",
+              "Perímetro = 6·{lado:lado}"
+            ],
+            "circulo": [
+              "Área = π·{raio:raio}²",
+              "Comprimento = 2·π·{raio:raio}"
+            ]
+          }
         }
       },
       {
@@ -553,6 +612,32 @@
           "figura": "cone",
           "raio": 3,
           "altura": 4
+        },
+        "modelo": {
+          "campo": "figura",
+          "opcoes": {
+            "cubo": [
+              "Volume = {lado:aresta}³",
+              "Área total = 6·{lado:aresta}²"
+            ],
+            "paralelepipedo": [
+              "Volume = {comprimento:comprimento}·{largura:largura}·{altura:altura}"
+            ],
+            "cilindro": [
+              "Volume = π·{raio:raio}²·{altura:altura}",
+              "Área total = 2·π·{raio:raio}·({raio:raio} + {altura:altura})"
+            ],
+            "cone": [
+              "Volume = π·{raio:raio}²·{altura:altura} / 3"
+            ],
+            "piramide": [
+              "Volume = {lado:lado da base}²·{altura:altura} / 3"
+            ],
+            "esfera": [
+              "Volume = 4·π·{raio:raio}³ / 3",
+              "Área da superfície = 4·π·{raio:raio}²"
+            ]
+          }
         }
       },
       {
@@ -591,13 +676,17 @@
           "ya": 2,
           "xb": 4,
           "yb": 6
-        }
+        },
+        "modelo": [
+          "d = √[({xb:x_B} - {xa:x_A})² + ({yb:y_B} - {ya:y_A})²]",
+          "m = ({yb:y_B} - {ya:y_A}) / ({xb:x_B} - {xa:x_A})"
+        ]
       },
       {
         "grupo": "Matrizes e sistemas",
         "rota": "matrizes",
         "titulo": "Operações com matrizes",
-        "instrucao": "Uma linha da matriz por linha de texto, com os números separados por espaço.",
+        "instrucao": "Escolha a operação e o tamanho das matrizes e digite os números dentro delas.",
         "campos": [
           {
             "nome": "operacao",
@@ -617,19 +706,22 @@
                 "multiplicacao",
                 "A × B"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "a",
             "rotulo": "Matriz A",
             "tipo": "matriz",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "maximo": 5
           },
           {
             "nome": "b",
             "rotulo": "Matriz B",
             "tipo": "matriz",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "maximo": 5
           }
         ],
         "exemplo": {
@@ -654,19 +746,35 @@
               8
             ]
           ]
+        },
+        "modelo": {
+          "campo": "operacao",
+          "opcoes": {
+            "soma": [
+              "{a:A} + {b:B}"
+            ],
+            "subtracao": [
+              "{a:A} - {b:B}"
+            ],
+            "multiplicacao": [
+              "{a:A} × {b:B}"
+            ]
+          }
         }
       },
       {
         "grupo": "Matrizes e sistemas",
         "rota": "determinante",
         "titulo": "Determinante e inversa",
-        "instrucao": "Uma linha da matriz por linha de texto, com os números separados por espaço. Até 3×3.",
+        "instrucao": "Escolha a ordem e digite os números dentro da matriz.",
         "campos": [
           {
             "nome": "matriz",
             "rotulo": "Matriz",
             "tipo": "matriz",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "maximo": 3,
+            "quadrada": true
           }
         ],
         "exemplo": {
@@ -687,24 +795,24 @@
               0
             ]
           ]
-        }
+        },
+        "modelo": [
+          "det {matriz:A}"
+        ]
       },
       {
         "grupo": "Matrizes e sistemas",
         "rota": "sistema-linear",
         "titulo": "Sistema linear",
-        "instrucao": "Para x + y = 5 e 2x - y = 1, os coeficientes são 1 1 na primeira linha e 2 -1 na segunda, e os termos são 5; 1.",
+        "instrucao": "Digite os números que multiplicam cada incógnita e o valor depois do igual. Para subtrair, use número negativo. Se uma incógnita não aparecer, use 0.",
         "campos": [
           {
-            "nome": "coeficientes",
-            "rotulo": "Coeficientes",
-            "tipo": "matriz",
-            "obrigatorio": true
-          },
-          {
-            "nome": "termos",
-            "rotulo": "Termos independentes",
-            "tipo": "lista",
+            "nomes": [
+              "coeficientes",
+              "termos"
+            ],
+            "rotulo": "Equações",
+            "tipo": "sistema",
             "obrigatorio": true
           }
         ],
@@ -787,6 +895,21 @@
           "tipo": "combinacao",
           "n": 10,
           "p": 3
+        },
+        "modelo": {
+          "campo": "tipo",
+          "opcoes": {
+            "combinacao": [
+              "C = {n:n}! / [{p:p}!·({n:n} - {p:p})!]"
+            ],
+            "arranjo": [
+              "A = {n:n}! / ({n:n} - {p:p})!"
+            ],
+            "permutacao": [
+              "Sem repetição: P = {n:n}!",
+              "Com repetição: P = {n:n}! / ({repeticoes:a!·b!·…|!|·})"
+            ]
+          }
         }
       },
       {
@@ -811,7 +934,10 @@
         "exemplo": {
           "favoraveis": 2,
           "total": 6
-        }
+        },
+        "modelo": [
+          "P = {favoraveis:casos favoráveis} / {total:casos possíveis}"
+        ]
       },
       {
         "grupo": "Contagem e probabilidade",
@@ -842,7 +968,10 @@
           "n": 5,
           "k": 3,
           "p": 0.5
-        }
+        },
+        "modelo": [
+          "P = C({n:n}, {k:k})·{p:p}^[{k:k}]·(1 - {p:p})^[{n:n} - {k:k}]"
+        ]
       },
       {
         "grupo": "Estatística e finanças",
@@ -865,7 +994,10 @@
             9,
             6
           ]
-        }
+        },
+        "modelo": [
+          "média = ({valores:x₁ + x₂ + … + xₙ|| + }) / {#valores:n}"
+        ]
       },
       {
         "grupo": "Estatística e finanças",
@@ -923,6 +1055,17 @@
           "capital": 1000,
           "taxa": 2,
           "tempo": 12
+        },
+        "modelo": {
+          "campo": "regime",
+          "opcoes": {
+            "simples": [
+              "{montante:M} = {capital:C}·(1 + {taxa:i|%}·{tempo:t})"
+            ],
+            "compostos": [
+              "{montante:M} = {capital:C}·(1 + {taxa:i|%})^[{tempo:t}]"
+            ]
+          }
         }
       },
       {
@@ -951,7 +1094,10 @@
             10,
             -10
           ]
-        }
+        },
+        "modelo": [
+          "valor final = {valor:valor inicial}·{!variacoes}"
+        ]
       }
     ]
   },
@@ -3188,7 +3334,7 @@
   },
   {
     "id": "genetica",
-    "sigla": "GENÉTICA",
+    "sigla": "GEN",
     "nome": "Genética",
     "calculos": [
       {

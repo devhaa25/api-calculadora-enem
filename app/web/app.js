@@ -1,4 +1,7 @@
-import { escreverNumero, lerLista, lerMatriz, lerNumero } from "./numeros.js";
+import { montarFormula } from "./formula.js";
+import { criarMatriz, criarSistema } from "./grades.js";
+import { montarModelo } from "./modelo.js";
+import { escreverNumero, lerLista, lerNumero } from "./numeros.js";
 
 const $ = (id) => document.getElementById(id);
 const formulario = $("formulario");
@@ -16,23 +19,12 @@ function criar(tag, atributos = {}, ...filhos) {
   return el;
 }
 
-// Mostra 10^-5 e q^(n - 1) como expoentes.
-function comExpoentes(texto) {
-  const nos = [];
-  let fim = 0;
-  for (const m of texto.matchAll(/\^(?:\(([^()]*)\)|(-?[\p{L}\d]+(?:,\d+)?))/gu)) {
-    nos.push(texto.slice(fim, m.index), criar("sup", {}, m[1] ?? m[2]));
-    fim = m.index + m[0].length;
-  }
-  nos.push(texto.slice(fim));
-  return nos;
-}
-
 /* ---------- campos ---------- */
 
 // Cada campo devolve { nome, el, ler, escrever }. ler() devolve undefined se estiver vazio.
 function criarCampo(def) {
-  if (def.tipo === "quantidades") return criarQuantidades(def);
+  const proprios = { quantidades: criarQuantidades, matriz: criarMatriz, sistema: criarSistema };
+  if (proprios[def.tipo]) return proprios[def.tipo](def);
   const id = `campo-${++contador}`;
 
   if (def.tipo === "marcar") {
@@ -47,16 +39,14 @@ function criarCampo(def) {
 
   const entrada = def.tipo === "escolha"
     ? criar("select", { id }, ...def.opcoes.map(([valor, texto]) => criar("option", { value: valor }, texto)))
-    : def.tipo === "matriz"
-      ? criar("textarea", { id, rows: 3, spellcheck: false })
-      : criar("input", { type: "text", id, autocapitalize: "none", spellcheck: false });
+    : criar("input", { type: "text", id, autocapitalize: "none", spellcheck: false });
   const rotulo = criar("label", { htmlFor: id }, def.rotulo);
   if (def.unidade) rotulo.append(" ", criar("span", { className: "unidade" }, `(${def.unidade})`));
   const aviso = criar("p", { className: "aviso", id: `${id}-aviso`, hidden: true });
   entrada.setAttribute("aria-describedby", aviso.id);
-  const largo = def.tipo === "lista" || def.nome === "equacao";
+  const largo = def.linha_propria || def.tipo === "lista" || def.nome === "equacao";
 
-  const conversores = { numero: lerNumero, lista: lerLista, matriz: lerMatriz };
+  const conversores = { numero: lerNumero, lista: lerLista };
   const converter = conversores[def.tipo] ?? ((t) => t);
   const marcarErro = (mensagem) => {
     aviso.textContent = mensagem;
@@ -67,6 +57,7 @@ function criarCampo(def) {
 
   return {
     nome: def.nome,
+    texto: () => entrada.value,
     el: criar("div", { className: largo ? "campo largo" : "campo" }, rotulo, entrada, aviso),
     ler() {
       const texto = entrada.value.trim();
@@ -83,7 +74,6 @@ function criarCampo(def) {
       marcarErro("");
       if (def.tipo === "escolha") entrada.value = v ?? def.opcoes[0][0];
       else if (v === undefined) entrada.value = "";
-      else if (def.tipo === "matriz") entrada.value = v.map((linha) => linha.map(escreverNumero).join(" ")).join("\n");
       else if (Array.isArray(v)) entrada.value = v.map(escreverNumero).join("; ");
       else entrada.value = typeof v === "number" ? escreverNumero(v) : v;
     },
@@ -142,7 +132,7 @@ function quadroDePunnett({ gametas1, gametas2, quadro }) {
 }
 
 function tabelaDaMatriz({ matriz, nome_matriz }) {
-  const linhas = matriz.map((linha) => criar("tr", {}, ...linha.map((v) => criar("td", {}, v))));
+  const linhas = matriz.map((linha) => criar("tr", {}, ...linha.map((v) => criar("td", {}, ...montarFormula(String(v))))));
   return criar("div", { className: "rolagem", tabIndex: 0, role: "region", "aria-label": nome_matriz },
     criar("table", {}, criar("tbody", {}, ...linhas)));
 }
@@ -150,16 +140,16 @@ function tabelaDaMatriz({ matriz, nome_matriz }) {
 function mostrarResposta(r) {
   const dados = Object.entries(r.dados).map(([k, v]) => `${k} = ${v}`).join("; ");
   const partes = [
-    criar("p", { className: "resultado" }, ...comExpoentes(r.resultado)),
-    criar("p", { className: "dados" }, "Dados: ", ...comExpoentes(dados)),
+    criar("p", { className: "resultado" }, ...montarFormula(r.resultado)),
+    criar("p", { className: "dados" }, "Dados: ", ...montarFormula(dados)),
     criar("h3", {}, "Fórmula"),
-    criar("p", { className: "texto" }, ...comExpoentes(r.formula)),
+    criar("p", { className: "texto" }, ...montarFormula(r.formula)),
     criar("h3", {}, "Passo a passo"),
-    criar("ol", { className: "passos" }, ...r.passos.map((p) => criar("li", {}, ...comExpoentes(p)))),
+    criar("ol", { className: "passos" }, ...r.passos.map((p) => criar("li", {}, ...montarFormula(p)))),
   ];
   if (r.valores.quadro) partes.push(criar("h3", {}, "Quadro de Punnett"), quadroDePunnett(r.valores));
   if (r.valores.matriz) partes.push(criar("h3", {}, r.valores.nome_matriz), tabelaDaMatriz(r.valores));
-  partes.push(criar("h3", {}, "Entenda"), criar("p", { className: "texto" }, ...comExpoentes(r.explicacao)));
+  partes.push(criar("h3", {}, "Entenda"), criar("p", { className: "texto" }, ...montarFormula(r.explicacao)));
   $("resposta").replaceChildren(...partes);
 }
 
@@ -197,7 +187,7 @@ function abrir() {
       criar("option", { value: endereco(materia, c), selected: c === calculo }, c.titulo)))));
   $("seletor").value = endereco(materia, calculo);
   $("titulo").textContent = calculo.titulo;
-  $("instrucao").replaceChildren(...comExpoentes(calculo.instrucao));
+  $("instrucao").replaceChildren(...montarFormula(calculo.instrucao));
   $("resposta").replaceChildren();
   montarFormulario(calculo);
 }
@@ -212,10 +202,30 @@ function montarFormulario(calculo) {
     campos[i].el.hidden = !valores.includes(escolhido);
   });
   const preencher = (valores) => {
-    calculo.campos.forEach((def, i) => campos[i].escrever(valores[def.nome] ?? def.padrao));
+    calculo.campos.forEach((def, i) => campos[i].escrever(def.nomes ? valores : valores[def.nome] ?? def.padrao));
     atualizarVisiveis();
+    atualizarModelo();
   };
-  formulario.onchange = atualizarVisiveis;
+
+  // A fórmula acompanha a digitação e destaca a letra do campo em uso.
+  let emFoco;
+  const destacar = () => {
+    for (const el of $("modelo").querySelectorAll("[data-campo]")) el.classList.toggle("foco", el.dataset.campo === emFoco);
+  };
+  function atualizarModelo() {
+    if (!calculo.modelo) return;
+    const texto = (nome) => campos.find((c) => c.nome === nome).texto();
+    const tipoDe = (nome) => calculo.campos.find((c) => c.nome === nome).tipo;
+    $("modelo").replaceChildren(...montarModelo(calculo.modelo, texto, tipoDe));
+    destacar();
+  }
+  $("modelo").hidden = !calculo.modelo;
+  formulario.oninput = atualizarModelo;
+  formulario.onchange = () => { atualizarVisiveis(); atualizarModelo(); };
+  campos.forEach((c) => {
+    c.el.addEventListener("focusin", () => { emFoco = c.nome; destacar(); });
+    c.el.addEventListener("focusout", () => { emFoco = undefined; destacar(); });
+  });
   const calcular = criar("button", { type: "submit" }, "Calcular");
   const exemplo = criar("button", { type: "button" }, "Ver exemplo");
   const limpar = criar("button", { type: "button" }, "Limpar");
@@ -235,7 +245,10 @@ async function enviar(campos, botao) {
   let primeiroErro;
   for (const campo of campos.filter((c) => !c.el.hidden)) {
     try {
-      corpo[campo.nome] = campo.ler();
+      const lido = campo.ler();
+      // O sistema linear preenche dois dados de uma vez e por isso não tem nome.
+      if (campo.nome) corpo[campo.nome] = lido;
+      else Object.assign(corpo, lido);
     } catch (erro) {
       primeiroErro ??= erro.entrada;
     }

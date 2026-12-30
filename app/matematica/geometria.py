@@ -42,7 +42,7 @@ def _losango(diagonal_maior, diagonal_menor):
     lado = hypot(d, e) / 2
     return [
         ("Área", "D·d / 2", f"{n(d)}·{n(e)} / 2", d * e / 2, 2),
-        ("Lado", "√[(D/2)² + (d/2)²]", f"√({n(d / 2)}² + {n(e / 2)}²)", lado, 1),
+        ("Lado", "√[(D / 2)² + (d / 2)²]", f"√({n(d / 2)}² + {n(e / 2)}²)", lado, 1),
         ("Perímetro", "4·lado", f"4·{n(lado)}", 4 * lado, 1),
     ]
 
@@ -98,7 +98,7 @@ def _piramide(lado, altura):
     apotema = hypot(lado / 2, altura)
     return [
         ("Volume", "l²·h / 3", f"{n(lado)}²·{n(altura)} / 3", lado**2 * altura / 3, 3),
-        ("Apótema (ap)", "√[(l/2)² + h²]", f"√({n(lado / 2)}² + {n(altura)}²)", apotema, 1),
+        ("Apótema (ap)", "√[(l / 2)² + h²]", f"√({n(lado / 2)}² + {n(altura)}²)", apotema, 1),
         ("Área total", "l² + 2·l·ap", f"{n(lado)}² + 2·{n(lado)}·{n(apotema)}", lado**2 + 2 * lado * apotema, 2),
     ]
 

@@ -24,7 +24,7 @@ def resolver_lancamento(v0: Numero, angulo: Numero = 0, altura: Numero = 0, g: N
     return Resposta(
         materia="fisica", titulo=f"Lançamento {tipo}",
         resultado=f"tempo = {n(tempo)} s; alcance = {n(alcance)} m; altura máxima = {n(maxima)} m",
-        formula="v₀ₓ = v₀·cos θ; v₀ᵧ = v₀·sen θ; H = h₀ + v₀ᵧ²/(2·g); A = v₀ₓ·t",
+        formula="v₀ₓ = v₀·cos θ; v₀ᵧ = v₀·sen θ; H = h₀ + v₀ᵧ² / (2·g); A = v₀ₓ·t",
         dados={"v₀": f"{n(v0)} m/s", "θ": f"{n(angulo)}°", "h₀": f"{n(altura)} m", "g": f"{n(g)} m/s²"},
         passos=[
             f"Velocidade horizontal (constante): v₀ₓ = {n(v0)}·cos {n(angulo)}° = {n(vx)} m/s",
@@ -68,7 +68,7 @@ def resolver_circular(
     return Resposta(
         materia="fisica", titulo="Movimento circular uniforme",
         resultado=f"T = {n(periodo)} s; f = {n(frequencia)} Hz; ω = {n(omega)} rad/s; v = {n(v)} m/s; a = {n(ac)} m/s²",
-        formula="f = 1/T; ω = 2·π/T; v = ω·R; a = v²/R", dados={"R": f"{n(raio)} m", **dados}, passos=passos,
+        formula="f = 1 / T; ω = 2·π / T; v = ω·R; a = v² / R", dados={"R": f"{n(raio)} m", **dados}, passos=passos,
         explicacao="O valor da velocidade não muda, mas a direção sim. Por isso existe uma aceleração, chamada centrípeta, voltada para o centro.",
         valores={"periodo": periodo, "frequencia": frequencia, "omega": omega, "velocidade": v, "aceleracao": ac},
     )

@@ -19,14 +19,14 @@ def resolver_imagem(foco: Numero | None = None, objeto: Numero | None = None, im
         raise ErroCalculo("As distâncias não podem ser zero.")
     if foco is None:
         x, y, sinal, falta = objeto, imagem, 1, "f"
-        conta = f"1/f = 1/p + 1/p' = 1/{n(objeto)} + 1/{par(imagem)}"
+        conta = f"1 / f = 1 / p + 1 / p' = 1 / {n(objeto)} + 1 / {par(imagem)}"
     elif imagem is None:
         x, y, sinal, falta = foco, objeto, -1, "p'"
-        conta = f"1/p' = 1/f - 1/p = 1/{par(foco)} - 1/{n(objeto)}"
+        conta = f"1 / p' = 1 / f - 1 / p = 1 / {par(foco)} - 1 / {n(objeto)}"
     else:
         x, y, sinal, falta = foco, imagem, -1, "p"
-        conta = f"1/p = 1/f - 1/p' = 1/{par(foco)} - 1/{par(imagem)}"
-    # 1/x ± 1/y = (y ± x) / (x·y)
+        conta = f"1 / p = 1 / f - 1 / p' = 1 / {par(foco)} - 1 / {par(imagem)}"
+    # 1 / x ± 1 / y = (y ± x) / (x·y)
     denominador = y + sinal * x
     if abs(denominador) <= 1e-12 * max(abs(x), abs(y)):
         raise ErroCalculo("Os raios saem paralelos e a imagem se forma no infinito (imagem imprópria)." if falta == "p'"
@@ -46,11 +46,11 @@ def resolver_imagem(foco: Numero | None = None, objeto: Numero | None = None, im
     return Resposta(
         materia="fisica", titulo="Espelhos esféricos e lentes",
         resultado=f"{falta} = {n(achado)} cm; aumento = {n(aumento)}; imagem {natureza}",
-        formula="1/f = 1/p + 1/p'; A = -p'/p", dados=dados,
+        formula="1 / f = 1 / p + 1 / p'; A = -p' / p", dados=dados,
         passos=[
             f"{conta} = {n(1 / achado)}",
             f"{falta} = {n(achado)} cm",
-            f"Aumento: A = -p'/p = -{par(imagem)} / {n(objeto)} = {n(aumento)}",
+            f"Aumento: A = -p' / p = -{par(imagem)} / {n(objeto)} = {n(aumento)}",
             f"Imagem {natureza}, em relação ao objeto",
         ],
         explicacao="f é positivo no espelho côncavo e na lente convergente, e negativo no espelho convexo e na lente divergente. p' positivo indica imagem real; negativo, virtual.",

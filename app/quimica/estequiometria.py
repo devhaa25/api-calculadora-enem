@@ -63,12 +63,12 @@ def resolver(equacao: str, conhecidos: list[tuple[str, float, Unidade]], alvo: s
     n = mols[limitante] * coef[alvo] / coef[limitante]
     passos.append(
         f"Proporção da equação: {coef[limitante]} mol de {limitante} para {coef[alvo]} mol de {alvo}, "
-        f"então n({alvo}) = {numero(mols[limitante])}·{coef[alvo]}/{coef[limitante]} = {numero(n)} mol"
+        f"então n({alvo}) = {numero(mols[limitante])}·{coef[alvo]} / {coef[limitante]} = {numero(n)} mol"
     )
     if rendimento != 100:
         dados["rendimento"] = f"{numero(rendimento)}%"
         teorico, n = n, n * rendimento / 100
-        passos.append(f"Com rendimento de {numero(rendimento)}%: n = {numero(teorico)}·{numero(rendimento)}/100 = {numero(n)} mol")
+        passos.append(f"Com rendimento de {numero(rendimento)}%: n = {numero(teorico)}·{numero(rendimento)} / 100 = {numero(n)} mol")
     molar = calcular_massa_molar(alvo)
     massa, volume = n * molar, n * VOLUME_MOLAR
     passos += [

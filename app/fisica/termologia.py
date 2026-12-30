@@ -31,7 +31,7 @@ def resolver_temperatura(celsius: Numero | None = None, fahrenheit: Numero | Non
         passos.append(f"K = C + 273 = {n(c)} + 273 = {n(k)} K")
     return Resposta(
         materia="fisica", titulo="Escalas de temperatura", resultado=f"{n(c)} °C = {n(f)} °F = {n(k)} K",
-        formula="C/5 = (F - 32)/9 = (K - 273)/5", dados={"temperatura": f"{n(valor)} {escala}"}, passos=passos,
+        formula="C / 5 = (F - 32) / 9 = (K - 273) / 5", dados={"temperatura": f"{n(valor)} {escala}"}, passos=passos,
         explicacao="A água congela a 0 °C (32 °F, 273 K) e ferve a 100 °C (212 °F, 373 K) ao nível do mar. O valor exato do zero Celsius é 273,15 K, arredondado para 273 no ensino médio.",
         valores={"celsius": c, "fahrenheit": f, "kelvin": k},
     )
@@ -111,12 +111,12 @@ def resolver_maquina(
             raise ErroCalculo("A temperatura da fonte quente deve ser maior que a da fonte fria.")
         carnot = 1 - t_fria / t_quente
         dados |= {"T₁": f"{n(t_quente)} K", "T₂": f"{n(t_fria)} K"}
-        passos.append(f"Rendimento máximo (Carnot): 1 - T₂/T₁ = 1 - {n(t_fria)}/{n(t_quente)} = {n(carnot * 100)}%")
+        passos.append(f"Rendimento máximo (Carnot): 1 - T₂ / T₁ = 1 - {n(t_fria)} / {n(t_quente)} = {n(carnot * 100)}%")
         possivel = rendimento <= carnot * (1 + 1e-9)
         valores |= {"carnot": carnot, "possivel": possivel}
         explicacao += " O rendimento está dentro do limite de Carnot." if possivel else " O rendimento passa do limite de Carnot: essa máquina é impossível."
     return Resposta(
         materia="fisica", titulo="Máquina térmica", resultado=f"η = {n(rendimento * 100)}%",
-        formula="Q₁ = τ + Q₂; η = τ / Q₁; Carnot: η = 1 - T₂/T₁", dados=dados, passos=passos,
+        formula="Q₁ = τ + Q₂; η = τ / Q₁; Carnot: η = 1 - T₂ / T₁", dados=dados, passos=passos,
         explicacao=explicacao, valores=valores,
     )

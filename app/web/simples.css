@@ -1,0 +1,15 @@
+.simples { width: min(24rem, calc(100% - 2rem)); max-width: none; margin: auto; padding: 1rem; color: inherit; background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; }
+.simples:focus { outline: none; }
+.simples::backdrop { background: rgb(15 23 42 / 0.5); }
+.simples-topo { display: flex; align-items: center; justify-content: space-between; }
+.simples h2 { font-size: 1.1rem; }
+.visor { display: flex; flex-direction: column; justify-content: flex-end; min-height: 6.5rem; margin: 0.75rem 0; padding: 0.6rem 0.8rem; text-align: right; background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#simples-conta { min-height: 1.5em; font-size: 1.25rem; line-height: 1.4; color: var(--suave); }
+#simples-resultado { min-height: 1.3em; font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
+#simples-resultado.erro { font-size: 1rem; }
+#simples-teclas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+#simples-teclas button { min-height: 3rem; padding: 0; font-size: 1.25rem; touch-action: manipulation; }
+#simples-teclas .operacao { background: var(--fundo); border-color: var(--suave); font-weight: 600; }
+#simples-teclas button:hover { border-color: var(--tinta); }
+#simples-teclas button:active, #simples-teclas .igual { background: var(--tinta); border-color: var(--tinta); color: var(--sobre-cor); }
+#simples-teclas .igual { grid-column: 1 / -1; font-weight: 600; }

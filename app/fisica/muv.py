@@ -16,8 +16,8 @@ def _com_unidade(nome: str, valor: float) -> str:
 def _deslocamento(v0: float, a: float, t: float, passos: list[str]) -> float:
     d = v0 * t + a * t**2 / 2
     passos += [
-        "ΔS = v₀·t + a·t²/2",
-        f"ΔS = {par(v0)}·{par(t)} + {par(a)}·{par(t)}²/2 = {numero(d)} m",
+        "ΔS = v₀·t + a·t² / 2",
+        f"ΔS = {par(v0)}·{par(t)} + {par(a)}·{par(t)}² / 2 = {numero(d)} m",
     ]
     return d
 
@@ -90,7 +90,7 @@ def _resolver_grandezas(g: dict[str, float], passos: list[str]) -> list[dict[str
             raise ErroCalculo("Com esses dados não é possível determinar o tempo. Informe a aceleração ou o tempo.")
         g["t"] = 2 * g["d"] / soma
         passos += [
-            "ΔS = (v₀ + v)·t/2, então t = 2·ΔS / (v₀ + v)",
+            "ΔS = (v₀ + v)·t / 2, então t = 2·ΔS / (v₀ + v)",
             f"t = 2·{par(g['d'])} / ({numero(g['v0'])} + {par(g['v'])}) = {numero(g['t'])} s",
         ]
     elif tem == {"v0", "v", "a"}:
@@ -106,15 +106,15 @@ def _resolver_grandezas(g: dict[str, float], passos: list[str]) -> list[dict[str
             raise ErroCalculo("Com tempo igual a zero não é possível calcular a velocidade.")
         g["v0"] = g["d"] / g["t"] - g["a"] * g["t"] / 2
         passos += [
-            "ΔS = v₀·t + a·t²/2, então v₀ = ΔS/t - a·t/2",
-            f"v₀ = {numero(g['d'])}/{par(g['t'])} - {par(g['a'])}·{par(g['t'])}/2 = {numero(g['v0'])} m/s",
+            "ΔS = v₀·t + a·t² / 2, então v₀ = ΔS / t - a·t / 2",
+            f"v₀ = {numero(g['d'])} / {par(g['t'])} - {par(g['a'])}·{par(g['t'])} / 2 = {numero(g['v0'])} m/s",
         ]
     elif tem == {"v0", "t", "d"} or tem == {"v", "t", "d"}:
         falta, tenho = ("v", "v0") if "v0" in g else ("v0", "v")
         g[falta] = 2 * g["d"] / g["t"] - g[tenho]
         passos += [
-            f"ΔS = (v₀ + v)·t/2, então {NOMES[falta]} = 2·ΔS/t - {NOMES[tenho]}",
-            f"{NOMES[falta]} = 2·{par(g['d'])}/{par(g['t'])} - {par(g[tenho])} = {numero(g[falta])} m/s",
+            f"ΔS = (v₀ + v)·t / 2, então {NOMES[falta]} = 2·ΔS / t - {NOMES[tenho]}",
+            f"{NOMES[falta]} = 2·{par(g['d'])} / {par(g['t'])} - {par(g[tenho])} = {numero(g[falta])} m/s",
         ]
 
     if g.get("t", 0) < 0:
@@ -182,7 +182,7 @@ def resolver(
         materia="fisica",
         titulo="Movimento uniformemente variado (MUV)",
         resultado=resultado,
-        formula="v = v₀ + a·t; ΔS = v₀·t + a·t²/2; v² = v₀² + 2·a·ΔS",
+        formula="v = v₀ + a·t; ΔS = v₀·t + a·t² / 2; v² = v₀² + 2·a·ΔS",
         dados=dados,
         passos=passos,
         explicacao=explicacao,

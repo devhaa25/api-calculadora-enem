@@ -89,7 +89,7 @@ def resolver_retangulo(
         materia="matematica",
         titulo="Triângulo retângulo",
         resultado=" e ".join(f"{nomes[k]} = {texto(k)}" for k in valores if k not in dados),
-        formula="sen θ = oposto/h; cos θ = adjacente/h; tg θ = oposto/adjacente; h² = oposto² + adjacente²",
+        formula="sen θ = oposto / h; cos θ = adjacente / h; tg θ = oposto / adjacente; h² = oposto² + adjacente²",
         dados={nomes[k]: texto(k) for k in dados},
         passos=passos,
         explicacao="Oposto e adjacente são definidos em relação ao ângulo θ. A hipotenusa fica em frente ao ângulo reto.",
