@@ -2,6 +2,8 @@
 
 API em Python que resolve cálculos do ensino médio brasileiro e explica cada passo.
 
+**Acesse:** https://api-calculadora-ensino-medio.vercel.app/
+
 São 85 cálculos. As rotas seguem o formato `POST /materia/calculo` e estão documentadas em `/docs`.
 
 ### Matemática
@@ -63,12 +65,3 @@ curl -X POST http://127.0.0.1:8000/fisica/muv \
 ```bash
 pytest
 ```
-
-## Publicação
-
-O projeto está pronto para a Vercel, que executa o `app` de `app/main.py` e entrega a interface pela própria rede. A versão do Python fica em `.python-version`.
-
-1. Em https://vercel.com/new, entre com o GitHub e importe este repositório.
-2. Mantenha a pasta raiz e o tipo de projeto (FastAPI) detectados e clique em **Deploy**.
-
-Depois disso, cada `git push` na `main` publica uma versão nova.
