@@ -25,6 +25,12 @@ def tratar_erro_calculo(_: Request, erro: ErroCalculo) -> JSONResponse:
     return JSONResponse(status_code=422, content={"erro": str(erro)})
 
 
+@app.exception_handler(ArithmeticError)
+def tratar_erro_numerico(_: Request, erro: ArithmeticError) -> JSONResponse:
+    """Última proteção contra estouro ou divisão por zero não previstos em um cálculo."""
+    return JSONResponse(status_code=422, content={"erro": "Os valores são grandes ou pequenos demais para este cálculo."})
+
+
 @app.exception_handler(RequestValidationError)
 def tratar_entrada_invalida(_: Request, erro: RequestValidationError) -> JSONResponse:
     campos = {str(e["loc"][-1]) for e in erro.errors() if len(e["loc"]) > 1}

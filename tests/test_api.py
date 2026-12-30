@@ -60,7 +60,7 @@ def test_erro_de_calculo():
     assert "1º grau" in r.json()["erro"]
 
 
-@pytest.mark.parametrize("corpo", ['{"a": 1}', '{"a": NaN, "b": 1, "c": 1}', '{"a": 1e300, "b": 1, "c": 1}', "{"])
+@pytest.mark.parametrize("corpo", ['{"a": 1}', '{"a": NaN, "b": 1, "c": 1}', '{"a": 1e300, "b": 1, "c": 1}', '{"a": 5e-324, "b": 1, "c": 1}', "{"])
 def test_entrada_invalida(corpo):
     r = cliente.post("/matematica/segundo-grau", content=corpo, headers={"Content-Type": "application/json"})
     assert r.status_code == 422

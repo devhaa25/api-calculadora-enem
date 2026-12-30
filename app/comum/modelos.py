@@ -2,10 +2,17 @@
 
 from typing import Annotated, Any
 
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field
 
-# O limite evita estouro numérico em potências e multiplicações.
-Numero = Annotated[float, Field(ge=-1e12, le=1e12, allow_inf_nan=False)]
+
+def _recusar_minusculo(x: float) -> float:
+    if 0 < abs(x) < 1e-60:
+        raise ValueError("número pequeno demais")
+    return x
+
+
+# Os limites evitam estouro numérico em potências, multiplicações e divisões.
+Numero = Annotated[float, Field(ge=-1e12, le=1e12, allow_inf_nan=False), AfterValidator(_recusar_minusculo)]
 
 
 class ErroCalculo(ValueError):
