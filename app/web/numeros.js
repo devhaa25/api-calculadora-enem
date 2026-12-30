@@ -33,4 +33,9 @@ export function lerLista(texto) {
   return itens.map(lerNumero);
 }
 
+// Uma linha de texto (ou trecho até o ponto e vírgula) por linha da matriz.
+export function lerMatriz(texto) {
+  return texto.split(/[;\n]+/).filter((linha) => linha.trim()).map(lerLista);
+}
+
 export const escreverNumero = (n) => String(n).replace(".", ",");

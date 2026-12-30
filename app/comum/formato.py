@@ -36,3 +36,19 @@ def para_float(valor: Fraction) -> float:
     if convertido == 0 and valor != 0:
         raise ErroCalculo("O resultado é grande ou pequeno demais para ser calculado. Use valores menores.")
     return convertido
+
+
+def exato(x: Fraction) -> str:
+    """Decimal quando a conta é exata (0,25) e fração quando seria dízima (1/3)."""
+    x = Fraction(x)
+    resto = x.denominator
+    for primo in (2, 5):
+        while resto % primo == 0:
+            resto //= primo
+    if resto == 1 or x.denominator > 1000:
+        return numero(para_float(x))
+    return f"{x.numerator}/{x.denominator}"
+
+
+def dinheiro(x: float) -> str:
+    return "R$ " + f"{x:,.2f}".translate(str.maketrans(",.", ".,"))

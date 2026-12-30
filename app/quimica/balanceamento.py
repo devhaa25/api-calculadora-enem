@@ -11,6 +11,10 @@ from app.quimica.formula import contar_atomos, normalizar
 MAX_SUBSTANCIAS = 12
 
 
+class EquacaoAmbigua(ErroCalculo):
+    """Há mais de um balanceamento possível só pela contagem de átomos."""
+
+
 @dataclass
 class Equacao:
     reagentes: list[str]
@@ -65,7 +69,7 @@ def _resolver_sistema(matriz: list[list[Fraction]]) -> list[int]:
     if not livres:
         raise ErroCalculo("Não é possível balancear essa equação. Confira as fórmulas.")
     if len(livres) > 1:
-        raise ErroCalculo("Essa equação admite mais de um balanceamento. Separe-a em reações mais simples.")
+        raise EquacaoAmbigua("Essa equação admite mais de um balanceamento. Separe-a em reações mais simples.")
     solucao = [Fraction(0)] * colunas
     solucao[livres[0]] = Fraction(1)
     for lin, col in enumerate(pivos):
@@ -89,7 +93,15 @@ def balancear(texto: str) -> Equacao:
     matriz = [
         [Fraction(atomos[s].get(e, 0) * (1 if s in reagentes else -1)) for s in substancias] for e in sorted(antes)
     ]
-    return Equacao(reagentes, produtos, dict(zip(substancias, _resolver_sistema(matriz))), atomos)
+    try:
+        coeficientes = _resolver_sistema([linha[:] for linha in matriz])
+    except EquacaoAmbigua:
+        if "H2O2" not in reagentes or "O2" not in produtos:
+            raise
+        # Quando a água oxigenada é oxidada, todo o O2 vem dela: 1 H2O2 para 1 O2.
+        matriz.append([Fraction({"H2O2": 1, "O2": -1}.get(s, 0)) for s in substancias])
+        coeficientes = _resolver_sistema(matriz)
+    return Equacao(reagentes, produtos, dict(zip(substancias, coeficientes)), atomos)
 
 
 def resolver(texto: str) -> Resposta:

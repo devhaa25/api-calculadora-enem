@@ -4,7 +4,8 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
-from app.fisica import circuitos, energia, muv, newton
+from app.comum.registro import registrar, registrar_relacoes
+from app.fisica import circuitos, energia, movimentos, muv, newton, optica, relacoes, termologia
 
 rotas = APIRouter(prefix="/fisica", tags=["Física"])
 
@@ -110,3 +111,15 @@ def calcular_ohm(entrada: EntradaOhm) -> Resposta:
 @rotas.post("/resistores", summary="Associação em série ou em paralelo")
 def calcular_resistores(entrada: EntradaResistores) -> Resposta:
     return circuitos.resolver_resistores(**entrada.model_dump())
+
+
+registrar_relacoes(rotas, relacoes.RELACOES)
+registrar(rotas, "lancamento", "Lançamento horizontal, oblíquo e vertical", movimentos.resolver_lancamento)
+registrar(rotas, "movimento-circular", "Movimento circular uniforme", movimentos.resolver_circular)
+registrar(rotas, "colisao", "Colisão unidimensional", movimentos.resolver_colisao)
+registrar(rotas, "temperatura", "Escalas de temperatura", termologia.resolver_temperatura)
+registrar(rotas, "equilibrio-termico", "Equilíbrio térmico", termologia.resolver_equilibrio)
+registrar(rotas, "primeira-lei-termodinamica", "1ª lei da termodinâmica", termologia.resolver_primeira_lei)
+registrar(rotas, "maquina-termica", "Rendimento de máquina térmica", termologia.resolver_maquina)
+registrar(rotas, "espelhos-e-lentes", "Espelhos esféricos e lentes", optica.resolver_imagem)
+registrar(rotas, "refracao", "Refração e reflexão total", optica.resolver_refracao)

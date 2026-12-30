@@ -41,7 +41,7 @@ def test_passos_do_balanceamento():
         "H2O -> H2O",
         "CO -> CO2",
         "CO + CO2 -> C3O4 + C2O3",
-        "H2O2 + KMnO4 + H2SO4 -> K2SO4 + MnSO4 + H2O + O2",
+        "KClO3 + HCl -> KCl + Cl2 + ClO2 + H2O",
         "Xx + O2 -> XxO",
     ],
 )

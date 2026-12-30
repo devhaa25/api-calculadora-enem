@@ -1,4 +1,4 @@
-import { escreverNumero, lerLista, lerNumero } from "./numeros.js";
+import { escreverNumero, lerLista, lerMatriz, lerNumero } from "./numeros.js";
 
 const $ = (id) => document.getElementById(id);
 const formulario = $("formulario");
@@ -47,14 +47,16 @@ function criarCampo(def) {
 
   const entrada = def.tipo === "escolha"
     ? criar("select", { id }, ...def.opcoes.map(([valor, texto]) => criar("option", { value: valor }, texto)))
-    : criar("input", { type: "text", id, autocapitalize: "none", spellcheck: false });
+    : def.tipo === "matriz"
+      ? criar("textarea", { id, rows: 3, spellcheck: false })
+      : criar("input", { type: "text", id, autocapitalize: "none", spellcheck: false });
   const rotulo = criar("label", { htmlFor: id }, def.rotulo);
   if (def.unidade) rotulo.append(" ", criar("span", { className: "unidade" }, `(${def.unidade})`));
   const aviso = criar("p", { className: "aviso", id: `${id}-aviso`, hidden: true });
   entrada.setAttribute("aria-describedby", aviso.id);
   const largo = def.tipo === "lista" || def.nome === "equacao";
 
-  const conversores = { numero: lerNumero, lista: lerLista };
+  const conversores = { numero: lerNumero, lista: lerLista, matriz: lerMatriz };
   const converter = conversores[def.tipo] ?? ((t) => t);
   const marcarErro = (mensagem) => {
     aviso.textContent = mensagem;
@@ -81,6 +83,7 @@ function criarCampo(def) {
       marcarErro("");
       if (def.tipo === "escolha") entrada.value = v ?? def.opcoes[0][0];
       else if (v === undefined) entrada.value = "";
+      else if (def.tipo === "matriz") entrada.value = v.map((linha) => linha.map(escreverNumero).join(" ")).join("\n");
       else if (Array.isArray(v)) entrada.value = v.map(escreverNumero).join("; ");
       else entrada.value = typeof v === "number" ? escreverNumero(v) : v;
     },
@@ -138,6 +141,12 @@ function quadroDePunnett({ gametas1, gametas2, quadro }) {
     criar("table", {}, criar("thead", {}, cabecalho), criar("tbody", {}, ...linhas)));
 }
 
+function tabelaDaMatriz({ matriz, nome_matriz }) {
+  const linhas = matriz.map((linha) => criar("tr", {}, ...linha.map((v) => criar("td", {}, v))));
+  return criar("div", { className: "rolagem", tabIndex: 0, role: "region", "aria-label": nome_matriz },
+    criar("table", {}, criar("tbody", {}, ...linhas)));
+}
+
 function mostrarResposta(r) {
   const dados = Object.entries(r.dados).map(([k, v]) => `${k} = ${v}`).join("; ");
   const partes = [
@@ -149,6 +158,7 @@ function mostrarResposta(r) {
     criar("ol", { className: "passos" }, ...r.passos.map((p) => criar("li", {}, ...comExpoentes(p)))),
   ];
   if (r.valores.quadro) partes.push(criar("h3", {}, "Quadro de Punnett"), quadroDePunnett(r.valores));
+  if (r.valores.matriz) partes.push(criar("h3", {}, r.valores.nome_matriz), tabelaDaMatriz(r.valores));
   partes.push(criar("h3", {}, "Entenda"), criar("p", { className: "texto" }, ...comExpoentes(r.explicacao)));
   $("resposta").replaceChildren(...partes);
 }
@@ -176,9 +186,16 @@ function abrir() {
   document.title = `${calculo.titulo} | Calculadora Ensino Médio`;
   const link = (texto, destino, ativo) =>
     criar("a", { href: destino, ...(ativo && { "aria-current": "page" }) }, texto);
-  $("calculos").replaceChildren(...materia.calculos.map((c) => link(c.titulo, endereco(materia, c), c === calculo)));
-  $("seletor").replaceChildren(...materia.calculos.map((c) =>
-    criar("option", { value: endereco(materia, c), selected: c === calculo }, c.titulo)));
+  const grupos = new Map();
+  for (const c of materia.calculos) grupos.set(c.grupo, [...(grupos.get(c.grupo) ?? []), c]);
+  $("calculos").replaceChildren(...[...grupos].flatMap(([grupo, calculos]) => [
+    criar("h2", {}, grupo),
+    ...calculos.map((c) => link(c.titulo, endereco(materia, c), c === calculo)),
+  ]));
+  $("seletor").replaceChildren(...[...grupos].map(([grupo, calculos]) =>
+    criar("optgroup", { label: grupo }, ...calculos.map((c) =>
+      criar("option", { value: endereco(materia, c), selected: c === calculo }, c.titulo)))));
+  $("seletor").value = endereco(materia, calculo);
   $("titulo").textContent = calculo.titulo;
   $("instrucao").replaceChildren(...comExpoentes(calculo.instrucao));
   $("resposta").replaceChildren();
@@ -187,7 +204,18 @@ function abrir() {
 
 function montarFormulario(calculo) {
   const campos = calculo.campos.map(criarCampo);
-  const preencher = (valores) => calculo.campos.forEach((def, i) => campos[i].escrever(valores[def.nome] ?? def.padrao));
+  // Campos com "quando" só aparecem para certas opções, como o raio no círculo.
+  const atualizarVisiveis = () => calculo.campos.forEach((def, i) => {
+    if (!def.quando) return;
+    const { campo, valores } = def.quando;
+    const escolhido = campos.find((c) => c.nome === campo).ler();
+    campos[i].el.hidden = !valores.includes(escolhido);
+  });
+  const preencher = (valores) => {
+    calculo.campos.forEach((def, i) => campos[i].escrever(valores[def.nome] ?? def.padrao));
+    atualizarVisiveis();
+  };
+  formulario.onchange = atualizarVisiveis;
   const calcular = criar("button", { type: "submit" }, "Calcular");
   const exemplo = criar("button", { type: "button" }, "Ver exemplo");
   const limpar = criar("button", { type: "button" }, "Limpar");
@@ -205,7 +233,7 @@ async function enviar(campos, botao) {
   const pedido = atual;
   const corpo = {};
   let primeiroErro;
-  for (const campo of campos) {
+  for (const campo of campos.filter((c) => !c.el.hidden)) {
     try {
       corpo[campo.nome] = campo.ler();
     } catch (erro) {

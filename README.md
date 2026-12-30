@@ -2,35 +2,42 @@
 
 API em Python que resolve cálculos do ensino médio brasileiro e explica cada passo.
 
-| Matéria | Cálculo disponível | Rota (POST) |
-|---|---|---|
-| Matemática | Função do 1º grau | `/matematica/primeiro-grau` |
-| Matemática | Equação do 2º grau | `/matematica/segundo-grau` |
-| Matemática | Progressão aritmética | `/matematica/pa` |
-| Matemática | Progressão geométrica | `/matematica/pg` |
-| Matemática | Logaritmo | `/matematica/logaritmo` |
-| Matemática | Equação exponencial | `/matematica/exponencial` |
-| Matemática | Triângulo retângulo | `/matematica/triangulo-retangulo` |
-| Matemática | Lei dos cossenos | `/matematica/lei-dos-cossenos` |
-| Matemática | Lei dos senos | `/matematica/lei-dos-senos` |
-| Matemática | Estatística | `/matematica/estatistica` |
-| Física | Movimento uniformemente variado | `/fisica/muv` |
-| Física | 2ª lei de Newton | `/fisica/segunda-lei-newton` |
-| Física | Bloco com atrito, plano horizontal ou inclinado | `/fisica/bloco` |
-| Física | Trabalho e potência | `/fisica/trabalho` |
-| Física | Conservação da energia mecânica | `/fisica/energia-mecanica` |
-| Física | Lei de Ohm e potência elétrica | `/fisica/lei-de-ohm` |
-| Física | Associação de resistores | `/fisica/resistores` |
-| Química | Massa molar | `/quimica/massa-molar` |
-| Química | Balanceamento de equações | `/quimica/balanceamento` |
-| Química | Estequiometria, limitante e rendimento | `/quimica/estequiometria` |
-| Química | Concentração de soluções | `/quimica/concentracao` |
-| Química | Diluição | `/quimica/diluicao` |
-| Química | pH e pOH | `/quimica/ph` |
-| Genética | Cruzamentos mendelianos | `/genetica/cruzamento` |
-| Genética | Sistemas ABO e Rh | `/genetica/tipos-sanguineos` |
-| Genética | Herança ligada ao sexo | `/genetica/ligada-ao-sexo` |
-| Genética | Equilíbrio de Hardy-Weinberg | `/genetica/hardy-weinberg` |
+São 85 cálculos. As rotas seguem o formato `POST /materia/calculo` e estão documentadas em `/docs`.
+
+### Matemática
+
+- **Funções e equações:** Função do 1º grau, Equação do 2º grau, Equação exponencial, Logaritmo
+- **Sequências:** Progressão aritmética (PA), Progressão geométrica (PG)
+- **Trigonometria:** Triângulo retângulo, Lei dos cossenos, Lei dos senos
+- **Geometria:** Geometria plana, Geometria espacial, Geometria analítica
+- **Matrizes e sistemas:** Operações com matrizes, Determinante e inversa, Sistema linear
+- **Contagem e probabilidade:** Análise combinatória, Probabilidade, Probabilidade binomial
+- **Estatística e finanças:** Estatística, Juros simples e compostos, Aumentos e descontos
+
+### Física
+
+- **Mecânica:** Movimento uniformemente variado, 2ª lei de Newton, Bloco com atrito, Trabalho e potência, Conservação da energia, Velocidade média, Quantidade de movimento, Impulso, Força elástica, Gravitação universal, Lançamentos, Movimento circular uniforme, Colisões
+- **Hidrostática:** Densidade, Pressão, Pressão de um líquido, Empuxo, Prensa hidráulica
+- **Termologia:** Calor sensível, Calor latente, Dilatação linear, Lei geral dos gases, Escalas de temperatura, Equilíbrio térmico, 1ª lei da termodinâmica, Máquinas térmicas
+- **Óptica e ondas:** Equação fundamental das ondas, Espelhos esféricos e lentes, Refração
+- **Eletricidade:** Lei de Ohm e potência, Associação de resistores, Lei de Coulomb, Campo elétrico, Potencial elétrico, Consumo de energia elétrica
+- **Magnetismo:** Força magnética em uma carga, Força magnética em um fio, Campo magnético de um fio
+
+### Química
+
+- **Substâncias e reações:** Massa molar, Balanceamento de equações, Estequiometria, Número de oxidação (NOX)
+- **Soluções:** Concentração de soluções, Diluição, pH e pOH, Ebulioscopia e crioscopia, Pressão osmótica, Mistura de soluções
+- **Gases:** Equação de Clapeyron
+- **Reações:** Velocidade média da reação, Termoquímica, Lei da velocidade, Equilíbrio químico (Kc)
+- **Eletroquímica:** Eletrólise (lei de Faraday), Pilhas
+- **Radioatividade:** Meia-vida
+
+### Genética
+
+- **Leis de Mendel:** Leis de Mendel, Dominância incompleta, codominância e letais
+- **Interação e ligação:** Interação gênica, Ligação gênica e permutação, Mapa gênico
+- **Grupos sanguíneos e sexo:** Sistemas ABO e Rh, Herança ligada ao sexo
+- **Populações:** Hardy-Weinberg
 
 ## Como rodar
 

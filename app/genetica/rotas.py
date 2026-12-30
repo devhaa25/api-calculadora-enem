@@ -4,7 +4,8 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
-from app.genetica import cruzamento, hardy_weinberg, ligada_ao_sexo, sangue
+from app.comum.registro import registrar
+from app.genetica import cruzamento, hardy_weinberg, interacoes, ligada_ao_sexo, sangue
 
 rotas = APIRouter(prefix="/genetica", tags=["Genética"])
 
@@ -64,3 +65,9 @@ def calcular_ligada_ao_sexo(entrada: EntradaLigadaAoSexo) -> Resposta:
 @rotas.post("/hardy-weinberg", summary="Frequências gênicas e genotípicas em uma população")
 def calcular_hardy_weinberg(entrada: EntradaHardyWeinberg) -> Resposta:
     return hardy_weinberg.resolver(**entrada.model_dump())
+
+
+registrar(rotas, "dominancia-e-letais", "Dominância incompleta, codominância e alelos letais", interacoes.resolver_variacao)
+registrar(rotas, "interacao-genica", "Interação gênica e herança quantitativa", interacoes.resolver_interacao)
+registrar(rotas, "ligacao-genica", "Ligação gênica e permutação", interacoes.resolver_ligacao)
+registrar(rotas, "mapa-genico", "Mapa gênico", interacoes.resolver_mapa)

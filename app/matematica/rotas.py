@@ -1,10 +1,21 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
-from app.matematica import estatistica, exponencial_log, primeiro_grau, progressoes, segundo_grau, triangulos
+from app.matematica import (
+    combinatoria,
+    estatistica,
+    exponencial_log,
+    financeira,
+    geometria,
+    matrizes,
+    primeiro_grau,
+    progressoes,
+    segundo_grau,
+    triangulos,
+)
 
 rotas = APIRouter(prefix="/matematica", tags=["Matemática"])
 
@@ -134,3 +145,155 @@ def calcular_senos(entrada: EntradaSenos) -> Resposta:
 @rotas.post("/estatistica", summary="Média, mediana, moda e desvio padrão")
 def calcular_estatistica(entrada: EntradaEstatistica) -> Resposta:
     return estatistica.resolver(entrada.valores)
+
+
+class EntradaContagem(BaseModel):
+    tipo: Literal["permutacao", "arranjo", "combinacao"]
+    n: int = Field(description="Total de elementos")
+    p: int | None = Field(None, description="Elementos escolhidos (arranjo e combinação)")
+    repeticoes: Annotated[list[int], Field(max_length=50)] | None = Field(
+        None, description="Permutação: quantas vezes cada elemento repetido aparece"
+    )
+
+    model_config = {"json_schema_extra": {"examples": [{"tipo": "combinacao", "n": 10, "p": 3}]}}
+
+
+class EntradaProbabilidade(BaseModel):
+    favoraveis: int = Field(ge=0, le=10**12)
+    total: int = Field(ge=1, le=10**12)
+
+
+class EntradaBinomial(BaseModel):
+    n: int = Field(description="Número de tentativas")
+    k: int = Field(description="Número de sucessos")
+    p: Numero = Field(description="Probabilidade de sucesso, de 0 a 1")
+
+
+class EntradaJuros(BaseModel):
+    """Informe exatamente 3 dos 4 valores."""
+
+    regime: Literal["simples", "compostos"]
+    capital: Numero | None = None
+    taxa: Numero | None = Field(None, description="Taxa em % por período")
+    tempo: Numero | None = Field(None, description="Número de períodos")
+    montante: Numero | None = None
+
+    model_config = {
+        "json_schema_extra": {"examples": [{"regime": "compostos", "capital": 1000, "taxa": 2, "tempo": 12}]}
+    }
+
+
+class EntradaVariacoes(BaseModel):
+    valor: Numero
+    variacoes: Annotated[list[Numero], Field(min_length=1, max_length=50, description="Em %; descontos são negativos")]
+
+
+LinhasMatriz = Annotated[
+    list[Annotated[list[Numero], Field(min_length=1, max_length=5)]],
+    Field(min_length=1, max_length=5, examples=[[[1, 2], [3, 4]]]),
+]
+
+
+class EntradaDeterminante(BaseModel):
+    matriz: LinhasMatriz
+
+
+class EntradaMatrizes(BaseModel):
+    operacao: Literal["soma", "subtracao", "multiplicacao"]
+    a: LinhasMatriz
+    b: LinhasMatriz
+
+
+class EntradaSistema(BaseModel):
+    coeficientes: LinhasMatriz
+    termos: Annotated[list[Numero], Field(min_length=1, max_length=5, examples=[[5, 11]])]
+
+
+class EntradaFiguraPlana(BaseModel):
+    """As medidas necessárias dependem da figura."""
+
+    figura: Literal["quadrado", "retangulo", "triangulo", "trapezio", "losango", "hexagono", "circulo"]
+    lado: Numero | None = None
+    base: Numero | None = Field(None, description="Base, ou base maior do trapézio")
+    base_menor: Numero | None = None
+    altura: Numero | None = None
+    diagonal_maior: Numero | None = None
+    diagonal_menor: Numero | None = None
+    raio: Numero | None = None
+
+    model_config = {"json_schema_extra": {"examples": [{"figura": "circulo", "raio": 5}]}}
+
+
+class EntradaSolido(BaseModel):
+    """As medidas necessárias dependem do sólido."""
+
+    figura: Literal["cubo", "paralelepipedo", "cilindro", "cone", "piramide", "esfera"]
+    lado: Numero | None = Field(None, description="Aresta do cubo ou lado da base da pirâmide")
+    comprimento: Numero | None = None
+    largura: Numero | None = None
+    raio: Numero | None = None
+    altura: Numero | None = None
+
+    model_config = {"json_schema_extra": {"examples": [{"figura": "cilindro", "raio": 3, "altura": 10}]}}
+
+
+class EntradaDoisPontos(BaseModel):
+    xa: Numero
+    ya: Numero
+    xb: Numero
+    yb: Numero
+
+
+@rotas.post("/combinatoria", summary="Permutação, arranjo e combinação")
+def calcular_contagem(entrada: EntradaContagem) -> Resposta:
+    return combinatoria.resolver_contagem(**entrada.model_dump())
+
+
+@rotas.post("/probabilidade", summary="Casos favoráveis sobre casos possíveis")
+def calcular_probabilidade(entrada: EntradaProbabilidade) -> Resposta:
+    return combinatoria.resolver_probabilidade(entrada.favoraveis, entrada.total)
+
+
+@rotas.post("/probabilidade-binomial", summary="Chance de k sucessos em n tentativas")
+def calcular_binomial(entrada: EntradaBinomial) -> Resposta:
+    return combinatoria.resolver_binomial(entrada.n, entrada.k, entrada.p)
+
+
+@rotas.post("/juros", summary="Juros simples e compostos")
+def calcular_juros(entrada: EntradaJuros) -> Resposta:
+    return financeira.resolver_juros(**entrada.model_dump())
+
+
+@rotas.post("/variacoes-percentuais", summary="Aumentos e descontos sucessivos")
+def calcular_variacoes(entrada: EntradaVariacoes) -> Resposta:
+    return financeira.resolver_variacoes(entrada.valor, entrada.variacoes)
+
+
+@rotas.post("/determinante", summary="Determinante e matriz inversa")
+def calcular_determinante(entrada: EntradaDeterminante) -> Resposta:
+    return matrizes.resolver_determinante(entrada.matriz)
+
+
+@rotas.post("/matrizes", summary="Soma, subtração e multiplicação de matrizes")
+def calcular_matrizes(entrada: EntradaMatrizes) -> Resposta:
+    return matrizes.resolver_operacao(entrada.operacao, entrada.a, entrada.b)
+
+
+@rotas.post("/sistema-linear", summary="Sistema 2×2 ou 3×3 pela regra de Cramer")
+def calcular_sistema(entrada: EntradaSistema) -> Resposta:
+    return matrizes.resolver_sistema(entrada.coeficientes, entrada.termos)
+
+
+@rotas.post("/geometria-plana", summary="Área e perímetro")
+def calcular_figura_plana(entrada: EntradaFiguraPlana) -> Resposta:
+    return geometria.resolver_figura(geometria.PLANAS, **entrada.model_dump())
+
+
+@rotas.post("/geometria-espacial", summary="Volume e área total")
+def calcular_solido(entrada: EntradaSolido) -> Resposta:
+    return geometria.resolver_figura(geometria.ESPACIAIS, **entrada.model_dump())
+
+
+@rotas.post("/geometria-analitica", summary="Distância, ponto médio e reta por dois pontos")
+def calcular_dois_pontos(entrada: EntradaDoisPontos) -> Resposta:
+    return geometria.resolver_dois_pontos(entrada.xa, entrada.ya, entrada.xb, entrada.yb)

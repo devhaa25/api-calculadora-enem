@@ -4,7 +4,8 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
-from app.quimica import balanceamento, estequiometria, massa_molar, solucoes
+from app.comum.registro import registrar, registrar_relacoes
+from app.quimica import balanceamento, estequiometria, massa_molar, nox, relacoes, solucoes, transformacoes
 
 rotas = APIRouter(prefix="/quimica", tags=["Química"])
 
@@ -110,3 +111,13 @@ def calcular_diluicao(entrada: EntradaDiluicao) -> Resposta:
 @rotas.post("/ph", summary="pH, pOH e concentrações de H⁺ e OH⁻")
 def calcular_ph(entrada: EntradaPH) -> Resposta:
     return solucoes.resolver_ph(**entrada.model_dump())
+
+
+registrar_relacoes(rotas, relacoes.RELACOES)
+registrar(rotas, "nox", "Número de oxidação", nox.resolver)
+registrar(rotas, "mistura-de-solucoes", "Mistura de soluções", transformacoes.resolver_mistura)
+registrar(rotas, "termoquimica", "Variação de entalpia", transformacoes.resolver_termoquimica)
+registrar(rotas, "lei-da-velocidade", "Lei da velocidade", transformacoes.resolver_lei_velocidade)
+registrar(rotas, "equilibrio-quimico", "Constante de equilíbrio", transformacoes.resolver_equilibrio)
+registrar(rotas, "pilha", "Diferença de potencial de uma pilha", transformacoes.resolver_pilha)
+registrar(rotas, "meia-vida", "Meia-vida", transformacoes.resolver_meia_vida)

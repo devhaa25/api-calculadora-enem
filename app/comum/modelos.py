@@ -24,3 +24,7 @@ class Resposta(BaseModel):
     explicacao: str
     # Resultado sem formatação, para a interface montar gráficos e tabelas.
     valores: dict[str, Any]
+
+
+Lista = Annotated[list[Numero], Field(min_length=1, max_length=20)]
+Texto = Annotated[str, Field(min_length=1, max_length=300)]

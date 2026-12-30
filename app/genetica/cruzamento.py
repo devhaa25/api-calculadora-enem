@@ -1,6 +1,7 @@
 """Cruzamentos mendelianos (1ª e 2ª leis) com dominância completa."""
 
 from collections import Counter
+from dataclasses import dataclass
 from fractions import Fraction
 from itertools import product
 from math import lcm
@@ -43,18 +44,34 @@ def listar(fracoes: dict[str, Fraction]) -> str:
     return ", ".join(f"{f} {nome}" for nome, f in fracoes.items())
 
 
-def resolver(genotipo1: str, genotipo2: str) -> Resposta:
+@dataclass
+class Prole:
+    pai1: str
+    pai2: str
+    gametas1: list[str]
+    gametas2: list[str]
+    quadro: list[list[str]]
+    genotipos: dict[str, Fraction]
+
+
+def cruzar(genotipo1: str, genotipo2: str) -> Prole:
     pares1, pares2 = _ler_genotipo(genotipo1), _ler_genotipo(genotipo2)
     if [p[0].upper() for p in pares1] != [p[0].upper() for p in pares2]:
         raise ErroCalculo("Os dois indivíduos precisam ter os mesmos genes.")
 
-    pai1, pai2 = "".join(pares1), "".join(pares2)
     gametas1, gametas2 = _gametas(pares1), _gametas(pares2)
     quadro = [[_descendente(g1, g2) for g2 in gametas2] for g1 in gametas1]
 
     contagem = Counter(genotipo for linha in quadro for genotipo in linha)
     total = len(gametas1) * len(gametas2)
     genotipos = {g: Fraction(n, total) for g, n in sorted(contagem.items())}
+    return Prole("".join(pares1), "".join(pares2), gametas1, gametas2, quadro, genotipos)
+
+
+def resolver(genotipo1: str, genotipo2: str) -> Resposta:
+    prole = cruzar(genotipo1, genotipo2)
+    pai1, pai2, genotipos = prole.pai1, prole.pai2, prole.genotipos
+    gametas1, gametas2 = prole.gametas1, prole.gametas2
     fenotipos: dict[str, Fraction] = {}
     for g, fracao in genotipos.items():
         fenotipos[_fenotipo(g)] = fenotipos.get(_fenotipo(g), Fraction(0)) + fracao
@@ -63,7 +80,7 @@ def resolver(genotipo1: str, genotipo2: str) -> Resposta:
     mmc = lcm(*(f.denominator for f in fenotipos.values()))
     proporcao = " : ".join(str(int(f * mmc)) for f in fenotipos.values())
 
-    if len(pares1) == 1:
+    if len(pai1) == 2:
         lei = "1ª lei de Mendel"
         explicacao = "Pela 1ª lei de Mendel, os dois alelos de um gene se separam na formação dos gametas."
     else:
@@ -83,7 +100,7 @@ def resolver(genotipo1: str, genotipo2: str) -> Resposta:
         passos=[
             f"Gametas de {pai1}: {', '.join(gametas1)}",
             f"Gametas de {pai2}: {', '.join(gametas2)}",
-            f"Quadro de Punnett: {len(gametas1)} × {len(gametas2)} = {total} combinações",
+            f"Quadro de Punnett: {len(gametas1)} × {len(gametas2)} = {len(gametas1) * len(gametas2)} combinações",
             f"Genótipos: {listar(genotipos)}",
             f"Fenótipos: {listar(fenotipos)}",
         ],
@@ -91,7 +108,7 @@ def resolver(genotipo1: str, genotipo2: str) -> Resposta:
         valores={
             "gametas1": gametas1,
             "gametas2": gametas2,
-            "quadro": quadro,
+            "quadro": prole.quadro,
             "genotipos": {g: str(f) for g, f in genotipos.items()},
             "fenotipos": {g: str(f) for g, f in fenotipos.items()},
         },

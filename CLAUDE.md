@@ -25,9 +25,11 @@ Cada matéria é um pacote em `app/` com `rotas.py` (modelos de entrada e rotas 
 - `app/comum/modelos.py`: `Resposta` é o formato único das quatro matérias, para que uma só interface sirva a todas. Os textos são para o aluno; `valores` traz os dados sem formatação. `Numero` é o tipo para entradas numéricas (rejeita NaN, infinito e valores acima de 1e12).
 - Erros de conteúdo são lançados como `ErroCalculo`, com mensagem voltada ao aluno. `app/main.py` converte esses erros e os de validação em HTTP 422 no formato `{"erro": "..."}`.
 - Os `passos` são montados junto com a conta, com os valores informados. Use `numero()` e `par()` de `app/comum/formato.py` para o padrão brasileiro (vírgula decimal, parênteses nos negativos).
+- Fórmulas de produto e quociente (`F = k·q₁·q₂/d²`) não precisam de função própria: basta uma `Relacao` em `relacoes.py` da matéria, e `app/comum/relacoes.py` isola a grandeza que falta e escreve os passos.
+- `app/comum/registro.py` cria rotas a partir das relações ou da assinatura anotada da função (`registrar`). Prefira isso a escrever modelos de entrada à mão.
 - Nunca use `eval` nem `sympify` com texto do usuário. Fórmulas químicas são lidas por `app/quimica/formula.py`.
 
-- A interface fica em `app/web/` (HTML, CSS e JavaScript puros, sem build) e é servida pela própria API em `/`. Os formulários são montados a partir de `calculos.json`; `tests/test_web.py` garante que ele corresponda às rotas e que todo exemplo funcione.
+- A interface fica em `app/web/` (HTML, CSS e JavaScript puros, sem build) e é servida pela própria API em `/`. Os formulários são montados a partir de `calculos.json`; `tests/test_web.py` garante que ele corresponda às rotas e que todo exemplo funcione. Um campo com `quando` só aparece para certas opções de outro campo.
 
 Depois da rota, incluir o cálculo em `app/web/calculos.json`.
 
