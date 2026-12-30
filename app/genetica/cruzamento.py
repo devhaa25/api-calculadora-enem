@@ -39,7 +39,7 @@ def _fenotipo(genotipo: str) -> str:
     return "".join(p[0] + "_" if p[0].isupper() else p for p in pares)
 
 
-def _listar(fracoes: dict[str, Fraction]) -> str:
+def listar(fracoes: dict[str, Fraction]) -> str:
     return ", ".join(f"{f} {nome}" for nome, f in fracoes.items())
 
 
@@ -77,15 +77,15 @@ def resolver(genotipo1: str, genotipo2: str) -> Resposta:
     return Resposta(
         materia="genetica",
         titulo=f"Cruzamento ({lei})",
-        resultado=f"Fenótipos: {_listar(fenotipos)} (proporção {proporcao})",
+        resultado=f"Fenótipos: {listar(fenotipos)} (proporção {proporcao})",
         formula="Probabilidade = casos favoráveis / total de combinações do quadro de Punnett",
         dados={"indivíduo 1": pai1, "indivíduo 2": pai2},
         passos=[
             f"Gametas de {pai1}: {', '.join(gametas1)}",
             f"Gametas de {pai2}: {', '.join(gametas2)}",
             f"Quadro de Punnett: {len(gametas1)} × {len(gametas2)} = {total} combinações",
-            f"Genótipos: {_listar(genotipos)}",
-            f"Fenótipos: {_listar(fenotipos)}",
+            f"Genótipos: {listar(genotipos)}",
+            f"Fenótipos: {listar(fenotipos)}",
         ],
         explicacao=explicacao,
         valores={

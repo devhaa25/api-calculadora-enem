@@ -27,4 +27,8 @@ Cada matéria é um pacote em `app/` com `rotas.py` (modelos de entrada e rotas 
 - Os `passos` são montados junto com a conta, com os valores informados. Use `numero()` e `par()` de `app/comum/formato.py` para o padrão brasileiro (vírgula decimal, parênteses nos negativos).
 - Nunca use `eval` nem `sympify` com texto do usuário. Fórmulas químicas são lidas por `app/quimica/formula.py`.
 
+- A interface fica em `app/web/` (HTML, CSS e JavaScript puros, sem build) e é servida pela própria API em `/`. Os formulários são montados a partir de `calculos.json`; `tests/test_web.py` garante que ele corresponda às rotas e que todo exemplo funcione.
+
+Depois da rota, incluir o cálculo em `app/web/calculos.json`.
+
 Para um cálculo novo: criar o arquivo com `resolver`, adicionar a rota em `rotas.py` da matéria e testar com exercícios de resposta conhecida.

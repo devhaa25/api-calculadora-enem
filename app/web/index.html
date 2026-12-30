@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Calculadora Ensino Médio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="inicio" hidden>
+    <h1>Calculadora Ensino Médio</h1>
+    <p>Selecione a área do conhecimento para abrir sua interface dedicada:</p>
+    <nav id="areas" aria-label="Áreas do conhecimento"></nav>
+  </main>
+  <div id="area" hidden>
+    <header>
+      <a class="voltar" href="#">← Todas as áreas</a>
+      <h1 id="nome-area"></h1>
+    </header>
+    <div class="corpo">
+      <nav id="calculos" aria-label="Cálculos"></nav>
+      <label class="seletor">Cálculo <select id="seletor"></select></label>
+      <main>
+        <h2 id="titulo"></h2>
+        <p id="instrucao"></p>
+        <form id="formulario" novalidate autocomplete="off"></form>
+        <div id="resposta" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+  <p id="falha" class="erro" role="alert"></p>
+  <noscript>Ative o JavaScript para usar a calculadora.</noscript>
+</body>
+</html>

@@ -28,6 +28,9 @@ API em Python que resolve cálculos do ensino médio brasileiro e explica cada p
 | Química | Diluição | `/quimica/diluicao` |
 | Química | pH e pOH | `/quimica/ph` |
 | Genética | Cruzamentos mendelianos | `/genetica/cruzamento` |
+| Genética | Sistemas ABO e Rh | `/genetica/tipos-sanguineos` |
+| Genética | Herança ligada ao sexo | `/genetica/ligada-ao-sexo` |
+| Genética | Equilíbrio de Hardy-Weinberg | `/genetica/hardy-weinberg` |
 
 ## Como rodar
 
@@ -38,7 +41,7 @@ pip install -r requirements-dev.txt
 uvicorn app.main:app --reload
 ```
 
-Abra http://127.0.0.1:8000/docs para testar as rotas pelo navegador.
+Abra http://127.0.0.1:8000 para usar a calculadora. A documentação da API fica em http://127.0.0.1:8000/docs.
 
 ## Exemplo
 

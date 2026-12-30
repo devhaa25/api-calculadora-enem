@@ -1,0 +1,994 @@
+[
+  {
+    "id": "matematica",
+    "sigla": "MAT",
+    "nome": "Matemática",
+    "calculos": [
+      {
+        "rota": "primeiro-grau",
+        "titulo": "Função do 1º grau",
+        "instrucao": "Para f(x) = a·x + b. Preencha x se quiser calcular f(x).",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "x",
+            "rotulo": "x (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "a": 2,
+          "b": -6,
+          "x": 5
+        }
+      },
+      {
+        "rota": "segundo-grau",
+        "titulo": "Equação do 2º grau",
+        "instrucao": "Para a·x² + b·x + c = 0.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "c",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a": 1,
+          "b": -5,
+          "c": 6
+        }
+      },
+      {
+        "rota": "exponencial",
+        "titulo": "Equação exponencial",
+        "instrucao": "Para a·b^x = c.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "a",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 1
+          },
+          {
+            "nome": "b",
+            "rotulo": "b (base)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "c",
+            "tipo": "numero",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "a": 3,
+          "b": 2,
+          "c": 24
+        }
+      },
+      {
+        "rota": "logaritmo",
+        "titulo": "Logaritmo",
+        "instrucao": "Calcula o logaritmo em qualquer base.",
+        "campos": [
+          {
+            "nome": "logaritmando",
+            "rotulo": "Logaritmando",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "base",
+            "rotulo": "Base",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 10
+          }
+        ],
+        "exemplo": {
+          "logaritmando": 8,
+          "base": 2
+        }
+      },
+      {
+        "rota": "pa",
+        "titulo": "Progressão aritmética (PA)",
+        "instrucao": "Preencha 3 dos 4 campos.",
+        "campos": [
+          {
+            "nome": "a1",
+            "rotulo": "Primeiro termo (a₁)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "an",
+            "rotulo": "Último termo (aₙ)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "n",
+            "rotulo": "Número de termos (n)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "r",
+            "rotulo": "Razão (r)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "a1": 2,
+          "n": 10,
+          "r": 3
+        }
+      },
+      {
+        "rota": "pg",
+        "titulo": "Progressão geométrica (PG)",
+        "instrucao": "Preencha 3 dos 4 campos.",
+        "campos": [
+          {
+            "nome": "a1",
+            "rotulo": "Primeiro termo (a₁)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "an",
+            "rotulo": "Último termo (aₙ)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "n",
+            "rotulo": "Número de termos (n)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "q",
+            "rotulo": "Razão (q)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "a1": 3,
+          "n": 5,
+          "q": 2
+        }
+      },
+      {
+        "rota": "triangulo-retangulo",
+        "titulo": "Triângulo retângulo",
+        "instrucao": "Preencha 2 dos 4 campos.",
+        "campos": [
+          {
+            "nome": "oposto",
+            "rotulo": "Cateto oposto a θ",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "adjacente",
+            "rotulo": "Cateto adjacente a θ",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "hipotenusa",
+            "rotulo": "Hipotenusa",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "angulo",
+            "rotulo": "Ângulo θ",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "graus"
+          }
+        ],
+        "exemplo": {
+          "hipotenusa": 10,
+          "angulo": 30
+        }
+      },
+      {
+        "rota": "lei-dos-cossenos",
+        "titulo": "Lei dos cossenos",
+        "instrucao": "Preencha a, b e mais um: o lado c ou o ângulo C, que fica entre a e b.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "Lado a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "b",
+            "rotulo": "Lado b",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "c",
+            "rotulo": "Lado c",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "angulo_c",
+            "rotulo": "Ângulo C",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "graus"
+          }
+        ],
+        "exemplo": {
+          "a": 5,
+          "b": 8,
+          "angulo_c": 60
+        }
+      },
+      {
+        "rota": "lei-dos-senos",
+        "titulo": "Lei dos senos",
+        "instrucao": "O ângulo A fica em frente ao lado a.",
+        "campos": [
+          {
+            "nome": "a",
+            "rotulo": "Lado a",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "angulo_a",
+            "rotulo": "Ângulo A",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "graus"
+          },
+          {
+            "nome": "angulo_b",
+            "rotulo": "Ângulo B",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "graus"
+          }
+        ],
+        "exemplo": {
+          "a": 10,
+          "angulo_a": 30,
+          "angulo_b": 45
+        }
+      },
+      {
+        "rota": "estatistica",
+        "titulo": "Estatística",
+        "instrucao": "Média, mediana, moda e desvio padrão.",
+        "campos": [
+          {
+            "nome": "valores",
+            "rotulo": "Valores, separados por ponto e vírgula",
+            "tipo": "lista",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "valores": [
+            7,
+            8.5,
+            8.5,
+            9,
+            6
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "fisica",
+    "sigla": "FIS",
+    "nome": "Física",
+    "calculos": [
+      {
+        "rota": "muv",
+        "titulo": "Movimento uniformemente variado",
+        "instrucao": "Preencha 3 dos 5 primeiros campos.",
+        "campos": [
+          {
+            "nome": "v0",
+            "rotulo": "Velocidade inicial (v₀)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s"
+          },
+          {
+            "nome": "v",
+            "rotulo": "Velocidade final (v)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s"
+          },
+          {
+            "nome": "a",
+            "rotulo": "Aceleração (a)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s²"
+          },
+          {
+            "nome": "t",
+            "rotulo": "Tempo (t)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "s"
+          },
+          {
+            "nome": "d",
+            "rotulo": "Deslocamento (ΔS)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m"
+          },
+          {
+            "nome": "velocidade_em_kmh",
+            "rotulo": "As velocidades que informei estão em km/h",
+            "tipo": "marcar",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "v0": 20,
+          "a": -10,
+          "d": 15
+        }
+      },
+      {
+        "rota": "segunda-lei-newton",
+        "titulo": "2ª lei de Newton",
+        "instrucao": "Preencha 2 dos 3 campos.",
+        "campos": [
+          {
+            "nome": "forca",
+            "rotulo": "Força resultante",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "N"
+          },
+          {
+            "nome": "massa",
+            "rotulo": "Massa",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "kg"
+          },
+          {
+            "nome": "aceleracao",
+            "rotulo": "Aceleração",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s²"
+          }
+        ],
+        "exemplo": {
+          "massa": 5,
+          "aceleracao": 3
+        }
+      },
+      {
+        "rota": "bloco",
+        "titulo": "Bloco com atrito",
+        "instrucao": "O bloco parte do repouso. A força é paralela ao plano e positiva quando aponta para cima dele.",
+        "campos": [
+          {
+            "nome": "massa",
+            "rotulo": "Massa",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "kg"
+          },
+          {
+            "nome": "angulo",
+            "rotulo": "Inclinação do plano",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "graus",
+            "padrao": 0
+          },
+          {
+            "nome": "forca",
+            "rotulo": "Força aplicada",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "N",
+            "padrao": 0
+          },
+          {
+            "nome": "atrito",
+            "rotulo": "Coeficiente de atrito (μ)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "padrao": 0
+          },
+          {
+            "nome": "g",
+            "rotulo": "Gravidade",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s²",
+            "padrao": 10
+          }
+        ],
+        "exemplo": {
+          "massa": 3,
+          "angulo": 30,
+          "atrito": 0.2
+        }
+      },
+      {
+        "rota": "trabalho",
+        "titulo": "Trabalho e potência",
+        "instrucao": "Preencha o tempo se quiser a potência média.",
+        "campos": [
+          {
+            "nome": "forca",
+            "rotulo": "Força",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "N"
+          },
+          {
+            "nome": "deslocamento",
+            "rotulo": "Deslocamento",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "m"
+          },
+          {
+            "nome": "angulo",
+            "rotulo": "Ângulo entre os dois",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "graus",
+            "padrao": 0
+          },
+          {
+            "nome": "tempo",
+            "rotulo": "Tempo (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "s"
+          }
+        ],
+        "exemplo": {
+          "forca": 10,
+          "deslocamento": 4,
+          "angulo": 60,
+          "tempo": 5
+        }
+      },
+      {
+        "rota": "energia-mecanica",
+        "titulo": "Conservação da energia",
+        "instrucao": "Preencha a altura final para achar a velocidade, ou a velocidade final para achar a altura.",
+        "campos": [
+          {
+            "nome": "massa",
+            "rotulo": "Massa",
+            "tipo": "numero",
+            "obrigatorio": true,
+            "unidade": "kg"
+          },
+          {
+            "nome": "v0",
+            "rotulo": "Velocidade inicial",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s",
+            "padrao": 0
+          },
+          {
+            "nome": "h0",
+            "rotulo": "Altura inicial",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m",
+            "padrao": 0
+          },
+          {
+            "nome": "v",
+            "rotulo": "Velocidade final",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s"
+          },
+          {
+            "nome": "h",
+            "rotulo": "Altura final",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m"
+          },
+          {
+            "nome": "g",
+            "rotulo": "Gravidade",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "m/s²",
+            "padrao": 10
+          }
+        ],
+        "exemplo": {
+          "massa": 2,
+          "h0": 5,
+          "h": 0
+        }
+      },
+      {
+        "rota": "lei-de-ohm",
+        "titulo": "Lei de Ohm e potência",
+        "instrucao": "Preencha 2 dos 4 campos.",
+        "campos": [
+          {
+            "nome": "tensao",
+            "rotulo": "Tensão (U)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "V"
+          },
+          {
+            "nome": "resistencia",
+            "rotulo": "Resistência (R)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "Ω"
+          },
+          {
+            "nome": "corrente",
+            "rotulo": "Corrente (i)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "A"
+          },
+          {
+            "nome": "potencia",
+            "rotulo": "Potência (P)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "W"
+          }
+        ],
+        "exemplo": {
+          "tensao": 12,
+          "resistencia": 4
+        }
+      },
+      {
+        "rota": "resistores",
+        "titulo": "Associação de resistores",
+        "instrucao": "Preencha a tensão se quiser as correntes.",
+        "campos": [
+          {
+            "nome": "resistores",
+            "rotulo": "Resistências em Ω, separadas por ponto e vírgula",
+            "tipo": "lista",
+            "obrigatorio": true
+          },
+          {
+            "nome": "associacao",
+            "rotulo": "Associação",
+            "tipo": "escolha",
+            "obrigatorio": true,
+            "opcoes": [
+              [
+                "serie",
+                "Em série"
+              ],
+              [
+                "paralelo",
+                "Em paralelo"
+              ]
+            ]
+          },
+          {
+            "nome": "tensao",
+            "rotulo": "Tensão total (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "V"
+          }
+        ],
+        "exemplo": {
+          "resistores": [
+            6,
+            3
+          ],
+          "associacao": "paralelo",
+          "tensao": 12
+        }
+      }
+    ]
+  },
+  {
+    "id": "quimica",
+    "sigla": "QUI",
+    "nome": "Química",
+    "calculos": [
+      {
+        "rota": "massa-molar",
+        "titulo": "Massa molar",
+        "instrucao": "Respeite maiúsculas e minúsculas: Co é cobalto, CO é monóxido de carbono.",
+        "campos": [
+          {
+            "nome": "formula",
+            "rotulo": "Fórmula",
+            "tipo": "texto",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "formula": "Ca(OH)2"
+        }
+      },
+      {
+        "rota": "balanceamento",
+        "titulo": "Balanceamento de equações",
+        "instrucao": "Separe as substâncias com + e os lados com ->.",
+        "campos": [
+          {
+            "nome": "equacao",
+            "rotulo": "Equação",
+            "tipo": "texto",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "equacao": "C3H8 + O2 -> CO2 + H2O"
+        }
+      },
+      {
+        "rota": "estequiometria",
+        "titulo": "Estequiometria",
+        "instrucao": "A equação é balanceada automaticamente. Com 2 ou mais reagentes, o limitante é identificado.",
+        "campos": [
+          {
+            "nome": "equacao",
+            "rotulo": "Equação",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "conhecidos",
+            "rotulo": "Quantidades conhecidas",
+            "tipo": "quantidades",
+            "obrigatorio": true
+          },
+          {
+            "nome": "alvo",
+            "rotulo": "Substância procurada",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "rendimento",
+            "rotulo": "Rendimento",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "%",
+            "padrao": 100
+          }
+        ],
+        "exemplo": {
+          "equacao": "N2 + H2 -> NH3",
+          "conhecidos": [
+            {
+              "substancia": "N2",
+              "quantidade": 28,
+              "unidade": "g"
+            },
+            {
+              "substancia": "H2",
+              "quantidade": 10,
+              "unidade": "g"
+            }
+          ],
+          "alvo": "NH3"
+        }
+      },
+      {
+        "rota": "concentracao",
+        "titulo": "Concentração de soluções",
+        "instrucao": "Preencha o soluto e mais 2 campos.",
+        "campos": [
+          {
+            "nome": "soluto",
+            "rotulo": "Fórmula do soluto",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "massa",
+            "rotulo": "Massa do soluto",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "g"
+          },
+          {
+            "nome": "volume",
+            "rotulo": "Volume da solução",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "L"
+          },
+          {
+            "nome": "molaridade",
+            "rotulo": "Molaridade",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol/L"
+          }
+        ],
+        "exemplo": {
+          "soluto": "NaOH",
+          "massa": 20,
+          "volume": 0.5
+        }
+      },
+      {
+        "rota": "diluicao",
+        "titulo": "Diluição",
+        "instrucao": "Preencha 3 dos 4 campos, com a mesma unidade nos dois volumes e nas duas concentrações.",
+        "campos": [
+          {
+            "nome": "c1",
+            "rotulo": "Concentração inicial (C₁)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "v1",
+            "rotulo": "Volume inicial (V₁)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "c2",
+            "rotulo": "Concentração final (C₂)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "v2",
+            "rotulo": "Volume final (V₂)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "c1": 2,
+          "v1": 100,
+          "v2": 400
+        }
+      },
+      {
+        "rota": "ph",
+        "titulo": "pH e pOH",
+        "instrucao": "Preencha só 1 campo. Para potências de 10, escreva 10^-3 ou 2*10^-5.",
+        "campos": [
+          {
+            "nome": "ph",
+            "rotulo": "pH",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "poh",
+            "rotulo": "pOH",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "h",
+            "rotulo": "[H⁺]",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol/L"
+          },
+          {
+            "nome": "oh",
+            "rotulo": "[OH⁻]",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "unidade": "mol/L"
+          }
+        ],
+        "exemplo": {
+          "h": 0.001
+        }
+      }
+    ]
+  },
+  {
+    "id": "genetica",
+    "sigla": "GENÉTICA",
+    "nome": "Genética",
+    "calculos": [
+      {
+        "rota": "cruzamento",
+        "titulo": "Leis de Mendel",
+        "instrucao": "Duas letras por gene, até 4 genes: Aa, AaBb.",
+        "campos": [
+          {
+            "nome": "genotipo1",
+            "rotulo": "Indivíduo 1",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "genotipo2",
+            "rotulo": "Indivíduo 2",
+            "tipo": "texto",
+            "obrigatorio": true
+          }
+        ],
+        "exemplo": {
+          "genotipo1": "AaBb",
+          "genotipo2": "AaBb"
+        }
+      },
+      {
+        "rota": "tipos-sanguineos",
+        "titulo": "Sistemas ABO e Rh",
+        "instrucao": "Genótipos ABO: AA, Ai, BB, Bi, AB ou ii. O fator Rh é opcional: RR, Rr ou rr.",
+        "campos": [
+          {
+            "nome": "mae",
+            "rotulo": "Mãe (ABO)",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "pai",
+            "rotulo": "Pai (ABO)",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "rh_mae",
+            "rotulo": "Mãe (Rh)",
+            "tipo": "texto",
+            "obrigatorio": false
+          },
+          {
+            "nome": "rh_pai",
+            "rotulo": "Pai (Rh)",
+            "tipo": "texto",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "mae": "Ai",
+          "pai": "Bi",
+          "rh_mae": "rr",
+          "rh_pai": "Rr"
+        }
+      },
+      {
+        "rota": "ligada-ao-sexo",
+        "titulo": "Herança ligada ao sexo",
+        "instrucao": "Escreva XAXa para a mãe e XAY para o pai.",
+        "campos": [
+          {
+            "nome": "mae",
+            "rotulo": "Mãe",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "pai",
+            "rotulo": "Pai",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "heranca",
+            "rotulo": "A característica é",
+            "tipo": "escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              [
+                "recessiva",
+                "Recessiva"
+              ],
+              [
+                "dominante",
+                "Dominante"
+              ]
+            ]
+          }
+        ],
+        "exemplo": {
+          "mae": "XAXa",
+          "pai": "XAY",
+          "heranca": "recessiva"
+        }
+      },
+      {
+        "rota": "hardy-weinberg",
+        "titulo": "Hardy-Weinberg",
+        "instrucao": "Preencha só 1 das 4 frequências, de 0 a 1 (4% = 0,04).",
+        "campos": [
+          {
+            "nome": "p",
+            "rotulo": "Alelo dominante (p)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "q",
+            "rotulo": "Alelo recessivo (q)",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "recessivos",
+            "rotulo": "Indivíduos aa",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "dominantes",
+            "rotulo": "Indivíduos A_",
+            "tipo": "numero",
+            "obrigatorio": false
+          },
+          {
+            "nome": "populacao",
+            "rotulo": "População (opcional)",
+            "tipo": "numero",
+            "obrigatorio": false
+          }
+        ],
+        "exemplo": {
+          "recessivos": 0.04,
+          "populacao": 1000
+        }
+      }
+    ]
+  }
+]

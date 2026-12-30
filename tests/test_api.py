@@ -38,6 +38,13 @@ cliente = TestClient(app)
         ("/quimica/diluicao", {"c1": 2, "v1": 100, "v2": 400}, "C₂ = 0,5; volume de solvente adicionado = 300"),
         ("/quimica/ph", {"h": 0.001}, "pH = 3 e pOH = 11 (meio ácido)"),
         ("/genetica/cruzamento", {"genotipo1": "Aa", "genotipo2": "Aa"}, "Fenótipos: 3/4 A_, 1/4 aa (proporção 3 : 1)"),
+        ("/genetica/tipos-sanguineos", {"mae": "Ai", "pai": "Bi"}, "Tipos possíveis: 1/4 AB, 1/4 A, 1/4 B, 1/4 O"),
+        (
+            "/genetica/ligada-ao-sexo",
+            {"mae": "XAXa", "pai": "XAY"},
+            "Afetados: 0 das filhas e 1/2 dos filhos homens (1/4 do total)",
+        ),
+        ("/genetica/hardy-weinberg", {"recessivos": 0.04}, "p = 0,8 e q = 0,2; AA = 0,64, Aa = 0,32, aa = 0,04"),
     ],
 )
 def test_rotas(rota, corpo, resultado):

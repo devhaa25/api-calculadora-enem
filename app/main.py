@@ -1,6 +1,9 @@
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.comum.modelos import ErroCalculo
 from app.fisica.rotas import rotas as fisica
@@ -9,7 +12,7 @@ from app.matematica.rotas import rotas as matematica
 from app.quimica.rotas import rotas as quimica
 
 app = FastAPI(
-    title="Calculadora do Ensino Médio",
+    title="Calculadora Ensino Médio",
     description="Cálculos de Matemática, Física, Química e Genética com explicação passo a passo.",
 )
 
@@ -29,6 +32,5 @@ def tratar_entrada_invalida(_: Request, erro: RequestValidationError) -> JSONRes
     return JSONResponse(status_code=422, content={"erro": f"Dados ausentes ou inválidos.{detalhe}"})
 
 
-@app.get("/", summary="Verifica se a API está no ar")
-def inicio() -> dict[str, str]:
-    return {"mensagem": "Calculadora do Ensino Médio no ar. Veja a documentação em /docs."}
+# Fica por último para não encobrir as rotas da API.
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "web", html=True), name="web")
