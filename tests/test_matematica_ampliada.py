@@ -4,7 +4,7 @@ import pytest
 
 from app.comum.formato import dinheiro, exato
 from app.comum.modelos import ErroCalculo
-from app.matematica.combinatoria import resolver_binomial, resolver_contagem, resolver_probabilidade
+from app.matematica.combinatoria import resolver_binomial, resolver_contagem
 from app.matematica.financeira import resolver_juros, resolver_variacoes
 from app.matematica.geometria import ESPACIAIS, PLANAS, resolver_dois_pontos, resolver_figura
 from app.matematica.matrizes import resolver_determinante, resolver_operacao, resolver_sistema
@@ -29,7 +29,6 @@ def test_contagem(dados, total):
 
 
 def test_probabilidades():
-    assert resolver_probabilidade(2, 6).valores["fracao"] == "1/3"
     assert resolver_binomial(5, 3, 0.5).valores["probabilidade"] == 0.3125
     assert resolver_binomial(3, 0, 0).valores["probabilidade"] == 1
     assert sum(resolver_binomial(8, k, 0.3).valores["probabilidade"] for k in range(9)) == pytest.approx(1)
@@ -153,7 +152,6 @@ def test_formatos():
         lambda: resolver_contagem("arranjo", 5, 6),
         lambda: resolver_contagem("permutacao", 171),
         lambda: resolver_contagem("permutacao", 4, None, [3, 2]),
-        lambda: resolver_probabilidade(7, 6),
         lambda: resolver_binomial(5, 6, 0.5),
         lambda: resolver_binomial(5, 2, 50),
         lambda: resolver_juros("simples", capital=100, taxa=1),

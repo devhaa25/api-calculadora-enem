@@ -25,7 +25,6 @@ def test_variacoes(g1, g2, tipo, fracoes):
         ("epistasia_recessiva", "9 : 3 : 4"),
         ("epistasia_dominante", "12 : 3 : 1"),
         ("duplicados", "15 : 1"),
-        ("quantitativa", "1 : 4 : 6 : 4 : 1"),
     ],
 )
 def test_interacoes(tipo, proporcao):

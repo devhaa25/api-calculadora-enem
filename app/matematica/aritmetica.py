@@ -1,4 +1,4 @@
-"""MMC, MDC e regra de três."""
+"""MMC, MDC, divisores e regra de três."""
 
 from fractions import Fraction
 from math import gcd, lcm, prod
@@ -55,6 +55,37 @@ def resolver_mmc_mdc(numeros: Inteiros) -> Resposta:
             "O MDC é o maior número que divide todos: serve para repartir em partes iguais do maior tamanho possível."
         ),
         valores={"mmc": mmc, "mdc": mdc, "fatoracoes": [{str(p): e for p, e in f.items()} for f in fatoracoes]},
+    )
+
+
+def resolver_divisores(numero_inteiro: Annotated[int, Field(ge=1, le=10**9)]) -> Resposta:
+    valor = numero_inteiro
+    fatores = _fatorar(valor)
+    divisores = [1]
+    for primo, expoente in fatores.items():
+        divisores = [d * primo**e for d in divisores for e in range(expoente + 1)]
+    divisores.sort()
+    quantidade = len(divisores)
+    primo = quantidade == 2
+    passos = [f"Fatorando: {valor} = {_produto(fatores)}"]
+    if fatores:
+        somados = "·".join(f"({e} + 1)" for _, e in sorted(fatores.items()))
+        passos.append(f"Quantidade de divisores: some 1 a cada expoente e multiplique: {somados} = {quantidade}")
+    mostrados = divisores if quantidade <= 40 else [*divisores[:20], "…", *divisores[-5:]]
+    passos.append(f"Divisores: {'; '.join(map(str, mostrados))}")
+    tipo = "é primo" if primo else "não é primo nem composto" if valor == 1 else "é composto"
+    return Resposta(
+        materia="matematica",
+        titulo="Fatoração e divisores",
+        resultado=f"{valor} = {_produto(fatores)}; {quantidade} divisor{'es' if quantidade > 1 else ''}; {tipo}",
+        formula="N = p^a·q^b·…; quantidade de divisores = (a + 1)·(b + 1)·…",
+        dados={"N": str(valor)},
+        passos=passos,
+        explicacao=(
+            "Um número primo tem exatamente dois divisores: 1 e ele mesmo. Todo inteiro maior que 1 é um produto de primos. "
+            "Dicas: ele é divisível por 2 se termina em algarismo par, por 3 se a soma dos algarismos é múltipla de 3 e por 5 se termina em 0 ou 5."
+        ),
+        valores={"fatores": {str(p): e for p, e in fatores.items()}, "quantidade": quantidade, "divisores": divisores, "primo": primo},
     )
 
 

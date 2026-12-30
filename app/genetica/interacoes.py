@@ -79,19 +79,24 @@ def resolver_variacao(
     return _responder(titulo, "Cada genótipo tem um fenótipo próprio" if not tipo.startswith("letal") else "Proporção entre os sobreviventes = fração / total de sobreviventes", prole, fenotipos, extras, explicacao)
 
 
+def resolver_aditivos(genotipo1: Genotipo, genotipo2: Genotipo) -> Resposta:
+    """Cruzamento na herança quantitativa: agrupa a prole pelo número de alelos aditivos."""
+    prole = cruzar(genotipo1, genotipo2)
+    genes = len(prole.pai1) // 2
+    contagem = _agrupar(prole.genotipos, lambda g: sum(c.isupper() for c in g))
+    fenotipos = {f"com {k} alelo(s) aditivo(s)": contagem[k] for k in sorted(contagem, reverse=True)}
+    return _responder(
+        "Herança quantitativa", f"Número máximo de fenótipos = 2·n + 1 = {2 * genes + 1}, com n = {genes} par(es) de genes", prole, fenotipos, [],
+        "Cada alelo aditivo, escrito com letra maiúscula, soma o mesmo efeito, como na cor da pele e na altura. O fenótipo depende só de quantos alelos aditivos há, não de quais.",
+    )
+
+
 def resolver_interacao(
     genotipo1: Genotipo, genotipo2: Genotipo,
-    tipo: Literal["complementares", "epistasia_recessiva", "epistasia_dominante", "duplicados", "quantitativa"],
+    tipo: Literal["complementares", "epistasia_recessiva", "epistasia_dominante", "duplicados"],
 ) -> Resposta:
     prole = cruzar(genotipo1, genotipo2)
     genes = len(prole.pai1) // 2
-    if tipo == "quantitativa":
-        contagem = _agrupar(prole.genotipos, lambda g: sum(c.isupper() for c in g))
-        fenotipos = {f"com {k} alelo(s) dominante(s)": contagem[k] for k in sorted(contagem, reverse=True)}
-        return _responder(
-            "Herança quantitativa", f"Número máximo de fenótipos = 2·n + 1 = {2 * genes + 1}, com n = {genes} gene(s)", prole, fenotipos, [],
-            "Cada alelo dominante soma o mesmo efeito, como na cor da pele e na altura. O fenótipo depende só de quantos alelos dominantes há, não de quais.",
-        )
     if genes != 2:
         raise ErroCalculo("A interação gênica usa dois genes, como AaBb × AaBb.")
     a, b = prole.pai1[0].upper(), prole.pai1[2].upper()

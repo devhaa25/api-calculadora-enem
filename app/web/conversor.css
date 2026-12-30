@@ -1,0 +1,12 @@
+.conversor { width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow-y: auto; }
+.conversor form { margin-top: 0.75rem; }
+.conversor .largo > select { max-width: none; }
+.unidades { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.5rem; align-items: end; }
+#conversor-trocar { padding: 0 0.8rem; font-size: 1.25rem; }
+#conversor-resposta:not(:empty) { margin-top: 1rem; padding: 0.8rem 1rem; background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; }
+#conversor-resposta p { margin: 0; overflow-wrap: anywhere; }
+#conversor-resposta .resultado { font-size: 1.35rem; }
+#conversor-resposta .conta { margin-top: 0.6rem; }
+#conversor-resposta dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 1rem; align-items: center; margin: 0 0 0.6rem; }
+#conversor-resposta dt { color: var(--suave); }
+#conversor-resposta dd { margin: 0; font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }

@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 
 from app.comum.modelos import ErroCalculo
 from app.genetica.descendencia import resolver_descendencia, resolver_gametas
-from app.genetica.herancas import resolver_alelos_multiplos, resolver_quantitativa, resolver_sexo
+from app.genetica.herancas import resolver_alelos_multiplos, resolver_efeito, resolver_quantitativa, resolver_sexo
 from app.genetica.molecular import CODIGO, resolver_chargaff, resolver_sintese
 from app.main import app
 
@@ -46,10 +46,13 @@ def test_descendencia(dados, fracao):
 
 def test_quantitativa():
     # Abóboras: aabb com 1500 g e AABB com 2500 g; cada alelo dominante soma 250 g.
-    v = resolver_quantitativa(1500, 2500, genes=2, alelos=2).valores
+    v = resolver_efeito(1500, 2500, genes=2, alelos=2).valores
     assert (v["efeito"], v["fenotipos"], v["valor"]) == (250, 5, 2000)
     assert [c["proporcao"] for c in v["classes"]] == ["1/16", "1/4", "3/8", "1/4", "1/16"]
-    assert resolver_quantitativa(0, 60, fenotipos=7).valores["genes"] == 3
+    assert resolver_efeito(0, 60, fenotipos=7).valores["genes"] == 3
+    assert resolver_quantitativa("efeito", 1500, 2500, genes=2, alelos=2).valores == v
+    prole = resolver_quantitativa("cruzamento", genotipo1="AaBb", genotipo2="AaBb")
+    assert "(proporção 1 : 4 : 6 : 4 : 1)" in prole.resultado
 
 
 @pytest.mark.parametrize(
@@ -120,11 +123,13 @@ def test_chargaff():
         lambda: resolver_descendencia(0.25, 2, 3),
         lambda: resolver_descendencia(0.25, 21, 1),
         lambda: resolver_descendencia(1e-60, 20, 20),
-        lambda: resolver_quantitativa(10, 20),
-        lambda: resolver_quantitativa(10, 20, genes=2, fenotipos=5),
-        lambda: resolver_quantitativa(20, 10, genes=2),
-        lambda: resolver_quantitativa(10, 20, fenotipos=6),
-        lambda: resolver_quantitativa(10, 20, genes=2, alelos=5),
+        lambda: resolver_quantitativa("efeito", minimo=10, genes=2),
+        lambda: resolver_quantitativa("cruzamento", genotipo1="AaBb"),
+        lambda: resolver_efeito(10, 20),
+        lambda: resolver_efeito(10, 20, genes=2, fenotipos=5),
+        lambda: resolver_efeito(20, 10, genes=2),
+        lambda: resolver_efeito(10, 20, fenotipos=6),
+        lambda: resolver_efeito(10, 20, genes=2, alelos=5),
         lambda: resolver_sexo("influenciada", "Cc"),
         lambda: resolver_sexo("influenciada", "CcDd", "CcDd"),
         lambda: resolver_sintese("AUG", "molde"),

@@ -1,10 +1,10 @@
-"""Lançamentos, movimento circular, colisões e encontro de móveis."""
+"""Lançamentos, movimento circular, colisões, encontro de móveis e centro de massa."""
 
 from math import cos, hypot, pi, radians, sin, sqrt
 from typing import Literal
 
 from app.comum.formato import numero, par
-from app.comum.modelos import ErroCalculo, Numero, Resposta
+from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
 from app.comum.validacao import exigir_positivos
 
 n = numero
@@ -139,4 +139,29 @@ def resolver_encontro(
         ],
         explicacao=f"Os móveis se encontram quando ocupam a mesma posição no mesmo instante. {explicacao}",
         valores={"tempo": t, "posicao": posicao},
+    )
+
+
+def resolver_centro_de_massa(massas: Lista, xs: Lista, ys: Lista | None = None) -> Resposta:
+    ys = ys or []
+    if len(massas) != len(xs) or ys and len(ys) != len(massas):
+        raise ErroCalculo("Cada massa precisa da sua posição, na mesma ordem.")
+    if any(m < 1e-12 for m in massas):
+        raise ErroCalculo("Todas as massas devem ser maiores que zero.")
+    total = sum(massas)
+    dados = {"massas": "; ".join(map(n, massas)), "posições x": "; ".join(map(n, xs))}
+    passos = [f"Massa total: {' + '.join(map(n, massas))} = {n(total)}"]
+    achados = {}
+    for eixo, posicoes in (("x", xs), ("y", ys)):
+        if posicoes:
+            soma = sum(m * p for m, p in zip(massas, posicoes))
+            achados[eixo] = soma / total
+            passos.append(f"{eixo} = ({' + '.join(f'{n(m)}·{par(p)}' for m, p in zip(massas, posicoes))}) / {n(total)} = {n(soma)} / {n(total)} = {n(achados[eixo])}")
+    if ys:
+        dados["posições y"] = "; ".join(map(n, ys))
+    return Resposta(
+        materia="fisica", titulo="Centro de massa", resultado="Centro de massa: " + "; ".join(f"{k} = {n(v)}" for k, v in achados.items()),
+        formula="x = (m₁·x₁ + m₂·x₂ + …) / (m₁ + m₂ + …)", dados=dados, passos=passos,
+        explicacao="É a média das posições, com as massas como pesos: fica mais perto do corpo mais pesado. O sistema se move como se toda a massa e as forças externas estivessem nesse ponto. O corpo apoiado só não tomba se a vertical desse ponto cair dentro da base.",
+        valores=achados,
     )

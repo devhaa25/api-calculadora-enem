@@ -33,8 +33,12 @@ a { color: inherit; text-decoration: none; }
 #areas strong { display: grid; place-items: center; width: 7rem; height: 5rem; font-size: 1.7rem; background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; }
 #areas a:hover strong { background: var(--tinta); color: var(--sobre-cor); }
 #areas span { display: block; margin-top: 0.3rem; }
-#abrir-simples { display: grid; justify-items: center; gap: 0.6rem; margin: 1.5rem 12% 0 0; padding: 0.75rem; font-size: 1.1rem; font-weight: 600; background: none; border: 2px solid transparent; }
+.ferramentas { display: grid; gap: 1rem; margin: 1.5rem 12% 0 0; }
+#abrir-simples, #abrir-conversor { display: grid; justify-items: center; gap: 0.6rem; padding: 0.75rem; font-size: 1.1rem; font-weight: 600; background: none; border: 2px solid transparent; }
+#abrir-conversor { border-color: var(--tinta); background: var(--papel); }
+#abrir-conversor svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #abrir-simples:hover { border-color: var(--tinta); }
+#abrir-conversor:hover { background: var(--tinta); color: var(--sobre-cor); }
 /* O fundo branco da imagem some sobre a cor da página. */
 #abrir-simples img { mix-blend-mode: multiply; width: clamp(6.5rem, 26vw, 10rem); height: auto; }
 .voltar { display: inline-block; padding: 0.4rem 0; color: var(--suave); }

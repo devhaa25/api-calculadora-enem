@@ -5,7 +5,9 @@ from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
 from app.comum.registro import registrar
-from app.genetica import cruzamento, descendencia, hardy_weinberg, herancas, interacoes, ligada_ao_sexo, molecular, sangue
+from app.genetica import (
+    biotecnologia, cruzamento, descendencia, hardy_weinberg, herancas, interacoes, ligada_ao_sexo, molecular, sangue,
+)
 
 rotas = APIRouter(prefix="/genetica", tags=["Genética"])
 
@@ -68,13 +70,18 @@ def calcular_hardy_weinberg(entrada: EntradaHardyWeinberg) -> Resposta:
 
 
 registrar(rotas, "dominancia-e-letais", "Dominância incompleta, codominância e alelos letais", interacoes.resolver_variacao)
-registrar(rotas, "interacao-genica", "Interação gênica e herança quantitativa", interacoes.resolver_interacao)
+registrar(rotas, "interacao-genica", "Interação gênica", interacoes.resolver_interacao)
 registrar(rotas, "ligacao-genica", "Ligação gênica e permutação", interacoes.resolver_ligacao)
 registrar(rotas, "mapa-genico", "Mapa gênico", interacoes.resolver_mapa)
 registrar(rotas, "gametas", "Tipos de gametas e combinações possíveis", descendencia.resolver_gametas)
 registrar(rotas, "descendencia", "Probabilidade na descendência", descendencia.resolver_descendencia)
-registrar(rotas, "heranca-quantitativa", "Herança quantitativa: efeito de cada alelo", herancas.resolver_quantitativa)
+registrar(rotas, "heranca-quantitativa", "Herança quantitativa: efeito de cada alelo e cruzamento", herancas.resolver_quantitativa)
 registrar(rotas, "alelos-multiplos", "Alelos múltiplos: pelagem de coelhos", herancas.resolver_alelos_multiplos)
 registrar(rotas, "influenciada-pelo-sexo", "Herança influenciada pelo sexo e restrita ao Y", herancas.resolver_sexo)
 registrar(rotas, "sintese-proteica", "Transcrição e tradução", molecular.resolver_sintese)
 registrar(rotas, "chargaff", "Regra de Chargaff", molecular.resolver_chargaff)
+registrar(rotas, "divisao-celular", "Mitose e meiose", biotecnologia.resolver_divisao)
+registrar(rotas, "mutacao-genica", "Efeito de uma mutação na proteína", biotecnologia.resolver_mutacao)
+registrar(rotas, "pcr", "Cópias de DNA por PCR", biotecnologia.resolver_pcr)
+registrar(rotas, "teste-de-paternidade", "Comparação de bandas de DNA", biotecnologia.resolver_paternidade)
+registrar(rotas, "aconselhamento-genetico", "Risco de doença recessiva", biotecnologia.resolver_aconselhamento)

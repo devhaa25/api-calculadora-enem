@@ -1,10 +1,10 @@
-"""Lei de Ohm, potência elétrica, associação de resistores, gerador real e capacitor."""
+"""Lei de Ohm, potência elétrica, associação de resistores, gerador real e capacitores."""
 
 from math import sqrt
 from typing import Literal
 
 from app.comum.formato import numero
-from app.comum.modelos import ErroCalculo, Numero, Resposta
+from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
 from app.comum.validacao import exigir_positivos
 
 UNIDADES = {"U": "V", "R": "Ω", "i": "A", "P": "W"}
@@ -202,4 +202,35 @@ def resolver_capacitor(capacitancia: Numero | None = None, tensao: Numero | None
         ],
         explicacao="O capacitor guarda cargas iguais e opostas em duas placas, e com elas energia elétrica. A capacitância diz quanta carga ele armazena para cada volt. O flash das câmeras e o desfibrilador usam essa energia.",
         valores={"capacitancia": capacitancia, "tensao": tensao, "carga": carga, "energia": energia},
+    )
+
+
+def resolver_capacitores(capacitancias: Lista, associacao: Literal["serie", "paralelo"], tensao: Numero | None = None) -> Resposta:
+    if len(capacitancias) < 2 or any(c < 1e-12 for c in capacitancias):
+        raise ErroCalculo("Informe ao menos duas capacitâncias, todas maiores que zero.")
+    exigir_positivos(**{"tensão": tensao})
+    lista = "; ".join(map(numero, capacitancias))
+    if associacao == "paralelo":
+        total = sum(capacitancias)
+        formula = "Ceq = C₁ + C₂ + …"
+        passos = [f"Em paralelo, somam-se: Ceq = {' + '.join(map(numero, capacitancias))} = {numero(total)} μF"]
+        explicacao = "Em paralelo, todos têm a mesma tensão, e as cargas se somam."
+    else:
+        inverso = sum(1 / c for c in capacitancias)
+        total = 1 / inverso
+        formula = "1 / Ceq = 1 / C₁ + 1 / C₂ + …"
+        passos = [
+            f"1 / Ceq = {' + '.join(f'1 / {numero(c)}' for c in capacitancias)} = {numero(inverso)}",
+            f"Ceq = 1 / {numero(inverso)} = {numero(total)} μF",
+        ]
+        explicacao = "Em série, todos têm a mesma carga, e as tensões se somam. A capacitância equivalente é menor que a menor delas."
+    resultado, dados, valores = f"Ceq = {numero(total)} μF", {"C": f"{lista} μF"}, {"equivalente": total}
+    if tensao is not None:
+        dados["U"] = f"{numero(tensao)} V"
+        valores["carga"] = total * tensao
+        passos.append(f"Carga total: Q = Ceq·U = {numero(total)}·{numero(tensao)} = {numero(total * tensao)} μC")
+        resultado += f"; Q = {numero(total * tensao)} μC"
+    return Resposta(
+        materia="fisica", titulo=f"Capacitores em {'série' if associacao == 'serie' else 'paralelo'}", resultado=resultado, formula=formula,
+        dados=dados, passos=passos, explicacao=f"{explicacao} É o contrário do que ocorre com os resistores.", valores=valores,
     )

@@ -5,7 +5,7 @@ import pytest
 from app.comum.modelos import ErroCalculo
 from app.fisica.movimentos import resolver_circular, resolver_colisao, resolver_lancamento
 from app.fisica.optica import resolver_imagem, resolver_refracao
-from app.fisica.termologia import resolver_equilibrio, resolver_maquina, resolver_primeira_lei, resolver_temperatura
+from app.fisica.termologia import resolver_equilibrio, resolver_maquina, resolver_primeira_lei
 
 
 @pytest.mark.parametrize(
@@ -39,11 +39,6 @@ def test_circular(dado):
 def test_colisao(dados, v1, v2, perda):
     v = resolver_colisao(*dados).valores
     assert (v["v1"], v["v2"], v["energia_perdida"]) == pytest.approx((v1, v2, perda))
-
-
-@pytest.mark.parametrize("dado", [{"celsius": 100}, {"fahrenheit": 212}, {"kelvin": 373}])
-def test_temperatura(dado):
-    assert list(resolver_temperatura(**dado).valores.values()) == pytest.approx([100, 212, 373])
 
 
 def test_termodinamica():
@@ -89,8 +84,6 @@ def test_refracao():
         lambda: resolver_circular(1, periodo=1, frequencia=1),
         lambda: resolver_colisao(1, 2, 1, 3),
         lambda: resolver_colisao(1, 2, 1, 0, 2),
-        lambda: resolver_temperatura(),
-        lambda: resolver_temperatura(celsius=-300),
         lambda: resolver_primeira_lei(calor=1),
         lambda: resolver_maquina(100, 200),
         lambda: resolver_maquina(100, 50, None, 300, 400),

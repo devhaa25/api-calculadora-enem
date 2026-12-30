@@ -1,7 +1,9 @@
-"""Pêndulo simples, sistema massa-mola e nível sonoro."""
+"""Pêndulo simples, massa-mola, nível sonoro, efeito Doppler, cordas, tubos e fótons."""
 
 from math import log10, pi, sqrt
-from typing import Literal
+from typing import Annotated, Literal
+
+from pydantic import Field
 
 from app.comum.formato import numero
 from app.comum.modelos import ErroCalculo, Numero, Resposta
@@ -113,4 +115,98 @@ def resolver_nivel_sonoro(intensidade: Numero | None = None, nivel: Numero | Non
         materia="fisica", titulo="Nível sonoro", resultado=resultado, formula=formula, dados=dados, passos=passos,
         explicacao="A escala é logarítmica: a cada 10 dB a mais, a intensidade fica 10 vezes maior. Uma conversa tem cerca de 60 dB, e a exposição prolongada acima de 85 dB pode prejudicar a audição.",
         valores={"intensidade": intensidade, "nivel": nivel},
+    )
+
+
+def resolver_doppler(
+    frequencia: Numero, fonte: Numero = 0, observador: Numero = 0, movimento: Literal["aproximacao", "afastamento"] = "aproximacao",
+    som: Numero = 340,
+) -> Resposta:
+    """Velocidades da fonte e do observador em módulo, os dois se aproximando ou se afastando."""
+    exigir_positivos(**{"frequência": frequencia, "velocidade do som": som})
+    if fonte < 0 or observador < 0:
+        raise ErroCalculo("Informe as velocidades sem sinal e escolha se há aproximação ou afastamento.")
+    if fonte >= som or observador >= som:
+        raise ErroCalculo("As velocidades devem ser menores que a do som.")
+    perto = movimento == "aproximacao"
+    cima, baixo = (som + observador, som - fonte) if perto else (som - observador, som + fonte)
+    s_cima, s_baixo = ("+", "-") if perto else ("-", "+")
+    aparente = frequencia * cima / baixo
+    formula = f"f' = f·(v {s_cima} vo) / (v {s_baixo} vf)"
+    efeito = "igual à emitida" if aparente == frequencia else "mais aguda" if aparente > frequencia else "mais grave"
+    return Resposta(
+        materia="fisica", titulo="Efeito Doppler", resultado=f"f' = {n(aparente)} Hz ({efeito})", formula=formula,
+        dados={"f": f"{n(frequencia)} Hz", "v do som": f"{n(som)} m/s", "vf": f"{n(fonte)} m/s", "vo": f"{n(observador)} m/s"},
+        passos=[
+            f"{'Na aproximação' if perto else 'No afastamento'}, a frequência percebida {'aumenta' if perto else 'diminui'}: {formula}",
+            f"f' = {n(frequencia)}·({n(som)} {s_cima} {n(observador)}) / ({n(som)} {s_baixo} {n(fonte)}) = {n(aparente)} Hz",
+        ],
+        explicacao="Quando a fonte se aproxima, as ondas chegam mais juntas, e o som fica mais agudo; quando se afasta, mais grave, como a sirene de uma ambulância que passa. A frequência emitida não muda. O radar de trânsito usa o mesmo efeito.",
+        valores={"frequencia": aparente},
+    )
+
+
+def resolver_harmonicos(
+    tipo: Literal["corda", "aberto", "fechado"], comprimento: Numero, velocidade: Numero = 340,
+    harmonico: Annotated[int, Field(ge=1, le=99)] = 1,
+) -> Resposta:
+    """Ondas estacionárias em cordas e tubos sonoros."""
+    exigir_positivos(comprimento=comprimento, velocidade=velocidade)
+    fechado = tipo == "fechado"
+    if fechado and harmonico % 2 == 0:
+        raise ErroCalculo("O tubo fechado só produz harmônicos ímpares: 1, 3, 5…")
+    k = 4 if fechado else 2
+    onda = k * comprimento / harmonico
+    f = velocidade / onda
+    nome = {"corda": "Corda fixa nas duas pontas", "aberto": "Tubo aberto", "fechado": "Tubo fechado em uma ponta"}[tipo]
+    return Resposta(
+        materia="fisica", titulo=nome, resultado=f"f = {n(f)} Hz; λ = {n(onda)} m", formula=f"λ = {k}·L / N; f = N·v / ({k}·L)",
+        dados={"L": f"{n(comprimento)} m", "v": f"{n(velocidade)} m/s", "N": str(harmonico)},
+        passos=[
+            f"Comprimento de onda: λ = {k}·L / N = {k}·{n(comprimento)} / {harmonico} = {n(onda)} m",
+            f"Frequência: f = v / λ = {n(velocidade)} / {n(onda)} = {n(f)} Hz",
+            f"Frequência fundamental (N = 1): {n(f / harmonico)} Hz",
+        ],
+        explicacao=(
+            "O tubo fechado tem um nó na ponta fechada e um ventre na aberta: só produz harmônicos ímpares. "
+            if fechado else "As duas pontas têm a mesma situação, então cabem 1, 2, 3… meias ondas no comprimento. "
+        ) + "Quanto menor o comprimento, mais agudo é o som. Na corda, v é a velocidade da onda na própria corda; no tubo, a do som no ar.",
+        valores={"frequencia": f, "comprimento_de_onda": onda},
+    )
+
+
+def resolver_foton(
+    frequencia: Annotated[float, Field(gt=0, le=1e25, allow_inf_nan=False)] | None = None,
+    comprimento: Numero | None = None, trabalho: Numero | None = None,
+) -> Resposta:
+    """Comprimento de onda em nm; função trabalho do metal em eV."""
+    if (frequencia is None) == (comprimento is None):
+        raise ErroCalculo("Informe a frequência ou o comprimento de onda, e deixe o outro em branco.")
+    exigir_positivos(**{"comprimento de onda": comprimento, "função trabalho": trabalho})
+    passos = []
+    if frequencia is None:
+        dados = {"λ": f"{n(comprimento)} nm"}
+        frequencia = 3e8 / (comprimento * 1e-9)
+        passos.append(f"f = c / λ = 3·10^8 / ({n(comprimento)}·10^-9) = {n(frequencia)} Hz")
+    else:
+        if frequencia < 1:
+            raise ErroCalculo("A frequência deve ser de pelo menos 1 Hz.")
+        dados = {"f": f"{n(frequencia)} Hz"}
+    ev = 4.14e-15 * frequencia
+    passos.append(f"E = h·f = 4,14·10^-15·{n(frequencia)} = {n(ev)} eV")
+    passos.append(f"Em joules: {n(ev)}·1,6·10^-19 = {n(ev * 1.6e-19)} J")
+    resultado, valores = f"E = {n(ev)} eV", {"frequencia": frequencia, "energia_ev": ev, "cinetica_ev": None}
+    if trabalho is not None:
+        dados["W"] = f"{n(trabalho)} eV"
+        if ev > trabalho:
+            valores["cinetica_ev"] = ev - trabalho
+            passos.append(f"Efeito fotoelétrico: Ec = E - W = {n(ev)} - {n(trabalho)} = {n(ev - trabalho)} eV")
+            resultado += f"; arranca elétrons com até {n(ev - trabalho)} eV"
+        else:
+            passos.append(f"E não passa de W = {n(trabalho)} eV: nenhum elétron é arrancado, por mais intensa que seja a luz")
+            resultado += "; não arranca elétrons desse metal"
+    return Resposta(
+        materia="fisica", titulo="Energia do fóton", resultado=resultado, formula="E = h·f; c = λ·f; Ec = E - W", dados=dados, passos=passos,
+        explicacao="A luz troca energia em pacotes, os fótons. Quanto maior a frequência, maior a energia de cada um: por isso raios X e ultravioleta podem danificar células, e ondas de rádio, não. A constante de Planck é h = 4,14·10^-15 eV·s.",
+        valores=valores,
     )

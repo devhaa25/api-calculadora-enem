@@ -10,12 +10,13 @@ from pydantic import Field
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.genetica.cruzamento import cruzar, listar
+from app.genetica.interacoes import resolver_aditivos
 
 Genotipo = Annotated[str, Field(min_length=1, max_length=20)]
 MAX_GENES = 10
 
 
-def resolver_quantitativa(
+def resolver_efeito(
     minimo: Numero, maximo: Numero, genes: int | None = None, fenotipos: int | None = None, alelos: int | None = None
 ) -> Resposta:
     """Efeito de cada alelo aditivo, a partir dos valores extremos (aabb e AABB)."""
@@ -68,6 +69,22 @@ def resolver_quantitativa(
         ),
         valores=valores,
     )
+
+
+def resolver_quantitativa(
+    calculo: Literal["efeito", "cruzamento"],
+    minimo: Numero | None = None, maximo: Numero | None = None,
+    genes: int | None = None, fenotipos: int | None = None, alelos: int | None = None,
+    genotipo1: Genotipo | None = None, genotipo2: Genotipo | None = None,
+) -> Resposta:
+    """Efeito de cada alelo ou proporção da prole de um cruzamento."""
+    if calculo == "cruzamento":
+        if genotipo1 is None or genotipo2 is None:
+            raise ErroCalculo("Informe os genótipos dos dois indivíduos, como AaBb e AaBb.")
+        return resolver_aditivos(genotipo1, genotipo2)
+    if minimo is None or maximo is None:
+        raise ErroCalculo("Informe o valor mínimo e o valor máximo.")
+    return resolver_efeito(minimo, maximo, genes, fenotipos, alelos)
 
 
 # Do mais dominante para o mais recessivo: símbolo e pelagem.

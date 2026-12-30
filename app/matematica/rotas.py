@@ -4,7 +4,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
-from app.comum.registro import registrar
+from app.comum.registro import registrar, registrar_relacoes
 from app.matematica import (
     analitica,
     aritmetica,
@@ -14,7 +14,9 @@ from app.matematica import (
     estatistica,
     eventos,
     exponencial_log,
+    figuras,
     financeira,
+    funcao_racional,
     geometria,
     inequacoes,
     matrizes,
@@ -22,6 +24,8 @@ from app.matematica import (
     polinomios,
     primeiro_grau,
     progressoes,
+    proporcao,
+    relacoes,
     segundo_grau,
     triangulos,
     trigonometria,
@@ -168,11 +172,6 @@ class EntradaContagem(BaseModel):
     model_config = {"json_schema_extra": {"examples": [{"tipo": "combinacao", "n": 10, "p": 3}]}}
 
 
-class EntradaProbabilidade(BaseModel):
-    favoraveis: int = Field(ge=0, le=10**12)
-    total: int = Field(ge=1, le=10**12)
-
-
 class EntradaBinomial(BaseModel):
     n: int = Field(description="Número de tentativas")
     k: int = Field(description="Número de sucessos")
@@ -237,11 +236,12 @@ class EntradaFiguraPlana(BaseModel):
 class EntradaSolido(BaseModel):
     """As medidas necessárias dependem do sólido."""
 
-    figura: Literal["cubo", "paralelepipedo", "cilindro", "cone", "piramide", "esfera"]
-    lado: Numero | None = Field(None, description="Aresta do cubo ou lado da base da pirâmide")
+    figura: Literal["cubo", "paralelepipedo", "cilindro", "cone", "piramide", "esfera", "prisma_triangular", "prisma_hexagonal", "tronco_de_cone"]
+    lado: Numero | None = Field(None, description="Aresta do cubo ou lado da base da pirâmide ou do prisma")
     comprimento: Numero | None = None
     largura: Numero | None = None
     raio: Numero | None = None
+    raio_menor: Numero | None = Field(None, description="Raio menor do tronco de cone")
     altura: Numero | None = None
 
     model_config = {"json_schema_extra": {"examples": [{"figura": "cilindro", "raio": 3, "altura": 10}]}}
@@ -257,11 +257,6 @@ class EntradaDoisPontos(BaseModel):
 @rotas.post("/combinatoria", summary="Permutação, arranjo e combinação")
 def calcular_contagem(entrada: EntradaContagem) -> Resposta:
     return combinatoria.resolver_contagem(**entrada.model_dump())
-
-
-@rotas.post("/probabilidade", summary="Casos favoráveis sobre casos possíveis")
-def calcular_probabilidade(entrada: EntradaProbabilidade) -> Resposta:
-    return combinatoria.resolver_probabilidade(entrada.favoraveis, entrada.total)
 
 
 @rotas.post("/probabilidade-binomial", summary="Chance de k sucessos em n tentativas")
@@ -309,7 +304,20 @@ def calcular_dois_pontos(entrada: EntradaDoisPontos) -> Resposta:
     return geometria.resolver_dois_pontos(entrada.xa, entrada.ya, entrada.xb, entrada.yb)
 
 
+registrar_relacoes(rotas, relacoes.RELACOES)
 for rota, titulo, funcao in [
+    ("divisores", "Fatoração, divisores e números primos", aritmetica.resolver_divisores),
+    ("porcentagem", "Parte, total ou porcentagem", proporcao.resolver_porcentagem),
+    ("escala", "Escala de mapas, plantas e maquetes", proporcao.resolver_escala),
+    ("divisao-proporcional", "Divisão em partes proporcionais", proporcao.resolver_divisao_proporcional),
+    ("angulos", "Complemento, suplemento e radianos", figuras.resolver_angulos),
+    ("semelhanca", "Semelhança e congruência de triângulos", figuras.resolver_semelhanca),
+    ("simetria", "Reflexão de pontos e figuras no plano", figuras.resolver_simetria),
+    ("relacao-de-euler", "Vértices, arestas e faces de um poliedro", figuras.resolver_euler),
+    ("relacoes-metricas", "Altura e projeções no triângulo retângulo", figuras.resolver_relacoes_metricas),
+    ("tabela-de-frequencias", "Média, mediana, moda e desvio de dados agrupados", estatistica.resolver_tabela),
+    ("funcao-racional", "Domínio, assíntotas e zero", funcao_racional.resolver),
+    ("reta-por-um-ponto", "Reta paralela e perpendicular por um ponto", analitica.resolver_reta_por_ponto),
     ("mmc-mdc", "MMC e MDC por fatoração", aritmetica.resolver_mmc_mdc),
     ("regra-de-tres", "Regra de três simples, direta ou inversa", aritmetica.resolver_regra_de_tres),
     ("regra-de-tres-composta", "Regra de três com várias grandezas", aritmetica.resolver_regra_de_tres_composta),
@@ -326,7 +334,7 @@ for rota, titulo, funcao in [
     ("posicao-de-retas", "Retas paralelas, concorrentes ou perpendiculares", analitica.resolver_retas),
     ("circunferencia", "Equação, centro e raio", analitica.resolver_circunferencia),
     ("conicas", "Elipse, hipérbole e parábola", analitica.resolver_conica),
-    ("probabilidade-de-eventos", "União, eventos independentes e condicional", eventos.resolver),
+    ("probabilidade-de-eventos", "Simples, união, eventos independentes e condicional", eventos.resolver),
     ("binomio-de-newton", "Desenvolve (a·x + b)^n", polinomios.resolver_newton),
     ("media-ponderada", "Média com pesos", estatistica.resolver_ponderada),
     ("divisao-de-polinomios", "Método da chave e Briot-Ruffini", polinomios.resolver_divisao),

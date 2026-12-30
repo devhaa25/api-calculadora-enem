@@ -1,40 +1,10 @@
-"""Escalas de temperatura, trocas de calor e termodinâmica."""
+"""Trocas de calor e termodinâmica."""
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.comum.validacao import exigir_positivos
 
 n = numero
-
-
-def resolver_temperatura(celsius: Numero | None = None, fahrenheit: Numero | None = None, kelvin: Numero | None = None) -> Resposta:
-    informados = {"°C": celsius, "°F": fahrenheit, "K": kelvin}
-    dados = {k: v for k, v in informados.items() if v is not None}
-    if len(dados) != 1:
-        raise ErroCalculo("Informe exatamente 1 temperatura: Celsius, Fahrenheit ou Kelvin.")
-    escala, valor = next(iter(dados.items()))
-    passos = []
-    if escala == "°F":
-        c = (valor - 32) * 5 / 9
-        passos.append(f"C = 5·(F - 32) / 9 = 5·({n(valor)} - 32) / 9 = {n(c)} °C")
-    elif escala == "K":
-        c = valor - 273
-        passos.append(f"C = K - 273 = {n(valor)} - 273 = {n(c)} °C")
-    else:
-        c = valor
-    f, k = c * 9 / 5 + 32, c + 273
-    if k < -1e-9:
-        raise ErroCalculo("Essa temperatura fica abaixo do zero absoluto (0 K, ou -273 °C).")
-    if escala != "°F":
-        passos.append(f"F = 9·C / 5 + 32 = 9·{par(c)} / 5 + 32 = {n(f)} °F")
-    if escala != "K":
-        passos.append(f"K = C + 273 = {n(c)} + 273 = {n(k)} K")
-    return Resposta(
-        materia="fisica", titulo="Escalas de temperatura", resultado=f"{n(c)} °C = {n(f)} °F = {n(k)} K",
-        formula="C / 5 = (F - 32) / 9 = (K - 273) / 5", dados={"temperatura": f"{n(valor)} {escala}"}, passos=passos,
-        explicacao="A água congela a 0 °C (32 °F, 273 K) e ferve a 100 °C (212 °F, 373 K) ao nível do mar. O valor exato do zero Celsius é 273,15 K, arredondado para 273 no ensino médio.",
-        valores={"celsius": c, "fahrenheit": f, "kelvin": k},
-    )
 
 
 def resolver_equilibrio(m1: Numero, c1: Numero, t1: Numero, m2: Numero, c2: Numero, t2: Numero) -> Resposta:

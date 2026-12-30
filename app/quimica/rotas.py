@@ -6,19 +6,11 @@ from pydantic import BaseModel, Field
 from app.comum.modelos import Numero, Resposta
 from app.comum.registro import registrar, registrar_relacoes
 from app.quimica import (
-    atomo, balanceamento, composicao, entalpia, equilibrio_ionico, estequiometria, massa_molar, nox, relacoes, solucoes, transformacoes,
+    atomo, balanceamento, composicao, entalpia, equilibrio_ionico, estequiometria, materiais, nox,
+    organica, relacoes, solucoes, transformacoes,
 )
 
 rotas = APIRouter(prefix="/quimica", tags=["Química"])
-
-
-class EntradaMassaMolar(BaseModel):
-    formula: str = Field(min_length=1, max_length=100, examples=["Ca(OH)2"])
-
-
-@rotas.post("/massa-molar", summary="Massa molar de uma substância")
-def calcular_massa_molar(entrada: EntradaMassaMolar) -> Resposta:
-    return massa_molar.resolver(entrada.formula)
 
 
 Formula = Annotated[str, Field(min_length=1, max_length=100)]
@@ -124,7 +116,7 @@ registrar(rotas, "equilibrio-quimico", "Constante de equilíbrio", transformacoe
 registrar(rotas, "pilha", "Diferença de potencial de uma pilha", transformacoes.resolver_pilha)
 registrar(rotas, "meia-vida", "Meia-vida", transformacoes.resolver_meia_vida)
 registrar(rotas, "quantidade-de-materia", "Massa, mol e número de partículas", composicao.resolver_quantidade)
-registrar(rotas, "composicao-percentual", "Composição percentual", composicao.resolver_composicao)
+registrar(rotas, "massa-molar", "Massa molar e composição percentual", composicao.resolver_composicao)
 registrar(rotas, "formula-minima", "Fórmula mínima e molecular", composicao.resolver_formula_minima)
 registrar(rotas, "particulas-do-atomo", "Partículas do átomo", atomo.resolver_particulas)
 registrar(rotas, "distribuicao-eletronica", "Distribuição eletrônica", atomo.resolver_distribuicao)
@@ -133,3 +125,11 @@ registrar(rotas, "energia-de-ligacao", "Entalpia por energias de ligação", ent
 registrar(rotas, "lei-de-hess", "Lei de Hess", entalpia.resolver_hess)
 registrar(rotas, "produto-de-solubilidade", "Produto de solubilidade", equilibrio_ionico.resolver_kps)
 registrar(rotas, "constante-de-ionizacao", "Constante de ionização", equilibrio_ionico.resolver_ostwald)
+registrar(rotas, "mistura-de-gases", "Pressões parciais em uma mistura gasosa", materiais.resolver_mistura_gasosa)
+registrar(rotas, "massa-atomica", "Massa atômica a partir dos isótopos", materiais.resolver_massa_atomica)
+registrar(rotas, "formula-ionica", "Fórmula e nome de compostos iônicos", materiais.resolver_formula_ionica)
+registrar(rotas, "solubilidade", "Coeficiente de solubilidade", materiais.resolver_solubilidade)
+registrar(rotas, "hidrolise-de-sais", "pH de uma solução salina", materiais.resolver_hidrolise)
+registrar(rotas, "energia-de-ativacao", "Energia de ativação e catalisador", materiais.resolver_energia_de_ativacao)
+registrar(rotas, "compostos-organicos", "Nome e fórmula de compostos orgânicos", organica.resolver_composto)
+registrar(rotas, "combustiveis", "Energia e emissão de CO₂ dos combustíveis", organica.resolver_combustiveis)

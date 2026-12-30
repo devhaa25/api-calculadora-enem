@@ -8,8 +8,10 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
   <link rel="stylesheet" href="simples.css">
+  <link rel="stylesheet" href="conversor.css">
   <script type="module" src="app.js"></script>
   <script type="module" src="simples.js"></script>
+  <script type="module" src="conversor.js"></script>
 </head>
 <body>
   <main id="inicio" hidden>
@@ -17,10 +19,16 @@
     <p>Selecione a área do conhecimento para abrir sua interface dedicada:</p>
     <div class="menu">
       <nav id="areas" aria-label="Áreas do conhecimento"></nav>
-      <button type="button" id="abrir-simples" aria-haspopup="dialog">
-        <img src="calculadora.png" alt="" width="330" height="424">
-        Calculadora
-      </button>
+      <div class="ferramentas">
+        <button type="button" id="abrir-simples" aria-haspopup="dialog">
+          <img src="calculadora.png" alt="" width="330" height="424">
+          Calculadora
+        </button>
+        <button type="button" id="abrir-conversor" aria-haspopup="dialog">
+          <svg viewBox="0 0 48 32" width="48" height="32" aria-hidden="true"><path d="M4 10h38m-8-7 8 7-8 7M44 23H6m8-7-8 7 8 7"/></svg>
+          Conversões
+        </button>
+      </div>
     </div>
     <dialog id="simples" class="simples" aria-labelledby="simples-titulo" tabindex="-1" autofocus>
       <div class="simples-topo">
@@ -54,6 +62,29 @@
         <button type="button" class="operacao" aria-label="Mais">+</button>
         <button type="button" class="igual" aria-label="Calcular">=</button>
       </div>
+    </dialog>
+    <dialog id="conversor" class="simples conversor" aria-labelledby="conversor-titulo">
+      <div class="simples-topo">
+        <h2 id="conversor-titulo">Conversões</h2>
+        <button type="button" id="fechar-conversor">Fechar</button>
+      </div>
+      <form id="conversor-campos" novalidate autocomplete="off">
+        <div class="campo largo">
+          <label for="conversor-tipo">O que converter</label>
+          <select id="conversor-tipo"></select>
+        </div>
+        <div class="campo largo">
+          <label for="conversor-valor">Valor</label>
+          <input type="text" id="conversor-valor" autocapitalize="none" spellcheck="false" aria-describedby="conversor-aviso">
+          <p class="aviso" id="conversor-aviso" hidden></p>
+        </div>
+        <div class="unidades largo" id="conversor-unidades">
+          <div class="campo"><label for="conversor-de">De</label><select id="conversor-de"></select></div>
+          <button type="button" id="conversor-trocar" aria-label="Trocar as unidades de lugar">⇄</button>
+          <div class="campo"><label for="conversor-para">Para</label><select id="conversor-para"></select></div>
+        </div>
+      </form>
+      <div id="conversor-resposta" aria-live="polite"></div>
     </dialog>
   </main>
   <div id="area" hidden>

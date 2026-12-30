@@ -191,6 +191,11 @@ def test_conicas():
 
 
 def test_eventos():
+    simples = resolver_eventos("simples", favoraveis=2, total=6).valores
+    assert (simples["fracao"], simples["complementar"]) == ("1/3", pytest.approx(2 / 3))
+    for favoraveis, total in [(7, 6), (1, 0), (1, None), (None, 6)]:
+        with pytest.raises(ErroCalculo):
+            resolver_eventos("simples", favoraveis=favoraveis, total=total)
     assert resolver_eventos("uniao", 0.5, 0.4, 0.2).valores["probabilidade"] == 0.7
     assert resolver_eventos("independentes", 0.5, 0.5).valores["probabilidade"] == 0.25
     assert resolver_eventos("condicional", p_b=0.5, p_ab=0.25).valores["probabilidade"] == 0.5

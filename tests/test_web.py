@@ -52,6 +52,8 @@ def test_modelo_da_formula(rota):
     if isinstance(modelo, dict):
         assert set(modelo["opcoes"]) == {valor for valor, _ in campos[modelo["campo"]]["opcoes"]}
         linhas = [linha for opcao in modelo["opcoes"].values() for linha in opcao]
+    # O expoente vindo de um campo precisa de parênteses: 2^({n:n}), e não 2^{n:n}.
+    assert not re.search(r"\^\{", " ".join(linhas))
     codigos = re.findall(r"\{([^{}]+)\}", " ".join(linhas))
     usados = {c.split(":")[0].lstrip("#") for c in codigos if c[0] != "!"}
     # Estes campos não têm um texto que a tela possa colocar na fórmula.

@@ -79,11 +79,15 @@ def resolver_composicao(formula: Texto, massa: Numero | None = None) -> Resposta
         massas = {e: massa * p / 100 for e, p in porcentagens.items()}
         passos += [f"Massa de {e} na amostra: {n(porcentagens[e])}·{n(massa)} / 100 = {n(m)} g" for e, m in massas.items()]
     return Resposta(
-        materia="quimica", titulo="Composição percentual",
-        resultado=", ".join(f"{e} = {n(round(p, 2) if p >= 0.01 else p)}%" for e, p in porcentagens.items()),
-        formula="% do elemento = 100·(massa do elemento em 1 mol) / M", dados=dados, passos=passos,
-        explicacao="Pela lei de Proust, uma substância pura tem sempre a mesma proporção em massa entre os elementos, qualquer que seja o tamanho da amostra.",
-        valores={"porcentagens": porcentagens, "massa_molar": molar, "massas": massas},
+        materia="quimica", titulo="Massa molar e composição percentual",
+        resultado=f"M = {n(molar)} g/mol; " + ", ".join(f"{e} = {n(round(p, 2) if p >= 0.01 else p)}%" for e, p in porcentagens.items()),
+        formula="M = soma de (quantidade de átomos × massa atômica); % do elemento = 100·(massa do elemento em 1 mol) / M", dados=dados, passos=passos,
+        explicacao=(
+            "A massa molar é a massa de 1 mol da substância (cerca de 6,02·10^23 partículas). "
+            "Pela lei de Proust, a proporção em massa entre os elementos é sempre a mesma, qualquer que seja o tamanho da amostra. "
+            "Muitos exercícios arredondam as massas atômicas (O = 16, por exemplo), então o gabarito pode diferir um pouco."
+        ),
+        valores={"porcentagens": porcentagens, "massa_molar": molar, "massas": massas, "atomos": atomos},
     )
 
 

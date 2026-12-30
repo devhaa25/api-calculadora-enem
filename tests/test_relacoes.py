@@ -3,9 +3,10 @@ import pytest
 from app.comum.modelos import ErroCalculo
 from app.comum.relacoes import resolver_relacao
 from app.fisica.relacoes import RELACOES as FISICA
+from app.matematica.relacoes import RELACOES as MATEMATICA
 from app.quimica.relacoes import RELACOES as QUIMICA
 
-RELACOES = {r.rota: r for r in FISICA + QUIMICA}
+RELACOES = {r.rota: r for r in MATEMATICA + FISICA + QUIMICA}
 
 # Resultado do exemplo de cada relação, calculado à parte.
 ESPERADOS = {
@@ -16,6 +17,9 @@ ESPERADOS = {
     "energia-eletrica": 82.5, "forca-magnetica-carga": 0.04, "forca-magnetica-fio": 0.6, "campo-de-um-fio": 4e-5,
     "clapeyron": 1, "velocidade-media-reacao": 0.03, "eletrolise": 6.35, "coligativas": 1.04, "pressao-osmotica": 7.626,
     "titulacao": 0.1, "alavanca": 400, "conducao-de-calor": 6000, "inducao-eletromagnetica": 12, "transformador": 12,
+    "teorema-de-tales": 15, "forca-centripeta": 8000, "energia-cinetica": 240000, "energia-potencial": 600,
+    "energia-elastica": 1, "capacidade-termica": 50, "corrente-eletrica": 1.5, "resistividade": 0.68,
+    "volume-molar": 0.25, "porcentagem-em-massa": 0.9, "partes-por-milhao": 1.5, "grau-de-polimerizacao": 2000,
 }
 
 
@@ -37,6 +41,11 @@ def test_passos_isolam_a_incognita():
     assert r.resultado == "d = 0,3 m"
     r = resolver_relacao(RELACOES["calor-sensivel"], q=-100, m=10, c=1)
     assert r.passos[1:] == ["Isolando ΔT: ΔT = Q / (m·c)", "ΔT = (-100) / (10·1) = -10 °C"]
+
+
+def test_porcentagem_em_massa_calcula_a_parte_pura():
+    # Minério de 250 g com 80% de pureza.
+    assert resolver_relacao(RELACOES["porcentagem-em-massa"], p=80, m=250).valores["m1"] == pytest.approx(200)
 
 
 def test_angulo():

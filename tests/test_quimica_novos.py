@@ -224,7 +224,7 @@ def test_erros(calcular):
 
 EXTREMOS = [1e12, -1, 1e-60, 0]
 ROTAS = [
-    "quantidade-de-materia", "composicao-percentual", "formula-minima", "particulas-do-atomo", "titulacao", "produto-de-solubilidade",
+    "quantidade-de-materia", "massa-molar", "formula-minima", "particulas-do-atomo", "titulacao", "produto-de-solubilidade",
     "constante-de-ionizacao", "energia-de-ligacao", "lei-de-hess", "emissoes-radioativas",
 ]
 

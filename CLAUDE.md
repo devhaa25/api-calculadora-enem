@@ -31,6 +31,8 @@ Cada matéria é um pacote em `app/` com `rotas.py` (modelos de entrada e rotas 
 
 - A interface fica em `app/web/` (HTML, CSS e JavaScript puros, sem build) e é servida pela própria API em `/`. Os formulários são montados a partir de `calculos.json`; `tests/test_web.py` garante que ele corresponda às rotas e que todo exemplo funcione. Um campo com `quando` só aparece para certas opções de outro campo, um com `linha_propria` ocupa a linha inteira, e `modelo` é a fórmula mostrada acima dos campos, com a sintaxe explicada em `app/web/modelo.js`. Nos textos da API, ` / ` com espaços é desenhado como fração empilhada (`app/web/formula.js`), e frações só de números (`1/4`) também; unidades ficam sem espaços (`m/s`).
 
+- O `grupo` de cada cálculo é um subtítulo dos objetos de conhecimento da matriz do ENEM (ou “Fora da matriz do ENEM”), e o das relações deve ser igual ao de `calculos.json`. As conversões da tela inicial rodam só no navegador: a conta fica em `conversoes.js` e a tela, em `conversor.js`.
+
 - A publicação é na Vercel (`vercel.json`, `.python-version`). Só o `requirements.txt` é instalado lá: dependência de produção não pode ficar apenas no `requirements-dev.txt`. O servidor não guarda arquivos entre chamadas.
 
 Depois da rota, incluir o cálculo em `app/web/calculos.json`.

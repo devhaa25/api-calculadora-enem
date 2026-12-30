@@ -27,7 +27,7 @@ cliente = TestClient(app)
         ("/fisica/energia-mecanica", {"massa": 2, "h0": 5, "h": 0}, "v = 10 m/s"),
         ("/fisica/lei-de-ohm", {"tensao": 12, "resistencia": 4}, "i = 3 A e P = 36 W"),
         ("/fisica/resistores", {"resistores": [6, 3], "associacao": "paralelo", "tensao": 12}, "Req = 2 Ω e i = 6 A"),
-        ("/quimica/massa-molar", {"formula": "H2O"}, "18,015 g/mol"),
+        ("/quimica/massa-molar", {"formula": "H2O"}, "M = 18,015 g/mol; H = 11,19%, O = 88,81%"),
         ("/quimica/balanceamento", {"equacao": "H2 + O2 -> H2O"}, "2 H2 + O2 → 2 H2O"),
         (
             "/quimica/estequiometria",

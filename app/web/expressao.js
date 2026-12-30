@@ -6,9 +6,9 @@ const MAXIMO_DE_CARACTERES = 100;
 const MAIOR_EXPOENTE = 99;
 const OPERADORES = "+−×÷";
 
-const dez = (expoente) => 10n ** BigInt(expoente);
+export const dez = (expoente) => 10n ** BigInt(expoente);
 
-function fracao(n, d) {
+export function fracao(n, d) {
   let [a, b] = [n < 0n ? -n : n, d < 0n ? -d : d];
   while (b) [a, b] = [b, a % b];
   if (d < 0n) a = -a;

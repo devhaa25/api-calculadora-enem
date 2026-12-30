@@ -103,6 +103,30 @@ def _piramide(lado, altura):
     ]
 
 
+def _prisma(lados: int, lado, altura):
+    # O hexágono regular é formado por 6 triângulos equiláteros, de área l²·√3 / 4 cada.
+    triangulos = 1 if lados == 3 else 6
+    base = triangulos * lado**2 * sqrt(3) / 4
+    formula, conta = ("l²·√3 / 4", f"{n(lado)}²·√3 / 4") if lados == 3 else ("3·l²·√3 / 2", f"3·{n(lado)}²·√3 / 2")
+    return [
+        ("Área da base (Ab)", formula, conta, base, 2),
+        ("Volume", "Ab·h", f"{n(base)}·{n(altura)}", base * altura, 3),
+        ("Área total", f"2·Ab + {lados}·l·h", f"2·{n(base)} + {lados}·{n(lado)}·{n(altura)}", 2 * base + lados * lado * altura, 2),
+    ]
+
+
+def _tronco_de_cone(raio, raio_menor, altura):
+    g = hypot(raio - raio_menor, altura)
+    volume = pi * altura * (raio**2 + raio * raio_menor + raio_menor**2) / 3
+    total = pi * (raio**2 + raio_menor**2 + (raio + raio_menor) * g)
+    maior, menor = n(raio), n(raio_menor)
+    return [
+        ("Volume", "π·h·(R² + R·r + r²) / 3", f"π·{n(altura)}·({maior}² + {maior}·{menor} + {menor}²) / 3", volume, 3),
+        ("Geratriz (g)", "√[(R - r)² + h²]", f"√[({maior} - {menor})² + {n(altura)}²]", g, 1),
+        ("Área total", "π·[R² + r² + (R + r)·g]", f"π·[{maior}² + {menor}² + ({maior} + {menor})·{n(g)}]", total, 2),
+    ]
+
+
 def _esfera(raio):
     return [
         ("Volume", "4·π·r³ / 3", f"4·π·{n(raio)}³ / 3", 4 * pi * raio**3 / 3, 3),
@@ -126,6 +150,9 @@ ESPACIAIS = {
     "cilindro": ("Cilindro reto", _cilindro, ["raio", "altura"], "O volume é a área da base multiplicada pela altura."),
     "cone": ("Cone reto", _cone, ["raio", "altura"], "O volume do cone é um terço do volume do cilindro de mesma base e altura."),
     "piramide": ("Pirâmide de base quadrada", _piramide, ["lado", "altura"], "O volume da pirâmide é um terço do volume do prisma de mesma base e altura."),
+    "prisma_triangular": ("Prisma triangular regular", lambda lado, altura: _prisma(3, lado, altura), ["lado", "altura"], "O volume de todo prisma é a área da base multiplicada pela altura. A base é um triângulo equilátero, e as três faces laterais são retângulos."),
+    "prisma_hexagonal": ("Prisma hexagonal regular", lambda lado, altura: _prisma(6, lado, altura), ["lado", "altura"], "O volume de todo prisma é a área da base multiplicada pela altura. A base é formada por seis triângulos equiláteros."),
+    "tronco_de_cone": ("Tronco de cone", _tronco_de_cone, ["raio", "raio_menor", "altura"], "O tronco é o que sobra de um cone cortado por um plano paralelo à base, como um copo ou um balde."),
     "esfera": ("Esfera", _esfera, ["raio"], "Todos os pontos da superfície estão à mesma distância do centro."),
 }
 
@@ -140,6 +167,8 @@ def resolver_figura(figuras: dict, figura: str, **medidas: float | None) -> Resp
         raise ErroCalculo("A base menor não pode ser maior que a base maior.")
     if figura == "losango" and usadas["diagonal_menor"] > usadas["diagonal_maior"]:
         raise ErroCalculo("A diagonal menor não pode ser maior que a diagonal maior.")
+    if figura == "tronco_de_cone" and usadas["raio_menor"] >= usadas["raio"]:
+        raise ErroCalculo("O raio menor deve ser menor que o raio da base.")
     resultados: list[Medida] = calcular(**usadas)
 
     def com_unidade(valor: float, dimensao: int) -> str:

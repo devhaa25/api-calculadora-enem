@@ -5,7 +5,9 @@ from pydantic import BaseModel, Field
 
 from app.comum.modelos import Numero, Resposta
 from app.comum.registro import registrar, registrar_relacoes
-from app.fisica import circuitos, energia, movimentos, muv, newton, optica, oscilacoes, relacoes, termologia
+from app.fisica import (
+    astronomia, basicos, circuitos, energia, movimentos, muv, newton, optica, oscilacoes, relacoes, termologia,
+)
 
 rotas = APIRouter(prefix="/fisica", tags=["Física"])
 
@@ -117,7 +119,6 @@ registrar_relacoes(rotas, relacoes.RELACOES)
 registrar(rotas, "lancamento", "Lançamento horizontal, oblíquo e vertical", movimentos.resolver_lancamento)
 registrar(rotas, "movimento-circular", "Movimento circular uniforme", movimentos.resolver_circular)
 registrar(rotas, "colisao", "Colisão unidimensional", movimentos.resolver_colisao)
-registrar(rotas, "temperatura", "Escalas de temperatura", termologia.resolver_temperatura)
 registrar(rotas, "equilibrio-termico", "Equilíbrio térmico", termologia.resolver_equilibrio)
 registrar(rotas, "primeira-lei-termodinamica", "1ª lei da termodinâmica", termologia.resolver_primeira_lei)
 registrar(rotas, "maquina-termica", "Rendimento de máquina térmica", termologia.resolver_maquina)
@@ -128,3 +129,13 @@ registrar(rotas, "periodo-de-oscilacao", "Pêndulo simples e sistema massa-mola"
 registrar(rotas, "nivel-sonoro", "Nível sonoro em decibéis", oscilacoes.resolver_nivel_sonoro)
 registrar(rotas, "gerador-real", "Gerador elétrico real", circuitos.resolver_gerador)
 registrar(rotas, "capacitor", "Carga e energia de um capacitor", circuitos.resolver_capacitor)
+registrar(rotas, "associacao-de-capacitores", "Capacitores em série ou em paralelo", circuitos.resolver_capacitores)
+registrar(rotas, "notacao-cientifica", "Notação científica e ordem de grandeza", basicos.resolver_notacao)
+registrar(rotas, "soma-de-vetores", "Soma e diferença de dois vetores", basicos.resolver_soma_de_vetores)
+registrar(rotas, "decomposicao-de-vetor", "Componentes de um vetor", basicos.resolver_decomposicao)
+registrar(rotas, "centro-de-massa", "Centro de massa de um sistema de corpos", movimentos.resolver_centro_de_massa)
+registrar(rotas, "aceleracao-da-gravidade", "Gravidade e peso em um astro", astronomia.resolver_gravidade)
+registrar(rotas, "leis-de-kepler", "3ª lei de Kepler", astronomia.resolver_kepler)
+registrar(rotas, "efeito-doppler", "Efeito Doppler", oscilacoes.resolver_doppler)
+registrar(rotas, "cordas-e-tubos", "Cordas e tubos sonoros", oscilacoes.resolver_harmonicos)
+registrar(rotas, "energia-do-foton", "Energia do fóton e efeito fotoelétrico", oscilacoes.resolver_foton)

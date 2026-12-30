@@ -83,6 +83,42 @@ def resolver_retas(a1: Numero, b1: Numero, c1: Numero, a2: Numero, b2: Numero, c
     )
 
 
+def resolver_reta_por_ponto(a: Numero, b: Numero, c: Numero, x0: Numero, y0: Numero) -> Resposta:
+    """Retas que passam por (x₀; y₀), uma paralela e outra perpendicular à reta dada."""
+    if a == b == 0:
+        raise ErroCalculo("Os coeficientes a e b não podem ser zero ao mesmo tempo: não haveria reta.")
+    fa, fb, fc, fx, fy = map(fracao, (a, b, c, x0, y0))
+    p = par_exato
+    k, q = -(fa * fx + fb * fy), -(fb * fx - fa * fy)
+    paralela, perpendicular = _reta(fa, fb, k), _reta(fb, -fa, q)
+    na_reta = k == fc
+    if fb:
+        m = -fa / fb
+        inclinacao = f"Coeficiente angular da reta dada: m = -a / b = {exato(m)}"
+        inclinacao += f". O da perpendicular é -1 / m = {exato(-1 / m)}" if m else ". A perpendicular é vertical"
+    else:
+        inclinacao = "A reta dada é vertical, e a perpendicular é horizontal"
+    return Resposta(
+        materia="matematica",
+        titulo="Paralela e perpendicular por um ponto",
+        resultado=f"{'O ponto já está na reta' if na_reta else f'Paralela: {paralela}'}; perpendicular: {perpendicular}",
+        formula="paralela: a·x + b·y + k = 0; perpendicular: b·x - a·y + q = 0",
+        dados={"reta": _reta(fa, fb, fc), "ponto": f"({exato(fx)}; {exato(fy)})"},
+        passos=[
+            inclinacao,
+            f"A paralela mantém a e b. Com o ponto: k = -(a·x₀ + b·y₀) = -({p(fa)}·{p(fx)} + {p(fb)}·{p(fy)}) = {exato(k)}",
+            f"Paralela: {paralela}" + (", que é a própria reta dada" if na_reta else ""),
+            f"A perpendicular troca a e b de lugar e inverte um sinal: q = -(b·x₀ - a·y₀) = -({p(fb)}·{p(fx)} - {p(fa)}·{p(fy)}) = {exato(q)}",
+            f"Perpendicular: {perpendicular}",
+        ],
+        explicacao="Retas paralelas têm o mesmo coeficiente angular. Nas perpendiculares, o produto dos coeficientes angulares é -1.",
+        valores={
+            "paralela": [para_float(v) for v in (fa, fb, k)],
+            "perpendicular": [para_float(v) for v in (fb, -fa, q)],
+        },
+    )
+
+
 def resolver_circunferencia(
     forma: Literal["centro", "geral"],
     xc: Numero | None = None,

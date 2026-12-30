@@ -1,5 +1,6 @@
-"""Probabilidade da união, da interseção e condicional."""
+"""Probabilidade simples, da união, da interseção e condicional."""
 
+from fractions import Fraction
 from typing import Annotated, Literal
 
 from pydantic import Field
@@ -9,14 +10,41 @@ from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.matematica.texto import fracao
 
 Chance = Annotated[Numero, Field(description="De 0 a 1")]
+Casos = Annotated[int, Field(ge=0, le=10**12)]
+
+
+def _simples(favoraveis: int | None, total: int | None) -> Resposta:
+    if favoraveis is None or total is None:
+        raise ErroCalculo("Informe os casos favoráveis e os casos possíveis.")
+    if total < 1 or not 0 <= favoraveis <= total:
+        raise ErroCalculo("O total deve ser maior que zero e os casos favoráveis devem ir de 0 até o total.")
+    p = Fraction(favoraveis, total)
+    return Resposta(
+        materia="matematica",
+        titulo="Probabilidade simples",
+        resultado=f"P = {p} = {numero(p * 100)}%",
+        formula="P = casos favoráveis / casos possíveis",
+        dados={"favoráveis": str(favoraveis), "possíveis": str(total)},
+        passos=[
+            f"P = {favoraveis} / {total} = {p}",
+            f"Em decimal: {numero(p)}, ou {numero(p * 100)}%",
+            f"Probabilidade de não ocorrer: 1 - {p} = {1 - p}",
+        ],
+        explicacao="A fórmula vale quando todos os casos possíveis têm a mesma chance de ocorrer.",
+        valores={"probabilidade": float(p), "fracao": str(p), "complementar": float(1 - p)},
+    )
 
 
 def resolver(
-    tipo: Literal["uniao", "independentes", "condicional"],
+    tipo: Literal["simples", "uniao", "independentes", "condicional"],
     p_a: Chance | None = None,
     p_b: Chance | None = None,
     p_ab: Chance | None = None,
+    favoraveis: Casos | None = None,
+    total: Casos | None = None,
 ) -> Resposta:
+    if tipo == "simples":
+        return _simples(favoraveis, total)
     informados = {"P(A)": p_a, "P(B)": p_b, "P(A ∩ B)": p_ab}
     precisa = {"uniao": ["P(A)", "P(B)", "P(A ∩ B)"], "independentes": ["P(A)", "P(B)"], "condicional": ["P(B)", "P(A ∩ B)"]}[tipo]
     if any(informados[nome] is None for nome in precisa):

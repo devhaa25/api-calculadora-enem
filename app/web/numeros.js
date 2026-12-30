@@ -33,4 +33,5 @@ export function lerLista(texto) {
   return itens.map(lerNumero);
 }
 
-export const escreverNumero = (n) => String(n).replace(".", ",");
+// 1.7e-8 vira 1,7*10^-8, a mesma forma que o aluno digita.
+export const escreverNumero = (n) => String(n).replace(".", ",").replace(/e\+?(-?\d+)$/, "*10^$1");

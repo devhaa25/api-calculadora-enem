@@ -55,26 +55,6 @@ def resolver_contagem(
     )
 
 
-def resolver_probabilidade(favoraveis: int, total: int) -> Resposta:
-    if total < 1 or not 0 <= favoraveis <= total:
-        raise ErroCalculo("O total deve ser maior que zero e os casos favoráveis devem ir de 0 até o total.")
-    p = Fraction(favoraveis, total)
-    return Resposta(
-        materia="matematica",
-        titulo="Probabilidade",
-        resultado=f"P = {p} = {numero(p * 100)}%",
-        formula="P = casos favoráveis / casos possíveis",
-        dados={"favoráveis": str(favoraveis), "possíveis": str(total)},
-        passos=[
-            f"P = {favoraveis} / {total} = {p}",
-            f"Em decimal: {numero(p)}, ou {numero(p * 100)}%",
-            f"Probabilidade de não ocorrer: 1 - {p} = {1 - p}",
-        ],
-        explicacao="A fórmula vale quando todos os casos possíveis têm a mesma chance de ocorrer.",
-        valores={"fracao": str(p), "decimal": float(p), "complementar": float(1 - p)},
-    )
-
-
 def resolver_binomial(n: int, k: int, p: float) -> Resposta:
     if not 1 <= n <= 1000 or not 0 <= k <= n:
         raise ErroCalculo("n deve ir de 1 a 1000 e k, de 0 até n.")

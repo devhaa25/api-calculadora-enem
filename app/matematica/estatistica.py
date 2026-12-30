@@ -3,11 +3,15 @@
 from collections import Counter
 from fractions import Fraction
 from math import sqrt
+from typing import Annotated
+
+from pydantic import Field
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Lista, Resposta
 
 ITENS_EXIBIDOS = 15
+Frequencias = Annotated[list[Annotated[int, Field(ge=0, le=10**6)]], Field(min_length=1, max_length=20)]
 
 
 def _juntar(itens: list[str], separador: str) -> str:
@@ -94,4 +98,71 @@ def resolver_ponderada(valores: Lista, pesos: Lista) -> Resposta:
         ],
         explicacao="O peso diz quantas vezes cada valor conta. Com todos os pesos iguais, o resultado é a média comum.",
         valores={"media": float(media)},
+    )
+
+
+def resolver_tabela(valores: Lista, frequencias: Frequencias) -> Resposta:
+    """Dados agrupados sem intervalos: cada valor e quantas vezes ele aparece."""
+    if len(valores) != len(frequencias):
+        raise ErroCalculo("Informe uma frequência para cada valor, na mesma ordem.")
+    if len(set(valores)) != len(valores):
+        raise ErroCalculo("Há um valor repetido. Escreva cada valor uma vez e some as frequências dele.")
+    if not any(frequencias):
+        raise ErroCalculo("Pelo menos uma frequência deve ser maior que zero.")
+    linhas = sorted((Fraction(str(v)), f) for v, f in zip(valores, frequencias) if f)
+    n = sum(f for _, f in linhas)
+    soma = sum(v * f for v, f in linhas)
+    media = soma / n
+
+    def na_posicao(posicao: int) -> Fraction:
+        acumulada = 0
+        for v, f in linhas:
+            acumulada += f
+            if acumulada >= posicao:
+                return v
+        raise AssertionError
+
+    acumuladas = [sum(f for _, f in linhas[: i + 1]) for i in range(len(linhas))]
+    if n % 2:
+        mediana = na_posicao(n // 2 + 1)
+        passo_mediana = f"n é ímpar: a mediana é o {n // 2 + 1}º valor = {numero(mediana)}"
+    else:
+        antes, depois = na_posicao(n // 2), na_posicao(n // 2 + 1)
+        mediana = (antes + depois) / 2
+        passo_mediana = (
+            f"n é par: a mediana é a média do {n // 2}º e do {n // 2 + 1}º valores = "
+            f"({numero(antes)} + {par(depois)}) / 2 = {numero(mediana)}"
+        )
+    maior = max(f for _, f in linhas)
+    modas = [v for v, f in linhas if f == maior]
+    if len(linhas) > 1 and len(modas) == len(linhas):
+        modas = []
+    texto_moda = " e ".join(map(numero, modas)) if modas else "não há (amodal)"
+    variancia = sum(f * (v - media) ** 2 for v, f in linhas) / n
+    desvio = sqrt(variancia)
+    return Resposta(
+        materia="matematica",
+        titulo="Tabela de frequências",
+        resultado=(
+            f"Média = {numero(media)}; mediana = {numero(mediana)}; moda: {texto_moda}; desvio padrão = {numero(desvio)}"
+        ),
+        formula="média = Σ(x·f) / Σf; variância = Σ[f·(x - média)²] / Σf",
+        dados={"valores": "; ".join(map(numero, valores)), "frequências": "; ".join(map(str, frequencias))},
+        passos=[
+            f"Total de dados: n = {' + '.join(str(f) for _, f in linhas)} = {n}",
+            f"Média = ({' + '.join(f'{par(v)}·{f}' for v, f in linhas)}) / {n} = {numero(soma)} / {n} = {numero(media)}",
+            "Frequência acumulada: " + "; ".join(f"até {numero(v)}, {a}" for (v, _), a in zip(linhas, acumuladas)),
+            passo_mediana,
+            f"Moda (maior frequência, {maior}): {texto_moda}",
+            f"Variância = ({' + '.join(f'{f}·({numero(v)} - {par(media)})²' for v, f in linhas)}) / {n} = {numero(variancia)}",
+            f"Desvio padrão = √{numero(variancia)} = {numero(desvio)}",
+        ],
+        explicacao=(
+            "A frequência diz quantas vezes o valor aparece. A moda é o valor de maior frequência, e não a própria frequência. "
+            "Para a mediana, use a frequência acumulada para descobrir em que linha está a posição do meio."
+        ),
+        valores={
+            "n": n, "media": float(media), "mediana": float(mediana), "modas": [float(m) for m in modas],
+            "variancia": float(variancia), "desvio_padrao": desvio,
+        },
     )

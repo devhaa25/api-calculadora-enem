@@ -2,7 +2,7 @@ import pytest
 
 from app.comum.modelos import ErroCalculo
 from app.quimica.formula import MASSAS, contar_atomos
-from app.quimica.massa_molar import resolver
+from app.quimica.composicao import resolver_composicao
 
 
 @pytest.mark.parametrize(
@@ -28,7 +28,7 @@ def test_contar_atomos(formula, atomos):
     [("H2O", 18.015), ("NaCl", 58.44), ("H2SO4", 98.07), ("C6H12O6", 180.156), ("CuSO4.5H2O", 249.68)],
 )
 def test_massa_molar(formula, massa):
-    assert resolver(formula).valores["massa_molar"] == pytest.approx(massa, abs=0.02)
+    assert resolver_composicao(formula).valores["massa_molar"] == pytest.approx(massa, abs=0.02)
 
 
 @pytest.mark.parametrize(
