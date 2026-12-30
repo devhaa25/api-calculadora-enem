@@ -1,0 +1,34 @@
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from app.comum.modelos import ErroCalculo
+from app.fisica.rotas import rotas as fisica
+from app.genetica.rotas import rotas as genetica
+from app.matematica.rotas import rotas as matematica
+from app.quimica.rotas import rotas as quimica
+
+app = FastAPI(
+    title="Calculadora do Ensino Médio",
+    description="Cálculos de Matemática, Física, Química e Genética com explicação passo a passo.",
+)
+
+for rotas in (matematica, fisica, quimica, genetica):
+    app.include_router(rotas)
+
+
+@app.exception_handler(ErroCalculo)
+def tratar_erro_calculo(_: Request, erro: ErroCalculo) -> JSONResponse:
+    return JSONResponse(status_code=422, content={"erro": str(erro)})
+
+
+@app.exception_handler(RequestValidationError)
+def tratar_entrada_invalida(_: Request, erro: RequestValidationError) -> JSONResponse:
+    campos = {str(e["loc"][-1]) for e in erro.errors() if len(e["loc"]) > 1}
+    detalhe = f" Confira: {', '.join(sorted(campos))}." if campos else ""
+    return JSONResponse(status_code=422, content={"erro": f"Dados ausentes ou inválidos.{detalhe}"})
+
+
+@app.get("/", summary="Verifica se a API está no ar")
+def inicio() -> dict[str, str]:
+    return {"mensagem": "Calculadora do Ensino Médio no ar. Veja a documentação em /docs."}

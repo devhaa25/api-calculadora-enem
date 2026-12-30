@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# Regras 
+Não commite e explique tudo como um tutor 
+## Projeto
+
+API (FastAPI) de cálculos do **ensino médio brasileiro**, em quatro módulos: Matemática, Física, Química e Genética. Todo cálculo devolve a explicação de como foi feito. Não incluir conteúdo de nível superior.
+
+Código, mensagens e documentação são em português.
+
+## Comandos
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt      # dependências
+.venv/bin/uvicorn app.main:app --reload            # servidor; documentação em /docs
+.venv/bin/pytest                                   # todos os testes
+.venv/bin/pytest tests/test_fisica.py::test_duas_solucoes   # um teste
+```
+
+## Arquitetura
+
+Cada matéria é um pacote em `app/` com `rotas.py` (modelos de entrada e rotas HTTP) e um arquivo por cálculo. Os arquivos de cálculo não conhecem HTTP: expõem `resolver(...)`, que devolve uma `Resposta`, e por isso são testados diretamente.
+
+- `app/comum/modelos.py`: `Resposta` é o formato único das quatro matérias, para que uma só interface sirva a todas. Os textos são para o aluno; `valores` traz os dados sem formatação. `Numero` é o tipo para entradas numéricas (rejeita NaN, infinito e valores acima de 1e12).
+- Erros de conteúdo são lançados como `ErroCalculo`, com mensagem voltada ao aluno. `app/main.py` converte esses erros e os de validação em HTTP 422 no formato `{"erro": "..."}`.
+- Os `passos` são montados junto com a conta, com os valores informados. Use `numero()` e `par()` de `app/comum/formato.py` para o padrão brasileiro (vírgula decimal, parênteses nos negativos).
+- Nunca use `eval` nem `sympify` com texto do usuário. Fórmulas químicas são lidas por `app/quimica/formula.py`.
+
+Para um cálculo novo: criar o arquivo com `resolver`, adicionar a rota em `rotas.py` da matéria e testar com exercícios de resposta conhecida.

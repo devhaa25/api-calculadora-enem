@@ -1,0 +1,98 @@
+"""Cruzamentos mendelianos (1ª e 2ª leis) com dominância completa."""
+
+from collections import Counter
+from fractions import Fraction
+from itertools import product
+from math import lcm
+
+from app.comum.modelos import ErroCalculo, Resposta
+
+MAX_GENES = 4
+
+
+def _ler_genotipo(texto: str) -> list[str]:
+    """Separa 'AaBb' em ['Aa', 'Bb'], com o alelo dominante primeiro."""
+    texto = "".join(texto.split())
+    if not texto or len(texto) % 2 or not (texto.isascii() and texto.isalpha()):
+        raise ErroCalculo("Genótipo inválido. Use duas letras por gene, como Aa ou AaBb.")
+    pares = ["".join(sorted(texto[i : i + 2])) for i in range(0, len(texto), 2)]
+    genes = [p[0].upper() for p in pares]
+    if any(p[0].upper() != p[1].upper() for p in pares) or len(set(genes)) != len(genes):
+        raise ErroCalculo("Cada gene deve ter duas letras iguais (AA, Aa ou aa) e aparecer uma só vez.")
+    if len(pares) > MAX_GENES:
+        raise ErroCalculo(f"O limite é de {MAX_GENES} genes por cruzamento.")
+    return sorted(pares, key=str.upper)
+
+
+def _gametas(pares: list[str]) -> list[str]:
+    # dict.fromkeys remove repetidos: AA produz só o gameta A.
+    return ["".join(g) for g in product(*(dict.fromkeys(p) for p in pares))]
+
+
+def _descendente(g1: str, g2: str) -> str:
+    return "".join("".join(sorted(alelos)) for alelos in zip(g1, g2))
+
+
+def _fenotipo(genotipo: str) -> str:
+    """'AaBb' vira 'A_B_': basta um alelo dominante para expressar a característica."""
+    pares = (genotipo[i : i + 2] for i in range(0, len(genotipo), 2))
+    return "".join(p[0] + "_" if p[0].isupper() else p for p in pares)
+
+
+def _listar(fracoes: dict[str, Fraction]) -> str:
+    return ", ".join(f"{f} {nome}" for nome, f in fracoes.items())
+
+
+def resolver(genotipo1: str, genotipo2: str) -> Resposta:
+    pares1, pares2 = _ler_genotipo(genotipo1), _ler_genotipo(genotipo2)
+    if [p[0].upper() for p in pares1] != [p[0].upper() for p in pares2]:
+        raise ErroCalculo("Os dois indivíduos precisam ter os mesmos genes.")
+
+    pai1, pai2 = "".join(pares1), "".join(pares2)
+    gametas1, gametas2 = _gametas(pares1), _gametas(pares2)
+    quadro = [[_descendente(g1, g2) for g2 in gametas2] for g1 in gametas1]
+
+    contagem = Counter(genotipo for linha in quadro for genotipo in linha)
+    total = len(gametas1) * len(gametas2)
+    genotipos = {g: Fraction(n, total) for g, n in sorted(contagem.items())}
+    fenotipos: dict[str, Fraction] = {}
+    for g, fracao in genotipos.items():
+        fenotipos[_fenotipo(g)] = fenotipos.get(_fenotipo(g), Fraction(0)) + fracao
+    fenotipos = dict(sorted(fenotipos.items()))
+
+    mmc = lcm(*(f.denominator for f in fenotipos.values()))
+    proporcao = " : ".join(str(int(f * mmc)) for f in fenotipos.values())
+
+    if len(pares1) == 1:
+        lei = "1ª lei de Mendel"
+        explicacao = "Pela 1ª lei de Mendel, os dois alelos de um gene se separam na formação dos gametas."
+    else:
+        lei = "2ª lei de Mendel"
+        explicacao = (
+            "Pela 2ª lei de Mendel, genes em cromossomos diferentes se separam de forma independente, "
+            "por isso todas as combinações de gametas são igualmente prováveis."
+        )
+    explicacao += " O cálculo considera dominância completa; o símbolo _ indica qualquer alelo (A_ = AA ou Aa)."
+
+    return Resposta(
+        materia="genetica",
+        titulo=f"Cruzamento ({lei})",
+        resultado=f"Fenótipos: {_listar(fenotipos)} (proporção {proporcao})",
+        formula="Probabilidade = casos favoráveis / total de combinações do quadro de Punnett",
+        dados={"indivíduo 1": pai1, "indivíduo 2": pai2},
+        passos=[
+            f"Gametas de {pai1}: {', '.join(gametas1)}",
+            f"Gametas de {pai2}: {', '.join(gametas2)}",
+            f"Quadro de Punnett: {len(gametas1)} × {len(gametas2)} = {total} combinações",
+            f"Genótipos: {_listar(genotipos)}",
+            f"Fenótipos: {_listar(fenotipos)}",
+        ],
+        explicacao=explicacao,
+        valores={
+            "gametas1": gametas1,
+            "gametas2": gametas2,
+            "quadro": quadro,
+            "genotipos": {g: str(f) for g, f in genotipos.items()},
+            "fenotipos": {g: str(f) for g, f in fenotipos.items()},
+        },
+    )
