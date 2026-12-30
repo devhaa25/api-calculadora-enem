@@ -46,25 +46,6 @@ São 135 cálculos. As rotas seguem o formato `POST /materia/calculo` e estão d
 - **Populações:** Hardy-Weinberg
 - **DNA e proteínas:** Transcrição e tradução, Regra de Chargaff
 
-## Como rodar
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
-```
-
-Abra http://127.0.0.1:8000 para usar a calculadora. A documentação da API fica em http://127.0.0.1:8000/docs.
-
-## Exemplo
-
-```bash
-curl -X POST http://127.0.0.1:8000/fisica/muv \
-  -H "Content-Type: application/json" \
-  -d '{"v0": 0, "a": 4, "t": 5}'
-```
-
 ## Testes
 
 ```bash
