@@ -284,14 +284,14 @@ function abrir() {
   $("sumario").hidden = !noSumario;
   if (!materia) {
     atual = undefined;
-    document.title = noSumario ? "Sumário | Calculadora Ensino Médio" : "Calculadora Ensino Médio";
+    document.title = noSumario ? "Sumário | Calculadora ENEM" : "Calculadora ENEM";
     return;
   }
   const calculo = materia.calculos.find((c) => c.rota === rota) ?? materia.calculos[0];
   atual = { materia, calculo };
 
   $("nome-area").textContent = materia.nome;
-  document.title = `${calculo.titulo} | Calculadora Ensino Médio`;
+  document.title = `${calculo.titulo} | Calculadora ENEM`;
   const link = (texto, destino, ativo) =>
     criar("a", { href: destino, ...(ativo && { "aria-current": "page" }) }, texto);
   const grupos = new Map();
@@ -309,7 +309,7 @@ function abrir() {
   }));
   $("seletor").replaceChildren(...[...grupos].map(([grupo, calculos]) =>
     criar("optgroup", { label: curto(grupo) }, ...calculos.map((c) =>
-      criar("option", { value: endereco(materia, c), selected: c === calculo }, c.titulo)))));
+      criar("option", { value: endereco(materia, c), selected: c === calculo }, c.animacao ? `${c.titulo} (vídeo)` : c.titulo)))));
   $("seletor").value = endereco(materia, calculo);
   // Anterior e próximo, na ordem do sumário.
   const ordem = [...grupos.values()].flat();

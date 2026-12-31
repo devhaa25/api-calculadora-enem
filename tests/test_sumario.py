@@ -9,7 +9,7 @@ import pytest
 
 WEB = Path(__file__).parent.parent / "app/web"
 MATERIAS = json.loads((WEB / "calculos.json").read_text(encoding="utf-8"))
-BUSCAS = ["", "losango", "FUNÇÃO racional", "funcao racional", "bhaskara", "torque", "pitagoras", "juros compostos", "genética", "xyz", "  "]
+BUSCAS = ["", "losango", "FUNÇÃO racional", "funcao racional", "bhaskara", "torque", "pitagoras", "juros compostos", "genética", "xyz", "  ", "vídeo"]
 
 ROTEIRO = """
 const s = await import(process.argv.at(-1));
@@ -55,6 +55,12 @@ def test_atalhos_das_opcoes_existem(saida):
         for opcao in calculo["opcoes"]:
             valor = opcao["destino"].removeprefix(calculo["destino"] + "/")
             assert valor in [v for v, _ in escolha["opcoes"] + escolha.get("botoes", [])]
+
+
+def test_busca_por_video_mostra_os_calculos_que_tem_video(saida):
+    com_video = {f"#{m['id']}/{c['rota']}" for m in MATERIAS for c in m["calculos"] if "animacao" in c}
+    assert {c["destino"] for c in calculos(saida["buscas"][BUSCAS.index("vídeo")])} == com_video
+    assert {c["destino"] for c in calculos(saida["sumario"]) if c["video"]} == com_video
 
 
 def test_apelidos_sao_de_calculos_que_existem():

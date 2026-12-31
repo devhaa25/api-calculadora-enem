@@ -9,7 +9,7 @@ function criar(tag, propriedades = {}, ...filhos) {
 // def: { arquivo, titulo, descricao, tamanho }. Há uma versão do vídeo para cada modo de cor.
 export function montarAnimacao(def) {
   const moldura = criar("div", { className: "animacao" });
-  const botao = criar("button", { type: "button" }, criar("span", { ariaHidden: "true" }, "▶ "), def.titulo, criar("small", {}, `vídeo de ${def.tamanho}, sem som`));
+  const botao = criar("button", { type: "button" }, criar("span", { ariaHidden: "true" }, "▶\uFE0E "), `Vídeo: ${def.titulo}`, criar("small", {}, `${def.tamanho}, sem som`));
   botao.addEventListener("click", () => {
     const tema = document.documentElement.dataset.tema === "escuro" ? "escuro" : "claro";
     const caminho = `videos/${def.arquivo}-${tema}`;

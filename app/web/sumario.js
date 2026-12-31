@@ -44,8 +44,8 @@ export function organizar(materias) {
           const campo = escolhaPrincipal(calculo);
           const destino = `#${materia.id}/${calculo.rota}`;
           return {
-            numero: `${i + 1}.${j + 1}.${k + 1}`, titulo: calculo.titulo, destino,
-            conceitos: [...(calculo.introducao ?? []).map(([termo]) => termo), ...Object.values(calculo.por_opcao?.opcoes ?? {}).flatMap((o) => (o.introducao ?? []).map(([termo]) => termo)), APELIDOS[calculo.rota] ?? ""].join(" "),
+            numero: `${i + 1}.${j + 1}.${k + 1}`, titulo: calculo.titulo, destino, video: Boolean(calculo.animacao),
+            conceitos: [...(calculo.introducao ?? []).map(([termo]) => termo), ...Object.values(calculo.por_opcao?.opcoes ?? {}).flatMap((o) => (o.introducao ?? []).map(([termo]) => termo)), APELIDOS[calculo.rota] ?? "", calculo.animacao ? "vídeo animação" : ""].join(" "),
             opcoes: campo ? [...campo.opcoes, ...(campo.botoes ?? [])].map(([valor, texto]) => ({ nome: texto, destino: `${destino}/${valor}` })) : [],
           };
         }),
@@ -75,9 +75,9 @@ export function filtrar(sumario, busca) {
 
 export const contar = (sumario) => sumario.flatMap((m) => m.temas.flatMap((t) => t.calculos)).length;
 
-function desenharCalculo({ titulo, destino, numero, opcoes }) {
+function desenharCalculo({ titulo, destino, numero, opcoes, video }) {
   const item = criar("li", {}, criar("a", { href: destino, className: "entrada" },
-    criar("span", {}, titulo), criar("span", { className: "pontilhado" }), criar("span", { className: "numero" }, numero)));
+    criar("span", {}, video ? `${titulo} (vídeo)` : titulo), criar("span", { className: "pontilhado" }), criar("span", { className: "numero" }, numero)));
   if (opcoes.length) {
     const links = opcoes.flatMap((o, i) => [i ? " · " : "", criar("a", { href: o.destino }, o.nome)]);
     item.append(criar("p", { className: "opcoes" }, ...links));

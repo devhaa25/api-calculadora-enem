@@ -243,7 +243,8 @@ input:not([type="checkbox"]), select {
 .generico .letra-da-chave { font-size: 24px; }
 .animacao { margin: 0 0 1rem; }
 .animacao button { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; min-height: 2.5rem; padding: 0.4rem 1rem; text-align: left; }
-.animacao small { color: var(--suave); font-size: 0.85rem; }
+.animacao button { border: 2px solid var(--tinta); font-weight: 600; }
+.animacao small { color: var(--suave); font-size: 0.85rem; font-weight: 400; }
 .animacao .grafico { margin-top: 0; }
 .animacao video { display: block; width: 100%; height: auto; border: 1px solid var(--linha); border-radius: 6px; }
 .titulo-lista { margin: 1rem 0 0.4rem; font-size: 0.9rem; font-weight: 600; }
@@ -423,9 +424,11 @@ th { color: var(--cor); }
   .corpo main { padding: 1.1rem; }
   .caixa { padding-inline: 0.75rem; }
   .preencher { font-size: 1.05rem; }
-  .preencher input:not([type="checkbox"]) { width: max(3ch, (var(--letras, 1) + 1.4) * 1ch); min-width: 2.2rem; margin-inline: 0.08em; padding-inline: 0.05rem; }
-  .preencher input.comprida:not([type="checkbox"]) { width: calc((var(--letras) * 1.03 + 1) * 1ch); font-size: 0.75em; }
-  .preencher p { line-height: 2.8; }
+  .preencher input:not([type="checkbox"]) { min-width: 2.4rem; padding-inline: 0.1rem; }
+  /* Fórmula comprida: uma linha só, em tamanho grande, que o aluno arrasta para o lado. */
+  .preencher .uma-equacao, .preencher .equacao-inteira { white-space: nowrap; }
+  .preencher .equacao-inteira { max-width: none; }
+  .termo-inteiro { display: inline; white-space: pre; }
   .par-de-matrizes { --celula: 2.1rem; column-gap: 0.5rem; }
   .par-de-matrizes .matriz { gap: 0.25rem; padding-inline: 0.4rem; }
   .par-de-matrizes .tamanhos { gap: 0.3rem; }

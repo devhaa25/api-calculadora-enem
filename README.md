@@ -1,4 +1,4 @@
-# API Calculadora do Ensino Médio
+# API Calculadora ENEM
 
 API em Python que resolve cálculos do ensino médio brasileiro e explica cada passo.
 

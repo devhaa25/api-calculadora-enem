@@ -34,8 +34,8 @@ function prenderExpoentes(linha) {
   }
 }
 
-// Em telas estreitas, a conta só quebra depois do primeiro "=" ou antes de "+", "-" e outros "=".
-// Nunca no meio de um termo ou de parênteses.
+// Em janelas menores, no computador, a conta só quebra depois do primeiro "=" ou antes de "+", "-" e outros "=".
+// Nunca no meio de um termo ou de parênteses. No celular ela não quebra: fica grande, em uma linha, e o aluno arrasta (estilo.css).
 function agruparTermos(linha) {
   if (!linha.querySelector("input")) return;
   prenderExpoentes(linha);
@@ -80,10 +80,8 @@ export function criarFormulaPreenchivel(calculo, campos, naFormula) {
   function igualar() {
     for (const [original, copia] of copias) if (copia.value !== original.value) copia.value = original.value;
     for (const entrada of [...naFormula.map((c) => c.entrada), ...copias.map(([, copia]) => copia)]) {
-      // A largura sai daqui em estilo.css, com menos folga no celular.
-      const letras = (entrada.value || entrada.placeholder).length;
-      entrada.style.setProperty("--letras", letras);
-      entrada.classList.toggle("comprida", letras > 5);
+      // A largura sai daqui, em estilo.css.
+      entrada.style.setProperty("--letras", (entrada.value || entrada.placeholder).length);
     }
   }
 
@@ -117,6 +115,7 @@ export function criarFormulaPreenchivel(calculo, campos, naFormula) {
     for (const p of novas) {
       const equacoes = p.querySelectorAll(".equacao-inteira");
       (equacoes.length ? equacoes : [p]).forEach(agruparTermos);
+      p.classList.toggle("uma-equacao", !equacoes.length);
     }
     linhas.replaceChildren(...novas);
     const partes = [...usados].map(([nome, simbolo]) => [simbolo, explicar(simbolo, defDe(nome))]).filter(([, t]) => t);

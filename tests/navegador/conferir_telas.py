@@ -47,7 +47,14 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
   for (tela of destinos) {
     janela.location.hash = tela;
     await esperar(15);
-    for (const seletor of [".preencher", "#modelo", "#formulario", ".proporcao"]) {
+    // No celular, a fórmula comprida fica em uma linha e rola dentro da caixa; o que não pode é ela ficar presa.
+    for (const el of pagina.querySelectorAll("#area .preencher")) {
+      const sobra = el.scrollWidth - el.clientWidth;
+      el.scrollLeft = sobra;
+      if (el.offsetParent && sobra > 1 && (largura > 700 || el.scrollLeft < sobra - 1)) anotar("fórmula cortada", `${sobra} px`);
+      el.scrollLeft = 0;
+    }
+    for (const seletor of ["#modelo", "#formulario", ".proporcao"]) {
       for (const el of pagina.querySelectorAll(`#area ${seletor}`)) {
         if (el.offsetParent && el.scrollWidth > el.clientWidth + 1) anotar("fórmula mais larga que a tela", `${el.scrollWidth - el.clientWidth} px`);
       }

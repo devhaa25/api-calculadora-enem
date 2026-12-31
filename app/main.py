@@ -15,7 +15,7 @@ from app.matematica.rotas import rotas as matematica
 from app.quimica.rotas import rotas as quimica
 
 app = FastAPI(
-    title="Calculadora Ensino Médio",
+    title="API Calculadora ENEM",
     description="Cálculos de Matemática, Física, Química e Genética com explicação passo a passo.",
 )
 
