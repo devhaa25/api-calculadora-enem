@@ -4,19 +4,22 @@ from decimal import Decimal
 from math import atan2, cos, degrees, hypot, radians, sin, sqrt
 
 from app.comum.formato import numero, par
-from app.comum.modelos import ErroCalculo, Numero, Resposta
+from app.comum.modelos import ErroCalculo, Numero, NumeroGrande, Resposta
 from app.comum.validacao import exigir_positivos
 
 n = numero
 
 
-def resolver_notacao(valor: Numero) -> Resposta:
+def resolver_notacao(valor: NumeroGrande) -> Resposta:
     if valor == 0:
         raise ErroCalculo("O zero não tem notação científica. Informe outro valor.")
     # Decimal guarda os algarismos digitados, sem os erros de arredondamento do float.
     digitado = Decimal(str(valor))
     expoente = digitado.adjusted()
-    mantissa = float(digitado.scaleb(-expoente))
+    significativos = digitado.scaleb(-expoente).normalize()
+    mantissa = float(significativos)
+    # Aqui a mantissa é a própria resposta: ela sai com todos os algarismos, sem numero().
+    texto = f"{significativos:f}".replace(".", ",")
     escrito = f"{digitado.normalize():f}".replace(".", ",")
     ordem = expoente + (abs(mantissa) >= sqrt(10))
     if expoente == 0:
@@ -28,12 +31,12 @@ def resolver_notacao(valor: Numero) -> Resposta:
     comparacao = "maior ou igual a" if ordem > expoente else "menor que"
     return Resposta(
         materia="fisica", titulo="Notação científica e ordem de grandeza",
-        resultado=f"{n(mantissa)}·10^{expoente}; Ordem de grandeza: 10^{ordem}",
-        formula="N = a·10^n, com 1 ≤ a < 10", dados={"N": escrito},
+        resultado=f"{texto}·10^{expoente}; Ordem de grandeza: 10^{ordem}",
+        formula="N = a·10^n, com 1 ≤ |a| < 10", dados={"N": escrito},
         passos=[
             movimento,
-            f"{escrito} = {n(mantissa)}·10^{expoente}",
-            f"Ordem de grandeza: {n(abs(mantissa))} é {comparacao} √10 ≈ 3,16, então "
+            f"{escrito} = {texto}·10^{expoente}",
+            f"Ordem de grandeza: {texto.lstrip('-')} é {comparacao} √10 ≈ 3,1623, então "
             + (f"soma 1 ao expoente: 10^{ordem}" if ordem > expoente else f"mantém o expoente: 10^{ordem}"),
         ],
         explicacao="A notação científica facilita escrever e comparar números muito grandes ou muito pequenos. A ordem de grandeza é a potência de 10 mais próxima. Alguns livros usam 5,5 no lugar de √10 como limite.",

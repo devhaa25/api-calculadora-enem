@@ -1,10 +1,10 @@
 """Equação do 2º grau pela fórmula de Bhaskara."""
 
-from fractions import Fraction
 from math import sqrt
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Resposta
+from app.matematica.texto import fracao, par_exato
 
 
 def resolver(a: float, b: float, c: float) -> Resposta:
@@ -12,13 +12,13 @@ def resolver(a: float, b: float, c: float) -> Resposta:
         raise ErroCalculo("O coeficiente 'a' não pode ser zero: a equação seria do 1º grau.")
 
     # Frações exatas: com float, 0,1x² + 0,2x + 0,1 não daria Δ = 0.
-    fa, fb, fc = (Fraction(str(n)) for n in (a, b, c))
+    fa, fb, fc = (fracao(n) for n in (a, b, c))
     delta = fb**2 - 4 * fa * fc
     xv, yv = float(-fb / (2 * fa)), float(-delta / (4 * fa))
 
     passos = [
         "Δ = b² - 4·a·c",
-        f"Δ = {par(b)}² - 4·{par(a)}·{par(c)}",
+        f"Δ = {par_exato(fb)}² - 4·{par_exato(fa)}·{par_exato(fc)}",
         f"Δ = {numero(delta)}",
     ]
     if delta < 0:

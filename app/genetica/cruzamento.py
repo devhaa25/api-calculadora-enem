@@ -12,8 +12,8 @@ from app.comum.modelos import ErroCalculo, Resposta
 MAX_GENES = 4
 
 
-def ler_genotipo(texto: str, limite: int = MAX_GENES) -> list[str]:
-    """Separa 'AaBb' em ['Aa', 'Bb'], com o alelo dominante primeiro."""
+def ler_genotipo(texto: str, limite: int = MAX_GENES, ordem_escrita: bool = False) -> list[str]:
+    """Separa 'AaBb' em ['Aa', 'Bb'], com o alelo dominante primeiro e os genes em ordem alfabética ou na ordem escrita."""
     texto = "".join(texto.split())
     if not texto or len(texto) % 2 or not (texto.isascii() and texto.isalpha()):
         raise ErroCalculo("Genótipo inválido. Use duas letras por gene, como Aa ou AaBb.")
@@ -23,7 +23,7 @@ def ler_genotipo(texto: str, limite: int = MAX_GENES) -> list[str]:
         raise ErroCalculo("Cada gene deve ter duas letras iguais (AA, Aa ou aa) e aparecer uma só vez.")
     if len(pares) > limite:
         raise ErroCalculo(f"O limite é de {limite} genes por cruzamento.")
-    return sorted(pares, key=str.upper)
+    return pares if ordem_escrita else sorted(pares, key=str.upper)
 
 
 def listar_gametas(pares: list[str]) -> list[str]:
@@ -66,10 +66,13 @@ class Prole:
     genotipos: dict[str, Fraction]
 
 
-def cruzar(genotipo1: str, genotipo2: str) -> Prole:
-    pares1, pares2 = ler_genotipo(genotipo1), ler_genotipo(genotipo2)
-    if [p[0].upper() for p in pares1] != [p[0].upper() for p in pares2]:
+def cruzar(genotipo1: str, genotipo2: str, ordem_escrita: bool = False) -> Prole:
+    """Com `ordem_escrita`, os genes seguem a ordem do primeiro genótipo, e não a alfabética."""
+    pares1, pares2 = ler_genotipo(genotipo1, ordem_escrita=ordem_escrita), ler_genotipo(genotipo2)
+    genes = [p[0].upper() for p in pares1]
+    if sorted(genes) != [p[0].upper() for p in pares2]:
         raise ErroCalculo("Os dois indivíduos precisam ter os mesmos genes.")
+    pares2.sort(key=lambda p: genes.index(p[0].upper()))
 
     gametas1, gametas2 = listar_gametas(pares1), listar_gametas(pares2)
     quadro = [[_descendente(g1, g2) for g2 in gametas2] for g1 in gametas1]

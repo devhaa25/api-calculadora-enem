@@ -10,7 +10,7 @@ from app.genetica.interacoes import resolver_interacao, resolver_ligacao, resolv
         ("Aa", "Aa", "incompleta", ["1/4", "1/2", "1/4"]),
         ("AA", "aa", "codominancia", ["1"]),
         ("Aa", "Aa", "letal_dominante", ["2/3", "1/3"]),
-        ("Aa", "Aa", "letal_recessivo", ["1/3", "2/3"]),
+        ("Aa", "Aa", "letal_recessivo", ["1"]),
         ("Aa", "aa", "letal_dominante", ["1/2", "1/2"]),
     ],
 )

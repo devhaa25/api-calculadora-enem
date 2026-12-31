@@ -53,6 +53,8 @@ CASOS = [
     ("fisica/leis-de-kepler", {"r2": 1, "t2": 1, "t1": 27}, {"r1": 9}),
     ("fisica/efeito-doppler", {"frequencia": 310, "fonte": 30}, {"frequencia": 340}),
     ("fisica/efeito-doppler", {"frequencia": 370, "fonte": 30, "movimento": "afastamento"}, {"frequencia": 340}),
+    ("fisica/efeito-doppler", {"frequencia": 320, "fonte": 20, "observador": 10, "movimento": "fonte_atras"}, {"frequencia": 330}),
+    ("fisica/efeito-doppler", {"frequencia": 350, "fonte": 10, "observador": 20, "movimento": "ouvinte_atras"}, {"frequencia": 360}),
     ("fisica/cordas-e-tubos", {"tipo": "fechado", "comprimento": 0.85, "harmonico": 3}, {"frequencia": 300}),
     ("fisica/cordas-e-tubos", {"tipo": "aberto", "comprimento": 0.5}, {"frequencia": 340}),
     ("fisica/energia-do-foton", {"comprimento": 400, "trabalho": 2.3}, {"energia_ev": 3.105, "cinetica_ev": 0.805}),

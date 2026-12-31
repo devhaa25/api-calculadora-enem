@@ -7,7 +7,7 @@ from pydantic import Field
 
 from app.comum.formato import exato, numero, para_float
 from app.comum.modelos import ErroCalculo, Numero, Resposta
-from app.matematica.texto import fracao
+from app.matematica.texto import fracao, par_exato
 
 Chance = Annotated[Numero, Field(description="De 0 a 1")]
 Casos = Annotated[int, Field(ge=0, le=10**12)]
@@ -53,7 +53,7 @@ def resolver(
         raise ErroCalculo("As probabilidades vão de 0 a 1. Para porcentagens, divida por 100.")
     a, b, ab = (None if v is None else fracao(v) for v in (p_a, p_b, p_ab))
     if tipo != "independentes" and (ab > b or tipo == "uniao" and ab > a):
-        raise ErroCalculo("P(A ∩ B) não pode ser maior que P(A) nem que P(B): os dois juntos ocorrem menos que cada um.")
+        raise ErroCalculo("P(A ∩ B) não pode ser maior que P(A) nem que P(B): os dois juntos não podem ocorrer mais que cada um.")
 
     if tipo == "uniao":
         p = a + b - ab
@@ -78,14 +78,14 @@ def resolver(
         p = ab / b
         nome, titulo = "P(A|B)", "Probabilidade condicional"
         formula = "P(A|B) = P(A ∩ B) / P(B)"
-        conta = f"{numero(p_ab)} / {numero(p_b)}"
+        conta = f"{par_exato(ab)} / {par_exato(b)}"
         explicacao = "É a chance de A sabendo que B ocorreu. Os casos possíveis passam a ser só os de B, por isso se divide por P(B)."
     return Resposta(
         materia="matematica",
         titulo=titulo,
         resultado=f"{nome} = {exato(p)} = {numero(p * 100)}%",
         formula=formula,
-        dados={nome_dado: numero(informados[nome_dado]) for nome_dado in precisa},
+        dados={nome_dado: exato(fracao(informados[nome_dado])) for nome_dado in precisa},
         passos=[formula, f"{nome} = {conta} = {exato(p)}", f"Em porcentagem: {numero(p * 100)}%"],
         explicacao=explicacao,
         valores={"probabilidade": para_float(p)},

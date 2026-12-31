@@ -32,7 +32,7 @@ def nomes(campo):
     return campo.get("nomes") or [campo["nome"]]
 
 
-@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/modelo.js", "/formula.js", "/grades.js", "/lista.js", "/proporcao.js", "/variavel.js", "/divisao.js", "/preencher.js", "/conjuntos.js", "/arredondar.js", "/estatistica.js", "/variacoes.js", "/tema.js", "/polinomio.js", "/funcoes.js", "/plano.js", "/svg.js", "/graficos_fisica.js", "/graficos_quimica.js", "/graficos_genetica.js", "/estilo.css", "/calculos.json", "/docs"])
+@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/modelo.js", "/formula.js", "/grades.js", "/lista.js", "/proporcao.js", "/variavel.js", "/divisao.js", "/preencher.js", "/conjuntos.js", "/arredondar.js", "/estatistica.js", "/variacoes.js", "/tema.js", "/tabela.js", "/sumario.js", "/icone.svg", "/quimica.js", "/animacao.js", "/ciclo.js", "/explorar.js", "/polinomio.js", "/funcoes.js", "/plano.js", "/svg.js", "/graficos_fisica.js", "/graficos_quimica.js", "/graficos_genetica.js", "/estilo.css", "/calculos.json", "/docs"])
 def test_arquivos_servidos(arquivo):
     assert cliente.get(arquivo).status_code == 200
 
@@ -139,3 +139,29 @@ def test_toda_area_tem_cor():
     estilo = (Path(__file__).parent.parent / "app/web/estilo.css").read_text(encoding="utf-8")
     for materia in MATERIAS:
         assert f'#areas a[href^="#{materia["id"]}/"] {{ background: #' in estilo
+
+
+def test_arquivos_grandes_vao_comprimidos():
+    r = cliente.get("/calculos.json", headers={"Accept-Encoding": "gzip"})
+    assert r.headers["content-encoding"] == "gzip"
+    assert r.json() == MATERIAS
+
+
+@pytest.mark.parametrize("rota", [r for r, c in CALCULOS.items() if "animacao" in c])
+def test_animacoes(rota):
+    calculo = CALCULOS[rota]
+    animacao = calculo["animacao"]
+    # A descrição conta o vídeo para quem não pode vê-lo.
+    assert len(animacao["descricao"]) > 80
+    if "quando" in animacao:
+        campo = next(c for c in calculo["campos"] if c.get("nome") == animacao["quando"]["campo"])
+        assert set(animacao["quando"]["valores"]) <= {v for v, _ in campo["opcoes"]}
+    for tema in ("claro", "escuro"):
+        r = cliente.get(f"/videos/{animacao['arquivo']}-{tema}.mp4", headers={"Accept-Encoding": "gzip"})
+        assert r.headers["content-type"] == "video/mp4" and "content-encoding" not in r.headers
+        assert "max-age" in r.headers["cache-control"]
+        assert len(r.content) < 300_000 and r.content[4:8] == b"ftyp"
+        # O celular pede o vídeo em partes.
+        parte = cliente.get(f"/videos/{animacao['arquivo']}-{tema}.mp4", headers={"Range": "bytes=0-99"})
+        assert parte.status_code == 206 and len(parte.content) == 100
+        assert cliente.get(f"/videos/{animacao['arquivo']}-{tema}.webp").status_code == 200

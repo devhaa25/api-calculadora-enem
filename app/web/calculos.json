@@ -3,7 +3,6 @@
     "id": "matematica",
     "sigla": "MAT",
     "nome": "Matemática",
-    "descricao": "Álgebra, Funções, Geometria",
     "calculos": [
       {
         "grupo": "Conhecimentos numéricos",
@@ -17,7 +16,7 @@
           ],
           [
             "MMC (mínimo múltiplo comum):",
-            "o menor número divisível por todos."
+            "o menor número positivo divisível por todos."
           ]
         ],
         "instrucao": "Digite de 2 a 10 números inteiros, um em cada espaço.",
@@ -1630,6 +1629,18 @@
               "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 6 valores."
             }
           }
+        },
+        "animacao": {
+          "arquivo": "pitagoras",
+          "titulo": "Por que h² = a² + b²?",
+          "tamanho": "200 KB",
+          "quando": {
+            "campo": "modo",
+            "valores": [
+              "hipotenusa"
+            ]
+          },
+          "descricao": "Quatro triângulos iguais dentro de um quadrado de lado a + b deixam uma sobra de área h². Arrastando os mesmos triângulos, a sobra vira dois quadrados, de áreas a² e b². Como nada foi tirado, h² = a² + b²."
         }
       },
       {
@@ -1764,7 +1775,7 @@
           ],
           [
             "Mediana:",
-            "o valor do meio, com os dados em ordem."
+            "o valor do meio, com os dados em ordem, ou a média dos dois do meio, se n for par."
           ],
           [
             "Moda:",
@@ -2008,7 +2019,9 @@
           "p": 0.5
         },
         "modelo": [
-          "P = C({n:n}, {k:k})·{p:p}^[{k:k}]·(1 - {p:p})^[{n:n} - {k:k}]"
+          "P = C·{p:p}^[{k:k}]·q^[{n:n} - {k:k}]",
+          "C = {n:n}! / [{k:k}!·({n:n} - {k:k})!]",
+          "q = 1 - {p:p}"
         ]
       },
       {
@@ -2817,7 +2830,7 @@
         "introducao": [
           [
             "Paralelas:",
-            "nunca se cruzam."
+            "nunca se cruzam. Se uma está em cima da outra, são a mesma reta: coincidentes."
           ],
           [
             "Concorrentes:",
@@ -3351,7 +3364,7 @@
           ],
           [
             "Hipérbole:",
-            "a diferença das distâncias aos dois focos é constante."
+            "a diferença, em módulo, das distâncias aos dois focos é constante."
           ],
           [
             "Parábola:",
@@ -3618,7 +3631,6 @@
     "id": "fisica",
     "sigla": "FIS",
     "nome": "Física",
-    "descricao": "Mecânica, Termologia, Óptica",
     "nomes_curtos": {
       "Conhecimentos básicos e fundamentais": "Conhecimentos básicos",
       "O movimento, o equilíbrio e a descoberta de leis físicas": "Movimento e equilíbrio",
@@ -3638,14 +3650,14 @@
         "introducao": [
           [
             "Notação científica:",
-            "um número de 1 até menos de 10 vezes uma potência de 10."
+            "um número de 1 até menos de 10, com ou sem o sinal de menos, vezes uma potência de 10."
           ],
           [
             "Ordem de grandeza:",
             "a potência de 10 mais próxima do número."
           ]
         ],
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nAceita números como 0,00045, 149600000 ou 25*10^-4.",
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nAceita números como 0,00045, 149600000 ou 6,02*10^23.",
         "campos": [
           {
             "nome": "valor",
@@ -3658,8 +3670,9 @@
           "valor": 45000
         },
         "modelo": [
-          "{valor:N} = a·10^n, com 1 ≤ a < 10"
-        ]
+          "{valor:N} = a·10^n, com 1 ≤ |a| < 10"
+        ],
+        "sem_arredondar": true
       },
       {
         "grupo": "Conhecimentos básicos e fundamentais",
@@ -3761,7 +3774,7 @@
             "quanto a posição muda, em média, a cada unidade de tempo."
           ]
         ],
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nPara passar de km/h a m/s, divida por 3,6.",
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nPara passar de km/h a m/s, divida por 3,6. O deslocamento é negativo no sentido contrário.",
         "campos": [
           {
             "nome": "v",
@@ -3888,7 +3901,13 @@
           "S₁ = {s1:S₀₁} + {v1:v₁}·t",
           "S₂ = {s2:S₀₂} + {v2:v₂}·t",
           "No encontro, S₁ = S₂"
-        ]
+        ],
+        "animacao": {
+          "arquivo": "encontro",
+          "titulo": "O encontro na estrada e no gráfico",
+          "tamanho": "100 KB",
+          "descricao": "Dois carros saem ao mesmo tempo, a 300 km um do outro: um a 80 km/h e o outro, no sentido contrário, a 70 km/h. Eles se encontram depois de 2 h, no km 160. No gráfico, é o ponto em que as retas se cruzam."
+        }
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
@@ -3964,7 +3983,13 @@
           "{v:v} = {v0:v₀} + {a:a}·{t:t}",
           "{d:ΔS} = {v0:v₀}·{t:t} + {a:a}·{t:t}² / 2",
           "{v:v}² = {v0:v₀}² + 2·{a:a}·{d:ΔS}"
-        ]
+        ],
+        "animacao": {
+          "arquivo": "muv",
+          "titulo": "O que a aceleração faz",
+          "tamanho": "100 KB",
+          "descricao": "Um carro começa a 10 m/s e acelera 2 m/s². A cada segundo, ele anda 2 m a mais que no segundo anterior: 11, 13, 15, 17 e 19 m. Em 5 s, são 75 m, e a velocidade chega a 20 m/s."
+        }
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
@@ -3982,7 +4007,7 @@
             "a distância percorrida na horizontal até o chão."
           ]
         ],
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nUse ângulo 0 para o lançamento horizontal e 90 para o vertical.",
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nUse ângulo 0 para o lançamento horizontal, 90 para o vertical e negativo para lançar para baixo.\nNa queda livre, a velocidade inicial é 0.",
         "campos": [
           {
             "nome": "v0",
@@ -4025,7 +4050,13 @@
           "v₀ᵧ = {v0:v₀}·sen {angulo:θ|°}",
           "Altura máxima = {altura:h₀} + v₀ᵧ² / (2·{g:g})",
           "Alcance = v₀ₓ·tempo"
-        ]
+        ],
+        "animacao": {
+          "arquivo": "lancamento",
+          "titulo": "Como o lançamento funciona",
+          "tamanho": "100 KB",
+          "descricao": "Na horizontal, a velocidade não muda. Na vertical, ela diminui na subida, zera na altura máxima e cresce para baixo na descida. Exemplo com vₓ = 15 m/s e v₀ᵧ = 20 m/s."
+        }
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
@@ -4089,7 +4120,13 @@
           "{velocidade:v} = 2·π·{raio:R} / {periodo:T}",
           "{frequencia:f} = 1 / {periodo:T}",
           "a = {velocidade:v}² / {raio:R}"
-        ]
+        ],
+        "animacao": {
+          "arquivo": "circular",
+          "titulo": "Por que existe aceleração na curva?",
+          "tamanho": "150 KB",
+          "descricao": "A bola gira com velocidade de tamanho constante, mas de direção sempre diferente. O que muda a direção é a aceleração, que aponta para o centro. Se o fio arrebenta, a bola segue em linha reta."
+        }
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
@@ -4478,7 +4515,13 @@
         "modelo": [
           "{m1:m₁}·{v1:v₁} + {m2:m₂}·{v2:v₂} = {m1:m₁}·v₁' + {m2:m₂}·v₂'",
           "{restituicao:e} = (v₂' - v₁') / ({v1:v₁} - {v2:v₂})"
-        ]
+        ],
+        "animacao": {
+          "arquivo": "colisao",
+          "titulo": "Elástica e inelástica",
+          "tamanho": "150 KB",
+          "descricao": "Um bloco de 2 kg, a 6 m/s, bate em um de 4 kg, parado. Na colisão elástica, eles se separam, a -2 m/s e 4 m/s. Na inelástica, seguem juntos, a 2 m/s. A quantidade de movimento é 12 kg·m/s antes e depois, nas duas."
+        }
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
@@ -4491,40 +4534,41 @@
             "a média das posições dos corpos, com as massas como pesos."
           ]
         ],
-        "instrucao": "Digite as massas e as posições na mesma ordem. As posições y são opcionais.",
+        "instrucao": "Digite a massa e a posição de cada corpo. A posição y é opcional: use se os corpos não estiverem em linha.",
         "campos": [
           {
-            "nome": "massas",
-            "rotulo": "Massas (m)",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 2,
-              "maximo": 20,
-              "nome": "massa"
-            }
-          },
-          {
-            "nome": "xs",
-            "rotulo": "Posições x",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 2,
-              "maximo": 20,
-              "nome": "posição"
-            }
-          },
-          {
-            "nome": "ys",
-            "rotulo": "Posições y (opcional)",
-            "tipo": "lista",
-            "obrigatorio": false,
-            "itens": {
-              "minimo": 2,
-              "maximo": 20,
-              "nome": "posição"
-            }
+            "nomes": [
+              "massas",
+              "xs",
+              "ys"
+            ],
+            "opcionais": [
+              "ys"
+            ],
+            "colunas": [
+              {
+                "rotulo": "Massa",
+                "unidade": "kg",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "x",
+                "unidade": "m",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "y",
+                "unidade": "opcional",
+                "tipo": "numero",
+                "opcional": true
+              }
+            ],
+            "item": "corpo",
+            "minimo": 2,
+            "maximo": 20,
+            "rotulo": "Corpos",
+            "tipo": "tabela",
+            "obrigatorio": true
           }
         ],
         "exemplo": {
@@ -4991,7 +5035,7 @@
             "a energia guardada pela altura do corpo."
           ]
         ],
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nA gravidade já vem com 10 m/s², mas você pode trocar.",
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nA gravidade já vem com 10 m/s², mas você pode trocar. Abaixo do nível escolhido como zero, a altura é negativa.",
         "campos": [
           {
             "nome": "e",
@@ -5282,7 +5326,7 @@
         "introducao": [
           [
             "3ª lei de Kepler:",
-            "quadrado do período dividido pelo cubo do raio: igual para quem gira no mesmo astro."
+            "quadrado do período dividido pelo cubo do raio: igual em torno do mesmo astro."
           ]
         ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nUse a mesma unidade nos dois raios e nos dois períodos.",
@@ -6803,7 +6847,7 @@
           },
           {
             "nome": "movimento",
-            "rotulo": "Eles estão",
+            "rotulo": "Movimento",
             "tipo": "escolha",
             "obrigatorio": false,
             "opcoes": [
@@ -6814,6 +6858,14 @@
               [
                 "afastamento",
                 "Se afastando"
+              ],
+              [
+                "fonte_atras",
+                "Fonte atrás do ouvinte"
+              ],
+              [
+                "ouvinte_atras",
+                "Ouvinte atrás da fonte"
               ]
             ],
             "linha_propria": true
@@ -6844,6 +6896,18 @@
               "frequencia": 370,
               "fonte": 30,
               "movimento": "afastamento"
+            },
+            "fonte_atras": {
+              "frequencia": 320,
+              "fonte": 20,
+              "observador": 10,
+              "movimento": "fonte_atras"
+            },
+            "ouvinte_atras": {
+              "frequencia": 350,
+              "fonte": 10,
+              "observador": 20,
+              "movimento": "ouvinte_atras"
             }
           }
         },
@@ -6873,6 +6937,30 @@
                   "as ondas chegam mais espaçadas, e o som fica mais grave."
                 ]
               ]
+            },
+            "fonte_atras": {
+              "introducao": [
+                [
+                  "Efeito Doppler:",
+                  "o som muda de altura quando a fonte ou o ouvinte se move."
+                ],
+                [
+                  "Fonte atrás:",
+                  "se ela é mais rápida que o ouvinte, o som fica mais agudo; se é mais lenta, mais grave."
+                ]
+              ]
+            },
+            "ouvinte_atras": {
+              "introducao": [
+                [
+                  "Efeito Doppler:",
+                  "o som muda de altura quando a fonte ou o ouvinte se move."
+                ],
+                [
+                  "Ouvinte atrás:",
+                  "se ele é mais rápido que a fonte, o som fica mais agudo; se é mais lento, mais grave."
+                ]
+              ]
             }
           }
         },
@@ -6884,8 +6972,20 @@
             ],
             "afastamento": [
               "f' = {frequencia:f}·({som:v} - {observador:vo}) / ({som:v} + {fonte:vf})"
+            ],
+            "fonte_atras": [
+              "f' = {frequencia:f}·({som:v} - {observador:vo}) / ({som:v} - {fonte:vf})"
+            ],
+            "ouvinte_atras": [
+              "f' = {frequencia:f}·({som:v} + {observador:vo}) / ({som:v} + {fonte:vf})"
             ]
           }
+        },
+        "animacao": {
+          "arquivo": "doppler",
+          "titulo": "Por que o som muda?",
+          "tamanho": "210 KB",
+          "descricao": "A fonte anda para a direita enquanto emite ondas. À frente dela, as ondas ficam juntas, e o som é agudo; atrás, ficam espaçadas, e o som é grave. Aqui, a fonte vai à metade da velocidade do som, para o efeito aparecer bem."
         }
       },
       {
@@ -6948,7 +7048,7 @@
         "introducao": [
           [
             "Foco:",
-            "ponto por onde passam os raios que chegam paralelos ao eixo."
+            "ponto por onde passam os raios que chegam paralelos ao eixo, ou os seus prolongamentos."
           ],
           [
             "Imagem real:",
@@ -7168,7 +7268,7 @@
             "muda o estado físico sem mudar a temperatura."
           ]
         ],
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nPara a água, L = 80 na fusão e 540 na vaporização.",
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nPara a água, L = 80 na fusão e 540 na vaporização. Se o corpo cede calor, digite Q sem o sinal.",
         "campos": [
           {
             "nome": "q",
@@ -7603,7 +7703,6 @@
     "id": "quimica",
     "sigla": "QUI",
     "nome": "Química",
-    "descricao": "Geral, Orgânica, Físico-Química",
     "nomes_curtos": {
       "Representação das transformações químicas": "Representação das transformações",
       "Materiais, suas propriedades e usos": "Materiais",
@@ -7631,7 +7730,7 @@
           ],
           [
             "Íon:",
-            "átomo que perdeu ou ganhou elétrons e ficou com carga."
+            "átomo ou grupo de átomos que perdeu ou ganhou elétrons e ficou com carga."
           ]
         ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva o elemento e preencha o número de massa ou o de nêutrons. No átomo neutro, a carga é 0.",
@@ -7725,29 +7824,31 @@
             "a média das massas dos isótopos, com as abundâncias como pesos."
           ]
         ],
-        "instrucao": "Digite a massa e a abundância de cada isótopo, na mesma ordem. As abundâncias somam 100%.",
+        "instrucao": "Digite um isótopo em cada linha, com a massa e a abundância dele. As abundâncias somam 100%.",
         "campos": [
           {
-            "nome": "massas",
-            "rotulo": "Massas dos isótopos, em u",
-            "tipo": "lista",
+            "nomes": [
+              "massas",
+              "abundancias"
+            ],
+            "rotulo": "Isótopos",
+            "tipo": "tabela",
             "obrigatorio": true,
-            "itens": {
-              "minimo": 2,
-              "maximo": 10,
-              "nome": "isótopo"
-            }
-          },
-          {
-            "nome": "abundancias",
-            "rotulo": "Abundâncias em %",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 2,
-              "maximo": 10,
-              "nome": "abundância"
-            }
+            "item": "isótopo",
+            "minimo": 2,
+            "maximo": 10,
+            "colunas": [
+              {
+                "rotulo": "Massa",
+                "unidade": "u",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "Abundância",
+                "unidade": "%",
+                "tipo": "numero"
+              }
+            ]
           }
         ],
         "exemplo": {
@@ -8028,25 +8129,31 @@
             "os átomos de uma molécula, um múltiplo da fórmula mínima."
           ]
         ],
-        "instrucao": "Digite os elementos e as porcentagens (ou massas) na mesma ordem. Com a massa molar, sai também a fórmula molecular.",
+        "instrucao": "Digite um elemento em cada linha, com a massa ou a porcentagem dele. Com a massa molar, sai também a fórmula molecular.",
         "campos": [
           {
-            "nome": "elementos",
-            "rotulo": "Elementos, separados por ponto e vírgula",
-            "tipo": "texto",
+            "nomes": [
+              "elementos",
+              "massas"
+            ],
+            "rotulo": "Elementos",
+            "tipo": "tabela",
             "obrigatorio": true,
-            "linha_propria": true
-          },
-          {
-            "nome": "massas",
-            "rotulo": "Porcentagens ou massas",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 2,
-              "maximo": 10,
-              "nome": "valor"
-            }
+            "item": "elemento",
+            "minimo": 2,
+            "maximo": 10,
+            "colunas": [
+              {
+                "rotulo": "Elemento",
+                "unidade": "símbolo",
+                "tipo": "texto"
+              },
+              {
+                "rotulo": "Massa",
+                "unidade": "g ou %",
+                "tipo": "numero"
+              }
+            ]
           },
           {
             "nome": "massa_molar",
@@ -8271,7 +8378,7 @@
               ],
               [
                 "HCO3",
-                "HCO₃⁻ (bicarbonato)"
+                "HCO₃⁻ (bicarbonato ou hidrogenocarbonato)"
               ],
               [
                 "O",
@@ -8588,29 +8695,29 @@
             "fica sempre entre a menor e a maior das concentrações."
           ]
         ],
-        "instrucao": "Digite a concentração e o volume de cada solução, na mesma ordem e nas mesmas unidades.",
+        "instrucao": "Digite uma solução em cada linha, com a concentração e o volume dela. Use as mesmas unidades em todas.",
         "campos": [
           {
-            "nome": "concentracoes",
-            "rotulo": "Concentrações",
-            "tipo": "lista",
+            "nomes": [
+              "concentracoes",
+              "volumes"
+            ],
+            "rotulo": "Soluções",
+            "tipo": "tabela",
             "obrigatorio": true,
-            "itens": {
-              "minimo": 2,
-              "maximo": 10,
-              "nome": "solução"
-            }
-          },
-          {
-            "nome": "volumes",
-            "rotulo": "Volumes",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 2,
-              "maximo": 10,
-              "nome": "volume"
-            }
+            "item": "solução",
+            "minimo": 2,
+            "maximo": 10,
+            "colunas": [
+              {
+                "rotulo": "Concentração",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "Volume",
+                "tipo": "numero"
+              }
+            ]
           }
         ],
         "exemplo": {
@@ -8851,7 +8958,7 @@
             "absorve calor, com ΔH positivo."
           ]
         ],
-        "instrucao": "Digite as entalpias de formação, em kJ/mol, na ordem da equação. Use 0 para substâncias simples.",
+        "instrucao": "Escreva a equação e digite a entalpia de formação de cada substância. Use 0 para substâncias simples na forma mais estável, como O₂ e grafite.",
         "campos": [
           {
             "nome": "equacao",
@@ -8868,7 +8975,8 @@
               "minimo": 2,
               "maximo": 12,
               "nome": "substância"
-            }
+            },
+            "da_equacao": "equacao"
           }
         ],
         "exemplo": {
@@ -8900,53 +9008,53 @@
             "libera energia."
           ]
         ],
-        "instrucao": "Conte as ligações pela equação balanceada. Digite as quantidades e as energias na mesma ordem.",
+        "instrucao": "Conte as ligações pela equação balanceada. Em cada linha, digite quantas ligações há de um tipo e a energia dele.",
         "campos": [
           {
-            "nome": "quantidades_rompidas",
-            "rotulo": "Ligações rompidas: quantidades",
-            "tipo": "lista",
+            "nomes": [
+              "quantidades_rompidas",
+              "energias_rompidas"
+            ],
+            "rotulo": "Ligações rompidas",
+            "tipo": "tabela",
             "obrigatorio": true,
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "ligação"
-            }
+            "item": "ligação",
+            "minimo": 1,
+            "maximo": 10,
+            "colunas": [
+              {
+                "rotulo": "Quantidade",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "Energia",
+                "unidade": "kJ/mol",
+                "tipo": "numero"
+              }
+            ]
           },
           {
-            "nome": "energias_rompidas",
-            "rotulo": "Ligações rompidas: energias, em kJ/mol",
-            "tipo": "lista",
+            "nomes": [
+              "quantidades_formadas",
+              "energias_formadas"
+            ],
+            "rotulo": "Ligações formadas",
+            "tipo": "tabela",
             "obrigatorio": true,
-            "unidade": "kJ/mol",
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "energia"
-            }
-          },
-          {
-            "nome": "quantidades_formadas",
-            "rotulo": "Ligações formadas: quantidades",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "ligação"
-            }
-          },
-          {
-            "nome": "energias_formadas",
-            "rotulo": "Ligações formadas: energias, em kJ/mol",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "unidade": "kJ/mol",
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "energia"
-            }
+            "item": "ligação",
+            "minimo": 1,
+            "maximo": 10,
+            "colunas": [
+              {
+                "rotulo": "Quantidade",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "Energia",
+                "unidade": "kJ/mol",
+                "tipo": "numero"
+              }
+            ]
           }
         ],
         "exemplo": {
@@ -8981,30 +9089,30 @@
             "1 mantém a equação, -1 inverte e 2 dobra."
           ]
         ],
-        "instrucao": "Digite o ΔH de cada equação e o fator aplicado a ela, na mesma ordem.",
+        "instrucao": "Digite uma equação em cada linha, com o ΔH dela e o fator que você aplicou.",
         "campos": [
           {
-            "nome": "entalpias",
-            "rotulo": "ΔH das equações, em kJ",
-            "tipo": "lista",
+            "nomes": [
+              "entalpias",
+              "fatores"
+            ],
+            "rotulo": "Equações",
+            "tipo": "tabela",
             "obrigatorio": true,
-            "unidade": "kJ",
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "equação"
-            }
-          },
-          {
-            "nome": "fatores",
-            "rotulo": "Fatores",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "fator"
-            }
+            "item": "equação",
+            "minimo": 1,
+            "maximo": 10,
+            "colunas": [
+              {
+                "rotulo": "ΔH",
+                "unidade": "kJ",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "Fator",
+                "tipo": "numero"
+              }
+            ]
           }
         ],
         "exemplo": {
@@ -9383,7 +9491,7 @@
             "o expoente de cada concentração, obtido em experimentos."
           ]
         ],
-        "instrucao": "Digite a constante e, na mesma sequência, as concentrações e as ordens.",
+        "instrucao": "Digite a constante e, em cada linha, a concentração de um reagente e a ordem dele, que é o expoente na fórmula.",
         "campos": [
           {
             "nome": "k",
@@ -9392,27 +9500,28 @@
             "obrigatorio": true
           },
           {
-            "nome": "concentracoes",
-            "rotulo": "Concentrações, em mol/L",
-            "tipo": "lista",
+            "nomes": [
+              "concentracoes",
+              "ordens"
+            ],
+            "rotulo": "Reagentes",
+            "tipo": "tabela",
             "obrigatorio": true,
-            "unidade": "mol/L",
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "reagente"
-            }
-          },
-          {
-            "nome": "ordens",
-            "rotulo": "Ordens (expoentes)",
-            "tipo": "lista",
-            "obrigatorio": true,
-            "itens": {
-              "minimo": 1,
-              "maximo": 10,
-              "nome": "ordem"
-            }
+            "item": "reagente",
+            "minimo": 1,
+            "maximo": 10,
+            "colunas": [
+              {
+                "rotulo": "Concentração",
+                "unidade": "mol/L",
+                "tipo": "numero"
+              },
+              {
+                "rotulo": "Ordem",
+                "tipo": "numero"
+              }
+            ],
+            "numeracao": "letras"
           }
         ],
         "exemplo": {
@@ -9505,7 +9614,7 @@
             "produtos divididos por reagentes, cada um elevado ao seu coeficiente."
           ]
         ],
-        "instrucao": "Digite as concentrações no equilíbrio, em mol/L, na ordem da equação. Use 1 para sólidos e líquidos puros.",
+        "instrucao": "Escreva a equação e digite a concentração de cada substância no equilíbrio. Use 1 para sólidos e líquidos puros.",
         "campos": [
           {
             "nome": "equacao",
@@ -9522,7 +9631,8 @@
               "minimo": 2,
               "maximo": 12,
               "nome": "substância"
-            }
+            },
+            "da_equacao": "equacao"
           }
         ],
         "exemplo": {
@@ -9547,7 +9657,7 @@
           ],
           [
             "Lei de Ostwald:",
-            "ao diluir um ácido ou uma base fraca, o α aumenta."
+            "ao diluir um ácido fraco ou uma base fraca, o α aumenta."
           ]
         ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores. Para digitar 1,8·10^-5, escreva 1,8e-5.",
@@ -9799,7 +9909,9 @@
           "solubilidade": 0.001
         },
         "modelo": [
-          "{kps:Kps} = ({cations:x}·{solubilidade:S})^[{cations:x}]·({anions:y}·{solubilidade:S})^[{anions:y}]"
+          "{kps:Kps} = [cátion]^[{cations:x}]·[ânion]^[{anions:y}]",
+          "[cátion] = {cations:x}·{solubilidade:S}",
+          "[ânion] = {anions:y}·{solubilidade:S}"
         ]
       },
       {
@@ -10195,7 +10307,6 @@
     "id": "genetica",
     "sigla": "GEN",
     "nome": "Genética",
-    "descricao": "Leis de Mendel, DNA, Populações",
     "calculos": [
       {
         "grupo": "Moléculas, células e tecidos",
@@ -10704,7 +10815,7 @@
             "um filho não muda a chance do próximo."
           ]
         ],
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os 3: p vai de 0 a 1, como 1/4 em Aa × Aa.\nEscolha o sexo só se a pergunta pedir menina ou menino: nesse caso, p é multiplicado por 1/2.",
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os 3: p vai de 0 a 1, como 1/4 em Aa × Aa.\nEscolha o sexo só se a pergunta pedir menina ou menino: s é a chance de o filho ser desse sexo e ter a característica.",
         "campos": [
           {
             "nome": "condicao",
@@ -10860,16 +10971,69 @@
         "modelo": {
           "campo": "condicao",
           "opcoes": {
-            "qualquer_ordem": [
-              "P = C({filhos:n}, {afetados:k})·{chance:p}^[{afetados:k}]·(1 - {chance:p})^[{filhos:n} - {afetados:k}]"
-            ],
-            "ordem_definida": [
-              "P = {chance:p}^[{afetados:k}]·(1 - {chance:p})^[{filhos:n} - {afetados:k}]"
-            ],
-            "ao_menos": [
-              "P = 1 - [P(0) + P(1) + … + P({afetados:k} - 1)]",
-              "P(i) = C({filhos:n}, i)·{chance:p}^i·(1 - {chance:p})^[{filhos:n} - i]"
-            ]
+            "qualquer_ordem": {
+              "campo": "sexo",
+              "opcoes": {
+                "indiferente": [
+                  "P = C·{chance:p}^[{afetados:k}]·q^m",
+                  "C = {filhos:n}! / ({afetados:k}!·m!)",
+                  "m = {filhos:n} - {afetados:k}",
+                  "q = 1 - {chance:p}"
+                ],
+                "menina": [
+                  "P = C·s^[{afetados:k}]·q^m",
+                  "C = {filhos:n}! / ({afetados:k}!·m!)",
+                  "m = {filhos:n} - {afetados:k}",
+                  "s = {chance:p} / 2; q = 1 - s"
+                ],
+                "menino": [
+                  "P = C·s^[{afetados:k}]·q^m",
+                  "C = {filhos:n}! / ({afetados:k}!·m!)",
+                  "m = {filhos:n} - {afetados:k}",
+                  "s = {chance:p} / 2; q = 1 - s"
+                ]
+              }
+            },
+            "ordem_definida": {
+              "campo": "sexo",
+              "opcoes": {
+                "indiferente": [
+                  "P = {chance:p}^[{afetados:k}]·q^m",
+                  "m = {filhos:n} - {afetados:k}",
+                  "q = 1 - {chance:p}"
+                ],
+                "menina": [
+                  "P = s^[{afetados:k}]·q^m",
+                  "m = {filhos:n} - {afetados:k}",
+                  "s = {chance:p} / 2; q = 1 - s"
+                ],
+                "menino": [
+                  "P = s^[{afetados:k}]·q^m",
+                  "m = {filhos:n} - {afetados:k}",
+                  "s = {chance:p} / 2; q = 1 - s"
+                ]
+              }
+            },
+            "ao_menos": {
+              "campo": "sexo",
+              "opcoes": {
+                "indiferente": [
+                  "P = 1 - [P(0) + … + P({afetados:k} - 1)]",
+                  "P(i) = C({filhos:n}, i)·p^i·q^(n - i)",
+                  "p = {chance:p}; q = 1 - p"
+                ],
+                "menina": [
+                  "P = 1 - [P(0) + … + P({afetados:k} - 1)]",
+                  "P(i) = C({filhos:n}, i)·s^i·q^(n - i)",
+                  "s = {chance:p} / 2; q = 1 - s"
+                ],
+                "menino": [
+                  "P = 1 - [P(0) + … + P({afetados:k} - 1)]",
+                  "P(i) = C({filhos:n}, i)·s^i·q^(n - i)",
+                  "s = {chance:p} / 2; q = 1 - s"
+                ]
+              }
+            }
           }
         }
       },
@@ -11070,7 +11234,7 @@
               "introducao": [
                 [
                   "Letal em aa:",
-                  "quem tem dois alelos a não sobrevive e sai da proporção."
+                  "quem tem dois alelos a não sobrevive, e todos os que nascem têm o fenótipo dominante."
                 ]
               ]
             }
@@ -11386,9 +11550,10 @@
                 ],
                 [
                   "Epistasia recessiva:",
-                  "o par aa esconde o efeito do outro gene."
+                  "o par aa do primeiro gene esconde o efeito do outro."
                 ]
-              ]
+              ],
+              "instrucao": "Escreva o genótipo dos dois, com dois genes, como AaBb.\nEscreva primeiro o gene que esconde o outro."
             },
             "epistasia_dominante": {
               "introducao": [
@@ -11398,9 +11563,10 @@
                 ],
                 [
                   "Epistasia dominante:",
-                  "um só alelo A esconde o efeito do outro gene."
+                  "um só alelo A, do primeiro gene, esconde o efeito do outro."
                 ]
-              ]
+              ],
+              "instrucao": "Escreva o genótipo dos dois, com dois genes, como AaBb.\nEscreva primeiro o gene que esconde o outro."
             },
             "duplicados": {
               "introducao": [
@@ -11996,7 +12162,7 @@
           ],
           [
             "Equilíbrio:",
-            "sem forças evolutivas, as frequências não mudam entre gerações."
+            "sem seleção, mutação ou migração, as frequências não mudam entre gerações."
           ]
         ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha só 1 das 4 frequências, de 0 a 1 (4% = 0,04). A população (N) é opcional.",

@@ -3,7 +3,7 @@
 from math import sqrt
 from typing import Literal
 
-from app.comum.formato import numero
+from app.comum.formato import agrupado, numero
 from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
 from app.comum.validacao import exigir_positivos
 
@@ -35,18 +35,18 @@ def resolver_ohm(
 
     if "i" not in g:
         if "P" not in g:
-            achar("i", g["U"] / g["R"], f"U / R = {numero(g['U'])} / {numero(g['R'])}")
+            achar("i", g["U"] / g["R"], f"U / R = {numero(g['U'])} / {agrupado(g['R'])}")
         elif "U" in g:
-            achar("i", g["P"] / g["U"], f"P / U = {numero(g['P'])} / {numero(g['U'])}")
+            achar("i", g["P"] / g["U"], f"P / U = {numero(g['P'])} / {agrupado(g['U'])}")
         else:
-            achar("i", sqrt(g["P"] / g["R"]), f"√(P / R) = √({numero(g['P'])} / {numero(g['R'])})")
+            achar("i", sqrt(g["P"] / g["R"]), f"√(P / R) = √({numero(g['P'])} / {agrupado(g['R'])})")
     if "U" not in g:
         if "R" in g:
             achar("U", g["R"] * g["i"], f"R·i = {numero(g['R'])}·{numero(g['i'])}")
         else:
-            achar("U", g["P"] / g["i"], f"P / i = {numero(g['P'])} / {numero(g['i'])}")
+            achar("U", g["P"] / g["i"], f"P / i = {numero(g['P'])} / {agrupado(g['i'])}")
     if "R" not in g:
-        achar("R", g["U"] / g["i"], f"U / i = {numero(g['U'])} / {numero(g['i'])}")
+        achar("R", g["U"] / g["i"], f"U / i = {numero(g['U'])} / {agrupado(g['i'])}")
     if "P" not in g:
         achar("P", g["U"] * g["i"], f"U·i = {numero(g['U'])}·{numero(g['i'])}")
 
@@ -80,8 +80,8 @@ def resolver_resistores(
         equivalente = 1 / inverso
         passos = [
             "Em paralelo: 1 / Req = 1 / R₁ + 1 / R₂ + ...",
-            f"1 / Req = {' + '.join(f'1 / {t}' for t in textos)} = {numero(inverso)}",
-            f"Req = 1 / {numero(inverso)} = {numero(equivalente)} Ω",
+            f"1 / Req = {' + '.join(f'1 / {agrupado(r)}' for r in resistores)} = {numero(inverso)}",
+            f"Req = 1 / {agrupado(inverso)} = {numero(equivalente)} Ω",
         ]
         explicacao = "Em paralelo, a tensão é a mesma em todos os resistores e a corrente se divide entre eles."
 
@@ -91,7 +91,7 @@ def resolver_resistores(
     if tensao is not None:
         dados["U"] = f"{numero(tensao)} V"
         total = tensao / equivalente
-        passos.append(f"Corrente total: i = U / Req = {numero(tensao)} / {numero(equivalente)} = {numero(total)} A")
+        passos.append(f"Corrente total: i = U / Req = {numero(tensao)} / {agrupado(equivalente)} = {numero(total)} A")
         resultado += f"; i = {numero(total)} A"
         por_resistor = []
         for i, r in enumerate(resistores, 1):
@@ -100,7 +100,7 @@ def resolver_resistores(
             if serie:
                 passos.append(f"U{_indice(i)} = R{_indice(i)}·i = {numero(r)}·{numero(total)} = {numero(u)} V")
             else:
-                passos.append(f"i{_indice(i)} = U / R{_indice(i)} = {numero(tensao)} / {numero(r)} = {numero(corrente)} A")
+                passos.append(f"i{_indice(i)} = U / R{_indice(i)} = {numero(tensao)} / {agrupado(r)} = {numero(corrente)} A")
         valores |= {"corrente_total": total, "potencia_total": tensao * total, "resistores": por_resistor}
     return Resposta(
         materia="fisica",
@@ -142,7 +142,7 @@ def resolver_gerador(
         resistencia_externa = tensao / corrente
         passos = [
             f"Tensão nos terminais: U = E - r·i = {n(fem)} - {n(r)}·{n(corrente)} = {n(tensao)} V",
-            f"Resistência do circuito: R = U / i = {n(tensao)} / {n(corrente)} = {n(resistencia_externa)} Ω",
+            f"Resistência do circuito: R = U / i = {n(tensao)} / {agrupado(corrente)} = {n(resistencia_externa)} Ω",
         ]
     else:
         dados["U"] = f"{n(tensao)} V"
@@ -151,15 +151,15 @@ def resolver_gerador(
         corrente = (fem - tensao) / r
         resistencia_externa = tensao / corrente
         passos = [
-            f"U = E - r·i, então i = (E - U) / r = ({n(fem)} - {n(tensao)}) / {n(r)} = {n(corrente)} A",
-            f"Resistência do circuito: R = U / i = {n(tensao)} / {n(corrente)} = {n(resistencia_externa)} Ω",
+            f"U = E - r·i, então i = (E - U) / r = ({n(fem)} - {n(tensao)}) / {agrupado(r)} = {n(corrente)} A",
+            f"Resistência do circuito: R = U / i = {n(tensao)} / {agrupado(corrente)} = {n(resistencia_externa)} Ω",
         ]
     total, util, dissipada, rendimento = fem * corrente, tensao * corrente, r * corrente**2, tensao / fem
     passos += [
         f"Potência total: Pt = E·i = {n(fem)}·{n(corrente)} = {n(total)} W",
         f"Potência útil: Pu = U·i = {n(tensao)}·{n(corrente)} = {n(util)} W",
-        f"Potência dissipada no gerador: Pd = r·i² = {n(r)}·{n(corrente)}² = {n(dissipada)} W",
-        f"Rendimento: η = U / E = {n(tensao)} / {n(fem)} = {n(rendimento * 100)}%",
+        f"Potência dissipada no gerador: Pd = r·i² = {n(r)}·{agrupado(corrente)}² = {n(dissipada)} W",
+        f"Rendimento: η = U / E = {n(tensao)} / {agrupado(fem)} = {n(rendimento * 100)}%",
     ]
     achados = {"i": f"{n(corrente)} A", "U": f"{n(tensao)} V", "R": f"{n(resistencia_externa)} Ω"}
     resultado = "; ".join(f"{nome} = {valor}" for nome, valor in achados.items() if nome not in dados)
@@ -190,10 +190,10 @@ def resolver_capacitor(capacitancia: Numero | None = None, tensao: Numero | None
         resultado, conta = f"Q = {n(carga)} μC", f"Q = {n(capacitancia)}·{n(tensao)}"
     elif tensao is None:
         tensao = carga / capacitancia
-        resultado, conta = f"U = {n(tensao)} V", f"U = Q / C = {n(carga)} / {n(capacitancia)}"
+        resultado, conta = f"U = {n(tensao)} V", f"U = Q / C = {n(carga)} / {agrupado(capacitancia)}"
     else:
         capacitancia = carga / tensao
-        resultado, conta = f"C = {n(capacitancia)} μF", f"C = Q / U = {n(carga)} / {n(tensao)}"
+        resultado, conta = f"C = {n(capacitancia)} μF", f"C = Q / U = {n(carga)} / {agrupado(tensao)}"
     energia = carga * tensao / 2 * 1e-6
     return Resposta(
         materia="fisica", titulo="Capacitor", resultado=f"{resultado}; Energia armazenada: Ep = {n(energia)} J",
@@ -218,14 +218,14 @@ def resolver_capacitores(capacitancias: Lista, associacao: Literal["serie", "par
         total = sum(capacitancias)
         formula = "Ceq = C₁ + C₂ + …"
         passos = [f"Em paralelo, somam-se: Ceq = {' + '.join(map(numero, capacitancias))} = {numero(total)} μF"]
-        explicacao = "Em paralelo, todos têm a mesma tensão, e as cargas se somam."
+        explicacao = "Em paralelo, todos têm a mesma tensão, e as cargas se somam. A capacitância equivalente é maior que a maior delas."
     else:
         inverso = sum(1 / c for c in capacitancias)
         total = 1 / inverso
         formula = "1 / Ceq = 1 / C₁ + 1 / C₂ + …"
         passos = [
-            f"1 / Ceq = {' + '.join(f'1 / {numero(c)}' for c in capacitancias)} = {numero(inverso)}",
-            f"Ceq = 1 / {numero(inverso)} = {numero(total)} μF",
+            f"1 / Ceq = {' + '.join(f'1 / {agrupado(c)}' for c in capacitancias)} = {numero(inverso)}",
+            f"Ceq = 1 / {agrupado(inverso)} = {numero(total)} μF",
         ]
         explicacao = "Em série, todos têm a mesma carga, e as tensões se somam. A capacitância equivalente é menor que a menor delas."
     resultado, dados, valores = f"Ceq = {numero(total)} μF", {"C": f"{lista} μF"}, {"equivalente": total}
@@ -236,5 +236,5 @@ def resolver_capacitores(capacitancias: Lista, associacao: Literal["serie", "par
         resultado += f"; Q = {numero(total * tensao)} μC"
     return Resposta(
         materia="fisica", titulo=f"Capacitores em {'série' if associacao == 'serie' else 'paralelo'}", resultado=resultado, formula=formula,
-        dados=dados, passos=passos, explicacao=f"{explicacao} É o contrário do que ocorre com os resistores.", valores=valores,
+        dados=dados, passos=passos, explicacao=f"{explicacao} A conta é a inversa da dos resistores: nos capacitores, somam-se os valores em paralelo e os inversos em série.", valores=valores,
     )

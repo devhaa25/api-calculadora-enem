@@ -6,7 +6,7 @@ from inspect import Parameter, signature
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, create_model
 
-from app.comum.modelos import Numero, Resposta
+from app.comum.modelos import Numero, NumeroGrande, Resposta
 from app.comum.relacoes import Relacao, resolver_relacao
 
 
@@ -33,7 +33,7 @@ def registrar(rotas: APIRouter, rota: str, titulo: str, funcao: Callable[..., Re
 def registrar_relacoes(rotas: APIRouter, relacoes: list[Relacao]) -> None:
     for rel in relacoes:
         campos = {
-            v.nome: (Numero | None, Field(v.padrao, description=f"{v.rotulo} ({v.unidade})" if v.unidade else v.rotulo))
+            v.nome: ((NumeroGrande if v.grande else Numero) | None, Field(v.padrao, description=f"{v.rotulo} ({v.unidade})" if v.unidade else v.rotulo))
             for v in rel.variaveis
         }
         _publicar(rotas, rel.rota, rel.titulo, campos, lambda rel=rel, **dados: resolver_relacao(rel, **dados))

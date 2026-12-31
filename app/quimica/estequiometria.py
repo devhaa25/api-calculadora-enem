@@ -50,15 +50,16 @@ def resolver(equacao: str, conhecidos: list[tuple[str, float, Unidade]], alvo: s
     if len(nomes) > 1:
         passos += [f"{s}: n / coeficiente = {numero(mols[s])} / {coef[s]} = {numero(mols[s] / coef[s])}" for s in nomes]
         menor = mols[limitante] / coef[limitante]
-        # A tolerância evita apontar excesso por erro de arredondamento.
-        sobras = {s: mols[s] - menor * coef[s] for s in nomes if mols[s] / coef[s] > menor * (1 + 1e-9)}
+        # Massas e volumes vêm arredondados: 28 g de N2 e 6 g de H2 são a proporção exata dos livros. Em mol, o número é exato.
+        folga = 1e-9 if all(unidade == "mol" for _, _, unidade in conhecidos) else 0.01
+        sobras = {s: mols[s] - menor * coef[s] for s in nomes if mols[s] / coef[s] > menor * (1 + folga)}
         if sobras:
             passos.append(f"O menor valor indica o reagente limitante: {limitante}")
             passos += [f"Sobra de {s}: {numero(n)} mol" for s, n in sobras.items()]
             valores["limitante"] = limitante
             observacao = f"; Reagente limitante: {limitante}" + "".join(f"; Sobra de {s} = {numero(q)} mol" for s, q in sobras.items())
         else:
-            passos.append("Os valores são iguais: os reagentes estão na proporção exata e nenhum sobra.")
+            passos.append("Os valores são praticamente iguais: os reagentes estão na proporção da equação e nenhum sobra.")
             valores["limitante"] = None
         valores["sobras_mol"] = sobras
 

@@ -10,7 +10,9 @@ from app.comum.formato import exato, numero, para_float
 from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.matematica.texto import conferir_nome, fracao, potencia
 
-Inteiros = Annotated[list[Annotated[int, Field(ge=1, le=10**9)]], Field(min_length=2, max_length=10)]
+# O limite de cada número é conferido na função, para a mensagem dizer ao aluno o que corrigir.
+Inteiros = Annotated[list[Numero], Field(min_length=2, max_length=10)]
+MAIOR_INTEIRO = 10**9
 
 
 def _fatorar(n: int) -> dict[int, int]:
@@ -29,9 +31,16 @@ def _produto(fatores: dict[int, int]) -> str:
     return "·".join(potencia(str(p), e) for p, e in sorted(fatores.items()) if e) or "1"
 
 
+def _exigir_inteiro(n: float) -> int:
+    if n != int(n) or not 1 <= n <= MAIOR_INTEIRO:
+        raise ErroCalculo(f"Use números inteiros maiores que zero, de até 1 bilhão. Confira: {numero(n)}.")
+    return int(n)
+
+
 def resolver_mmc_mdc(numeros: Inteiros) -> Resposta:
-    if len(numeros) < 2 or any(n < 1 for n in numeros):
+    if len(numeros) < 2:
         raise ErroCalculo("Informe pelo menos dois números inteiros maiores que zero.")
+    numeros = [_exigir_inteiro(n) for n in numeros]
     fatoracoes = [_fatorar(n) for n in numeros]
     primos = sorted(set().union(*fatoracoes))
     maiores = {p: max(f.get(p, 0) for f in fatoracoes) for p in primos}
@@ -57,8 +66,8 @@ def resolver_mmc_mdc(numeros: Inteiros) -> Resposta:
     )
 
 
-def resolver_divisores(numero_inteiro: Annotated[int, Field(ge=1, le=10**9)]) -> Resposta:
-    valor = numero_inteiro
+def resolver_divisores(numero_inteiro: Numero) -> Resposta:
+    valor = _exigir_inteiro(numero_inteiro)
     fatores = _fatorar(valor)
     divisores = [1]
     for primo, expoente in fatores.items():
@@ -119,16 +128,18 @@ def resolver_regra_de_tres(
         numeros = [f[lado] for f in fracoes[1:]]
         return prod((fracao(v) for v in numeros if v is not None), start=Fraction(1)), None in numeros
 
-    def produto(valor: Fraction, tem_variavel: bool) -> str:
+    def produto(valor: Fraction, tem_variavel: bool, embaixo: bool = False) -> str:
         if not tem_variavel:
             return numero(valor)
-        return f"{numero(valor)}·{variavel}" if composta else variavel
+        if not composta:
+            return variavel
+        return f"({numero(valor)}·{variavel})" if embaixo else f"{numero(valor)}·{variavel}"
 
     frac = [f"{texto(f['cima'])} / {texto(f['baixo'])}" for f in fracoes]
     passos = [f"Proporção: {frac[0]} = " + ("·".join(f"({f})" for f in frac[1:]) if composta else frac[1])]
     direita = {lado: juntar(lado) for lado in ("cima", "baixo")}
     if composta:
-        passos.append(f"Multiplicando as frações: {frac[0]} = {produto(*direita['cima'])} / {produto(*direita['baixo'])}")
+        passos.append(f"Multiplicando as frações: {frac[0]} = {produto(*direita['cima'])} / {produto(*direita['baixo'], embaixo=True)}")
 
     # Em cruz: (cima da esquerda)·(baixo da direita) = (baixo da esquerda)·(cima da direita).
     esquerda = {

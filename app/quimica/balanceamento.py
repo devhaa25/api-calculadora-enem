@@ -32,7 +32,7 @@ class Equacao:
 
 
 def _ler_lados(texto: str) -> tuple[list[str], list[str]]:
-    lados = re.split(r"->|→|=", texto)
+    lados = re.split(r"<=>|<->|⇌|->|→|=", texto)
     if len(lados) != 2:
         raise ErroCalculo("Escreva a equação com uma seta, como em H2 + O2 -> H2O.")
     # Coeficientes já escritos são descartados: o balanceamento os recalcula.

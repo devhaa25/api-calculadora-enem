@@ -1,7 +1,7 @@
 // Peças comuns das contas de gráficos, sem tocar na página. Cada gráfico é um objeto que graficos.js desenha:
 //   x, y          janela do gráfico
-//   curvas        [{ nome, trechos: [[[x, y], …], …] }]; a primeira é a principal
-//   pontos        [{ x, y, nome, papeis, vazado }]
+//   curvas        [{ nome, trechos: [[[x, y], …], …], cor }]; a primeira é a principal; cor (1 a 5) é opcional
+//   pontos        [{ x, y, nome, papeis, vazado, cor }]
 //   verticais, horizontais   retas tracejadas: [{ em, nome }]
 //   solucao       trechos do eixo x que resolvem a inequação: [[início, fim], …]
 //   auxiliares    segmentos tracejados finos: [[[x, y], [x, y]], …]
@@ -59,7 +59,10 @@ export const constante = (c, x, nome) => ({ nome, trechos: [[[x[0], c], [x[1], c
 export function plano(lugares, proporcao, resto) {
   const faixa = (i, extra = []) => { const v = [...lugares.map((p) => p[i]), ...extra]; return [Math.min(...v), Math.max(...v)]; };
   let [fx, fy] = [faixa(0), faixa(1)];
-  const vao = Math.max(fx[1] - fx[0], fy[1] - fy[0]) || Math.max(Math.abs(fx[0]), Math.abs(fy[0]), 1);
+  // Pontos que deveriam ser o mesmo podem diferir na 16ª casa. Sem isto, a janela teria largura quase zero.
+  const bruto = Math.max(fx[1] - fx[0], fy[1] - fy[0]);
+  const daOrigem = Math.max(...fx.map(Math.abs), ...fy.map(Math.abs));
+  const vao = bruto > daOrigem * 1e-9 ? bruto : Math.max(daOrigem, 1);
   const longe = ([a, b]) => (a > 0 ? a : b < 0 ? -b : 0);
   // A origem entra no quadro, a não ser que esteja muito longe do desenho.
   if (Math.max(longe(fx), longe(fy)) <= 3 * vao) [fx, fy] = [faixa(0, [0]), faixa(1, [0])];

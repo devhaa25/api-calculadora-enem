@@ -7,13 +7,14 @@ from pydantic import Field
 
 from app.comum.formato import numero, par, para_float
 from app.comum.modelos import ErroCalculo, Numero, Resposta
+from app.matematica.texto import fracao
 
 MAX_N_PG = 1000
 TERMOS_EXIBIDOS = 10
 
 
 def _ler(razao: str, **dados: float | None) -> dict[str, Fraction]:
-    lidos = {nome: Fraction(str(valor)) for nome, valor in dados.items() if valor is not None}
+    lidos = {nome: fracao(valor) for nome, valor in dados.items() if valor is not None}
     if len(lidos) != 3:
         raise ErroCalculo(f"Informe exatamente 3 dos 4 dados: a1, an, n e {razao}.")
     if "n" in lidos and (lidos["n"] < 1 or lidos["n"].denominator != 1):
@@ -197,6 +198,8 @@ def _soma_pa(dados: dict[str, Fraction]) -> tuple[dict[str, Fraction], list[str]
         falta, outro, nome, dado = ("a1", "an", "a₁", "aₙ") if "a1" not in g else ("an", "a1", "aₙ", "a₁")
         g[falta] = 2 * g["soma"] / g["n"] - g[outro]
         passos.append(f"{nome} = 2·Sₙ / n - {dado} = 2·{par(g['soma'])} / {g['n']} - {par(g[outro])} = {numero(g[falta])}")
+    if g["n"] == 1 and g["a1"] != g["an"]:
+        raise ErroCalculo("Com um único termo, a₁, aₙ e Sₙ são iguais. Confira os valores.")
     return g, passos
 
 
@@ -213,13 +216,19 @@ def _soma_pg(dados: dict[str, Fraction]) -> tuple[dict[str, Fraction], list[str]
     if "n" not in g:
         # Soma um termo por vez até chegar ao valor informado.
         soma, termo = Fraction(0), g["a1"]
+        infinita = g["a1"] / (1 - q) if abs(q) < 1 else None
+        # A tolerância aceita a soma infinita digitada com poucas casas, como 1,333333.
+        perto = lambda valor: infinita is not None and abs(valor - infinita) <= abs(infinita) / 10**6
         for n in range(1, MAX_N_PG + 1):
             soma += termo
-            if abs(soma - g["soma"]) <= abs(g["soma"]) / 10**9:
+            # Perto da soma infinita, só vale a igualdade exata: as somas de vários n são quase iguais.
+            if soma == g["soma"] or not perto(g["soma"]) and abs(soma - g["soma"]) <= abs(g["soma"]) / 10**9:
                 g["n"] = Fraction(n)
                 break
             termo *= q
         else:
+            if perto(g["soma"]):
+                raise ErroCalculo("Esse valor é a soma infinita dessa PG: a soma chega cada vez mais perto dele, mas nenhum número de termos dá exatamente esse valor.")
             raise ErroCalculo(f"Nenhuma soma de até {MAX_N_PG} termos dessa PG dá esse valor.")
         if constante:
             passos.append(f"n = Sₙ / a₁ = {numero(g['soma'])} / {par(g['a1'])} = {g['n']}")
@@ -250,7 +259,7 @@ def resolver_soma(tipo: Literal["aritmetica", "geometrica"], **informados: float
     """Somatório: 3 dos 4 dados. Na PA, Sₙ, a₁, aₙ e n; na PG, Sₙ, a₁, q e n."""
     pa = tipo == "aritmetica"
     nomes = {"soma": "Sₙ", "a1": "a₁", **({"an": "aₙ"} if pa else {"razao": "q"}), "n": "n"}
-    dados = {k: Fraction(str(informados[k])) for k in nomes if informados.get(k) is not None}
+    dados = {k: fracao(informados[k]) for k in nomes if informados.get(k) is not None}
     if len(dados) != 3:
         raise ErroCalculo(f"Preencha exatamente 3 dos 4 valores: {', '.join(nomes.values())}.")
     g, passos = _soma_pa(dados) if pa else _soma_pg(dados)

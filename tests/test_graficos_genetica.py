@@ -1,6 +1,7 @@
 """Contas e desenhos de Genética (app/web/graficos_genetica.js), conferidos com node."""
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -16,7 +17,7 @@ CALCULOS = {c["rota"]: c for m in json.loads((WEB / "calculos.json").read_text(e
 
 
 def folhas(no):
-    return [e for dentro in no["opcoes"].values() for e in folhas(dentro)] if "opcoes" in no else [no]
+    return [e for dentro in no["opcoes"].values() for e in folhas(dentro)] if isinstance(no, dict) and "opcoes" in no else [no]
 
 
 # Os exemplos da tela, com todas as opções, e os casos extremos de cada desenho.
@@ -38,6 +39,7 @@ CASOS = [(rota, e) for rota, c in CALCULOS.items() for e in [c["exemplo"], *folh
     ("gametas", {"genotipo": "bB aA", "genotipo2": "AAbb"}),
     ("gametas", {"genotipo": "AaBbCcDdEE"}),
     ("gametas", {"genotipo": "AaBbCcDdEe"}),
+    ("gametas", {"genotipo": "AaBbCcDdEeFfGgHhIiJj", "genotipo2": "AABbccDdEeFfGgHhIiJj"}),
     ("cruzamento", {"genotipo1": "AaBbCcDd", "genotipo2": "AaBbCcDd"}),
     ("cruzamento", {"genotipo1": "AA", "genotipo2": "aa"}),
     ("descendencia", {"chance": 0, "filhos": 5, "afetados": 0}),
@@ -58,6 +60,8 @@ CASOS = [(rota, e) for rota, c in CALCULOS.items() for e in [c["exemplo"], *folh
     ("ligada-ao-sexo", {"mae": "XaXa", "pai": "XAY"}),
     ("ligada-ao-sexo", {"mae": "XXXx", "pai": "XxY", "heranca": "dominante"}),
     ("influenciada-pelo-sexo", {"tipo": "influenciada", "mae": "cc", "pai": "cc"}),
+    ("ligacao-genica", {"arranjo": "trans", "taxa": 33.3333}),
+    ("descendencia", {"chance": 0.25, "filhos": 3, "afetados": 1, "condicao": "ordem_definida"}),
     ("mutacao-genica", {"original": "AUGUACAAA", "mutada": "AUG-UAA-AAA"}),
     ("mutacao-genica", {"original": "ATG TTT GGC", "mutada": "ATG TTG GC"}),
     ("mutacao-genica", {"original": "GUC" * 40, "mutada": "GUC" * 39 + "GUA"}),
@@ -96,8 +100,12 @@ console.log(JSON.stringify({
   molde: g.codonsAlinhados({ fita: "molde" }, { codons: ["AUG", "UUU"], aminoacidos: ["Met", "Fen"], codon_de_parada: "UAA" }),
   rnam: g.codonsAlinhados({ fita: "rnam" }, { codons: ["AUG"], aminoacidos: ["Met"], codon_de_parada: "UAA" }),
   mutacao: g.comparacaoDeCodons({ original: "GUG GAG", mutada: "gtg-gtg" }, { original: ["Val", "Glu"], mutada: ["Val", "Val"] }),
+  parada: g.comparacaoDeCodons({ original: "AUGUACAAA", mutada: "AUGUAAAAA" }, { original: ["Met", "Tir", "Lis"], mutada: ["Met", "parada"] }),
   silenciosa: g.comparacaoDeCodons({ original: "GAG", mutada: "GAA" }, { original: ["Glu"], mutada: ["Glu"] }),
   gel: g.bandasDoGel({ mae: [2, 5, 9], filho: [2, 4, 12], suposto_pai: [4, 7] }, { paternas: [4, 12], ausentes: [12] }),
+  fenotipos: ["A_B_", "A_bb", "aabb", "aa__ (epistático)", "Aa (intermediário)", "AA", "aa (característica 2)", "com ao menos um dominante", "demais (característica ausente)"].map(g.corDoFenotipo),
+  homologos: ["Início (G1)", "Mitose", "Meiose I", "Meiose II"].map((etapa) => [0, 1, 2, 3].map((i) => g.homologosNaCelula(etapa, i))),
+  origens: [["AB", "cis"], ["Ab", "cis"], ["aB", "cis"], ["Ab", "trans"], ["AB", "trans"]].map(([gameta, arranjo]) => g.origemDosAlelos(gameta, arranjo)),
   familias: [{ mae: "XaXA", pai: "XAY" }, { mae: "XdXd", pai: "XDY" }, { mae: "XaXa", pai: "XAY", heranca: "dominante" }].map(g.filhosLigadosAoX),
 }));
 """
@@ -176,7 +184,7 @@ def test_desenho_cabe_no_quadro(saida, i):
     rota, corpo = CASOS[i]
     for desenho, tela in zip(saida["desenhos"][i], ("computador", "celular")):
         if desenho is None:
-            assert rota == "hardy-weinberg" or corpo == {"genotipo": "AaBbCcDdEe"}
+            assert rota == "hardy-weinberg"
             continue
         conferir(desenho, (rota, corpo, tela))
 
@@ -220,6 +228,39 @@ def test_codons(saida):
     assert [linha.get("fortes") for linha in saida["silenciosa"]] == [None, None, [True], [False]]
 
 
+def test_so_as_bases_trocadas_tem_cor(saida):
+    original, _, mutada, _ = saida["mutacao"]
+    assert original["trocadas"] == mutada["trocadas"] == [[False] * 3, [False, True, False]]
+    # Depois da parada nova, o códon AAA deixa de ser lido, mas não mudou.
+    assert saida["parada"][0]["trocadas"] == [[False] * 3, [False, False, True], [False] * 3]
+    assert saida["parada"][2]["trocadas"] == [[False] * 3, [False, False, True]]
+
+
+def test_codigo_de_cores(saida):
+    # 1 é dominante, 2 recessivo, 3 heterozigoto e 0, sem cor.
+    assert saida["fenotipos"] == [1, 0, 2, 2, 3, 1, 2, 1, 0]
+    inicio, mitose, meiose1, meiose2 = saida["homologos"]
+    assert inicio == mitose == [[1, 2]] * 4
+    assert meiose1[:2] == [[1], [2]] and meiose2 == [[1], [1], [2], [2]]
+    assert saida["origens"] == [[1, 1], [1, 2], [2, 1], [1, 1], [1, 2]]
+
+
+def cores(desenho):
+    return {c for n in percorrer(desenho) for c in n["atributos"].get("class", "").split() if re.fullmatch(r"cor-[1-9]", c)}
+
+
+def test_poucas_cores_e_sempre_com_legenda(saida):
+    nomes = {"cor-1": "azul", "cor-2": "laranja", "cor-3": "verde", "cor-5": "vermelho"}
+    for (rota, corpo), desenhos in zip(CASOS, saida["desenhos"]):
+        for desenho in filter(None, desenhos):
+            das_bases = rota in ("chargaff", "sintese-proteica", "mutacao-genica")
+            assert len(cores(desenho)) <= (4 if das_bases else 3), (rota, corpo)
+            # Com mais de uma cor, a legenda diz o que cada uma mostra; as bases têm a letra no próprio desenho.
+            if len(cores(desenho)) > 1 and not das_bases:
+                for cor in cores(desenho):
+                    assert nomes[cor] in desenho["texto"].lower(), (rota, corpo, cor)
+
+
 def test_gel(saida):
     assert [b["tamanho"] for b in saida["gel"]] == [12, 9, 7, 5, 4, 2]
     assert [b["tamanho"] for b in saida["gel"] if b["paterna"]] == [12, 4]
@@ -239,7 +280,7 @@ def test_heredograma_concorda_com_a_api(saida):
     for (rota, corpo), desenhos in zip(CASOS, saida["desenhos"]):
         if rota == "ligada-ao-sexo":
             v = cliente.post(f"/genetica/{rota}", json=corpo).json()["valores"]
-            cheios = sum(n["atributos"].get("class") == "pessoa cheia" for n in percorrer(desenhos[0]))
+            cheios = sum(n["atributos"].get("class") == "pessoa cheia cor-5" for n in percorrer(desenhos[0]))
             letras = corpo["mae"][1] + corpo["mae"][3]
             dominante = corpo.get("heranca") == "dominante"
             pais = (any(c.isupper() for c in letras) == dominante) + (corpo["pai"][1].isupper() == dominante)
@@ -280,3 +321,10 @@ def test_toda_opcao_tem_exemplo(rota):
     for campo in calculo["campos"]:
         if campo["tipo"] == "escolha":
             assert {e[campo["nome"]] for e in exemplos if campo["nome"] in e} == {valor for valor, _ in campo["opcoes"]}, campo["nome"]
+
+
+def test_descendencia_pede_os_tres_numeros_na_formula():
+    modelos = folhas(CALCULOS["descendencia"]["modelo"])
+    assert len(modelos) == 9
+    for linhas in modelos:
+        assert set(re.findall(r"\{(\w+):", " ".join(linhas))) == {"chance", "filhos", "afetados"}

@@ -5,6 +5,7 @@ from typing import Literal
 
 from app.comum.formato import numero
 from app.comum.modelos import ErroCalculo, Resposta
+from app.matematica.texto import fracao
 
 
 def _validar_lados(*lados: float | None) -> None:
@@ -78,8 +79,8 @@ def resolver_retangulo(
         dados=dados,
         passos=passos,
         explicacao=(
-            "O cateto a fica em frente ao ângulo θ, e o b, ao lado dele. "
-            "A altura divide o triângulo em dois menores, semelhantes ao original: é daí que vêm as relações com m e n."
+            ("m é a projeção do cateto a sobre a hipotenusa, e n, a do cateto b. " if modo else "O cateto a fica em frente ao ângulo θ, e o b, ao lado dele. ")
+            + "A altura divide o triângulo em dois menores, semelhantes ao original: é daí que vêm as relações com m e n."
         ),
         valores={**{k: v[k] for k in medidas}, "angulo": angulo},
     )
@@ -286,7 +287,7 @@ def resolver_cossenos(a: float, b: float, c: float | None = None, angulo_c: floa
     else:
         dados["c"] = numero(c)
         menor, medio, maior = sorted((a, b, c))
-        if menor + medio <= maior:
+        if fracao(menor) + fracao(medio) <= fracao(maior):
             raise ErroCalculo("Esses lados não formam um triângulo: cada lado deve ser menor que a soma dos outros dois.")
         cosseno, angulo_c = _angulo_por_cossenos(c, a, b)
         passos = [
@@ -364,7 +365,8 @@ def resolver_senos(
     seno = l[outro] * sin(radians(valor)) / l[base]
     if seno > 1 + 1e-12:
         raise ErroCalculo("Não existe triângulo com esses valores: o seno de um ângulo passaria de 1.")
-    agudo = degrees(asin(min(1.0, seno)))
+    # Perto de 1, um erro na 16ª casa do seno viraria um segundo triângulo quase igual ao primeiro.
+    agudo = 90.0 if seno > 1 - 1e-12 else degrees(asin(seno))
     # O seno é o mesmo para o ângulo agudo e para o suplemento dele: pode haver dois triângulos.
     candidatos = [agudo] if 90 - agudo < 1e-6 else [agudo, 180 - agudo]
     validos = [x for x in candidatos if valor + x < 180 - 1e-6]

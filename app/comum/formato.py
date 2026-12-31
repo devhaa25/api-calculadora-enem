@@ -8,9 +8,14 @@ from app.comum.modelos import ErroCalculo
 
 def numero(x: float) -> str:
     """Formata com vírgula decimal e pelo menos 6 algarismos significativos, sem zeros à direita."""
-    x = float(x)
+    # Um float acima de 1e12 pode cair em um inteiro só por arredondamento; em int e Fraction, o valor é exato.
+    limite = 1e12 if isinstance(x, float) else 1e15
+    original, x = x, float(x)
     if x == 0:
         return "0"
+    # Inteiros grandes que perderiam algarismos (137846528820) são escritos por completo. 9·10^9 continua assim.
+    if 1e9 <= abs(x) < limite and original == int(original) and float(f"{x:.5e}") != original:
+        return str(int(original))
     if not 1e-4 <= abs(x) < 1e9:
         mantissa, expoente = f"{x:.5e}".split("e")
         mantissa = mantissa.rstrip("0").rstrip(".").replace(".", ",")
@@ -26,6 +31,12 @@ def numero(x: float) -> str:
 def par(x: float) -> str:
     """Como numero(), com parênteses nos negativos para uso em contas."""
     return f"({numero(x)})" if x < 0 else numero(x)
+
+
+def agrupado(x: float) -> str:
+    """Como par(), mas também com parênteses nas potências de 10: 12 / (2·10^-5) e (3·10^-6)²."""
+    texto = numero(x)
+    return f"({texto})" if x < 0 or "·" in texto else texto
 
 
 def para_float(valor: Fraction) -> float:

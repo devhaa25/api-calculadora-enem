@@ -21,6 +21,51 @@ function explicar(simbolo, { rotulo, unidade }) {
   return `: ${texto ?? ""}${unidade ? ` (${unidade})` : ""}`;
 }
 
+// Um expoente ou índice na linha de baixo pareceria outro termo: ele fica preso ao que vem antes.
+function prenderExpoentes(linha) {
+  for (const marca of linha.querySelectorAll("sup, sub")) {
+    const antes = marca.previousSibling;
+    if (!antes || marca.parentNode.className === "junto") continue;
+    const junto = criar("span", { className: "junto" });
+    marca.before(junto);
+    // De um texto, vai só a última letra ou o parêntese.
+    if (antes.nodeType === Node.TEXT_NODE && antes.length > 1) junto.append(antes.splitText(antes.length - 1), marca);
+    else junto.append(antes, marca);
+  }
+}
+
+// Em telas estreitas, a conta só quebra depois do primeiro "=" ou antes de "+", "-" e outros "=".
+// Nunca no meio de um termo ou de parênteses.
+function agruparTermos(linha) {
+  if (!linha.querySelector("input")) return;
+  prenderExpoentes(linha);
+  const termos = [];
+  const abrir = () => termos.push(criar("span", { className: "termo-inteiro" }));
+  let abertos = 0;
+  abrir();
+  for (const no of [...linha.childNodes]) {
+    if (no.nodeType !== Node.TEXT_NODE) {
+      termos.at(-1).append(no);
+      if (no.className === "junto") abertos += contarParenteses(no.firstChild.nodeType === Node.TEXT_NODE ? no.firstChild.textContent : "");
+      continue;
+    }
+    for (const parte of no.textContent.split(/(?= [+=≈-] )/)) {
+      const [sinal] = parte.match(/^ [+=≈-] /) ?? [""];
+      const primeiroIgual = sinal === " = " && termos.length === 1;
+      if (sinal && !abertos && !primeiroIgual && termos.at(-1).hasChildNodes()) abrir();
+      if (primeiroIgual && !abertos) {
+        termos.at(-1).append(sinal);
+        abrir();
+        termos.at(-1).append(parte.slice(sinal.length));
+      } else termos.at(-1).append(parte);
+      abertos += contarParenteses(parte);
+    }
+  }
+  linha.replaceChildren(...termos.filter((t) => t.textContent || t.querySelector("input")));
+}
+
+const contarParenteses = (texto) => (texto.match(/\(/g) ?? []).length - (texto.match(/\)/g) ?? []).length;
+
 // campos: todos os do cálculo; naFormula: os que são digitados na fórmula.
 export function criarFormulaPreenchivel(calculo, campos, naFormula) {
   const defDe = (nome) => calculo.campos.find((d) => d.nome === nome);
@@ -35,7 +80,10 @@ export function criarFormulaPreenchivel(calculo, campos, naFormula) {
   function igualar() {
     for (const [original, copia] of copias) if (copia.value !== original.value) copia.value = original.value;
     for (const entrada of [...naFormula.map((c) => c.entrada), ...copias.map(([, copia]) => copia)]) {
-      entrada.style.width = `${Math.max(4, (entrada.value || entrada.placeholder).length + 2.5)}ch`;
+      // A largura sai daqui em estilo.css, com menos folga no celular.
+      const letras = (entrada.value || entrada.placeholder).length;
+      entrada.style.setProperty("--letras", letras);
+      entrada.classList.toggle("comprida", letras > 5);
     }
   }
 
@@ -66,8 +114,10 @@ export function criarFormulaPreenchivel(calculo, campos, naFormula) {
       usados.set(nome, campo.entrada.placeholder);
       return [campo.entrada, sufixo];
     });
-    // Um expoente na linha de baixo pareceria outro termo.
-    for (const p of novas) p.style.whiteSpace = p.querySelector("sup, sub") ? "nowrap" : "normal";
+    for (const p of novas) {
+      const equacoes = p.querySelectorAll(".equacao-inteira");
+      (equacoes.length ? equacoes : [p]).forEach(agruparTermos);
+    }
     linhas.replaceChildren(...novas);
     const partes = [...usados].map(([nome, simbolo]) => [simbolo, explicar(simbolo, defDe(nome))]).filter(([, t]) => t);
     legenda.replaceChildren(...partes.flatMap(([simbolo, t], i) => [i ? "; " : "", criar("strong", {}, simbolo), t]));

@@ -7,6 +7,7 @@ from typing import Literal
 from app.comum.formato import dinheiro, numero, para_float
 from app.comum.modelos import ErroCalculo, Resposta
 from app.comum.validacao import exigir_positivos
+from app.matematica.texto import fracao
 
 
 def resolver_juros(
@@ -87,10 +88,10 @@ def resolver_variacoes(valor: float, variacoes: list[float]) -> Resposta:
     exigir_positivos(valor=valor)
     if not variacoes or any(v < -100 for v in variacoes):
         raise ErroCalculo("Informe ao menos uma variação. Um desconto não pode passar de 100%.")
-    atual, acumulado = Fraction(str(valor)), Fraction(1)
+    atual, acumulado = fracao(valor), Fraction(1)
     passos, etapas = [], [["Valor inicial", dinheiro(valor)]]
     for v in variacoes:
-        fator = 1 + Fraction(str(v)) / 100
+        fator = 1 + fracao(v) / 100
         novo = atual * fator
         nome = "Desconto" if v < 0 else "Aumento"
         passos.append(

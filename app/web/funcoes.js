@@ -5,13 +5,16 @@ import { FUNCOES as GENETICA } from "./graficos_genetica.js";
 import { FUNCOES as QUIMICA } from "./graficos_quimica.js";
 import { constante, cortarReta, espalhar, janela, montar, plano, ponto, tracar } from "./plano.js";
 
+// Em todos os gráficos de Matemática, verde é a resposta.
+const resposta = (p) => ({ ...p, cor: 3 });
+
 /* ---------- 1º grau e inequações ---------- */
 
 function reta({ a, b }) {
   const f = (x) => a * x + b;
   const x = janela([0, -b / a], 0.35);
   const y = janela([f(x[0]), f(x[1]), 0], 0.05);
-  const pontos = [ponto(-b / a, 0, "x", "solução"), ponto(0, b, "C", "corte no eixo y", true)];
+  const pontos = [resposta(ponto(-b / a, 0, "x", "solução")), ponto(0, b, "C", "corte no eixo y", true)];
   return montar({ x, y, pontos, notas: ["A solução é onde a reta y = a·x + b corta o eixo x."], curvas: [{ nome: "y = a·x + b", trechos: [[[x[0], f(x[0])], [x[1], f(x[1])]]] }] });
 }
 
@@ -23,7 +26,7 @@ function inequacao(f, raizes, sinal, x, y) {
   const limites = [x[0], ...raizes, x[1]];
   // Entre duas raízes, o sinal não muda: basta testar o meio.
   const solucao = limites.slice(1).map((fim, i) => [limites[i], fim]).filter(([p, q]) => serve(f((p + q) / 2)));
-  const pontos = raizes.map((r, i) => ponto(r, 0, raizes.length > 1 ? `x${"₁₂"[i]}` : "x", comIgual ? "entra na solução" : "não entra na solução", !comIgual));
+  const pontos = raizes.map((r, i) => resposta(ponto(r, 0, raizes.length > 1 ? `x${"₁₂"[i]}` : "x", comIgual ? "entra na solução" : "não entra na solução", !comIgual)));
   const nota = solucao.length ? "A parte grossa do eixo x é a solução." : comIgual && raizes.length ? "Só a raiz é solução." : "Nenhum x é solução.";
   return montar({ x, y, pontos, solucao, notas: [nota], curvas: [{ nome: "f(x)", trechos: tracar(f, x, y, [], raizes) }] });
 }
@@ -48,7 +51,7 @@ function modular({ a, b, c }, { solucoes }) {
   const vertice = -b / a;
   const x = janela([0, vertice, ...solucoes], 0.35);
   const y = janela([0, c, f(x[0]), f(x[1])], 0.08);
-  const pontos = solucoes.map((s, i) => ponto(s, c, solucoes.length > 1 ? `x${"₁₂"[i]}` : "x", "solução"));
+  const pontos = solucoes.map((s, i) => resposta(ponto(s, c, solucoes.length > 1 ? `x${"₁₂"[i]}` : "x", "solução")));
   return montar({ x, y, pontos, curvas: [{ nome: "y = |a·x + b|", trechos: tracar(f, x, y, [], [vertice]) }, constante(c, x, `y = ${curto(c)}`)],
     notas: [solucoes.length ? "As soluções ficam onde as duas linhas se encontram." : "As linhas não se encontram: não há solução."] });
 }
@@ -59,7 +62,7 @@ function exponencial({ a = 1, b, c }, { x: solucao }) {
   const dobra = 1 / Math.abs(Math.log2(b));
   const x = janela([0, solucao], 0.35, 1.5 * dobra);
   const y = janela([0, a, c], 0.25);
-  return montar({ x, y, pontos: [ponto(solucao, c, "S", "solução"), ponto(0, a, "C", "corte no eixo y", true)],
+  return montar({ x, y, pontos: [resposta(ponto(solucao, c, "S", "solução")), ponto(0, a, "C", "corte no eixo y", true)],
     curvas: [{ nome: "y = a·bˣ", trechos: tracar(f, x, y) }, constante(c, x, `y = ${curto(c)}`)],
     notas: ["A solução fica onde as duas linhas se encontram."] });
 }
@@ -69,7 +72,7 @@ function logaritmo({ logaritmando, base = 10 }, { logaritmo: valor }) {
   const fim = Math.max(logaritmando, base, 1) * 1.25;
   const x = [-fim * 0.12, fim];
   const y = janela([0, valor, f(fim), -f(fim) * 0.6], 0.12);
-  const pontos = [ponto(logaritmando, valor, "P", "o logaritmo pedido")];
+  const pontos = [resposta(ponto(logaritmando, valor, "P", "o logaritmo pedido"))];
   // Com números grandes, x = 1 fica colado no eixo y.
   if (fim < 40) pontos.push(ponto(1, 0, "R", "raiz: o logaritmo de 1 é sempre 0", true));
   return montar({ x, y, pontos, curvas: [{ nome: "y = log x", trechos: tracar(f, [0, fim], y, [0]) }],
@@ -83,13 +86,13 @@ function racional({ a, b, c, d, x: dado }, { proibido, assintota_horizontal: hor
   // O tamanho dos ramos: a função é h + k / (x - p).
   const ramo = Math.sqrt(Math.abs((b * c - a * d) / (c * c)));
   const pontos = [];
-  if (zero !== null) pontos.push(ponto(zero, 0, "R", "zero da função"));
+  if (zero !== null) pontos.push(resposta(ponto(zero, 0, "R", "zero da função")));
   if (d !== 0) pontos.push(ponto(0, b / d, "C", "corte no eixo y", true));
   if (dado !== undefined) pontos.push(ponto(dado, f(dado), "P", "ponto pedido"));
   const x = janela([0, proibido - 2.5 * ramo, proibido + 2.5 * ramo, ...pontos.map((p) => p.x)], 0.12);
   const y = janela([0, horizontal - 2.5 * ramo, horizontal + 2.5 * ramo, ...pontos.map((p) => p.y)], 0.08);
   return montar({ x, y, pontos, curvas: [{ nome: "f(x)", trechos: tracar(f, x, y, [proibido]) }],
-    verticais: [{ em: proibido }], horizontais: [{ em: horizontal }],
+    verticais: [{ em: proibido, cor: 2 }], horizontais: [{ em: horizontal, cor: 2 }],
     notas: [`As linhas tracejadas são as assíntotas: x = ${curto(proibido)} e y = ${curto(horizontal)}.`] });
 }
 
@@ -150,11 +153,11 @@ function raizesDoPolinomio({ coeficientes }, { raizes, completo }) {
   raizes.forEach((r, i) => {
     if (raizes.findIndex((o) => Math.abs(o - r) < 1e-9) !== i) return;
     const vezes = raizes.filter((o) => Math.abs(o - r) < 1e-9).length;
-    pontos.push(ponto(r, 0, `x${"₁₂₃₄₅₆₇₈"[i]}`, VEZES[vezes] ?? `raiz que se repete ${vezes} vezes`));
+    pontos.push(resposta(ponto(r, 0, `x${"₁₂₃₄₅₆₇₈"[i]}`, VEZES[vezes] ?? `raiz que se repete ${vezes} vezes`)));
   });
   const outras = completo ? [] : raizesReais(p).filter((r) => !raizes.some((o) => Math.abs(o - r) < 1e-6 * (1 + Math.abs(r))));
   const notas = [];
-  if (outras.length) notas.push(`A curva ${raizes.length ? "também " : ""}corta o eixo x em ${outras.map((r) => `x ≈ ${curto(r)}`).join(" e ")}: ${outras.length > 1 ? "são raízes não racionais" : "é uma raiz não racional"}.`);
+  if (outras.length) notas.push(`A curva ${raizes.length ? "também " : ""}encontra o eixo x em ${outras.map((r) => `x ≈ ${curto(r)}`).join(" e ")}: ${outras.length > 1 ? "são raízes não racionais" : "é uma raiz não racional"}.`);
   if (!raizes.length && !outras.length) notas.push("A curva não toca o eixo x: não há raízes reais.");
   return montar({ x, y, pontos, notas, curvas: [{ nome: "P(x)", trechos: tracar(f, x, y, [], voltas) }] });
 }
@@ -186,7 +189,7 @@ function trigonometrica({ funcao, a, b, c, d = 0 }, { periodo, minimo, maximo })
   const x = [-periodo * 1.1, periodo * 1.1];
   const y = janela([0, minimo, maximo], 0.15);
   const g = montar({ x, y, pontos: [ponto(0, f(0), "C", "corte no eixo y", true)], curvas: [{ nome: "f(x)", trechos: tracar(f, x, y) }],
-    horizontais: [{ em: minimo }, { em: maximo }],
+    horizontais: [{ em: minimo, cor: 2 }, { em: maximo, cor: 2 }],
     notas: [`As linhas tracejadas são o mínimo, ${curto(minimo)}, e o máximo, ${curto(maximo)}.`, `A curva se repete a cada ${emPi(periodo / Math.PI)}.`] });
   g.marcasX = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => (k * periodo) / 4);
   g.rotulosX = g.marcasX.map((v) => emPi(v / Math.PI));
@@ -207,7 +210,7 @@ function segmentoAB({ xa, ya, xb, yb }, { ponto_medio: meio }, proporcao) {
   const inclinada = xa !== xb && ya !== yb;
   return plano([A, B], proporcao, (x, y) => ({
     curvas: [{ nome: "segmento AB", trechos: [[A, B]] }, { nome: "reta que passa por A e B", trechos: cortarReta(reta, x, y) }],
-    pontos: [ponto(...A, "A", "ponto dado"), ponto(...B, "B", "ponto dado"), ponto(...meio, "M", "ponto médio", true)],
+    pontos: [ponto(...A, "A", "ponto dado"), ponto(...B, "B", "ponto dado"), resposta(ponto(...meio, "M", "ponto médio", true))],
     auxiliares: inclinada ? [[A, [xb, ya]], [[xb, ya], B]] : [],
     notas: inclinada ? ["A distância é a hipotenusa do triângulo retângulo tracejado."] : [],
   }));
@@ -224,13 +227,22 @@ function pontoEReta({ a, b, c, x0, y0 }, { distancia }, proporcao) {
   }));
 }
 
+// Em 0,1·0,9 e 0,3·0,3, os produtos iguais diferem na 16ª casa.
+const mesmoValor = (p, q) => Math.abs(p - q) <= 1e-9 * Math.max(Math.abs(p), Math.abs(q));
+
 function duasRetas(r1, r2, encontro, nomes, proporcao, { papel, paralelas, iguais }) {
   // Os pontos mais perto da origem garantem que as duas retas apareçam no quadro.
   const pes = [r1, r2].map((r) => pe(r, [0, 0]));
-  return plano(encontro ? [encontro, ...pes] : pes, proporcao, (x, y) => ({
+  const mesmaReta = !encontro && mesmoValor(r1[0] * r2[2], r2[0] * r1[2]) && mesmoValor(r1[1] * r2[2], r2[1] * r1[2]);
+  // Sem ponto de encontro, um trecho para cada lado deixa as retas no meio do quadro, e não no canto.
+  const [a, b] = [r1[0], r1[1]].map((v) => v / Math.hypot(r1[0], r1[1]));
+  const trecho = Math.max(...pes.map(([p, q]) => Math.hypot(p, q))) || 1;
+  const lados = [-trecho, trecho].map((t) => [pes[0][0] - b * t, pes[0][1] + a * t]);
+  return plano(encontro ? [encontro, ...pes] : [...pes, ...lados], proporcao, (x, y) => ({
+    segundaPorCima: mesmaReta,
     curvas: [r1, r2].map((r, i) => ({ nome: nomes[i], trechos: cortarReta(r, x, y) })),
-    pontos: encontro ? [ponto(...encontro, "P", papel)] : [],
-    notas: encontro ? [] : [r1[0] * r2[2] === r2[0] * r1[2] && r1[1] * r2[2] === r2[1] * r1[2] ? iguais : paralelas],
+    pontos: encontro ? [resposta(ponto(...encontro, "P", papel))] : [],
+    notas: encontro ? [] : [mesmaReta ? iguais : paralelas],
   }));
 }
 

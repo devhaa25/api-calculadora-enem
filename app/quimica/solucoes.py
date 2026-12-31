@@ -63,7 +63,7 @@ def resolver_diluicao(
     g = {"C₁": c1, "V₁": v1, "C₂": c2, "V₂": v2}
     dados = {k: v for k, v in g.items() if v is not None}
     if len(dados) != 3:
-        raise ErroCalculo("Informe exatamente 3 dos 4 dados: c1, v1, c2 e v2.")
+        raise ErroCalculo("Informe exatamente 3 dos 4 dados: C₁, V₁, C₂ e V₂.")
     exigir_positivos(c1=c1, v1=v1, c2=c2, v2=v2)
     falta = next(k for k, v in g.items() if v is None)
     # O par conhecido dá o produto C·V; o que falta é esse produto dividido pelo seu parceiro.
@@ -98,7 +98,7 @@ def resolver_ph(
     informados = {"pH": ph, "pOH": poh, "[H⁺]": h, "[OH⁻]": oh}
     dados = {k: v for k, v in informados.items() if v is not None}
     if len(dados) != 1:
-        raise ErroCalculo("Informe exatamente 1 dado: ph, poh, h ou oh.")
+        raise ErroCalculo("Informe exatamente 1 dado: pH, pOH, [H⁺] ou [OH⁻].")
     nome, valor = next(iter(dados.items()))
     if nome.startswith("[") and valor <= 0:
         raise ErroCalculo("A concentração deve ser maior que zero.")
@@ -127,6 +127,9 @@ def resolver_ph(
         formula="pH = -log [H⁺]; pOH = -log [OH⁻]; pH + pOH = 14",
         dados={nome: numero(valor) + (" mol/L" if nome.startswith("[") else "")},
         passos=passos,
-        explicacao="A 25 °C, pH menor que 7 indica meio ácido, igual a 7, neutro, e maior que 7, básico. Cada unidade de pH corresponde a uma concentração de H⁺ 10 vezes maior ou menor.",
+        explicacao=(
+            "A 25 °C, pH menor que 7 indica meio ácido, igual a 7, neutro, e maior que 7, básico. Cada unidade de pH corresponde a uma concentração de H⁺ 10 vezes maior ou menor. "
+            "[H⁺] é a concentração total na solução. Um ácido muito diluído, como 10^-8 mol/L, não a deixa básica: a própria água também fornece H⁺."
+        ),
         valores={"ph": ph, "poh": poh, "h": concentracoes["[H⁺]"][0], "oh": concentracoes["[OH⁻]"][0], "meio": meio},
     )

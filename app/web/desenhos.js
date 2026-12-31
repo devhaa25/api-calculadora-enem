@@ -10,6 +10,8 @@ const elevado = (n) => String(n).replace("-", "⁻").replace(/\d/g, (d) => EXPOE
 export function rotular(valor) {
   const n = Number(valor.toPrecision(6));
   if (n === 0) return "0";
+  // Inteiros não perdem algarismos: 1234567 não vira 1234570.
+  if (Number.isInteger(valor) && Math.abs(valor) < 1e12 && n !== valor) return String(valor).replace("-", "−");
   if (Math.abs(n) >= 1e9 || Math.abs(n) < 1e-4) {
     const [mantissa, expoente] = n.toExponential().split("e");
     return `${mantissa.replace(".", ",").replace("-", "−")}·10${elevado(Number(expoente))}`;
@@ -28,6 +30,8 @@ export function marcas(inicio, fim, n = 6) {
   const potencia = 10 ** Math.floor(Math.log10(bruto));
   const passo = potencia * [1, 2, 5, 10].find((m) => m * potencia >= bruto * 0.999);
   const lista = [];
+  // Com um intervalo menor que a precisão dos números, k * passo não avançaria e o laço não teria fim.
+  if (!(passo > Math.max(Math.abs(inicio), Math.abs(fim)) * 1e-12)) return lista;
   for (let k = Math.ceil(inicio / passo); k * passo <= fim; k++) lista.push(k * passo);
   return lista;
 }
@@ -168,6 +172,9 @@ function proporcionar(...medidas) {
 
 const linha = (de, ate, tracejada = false) => ({ tipo: "linha", pontos: [de, ate], tracejada });
 const poligono = (...pontos) => ({ tipo: "poligono", pontos });
+// Cada medida tem a sua cor, repetida em tudo o que se refere a ela. Nas figuras: 1 é a base (ou o lado, ou o raio),
+// 2 é a altura (ou a diagonal menor) e 3 é a terceira medida. As cores estão em estilo.css.
+const pintar = (cor, parte) => ({ ...parte, cor });
 // parte: "toda", "frente" (metade de baixo) ou "tras" (metade de cima, tracejada).
 const elipse = (x, y, rx, ry, parte = "toda") => ({ tipo: "elipse", x, y, rx, ry, parte, tracejada: parte === "tras" });
 // lado: para onde o texto se afasta do ponto.
@@ -205,11 +212,14 @@ const PLANAS = {
     const raio = 0.12;
     const metade = Math.atan2(alto, 1 - parte) / 2;
     const projecoes = metricas ? [linha(topo, [parte, 0], true), anguloReto([parte, 0], [-1, 0], [0, 1], t),
-      linha([0, cota], [1, cota]), linha([0, cota - 0.02], [0, cota + 0.02]), linha([1, cota - 0.02], [1, cota + 0.02]),
+      ...[linha([0, cota], [1, cota]), linha([0, cota - 0.02], [0, cota + 0.02]), linha([1, cota - 0.02], [1, cota + 0.02])].map((l) => pintar(3, l)),
       medida("altura", altura, parte, alto * 0.35, parte < 0.5 ? "dentro_direita" : "dentro_esquerda"),
       medida("m", m, parte / 2, 0, "baixo"), medida("n", n, (1 + parte) / 2, 0, "baixo")] : [];
     const comAngulo = !metricas && modo !== "hipotenusa";
-    return [[poligono([0, 0], [1, 0], topo), anguloReto(topo, para([0, 0]), para([1, 0]), t), ...projecoes,
+    // A projeção m tem a cor do cateto a, e n, a de b.
+    const lados = [pintar(1, linha([0, 0], topo)), pintar(2, linha(topo, [1, 0])),
+      ...(metricas ? [pintar(1, linha([0, 0], [parte, 0])), pintar(2, linha([parte, 0], [1, 0]))] : [pintar(3, linha([0, 0], [1, 0]))])];
+    return [[poligono([0, 0], [1, 0], topo), anguloReto(topo, para([0, 0]), para([1, 0]), t), ...projecoes, ...lados,
       medida("a", a, parte / 2, alto / 2, "inclinado"), medida("b", b, (1 + parte) / 2, alto / 2, "inclinado_direita"),
       ...(comAngulo ? [arco([1, 0], topo, [0, 0], raio), medida("θ", angulo, 1 - raio * Math.cos(metade), raio * Math.sin(metade), "dentro_esquerda", "°")] : []),
       medida("h", h, 0.5, cota, "baixo")], parte !== real];
@@ -224,7 +234,9 @@ const PLANAS = {
     const x = [Math.min(0, vx), Math.max(cc, vx)];
     const [pA, pB, pC] = [[0, 0], [cc, 0], [vx, y]];
     const r = Math.min(cc, Math.hypot(vx, y), Math.hypot(vx - cc, y)) * 0.18;
-    return [[poligono(pA, pB, pC), arco(pA, pB, pC, r), arco(pB, pC, pA, r), arco(pC, pA, pB, r),
+    // Cada lado tem a cor do ângulo em frente a ele, o de mesma letra.
+    return [[poligono(pA, pB, pC), pintar(1, linha(pB, pC)), pintar(2, linha(pA, pC)), pintar(3, linha(pA, pB)),
+      pintar(1, arco(pA, pB, pC, r)), pintar(2, arco(pB, pC, pA, r)), pintar(3, arco(pC, pA, pB, r)),
       medida("a", a, ...meio(pB, pC), vx > x[0] && vx < cc ? "inclinado_direita" : "direita"), medida("b", b, ...meio(pA, pC), "inclinado"), medida("c", c, cc / 2, 0, "baixo"),
       medida("A", A, 0, 0, "esquerda", "°"), medida("B", B, cc, 0, "direita", "°"), medida("C", C, vx, y, "cima", "°")], y !== vy];
   },
@@ -242,44 +254,45 @@ const PLANAS = {
     const ponto = ([x, yy]) => ({ tipo: "ponto", x, y: yy });
     const reta = (nome, yy) => [linha([esq, yy], [dir, yy]), { tipo: "texto", texto: nome, x: dir, y: yy, lado: "direita" }];
     return [[sombra("sombra clara", p, naT, [dx2, 0]), sombra("sombra", p, naS, [dx2 * parte, y]), ...reta("r", H), ...reta("s", y), ...reta("t", 0),
-      linha(p, naT), linha(q, qT), linha(p, [dx2, 0], true), ...[p, naS, naT, q, qS, qT].map(ponto),
+      // Os segmentos entre as mesmas paralelas têm a mesma cor: a com c, e b com d.
+      pintar(1, linha(p, naS)), pintar(2, linha(naS, naT)), pintar(1, linha(q, qS)), pintar(2, linha(qS, qT)), linha(p, [dx2, 0], true), ...[p, naS, naT, q, qS, qT].map(ponto),
       texto("a =", a, ...meio(p, naS), "inclinado"), texto("b =", b, ...meio(naS, naT), "inclinado"),
       texto("c =", c, ...meio(q, qS), "inclinado_direita"), texto("d =", d, ...meio(qS, qT), "inclinado_direita")], fora || parte !== a / (a + b), [
       `Hipótese: as retas r, s e t são paralelas. Conferindo: a / b = ${curto(a)} / ${curto(b)} = ${curto(a / b)} e c / d = ${curto(c)} / ${curto(d)} = ${curto(c / d)}. As razões são iguais`,
       "Por que funciona: a linha tracejada é paralela à segunda transversal e repete os segmentos c e d. Ela forma dois triângulos com os mesmos ângulos, o menor pintado e o maior até a reta t. Eles são semelhantes, e por isso os lados são proporcionais"]];
   },
-  quadrado: ({ lado }) => [[poligono([0, 0], [1, 0], [1, 1], [0, 1]), texto("lado", lado, 0.5, 0, "baixo")], false],
+  quadrado: ({ lado }) => [[poligono([0, 0], [1, 0], [1, 1], [0, 1]), pintar(1, linha([0, 0], [1, 0])), texto("lado", lado, 0.5, 0, "baixo")], false],
   retangulo({ base, altura }) {
     const [[b, h], fora] = proporcionar(base, altura);
-    return [[poligono([0, 0], [b, 0], [b, h], [0, h]), texto("base", base, b / 2, 0, "baixo"), texto("altura", altura, b, h / 2, "direita")], fora];
+    return [[poligono([0, 0], [b, 0], [b, h], [0, h]), pintar(1, linha([0, 0], [b, 0])), pintar(2, linha([b, 0], [b, h])), texto("base", base, b / 2, 0, "baixo"), texto("altura", altura, b, h / 2, "direita")], fora];
   },
   triangulo({ base, altura }) {
     const [[b, h], fora] = proporcionar(base, altura);
-    return [[poligono([0, 0], [b, 0], [b / 2, h]), linha([b / 2, 0], [b / 2, h], true),
+    return [[poligono([0, 0], [b, 0], [b / 2, h]), pintar(1, linha([0, 0], [b, 0])), pintar(2, linha([b / 2, 0], [b / 2, h], true)),
       texto("base", base, b / 2, 0, "baixo"), texto("altura", altura, b / 2, h * 0.4, "centro")], fora];
   },
   trapezio({ base, base_menor: menor, altura }) {
     const [[b, h], fora] = proporcionar(base, altura);
     const topo = (menor / base) * b;
     const x = (b - topo) / 2;
-    return [[poligono([0, 0], [b, 0], [x + topo, h], [x, h]), linha([b / 2, 0], [b / 2, h], true),
+    return [[poligono([0, 0], [b, 0], [x + topo, h], [x, h]), pintar(1, linha([0, 0], [b, 0])), pintar(3, linha([x, h], [x + topo, h])), pintar(2, linha([b / 2, 0], [b / 2, h], true)),
       texto("base maior", base, b / 2, 0, "baixo"), texto("base menor", menor, b / 2, h, "cima"), texto("altura", altura, b / 2, h / 2, "centro")], fora];
   },
   losango({ diagonal_maior: maior, diagonal_menor: menor }) {
     const [[d, e], fora] = proporcionar(maior, menor);
-    return [[poligono([0, 0], [d / 2, -e / 2], [d, 0], [d / 2, e / 2]), linha([0, 0], [d, 0], true), linha([d / 2, -e / 2], [d / 2, e / 2], true),
+    return [[poligono([0, 0], [d / 2, -e / 2], [d, 0], [d / 2, e / 2]), pintar(1, linha([0, 0], [d, 0], true)), pintar(2, linha([d / 2, -e / 2], [d / 2, e / 2], true)),
       texto("D =", maior, d, 0, "direita"), texto("d =", menor, d / 2, -e / 2, "baixo")], fora, "D: diagonal maior; d: diagonal menor"];
   },
   hexagono({ lado }) {
     const p = [0, 1, 2, 3, 4, 5].map((k) => [Math.cos((k * Math.PI) / 3), Math.sin((k * Math.PI) / 3)]);
-    return [[poligono(...p), texto("lado", lado, 0, p[4][1], "baixo")], false];
+    return [[poligono(...p), pintar(1, linha(p[4], p[5])), texto("lado", lado, 0, p[4][1], "baixo")], false];
   },
   // Com um lado embaixo. Acima de 60 lados, o desenho já não se distingue de um círculo.
   poligono({ n, lado }) {
     const lados = Math.min(n, 60);
     const giro = -Math.PI / 2 - Math.PI / lados;
     const p = Array.from({ length: lados }, (_, k) => [Math.cos(giro + (2 * k * Math.PI) / lados), Math.sin(giro + (2 * k * Math.PI) / lados)]);
-    return [[poligono(...p), ...(lado === undefined ? [] : [texto("lado", lado, 0, p[0][1], "baixo")])], false];
+    return [[poligono(...p), ...(lado === undefined ? [] : [pintar(1, linha(p[0], p[1])), texto("lado", lado, 0, p[0][1], "baixo")])], false];
   },
   // A fatia começa no raio da direita e abre no sentido anti-horário.
   setor({ raio, angulo }) {
@@ -287,11 +300,11 @@ const PLANAS = {
     // Em fatias finas, o ângulo não cabe dentro e vai para fora do arco.
     const dentro = angulo >= 35;
     const [x, y] = [Math.cos(metade), Math.sin(metade)].map((v) => v * (dentro ? 0.45 : 1.03));
-    return [[elipse(0, 0, 1, 1), { tipo: "setor", x: 0, y: 0, r: 1, angulo }, { tipo: "setor", x: 0, y: 0, r: 0.2, angulo, marca: true },
+    return [[elipse(0, 0, 1, 1), pintar(1, { tipo: "setor", x: 0, y: 0, r: 1, angulo }), pintar(2, linha([0, 0], [1, 0])), { tipo: "setor", x: 0, y: 0, r: 0.2, angulo, marca: true },
       { tipo: "ponto", x: 0, y: 0 }, texto("raio", raio, 0.55, 0, "baixo"),
       { tipo: "texto", texto: `${curto(angulo)}°`, x, y, lado: dentro ? "centro" : "direita" }], false];
   },
-  circulo: ({ raio }) => [[elipse(0, 0, 1, 1), linha([0, 0], [1, 0], true), { tipo: "ponto", x: 0, y: 0 }, texto("raio", raio, 0.5, 0, "cima")], false],
+  circulo: ({ raio }) => [[elipse(0, 0, 1, 1), pintar(1, linha([0, 0], [1, 0], true)), { tipo: "ponto", x: 0, y: 0 }, texto("raio", raio, 0.5, 0, "cima")], false],
 };
 
 // Caixa em perspectiva: só o canto de trás, embaixo e à esquerda, fica escondido.
@@ -318,16 +331,16 @@ function prisma(base, escondidos, h) {
 }
 
 const redondo = (r, h) => [elipse(0, 0, r, r * ACHATAR, "frente"), elipse(0, 0, r, r * ACHATAR, "tras"),
-  linha([0, 0], [0, h], true), linha([0, 0], [r, 0], true)];
+  pintar(2, linha([0, 0], [0, h], true)), pintar(1, linha([0, 0], [r, 0], true))];
 
 const ESPACIAIS = {
   cubo({ lado }) {
-    return [[...caixa(1, 1, 1).linhas, texto("aresta", lado, 0.5, 0, "baixo")], false];
+    return [[...caixa(1, 1, 1).linhas, pintar(1, linha([0, 0], [1, 0])), texto("aresta", lado, 0.5, 0, "baixo")], false];
   },
   paralelepipedo({ comprimento, largura, altura }) {
     const [[c, l, h], fora] = proporcionar(comprimento, largura, altura);
     const { linhas, profundidade } = caixa(c, l, h);
-    return [[...linhas, texto("comprimento", comprimento, c / 2, 0, "baixo"), texto("largura", largura, ...profundidade, "diagonal"),
+    return [[...linhas, pintar(1, linha([0, 0], [c, 0])), pintar(3, linha([c, 0], [c + l * FUNDO, l * FUNDO])), pintar(2, linha([0, 0], [0, h])), texto("comprimento", comprimento, c / 2, 0, "baixo"), texto("largura", largura, ...profundidade, "diagonal"),
       texto("altura", altura, 0, h / 2, "esquerda")], fora];
   },
   cilindro({ raio, altura }) {
@@ -346,12 +359,12 @@ const ESPACIAIS = {
     const [[d, h], fora] = proporcionar(2 * raio, altura);
     const r = d / 2;
     const topo = Math.max((menor / raio) * r, r * 0.1);
-    return [[...redondo(r, h), elipse(0, h, topo, topo * ACHATAR), linha([-r, 0], [-topo, h]), linha([r, 0], [topo, h]),
+    return [[...redondo(r, h), elipse(0, h, topo, topo * ACHATAR), pintar(3, linha([0, h], [topo, h], true)), linha([-r, 0], [-topo, h]), linha([r, 0], [topo, h]),
       texto("raio", raio, 0, -r * ACHATAR, "baixo"), texto("raio menor", menor, 0, h + topo * ACHATAR, "cima"),
       texto("altura", altura, 0, h * 0.45, "centro")], fora || menor / raio < 0.1];
   },
   esfera({ raio }) {
-    return [[elipse(0, 0, 1, 1), elipse(0, 0, 1, ACHATAR, "frente"), elipse(0, 0, 1, ACHATAR, "tras"), linha([0, 0], [1, 0], true),
+    return [[elipse(0, 0, 1, 1), elipse(0, 0, 1, ACHATAR, "frente"), elipse(0, 0, 1, ACHATAR, "tras"), pintar(1, linha([0, 0], [1, 0], true)),
       { tipo: "ponto", x: 0, y: 0 }, texto("raio", raio, 0.5, 0, "cima")], false];
   },
   piramide({ lado, altura }) {
@@ -360,18 +373,18 @@ const ESPACIAIS = {
     const [a, b, c, d] = [[0, 0], [l, 0], [l + k, k], [k, k]];
     const centro = meio(a, c);
     const ponta = [centro[0], centro[1] + h];
-    return [[poligono(a, b, ponta), linha(b, c), linha(c, ponta), linha(a, d, true), linha(d, c, true), linha(d, ponta, true), linha(centro, ponta, true),
+    return [[poligono(a, b, ponta), linha(b, c), linha(c, ponta), linha(a, d, true), linha(d, c, true), linha(d, ponta, true), pintar(1, linha(a, b)), pintar(2, linha(centro, ponta, true)),
       texto("lado da base", lado, l / 2, 0, "baixo"), texto("altura", altura, centro[0], centro[1] + h * 0.35, "centro")], fora];
   },
   prisma_triangular({ lado, altura }) {
     const [[l, h], fora] = proporcionar(lado, altura);
     const base = [[0, 0], [l, 0], [l * 0.6, l * 0.87 * FUNDO]];
-    return [[...prisma(base, [2], h), texto("lado da base", lado, l / 2, 0, "baixo"), texto("altura", altura, 0, h / 2, "esquerda")], fora];
+    return [[...prisma(base, [2], h), pintar(1, linha(base[0], base[1])), pintar(2, linha(base[0], [0, h])), texto("lado da base", lado, l / 2, 0, "baixo"), texto("altura", altura, 0, h / 2, "esquerda")], fora];
   },
   prisma_hexagonal({ lado, altura }) {
     const [[d, h], fora] = proporcionar(2 * lado, altura);
     const base = [0, 1, 2, 3, 4, 5].map((k) => [(d / 2) * Math.cos((k * Math.PI) / 3), (d / 2) * Math.sin((k * Math.PI) / 3) * FUNDO]);
-    return [[...prisma(base, [1, 2], h), texto("lado da base", lado, 0, base[4][1], "baixo"), texto("altura", altura, -d / 2, h / 2, "esquerda")], fora];
+    return [[...prisma(base, [1, 2], h), pintar(1, linha(base[4], base[5])), pintar(2, linha(base[3], [base[3][0], base[3][1] + h])), texto("lado da base", lado, 0, base[4][1], "baixo"), texto("altura", altura, -d / 2, h / 2, "esquerda")], fora];
   },
 };
 

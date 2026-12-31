@@ -10,6 +10,31 @@
 #simples-teclas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
 #simples-teclas button { min-height: 3rem; padding: 0; font-size: 1.25rem; touch-action: manipulation; }
 #simples-teclas .operacao { background: var(--fundo); border-color: var(--suave); font-weight: 600; }
+/* Padrão ou científica, graus ou radianos */
+#simples { max-height: calc(100% - 1rem); overflow-y: auto; }
+.simples-modos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 0.75rem; }
+.simples-modos button { min-height: 2.5rem; padding: 0 0.8rem; font-size: 0.95rem; }
+#simples-funcoes { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0.5rem; }
+#simples-funcoes button { font-size: 1.05rem; background: var(--fundo); }
+#simples-funcoes sup { font-size: 0.7em; line-height: 0; }
+#simples-atalhos { display: none; margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--suave); }
 #simples-teclas button:hover { border-color: var(--tinta); }
 #simples-teclas button:active, #simples-teclas .igual { background: var(--tinta); border-color: var(--tinta); color: var(--sobre-cor); }
 #simples-teclas .igual { grid-column: 1 / -1; font-weight: 600; }
+
+/* Com espaço, as funções ficam ao lado do teclado, e o = ocupa a largura toda. */
+@media (min-width: 48rem) {
+  #simples.cientifica { width: 46rem; }
+  .cientifica #simples-teclas { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .cientifica #simples-funcoes { grid-area: 1 / 1 / 6 / 5; grid-template-rows: subgrid; }
+}
+@media (min-width: 48rem) and (hover: hover) { #simples-atalhos { display: block; } }
+/* No celular, a científica usa teclas mais baixas para caber na tela. */
+@media (max-width: 47.99rem) {
+  #simples.cientifica { width: min(24rem, calc(100% - 1rem)); padding: 0.75rem; }
+  .cientifica .visor { min-height: 5.25rem; margin: 0.5rem 0; padding: 0.4rem 0.7rem; }
+  .cientifica .simples-modos { margin-top: 0.5rem; }
+  .cientifica .simples-modos button { padding: 0 0.6rem; }
+  .cientifica #simples-teclas, .cientifica #simples-funcoes { gap: 0.375rem; }
+  .cientifica #simples-teclas button { min-height: 2.5rem; }
+}

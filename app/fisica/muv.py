@@ -4,6 +4,7 @@ from math import sqrt
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Resposta
+from app.comum.validacao import sem_sujeira
 
 NOMES = {"v0": "v₀", "v": "v", "a": "a", "t": "t", "d": "ΔS"}
 UNIDADES = {"v0": "m/s", "v": "m/s", "a": "m/s²", "t": "s", "d": "m"}
@@ -14,7 +15,7 @@ def _com_unidade(nome: str, valor: float) -> str:
 
 
 def _deslocamento(v0: float, a: float, t: float, passos: list[str]) -> float:
-    d = v0 * t + a * t**2 / 2
+    d = sem_sujeira(v0 * t + a * t**2 / 2, v0 * t, a * t**2 / 2)
     passos += [
         "ΔS = v₀·t + a·t² / 2",
         f"ΔS = {par(v0)}·{par(t)} + {par(a)}·{par(t)}² / 2 = {numero(d)} m",
@@ -43,8 +44,7 @@ def _torricelli(g: dict[str, float], falta: str, passos: list[str]) -> list[dict
     sinal = 1 if falta == "v" else -1
     termo = 2 * a * d
     quadrado = vel**2 + sinal * termo
-    if abs(quadrado) <= 1e-12 * max(vel**2, abs(termo)):
-        quadrado = 0.0
+    quadrado = sem_sujeira(quadrado, vel**2, termo)
     op = "+" if sinal == 1 else "-"
     passos += [
         "Equação de Torricelli: v² = v₀² + 2·a·ΔS",
@@ -54,10 +54,12 @@ def _torricelli(g: dict[str, float], falta: str, passos: list[str]) -> list[dict
         raise ErroCalculo("Situação impossível: o quadrado da velocidade seria negativo. O corpo não chega a essa posição.")
 
     raiz = sqrt(quadrado)
+    if raiz:
+        passos.append(f"{NOMES[falta]} = ±√{numero(quadrado)}: são duas raízes, {numero(raiz)} e {numero(-raiz)}, e só valem as de tempo positivo")
     solucoes = []
     for candidata in [raiz, -raiz] if raiz else [0.0]:
         completo = {**g, falta: candidata}
-        completo["t"] = (completo["v"] - completo["v0"]) / a
+        completo["t"] = sem_sujeira(completo["v"] - completo["v0"], completo["v"], completo["v0"]) / a
         if completo["t"] >= 0:
             solucoes.append(completo)
     # Sem deslocamento, t = 0 é só o instante inicial; prefere-se a volta ao ponto.
@@ -96,7 +98,7 @@ def _resolver_grandezas(g: dict[str, float], passos: list[str]) -> list[dict[str
     elif tem == {"v0", "v", "a"}:
         if g["a"] == 0:
             raise ErroCalculo("Com aceleração zero, a velocidade não muda: informe o tempo ou o deslocamento.")
-        g["t"] = (g["v"] - g["v0"]) / g["a"]
+        g["t"] = sem_sujeira(g["v"] - g["v0"], g["v"], g["v0"]) / g["a"]
         passos += [
             "v = v₀ + a·t, então t = (v - v₀) / a",
             f"t = ({numero(g['v'])} - {par(g['v0'])}) / {par(g['a'])} = {numero(g['t'])} s",
@@ -104,14 +106,14 @@ def _resolver_grandezas(g: dict[str, float], passos: list[str]) -> list[dict[str
     elif tem == {"a", "t", "d"}:
         if g["t"] == 0:
             raise ErroCalculo("Com tempo igual a zero não é possível calcular a velocidade.")
-        g["v0"] = g["d"] / g["t"] - g["a"] * g["t"] / 2
+        g["v0"] = sem_sujeira(g["d"] / g["t"] - g["a"] * g["t"] / 2, g["d"] / g["t"], g["a"] * g["t"] / 2)
         passos += [
             "ΔS = v₀·t + a·t² / 2, então v₀ = ΔS / t - a·t / 2",
             f"v₀ = {numero(g['d'])} / {par(g['t'])} - {par(g['a'])}·{par(g['t'])} / 2 = {numero(g['v0'])} m/s",
         ]
     elif tem == {"v0", "t", "d"} or tem == {"v", "t", "d"}:
         falta, tenho = ("v", "v0") if "v0" in g else ("v0", "v")
-        g[falta] = 2 * g["d"] / g["t"] - g[tenho]
+        g[falta] = sem_sujeira(2 * g["d"] / g["t"] - g[tenho], 2 * g["d"] / g["t"], g[tenho])
         passos += [
             f"ΔS = (v₀ + v)·t / 2, então {NOMES[falta]} = 2·ΔS / t - {NOMES[tenho]}",
             f"{NOMES[falta]} = 2·{par(g['d'])} / {par(g['t'])} - {par(g[tenho])} = {numero(g[falta])} m/s",
@@ -121,19 +123,19 @@ def _resolver_grandezas(g: dict[str, float], passos: list[str]) -> list[dict[str
         raise ErroCalculo("Esses dados levam a um tempo negativo. Confira os sinais.")
 
     if "a" not in g:
-        g["a"] = (g["v"] - g["v0"]) / g["t"]
+        g["a"] = sem_sujeira(g["v"] - g["v0"], g["v"], g["v0"]) / g["t"]
         passos += [
             "a = (v - v₀) / t",
             f"a = ({numero(g['v'])} - {par(g['v0'])}) / {par(g['t'])} = {numero(g['a'])} m/s²",
         ]
     if "v" not in g:
-        g["v"] = g["v0"] + g["a"] * g["t"]
+        g["v"] = sem_sujeira(g["v0"] + g["a"] * g["t"], g["v0"], g["a"] * g["t"])
         passos += [
             "v = v₀ + a·t",
             f"v = {numero(g['v0'])} + {par(g['a'])}·{par(g['t'])} = {numero(g['v'])} m/s",
         ]
     if "v0" not in g:
-        g["v0"] = g["v"] - g["a"] * g["t"]
+        g["v0"] = sem_sujeira(g["v"] - g["a"] * g["t"], g["v"], g["a"] * g["t"])
         passos += [
             "v = v₀ + a·t, então v₀ = v - a·t",
             f"v₀ = {numero(g['v'])} - {par(g['a'])}·{par(g['t'])} = {numero(g['v0'])} m/s",

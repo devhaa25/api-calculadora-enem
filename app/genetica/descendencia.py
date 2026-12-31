@@ -110,14 +110,16 @@ def resolver_descendencia(
     dados = {"p": _mostrar(p), "n": str(n), "k": str(k)}
     passos = []
     alvo = "com a característica"
+    letra = "p"  # a chance de cada filho ser o caso pedido; com o sexo, s = p / 2
     if sexo != "indiferente":
         dados["sexo"] = sexo
-        passos.append(f"Ser {sexo} e ter a característica: p = {_mostrar(p)} · 1/2 = {_mostrar(p / 2)}")
+        letra = "s"
+        passos.append(f"Ser {sexo} e ter a característica: s = {_mostrar(p)} · 1/2 = {_mostrar(p / 2)}")
         p /= 2
         alvo = f"{sexo} {alvo}"
     q = 1 - p
     contrario = "não ter a característica" if sexo == "indiferente" else f"não ser {alvo}"
-    passos.append(f"Probabilidade de cada filho {contrario}: 1 - {_mostrar(p)} = {_mostrar(q)}")
+    passos.append(f"Probabilidade de cada filho {contrario}: q = 1 - {_mostrar(p)} = {_mostrar(q)}")
 
     def chance_de(i: int) -> Fraction:
         return comb(n, i) * p**i * q ** (n - i)
@@ -127,13 +129,13 @@ def resolver_descendencia(
 
     if condicao == "ordem_definida":
         total = p**k * q ** (n - k)
-        formula = "P = p^k·(1 - p)^(n - k)"
+        formula = f"P = {letra}^k·q^(n - k)"
         passos.append(f"P = {potencias(k)} = {_mostrar(total)}")
         descricao = f"{k} de {contar(n, 'filho')}, em uma ordem definida"
         motivo = "Como a ordem dos nascimentos já está fixada, existe uma só sequência, e basta multiplicar."
     elif condicao == "qualquer_ordem":
         total = chance_de(k)
-        formula = "P = C(n,k)·p^k·(1 - p)^(n - k)"
+        formula = f"P = C(n,k)·{letra}^k·q^(n - k)"
         passos += [f"Ordens possíveis: C({n},{k}) = {comb(n, k)}", f"P = {comb(n, k)} · {potencias(k)} = {_mostrar(total)}"]
         descricao = f"exatamente {k} de {contar(n, 'filho')}, em qualquer ordem"
         motivo = "Como a ordem não importa, a probabilidade de uma sequência é multiplicada pelo número de sequências possíveis."
@@ -148,6 +150,7 @@ def resolver_descendencia(
             passos.append("Ter ao menos 0 filhos com a característica é certo: P = 1")
         descricao = f"ao menos {k} de {contar(n, 'filho')}"
         motivo = "É mais simples calcular o que não serve (ter menos do que o pedido) e descontar de 1, que é o total."
+    formula += f"; q = 1 - {letra}" + ("" if letra == "p" else "; s = p / 2")
     explicacao = f"Cada nascimento é independente: os filhos anteriores não mudam a chance do próximo. {motivo}"
     if sexo != "indiferente":
         explicacao += " O fator 1/2 do sexo só vale para genes autossômicos, que não dependem do sexo."

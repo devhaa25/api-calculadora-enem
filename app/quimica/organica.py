@@ -28,7 +28,7 @@ COMUNS = {
     "metano": "principal componente do gás natural e do biogás", "propano": "um dos gases do botijão (GLP)",
     "butano": "um dos gases do botijão (GLP)", "eteno": "hormônio que amadurece frutos e matéria-prima do polietileno",
     "etino": "acetileno, usado em maçaricos", "metanol": "álcool muito tóxico, usado na produção de biodiesel",
-    "etanol": "álcool comum, combustível obtido pela fermentação da cana", "metanal": "formaldeído, o formol",
+    "etanol": "álcool comum, combustível obtido pela fermentação da cana", "metanal": "formaldeído; dissolvido em água, é o formol",
     "propanona": "acetona", "ácido metanoico": "ácido fórmico, das formigas", "ácido etanoico": "ácido acético, do vinagre",
 }
 
@@ -40,7 +40,8 @@ def _nome(funcao: str, c: int) -> str:
         case "alcano":
             return raiz + "ano"
         case "cicloalcano":
-            return f"ciclo{raiz}ano"
+            # Hífen antes de h e de vogal igual: ciclo-hexano, ciclo-octano.
+            return f"ciclo{'-' if raiz[0] in 'ho' else ''}{raiz}ano"
         case "alceno" | "alcino":
             fim = "eno" if funcao == "alceno" else "ino"
             return raiz + fim if c < 4 else f"{raiz}-1-{fim}"
@@ -127,6 +128,8 @@ def resolver_combustiveis(
         atomos, nome = contar_atomos(formula), normalizar(formula)
         if set(atomos) - set("CHO") or not set(atomos) & set("CH"):
             raise ErroCalculo("Use combustíveis formados por C, H e O, como CH4, C2H6O ou H2.")
+        if atomos.get("O", 0) >= 2 * atomos.get("C", 0) + atomos.get("H", 0) / 2:
+            raise ErroCalculo(f"{nome} não é combustível: não reage com o O2 em uma combustão. Use CH4, C2H6O ou H2, por exemplo.")
         if abs(entalpia) < 1e-6:
             raise ErroCalculo("A entalpia de combustão deve ser diferente de zero.")
         molar, energia, carbonos = calcular_massa_molar(formula), abs(entalpia), atomos.get("C", 0)

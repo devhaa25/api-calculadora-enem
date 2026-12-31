@@ -74,6 +74,12 @@ def test_meia_vida(falta):
     assert v == pytest.approx({**caso, "meias_vidas": 3})
 
 
+def test_nox_da_calcopirita_avisa_que_ha_duas_convencoes():
+    r = nox.resolver("CuFeS2")
+    assert r.valores == {"Cu": "1", "Fe": "3", "S": "-2"}
+    assert "Cu = +2 e Fe = +2" in r.explicacao
+
+
 def test_mistura():
     assert resolver_mistura([0.5, 2], [200, 100]).valores == {"concentracao": 1, "volume": 300}
 
@@ -81,8 +87,8 @@ def test_mistura():
 @pytest.mark.parametrize(
     "calcular",
     [
-        lambda: nox.resolver("KCN"),
-        lambda: nox.resolver("H2SO5"),
+        lambda: nox.resolver("CuFeS2", 1),
+        lambda: nox.resolver("SO5"),
         lambda: nox.resolver("NaCl", 1),
         lambda: nox.resolver("NaCl2"),
         lambda: resolver_termoquimica("H2 + O2 -> H2O", [0, 0]),

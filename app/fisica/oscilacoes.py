@@ -1,11 +1,11 @@
 """Pêndulo simples, massa-mola, nível sonoro, efeito Doppler, cordas, tubos e fótons."""
 
-from math import log10, pi, sqrt
+from math import isclose, log10, pi, sqrt
 from typing import Annotated, Literal
 
 from pydantic import Field
 
-from app.comum.formato import numero
+from app.comum.formato import agrupado, numero
 from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.comum.validacao import exigir_positivos
 
@@ -24,7 +24,7 @@ def resolver_mhs(
 
 def _resposta(titulo: str, formula: str, dados: dict, passos: list[str], resultado: str, explicacao: str, valores: dict) -> Resposta:
     frequencia = 1 / valores["periodo"]
-    passos.append(f"Frequência: f = 1 / T = 1 / {n(valores['periodo'])} = {n(frequencia)} Hz")
+    passos.append(f"Frequência: f = 1 / T = 1 / {agrupado(valores['periodo'])} = {n(frequencia)} Hz")
     return Resposta(
         materia="fisica", titulo=titulo, resultado=f"{resultado}; f = {n(frequencia)} Hz", formula=formula,
         dados=dados, passos=passos, explicacao=explicacao, valores={**valores, "frequencia": frequencia},
@@ -40,7 +40,7 @@ def _pendulo(comprimento: float | None, g: float, periodo: float | None) -> Resp
         periodo = 2 * pi * sqrt(comprimento / g)
         dados = {"L": f"{n(comprimento)} m", **gravidade}
         resultado = f"T = {n(periodo)} s"
-        passos = [formula, f"T = 2·π·√({n(comprimento)} / {n(g)}) = {n(periodo)} s"]
+        passos = [formula, f"T = 2·π·√({n(comprimento)} / {agrupado(g)}) = {n(periodo)} s"]
     else:
         comprimento = g * periodo**2 / (4 * pi**2)
         dados = {"T": f"{n(periodo)} s", **gravidade}
@@ -48,7 +48,7 @@ def _pendulo(comprimento: float | None, g: float, periodo: float | None) -> Resp
         passos = [
             formula,
             "Elevando os dois lados ao quadrado: T² = 4·π²·L / g",
-            f"L = g·T² / (4·π²) = {n(g)}·{n(periodo)}² / (4·π²) = {n(comprimento)} m",
+            f"L = g·T² / (4·π²) = {n(g)}·{agrupado(periodo)}² / (4·π²) = {n(comprimento)} m",
         ]
     return _resposta(
         "Pêndulo simples", formula, dados, passos, resultado,
@@ -68,15 +68,15 @@ def _massa_mola(massa: float | None, constante: float | None, periodo: float | N
     if periodo is None:
         periodo = 2 * pi * sqrt(massa / constante)
         resultado = f"T = {n(periodo)} s"
-        passos = [formula, f"T = 2·π·√({n(massa)} / {n(constante)}) = {n(periodo)} s"]
+        passos = [formula, f"T = 2·π·√({n(massa)} / {agrupado(constante)}) = {n(periodo)} s"]
     elif massa is None:
         massa = constante * periodo**2 / (4 * pi**2)
         resultado = f"m = {n(massa)} kg"
-        passos = [formula, quadrado, f"m = k·T² / (4·π²) = {n(constante)}·{n(periodo)}² / (4·π²) = {n(massa)} kg"]
+        passos = [formula, quadrado, f"m = k·T² / (4·π²) = {n(constante)}·{agrupado(periodo)}² / (4·π²) = {n(massa)} kg"]
     else:
         constante = 4 * pi**2 * massa / periodo**2
         resultado = f"k = {n(constante)} N/m"
-        passos = [formula, quadrado, f"k = 4·π²·m / T² = 4·π²·{n(massa)} / {n(periodo)}² = {n(constante)} N/m"]
+        passos = [formula, quadrado, f"k = 4·π²·m / T² = 4·π²·{n(massa)} / {agrupado(periodo)}² = {n(constante)} N/m"]
     return _resposta(
         "Sistema massa-mola", formula, dados, passos, resultado,
         "Quanto maior a massa, mais lenta é a oscilação; quanto mais rígida a mola, mais rápida. A amplitude e a gravidade não alteram o período. O atrito é desprezado.",
@@ -119,29 +119,38 @@ def resolver_nivel_sonoro(intensidade: Numero | None = None, nivel: Numero | Non
 
 
 def resolver_doppler(
-    frequencia: Numero, fonte: Numero = 0, observador: Numero = 0, movimento: Literal["aproximacao", "afastamento"] = "aproximacao",
+    frequencia: Numero, fonte: Numero = 0, observador: Numero = 0, movimento: Literal["aproximacao", "afastamento", "fonte_atras", "ouvinte_atras"] = "aproximacao",
     som: Numero = 340,
 ) -> Resposta:
-    """Velocidades da fonte e do observador em módulo, os dois se aproximando ou se afastando."""
+    """Velocidades em módulo. Em "fonte_atras" e "ouvinte_atras", os dois vão no mesmo sentido, um atrás do outro."""
     exigir_positivos(**{"frequência": frequencia, "velocidade do som": som})
     if fonte < 0 or observador < 0:
-        raise ErroCalculo("Informe as velocidades sem sinal e escolha se há aproximação ou afastamento.")
+        raise ErroCalculo("Informe as velocidades sem sinal e escolha como os dois se movem.")
     if fonte >= som or observador >= som:
         raise ErroCalculo("As velocidades devem ser menores que a do som.")
-    perto = movimento == "aproximacao"
-    cima, baixo = (som + observador, som - fonte) if perto else (som - observador, som + fonte)
-    s_cima, s_baixo = ("+", "-") if perto else ("-", "+")
-    aparente = frequencia * cima / baixo
+    # Cada um tem o seu sinal: ir em direção ao outro sempre deixa o som mais agudo.
+    ouvinte_vai = movimento in ("aproximacao", "ouvinte_atras")
+    fonte_vai = movimento in ("aproximacao", "fonte_atras")
+    s_cima, s_baixo = "+" if ouvinte_vai else "-", "-" if fonte_vai else "+"
+    cima = som + (observador if ouvinte_vai else -observador)
+    baixo = som - (fonte if fonte_vai else -fonte)
+    aparente = frequencia * (cima / baixo)
     formula = f"f' = f·(v {s_cima} vo) / (v {s_baixo} vf)"
-    efeito = "igual ao emitido" if aparente == frequencia else "mais agudo que o emitido" if aparente > frequencia else "mais grave que o emitido"
+    efeito = "igual ao emitido" if isclose(aparente, frequencia, rel_tol=1e-12) else "mais agudo que o emitido" if aparente > frequencia else "mais grave que o emitido"
     return Resposta(
         materia="fisica", titulo="Efeito Doppler", resultado=f"f' = {n(aparente)} Hz; Som {efeito}", formula=formula,
         dados={"f": f"{n(frequencia)} Hz", "v do som": f"{n(som)} m/s", "vf": f"{n(fonte)} m/s", "vo": f"{n(observador)} m/s"},
         passos=[
-            f"{'Na aproximação' if perto else 'No afastamento'}, a frequência percebida {'aumenta' if perto else 'diminui'}: {formula}",
+            f"Os dois estão parados, então a frequência não muda: {formula}" if fonte == observador == 0 else
+            {
+                "aproximacao": "Na aproximação, a frequência percebida aumenta: ",
+                "afastamento": "No afastamento, a frequência percebida diminui: ",
+                "fonte_atras": "A fonte vai em direção ao ouvinte (v - vf), e ele foge dela (v - vo): ",
+                "ouvinte_atras": "A fonte foge do ouvinte (v + vf), e ele vai em direção a ela (v + vo): ",
+            }[movimento] + formula,
             f"f' = {n(frequencia)}·({n(som)} {s_cima} {n(observador)}) / ({n(som)} {s_baixo} {n(fonte)}) = {n(aparente)} Hz",
         ],
-        explicacao="Quando a fonte se aproxima, as ondas chegam mais juntas, e o som fica mais agudo; quando se afasta, mais grave, como a sirene de uma ambulância que passa. A frequência emitida não muda. O radar de trânsito usa o mesmo efeito.",
+        explicacao="Quando a fonte se aproxima, as ondas chegam mais juntas, e o som fica mais agudo; quando se afasta, mais grave, como a sirene de uma ambulância que passa. Se os dois vão no mesmo sentido, com a mesma velocidade, a distância não muda e o som chega igual. A frequência emitida não muda. O radar de trânsito usa o mesmo efeito.",
         valores={"frequencia": aparente},
     )
 
@@ -164,7 +173,7 @@ def resolver_harmonicos(
         dados={"L": f"{n(comprimento)} m", "v": f"{n(velocidade)} m/s", "N": str(harmonico)},
         passos=[
             f"Comprimento de onda: λ = {k}·L / N = {k}·{n(comprimento)} / {harmonico} = {n(onda)} m",
-            f"Frequência: f = v / λ = {n(velocidade)} / {n(onda)} = {n(f)} Hz",
+            f"Frequência: f = v / λ = {n(velocidade)} / {agrupado(onda)} = {n(f)} Hz",
             f"Frequência fundamental (N = 1): {n(f / harmonico)} Hz",
         ],
         explicacao=(
@@ -198,7 +207,8 @@ def resolver_foton(
     resultado, valores = f"E = {n(ev)} eV", {"frequencia": frequencia, "energia_ev": ev, "cinetica_ev": None}
     if trabalho is not None:
         dados["W"] = f"{n(trabalho)} eV"
-        if ev > trabalho:
+        # A folga evita que E = W, na conta do computador, arranque elétrons com 10^-16 eV.
+        if ev > trabalho * (1 + 1e-9):
             valores["cinetica_ev"] = ev - trabalho
             passos.append(f"Efeito fotoelétrico: Ec = E - W = {n(ev)} - {n(trabalho)} = {n(ev - trabalho)} eV")
             resultado += f"; Arranca elétrons com até {n(ev - trabalho)} eV"

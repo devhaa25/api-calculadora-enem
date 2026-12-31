@@ -2,9 +2,9 @@
 
 from math import cos, radians, sqrt
 
-from app.comum.formato import numero
+from app.comum.formato import agrupado, numero
 from app.comum.modelos import ErroCalculo, Resposta
-from app.comum.validacao import exigir_positivos
+from app.comum.validacao import exigir_positivos, sem_sujeira
 
 
 def resolver_trabalho(forca: float, deslocamento: float, angulo: float = 0, tempo: float | None = None) -> Resposta:
@@ -28,7 +28,7 @@ def resolver_trabalho(forca: float, deslocamento: float, angulo: float = 0, temp
     if tempo is not None:
         potencia = trabalho / tempo
         dados["t"] = f"{numero(tempo)} s"
-        passos.append(f"Potência média: P = τ / t = {numero(trabalho)} / {numero(tempo)} = {numero(potencia)} W")
+        passos.append(f"Potência média: P = τ / t = {numero(trabalho)} / {agrupado(tempo)} = {numero(potencia)} W")
         resultado += f"; P = {numero(potencia)} W"
         valores["potencia"] = potencia
     return Resposta(
@@ -54,18 +54,17 @@ def resolver_energia_mecanica(
         raise ErroCalculo("Use o módulo das velocidades (valores positivos).")
 
     cinetica0, potencial0 = massa * v0**2 / 2, massa * g * h0
-    total = cinetica0 + potencial0
+    total = sem_sujeira(cinetica0 + potencial0, cinetica0, potencial0)
     dados = {"m": f"{numero(massa)} kg", "v₀": f"{numero(v0)} m/s", "h₀": f"{numero(h0)} m", "g": f"{numero(g)} m/s²"}
     passos = [
-        f"Energia cinética inicial: Ec = m·v₀² / 2 = {numero(massa)}·{numero(v0)}² / 2 = {numero(cinetica0)} J",
+        f"Energia cinética inicial: Ec = m·v₀² / 2 = {numero(massa)}·{agrupado(v0)}² / 2 = {numero(cinetica0)} J",
         f"Energia potencial inicial: Ep = m·g·h₀ = {numero(massa)}·{numero(g)}·{numero(h0)} = {numero(potencial0)} J",
         f"Energia mecânica: Em = Ec + Ep = {numero(total)} J (constante)",
     ]
     if v is None:
         dados["h"] = f"{numero(h)} m"
         quadrado = v0**2 + 2 * g * (h0 - h)
-        if abs(quadrado) <= 1e-12 * max(v0**2, 2 * g * abs(h0), 2 * g * abs(h)):
-            quadrado = 0.0
+        quadrado = sem_sujeira(quadrado, v0**2, 2 * g * h0, 2 * g * h)
         if quadrado < 0:
             maxima = h0 + v0**2 / (2 * g)
             raise ErroCalculo(f"O corpo não tem energia para chegar a {numero(h)} m. A altura máxima é {numero(maxima)} m.")
@@ -79,10 +78,10 @@ def resolver_energia_mecanica(
         resultado = f"v = {numero(v)} m/s"
     else:
         dados["v"] = f"{numero(v)} m/s"
-        h = h0 + (v0**2 - v**2) / (2 * g)
+        h = sem_sujeira(h0 + (v0**2 - v**2) / (2 * g), h0, v0**2 / (2 * g), v**2 / (2 * g))
         cinetica, potencial = massa * v**2 / 2, massa * g * h
         passos += [
-            f"No estado final: Ec = {numero(massa)}·{numero(v)}² / 2 = {numero(cinetica)} J",
+            f"No estado final: Ec = {numero(massa)}·{agrupado(v)}² / 2 = {numero(cinetica)} J",
             f"Ep = Em - Ec = {numero(potencial)} J",
             f"h = Ep / (m·g) = {numero(h)} m",
         ]

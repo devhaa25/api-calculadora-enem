@@ -74,13 +74,19 @@ def resolver_refracao(n1: Numero, n2: Numero, angulo: Numero) -> Resposta:
         passos.append(f"Ângulo limite: sen L = n₂ / n₁ = {n(n2 / n1)}, então L = {n(limite)}°")
         valores["angulo_limite"] = limite
     if seno > 1 + 1e-12:
+        passos.append("Nenhum ângulo tem seno maior que 1: a luz não consegue passar, e há reflexão total")
         resultado, valores["angulo"] = "Reflexão total: a luz não passa para o meio 2", None
         explicacao = "O ângulo de incidência passa do ângulo limite, então toda a luz é refletida. É o princípio da fibra óptica."
     else:
         saida = degrees(asin(min(1.0, seno)))
         resultado, valores["angulo"] = f"θ₂ = {n(saida)}°", saida
         passos.append(f"θ₂ = {n(saida)}°")
-        explicacao = "Ao passar para um meio mais refringente (n maior), a luz se aproxima da normal; para um menos refringente, ela se afasta."
+        if angulo == 0:
+            explicacao = "A luz chega perpendicular à superfície: ela muda de velocidade, mas não desvia."
+        elif n1 == n2:
+            explicacao = "Os dois meios têm o mesmo índice de refração: a luz segue com a mesma velocidade e não desvia."
+        else:
+            explicacao = "Ao passar para um meio mais refringente (n maior), a luz se aproxima da normal; para um menos refringente, ela se afasta."
     return Resposta(
         materia="fisica", titulo="Refração (lei de Snell)", resultado=resultado, formula="n₁·sen θ₁ = n₂·sen θ₂",
         dados={"n₁": n(n1), "n₂": n(n2), "θ₁": f"{n(angulo)}°"}, passos=passos, explicacao=explicacao, valores=valores,

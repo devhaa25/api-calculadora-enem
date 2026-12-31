@@ -86,7 +86,8 @@ def resolver_equilibrio(equacao: Texto, concentracoes: Lista) -> Resposta:
 
 
 def resolver_lei_velocidade(k: Numero, concentracoes: Lista, ordens: Lista) -> Resposta:
-    exigir_positivos(k=k)
+    if k <= 0:
+        raise ErroCalculo("A constante de velocidade (k) deve ser maior que zero.")
     if len(concentracoes) != len(ordens):
         raise ErroCalculo("Informe uma ordem (expoente) para cada concentração.")
     if any(c <= 0 for c in concentracoes) or any(not 0 <= o <= 5 for o in ordens):

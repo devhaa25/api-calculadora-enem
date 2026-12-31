@@ -2,9 +2,9 @@
 
 from math import cos, radians, sin
 
-from app.comum.formato import numero, par
+from app.comum.formato import agrupado, numero, par
 from app.comum.modelos import ErroCalculo, Resposta
-from app.comum.validacao import exigir_positivos
+from app.comum.validacao import exigir_positivos, sem_sujeira
 
 
 def resolver_segunda_lei(
@@ -12,7 +12,8 @@ def resolver_segunda_lei(
 ) -> Resposta:
     if [forca, massa, aceleracao].count(None) != 1:
         raise ErroCalculo("Informe exatamente 2 dos 3 dados: força, massa e aceleração.")
-    exigir_positivos(massa=massa)
+    # O mínimo é menor que o comum para caber a massa do elétron, 9,1·10^-31 kg.
+    exigir_positivos(1e-60, massa=massa)
     dados = {
         nome: f"{numero(valor)} {unidade}"
         for nome, valor, unidade in (("F", forca, "N"), ("m", massa, "kg"), ("a", aceleracao, "m/s²"))
@@ -23,12 +24,12 @@ def resolver_segunda_lei(
         conta, resultado = f"F = {numero(massa)}·{par(aceleracao)}", f"F = {numero(forca)} N"
     elif aceleracao is None:
         aceleracao = forca / massa
-        conta, resultado = f"a = F / m = {numero(forca)} / {numero(massa)}", f"a = {numero(aceleracao)} m/s²"
+        conta, resultado = f"a = F / m = {numero(forca)} / {agrupado(massa)}", f"a = {numero(aceleracao)} m/s²"
     else:
-        if forca * aceleracao <= 0 or abs(aceleracao) < 1e-12:
+        if forca * aceleracao <= 0:
             raise ErroCalculo("Para achar a massa, força e aceleração devem ter o mesmo sinal e não podem ser zero.")
         massa = forca / aceleracao
-        conta, resultado = f"m = F / a = {numero(forca)} / {par(aceleracao)}", f"m = {numero(massa)} kg"
+        conta, resultado = f"m = F / a = {numero(forca)} / {agrupado(aceleracao)}", f"m = {numero(massa)} kg"
     return Resposta(
         materia="fisica",
         titulo="2ª lei de Newton",
@@ -51,7 +52,8 @@ def resolver_bloco(massa: float, angulo: float = 0, forca: float = 0, atrito: fl
 
     peso = massa * g
     px, normal = peso * sin(radians(angulo)), peso * cos(radians(angulo))
-    ativa = forca - px
+    # Com 10 N para cima e 10 N para baixo sobraria 10^-15 N, e não 0.
+    ativa = sem_sujeira(forca - px, forca, peso)
     atrito_max = atrito * normal
     passos = [f"Peso: P = m·g = {numero(massa)}·{numero(g)} = {numero(peso)} N"]
     if angulo:
@@ -82,7 +84,7 @@ def resolver_bloco(massa: float, angulo: float = 0, forca: float = 0, atrito: fl
             sentido = "no sentido da força"
         modulo = numero(abs(aceleracao))
         passos.append(
-            f"a = (força - Fat) / m = ({numero(abs(ativa))} - {numero(atrito_max)}) / {numero(massa)} = {modulo} m/s²"
+            f"a = (força - Fat) / m = ({numero(abs(ativa))} - {numero(atrito_max)}) / {agrupado(massa)} = {modulo} m/s²"
         )
         resultado = f"a = {modulo} m/s², {sentido}"
 

@@ -5,6 +5,7 @@ from typing import Literal
 
 from app.comum.formato import exato, para_float
 from app.comum.modelos import ErroCalculo, Resposta
+from app.matematica.texto import fracao
 
 Matriz = list[list[Fraction]]
 
@@ -12,7 +13,7 @@ Matriz = list[list[Fraction]]
 def _ler(linhas: list[list[float]], nome: str = "matriz") -> Matriz:
     if not linhas or not linhas[0] or len({len(linha) for linha in linhas}) != 1:
         raise ErroCalculo(f"Todas as linhas da {nome} devem ter a mesma quantidade de números.")
-    return [[Fraction(str(v)) for v in linha] for linha in linhas]
+    return [[fracao(v) for v in linha] for linha in linhas]
 
 
 def _par(x: Fraction) -> str:
@@ -59,6 +60,32 @@ def _passos_det(m: Matriz, nome: str = "det") -> list[str]:
     ]
 
 
+def _passos_inversa(m: Matriz, det: Fraction, inversa: Matriz) -> list[str]:
+    n = len(m)
+    if n == 1:
+        return [f"Como det ≠ 0, a inversa existe: A⁻¹ = 1 / det = 1 / {_par(det)} = {exato(1 / det)}"]
+    fim = f"Dividindo cada número por det, que é {exato(det)}: A⁻¹ = {_texto(inversa)}"
+    if n == 2:
+        (a, b), (c, d) = m
+        return [
+            "Como det ≠ 0, a inversa existe",
+            f"Na ordem 2, troque de lugar os números da diagonal principal e mude o sinal dos outros dois: {_texto([[d, -b], [-c, a]])}",
+            fim,
+        ]
+    passos = ["Como det ≠ 0, a inversa existe. Cada cofator é o determinante do que sobra sem a linha e a coluna do número, com o sinal + ou - alternado"]
+    cofatores = []
+    for i in range(n):
+        linha, contas = [], []
+        for j in range(n):
+            (a, b), (c, d) = _menor(m, i, j)
+            sinal = -1 if (i + j) % 2 else 1
+            linha.append(sinal * (a * d - b * c))
+            contas.append(f"C{'₁₂₃'[i]}{'₁₂₃'[j]} = {'-' if sinal < 0 else ''}({_par(a)}·{_par(d)} - {_par(b)}·{_par(c)}) = {exato(linha[-1])}")
+        cofatores.append(linha)
+        passos.append(f"Cofatores da linha {i + 1}: {'; '.join(contas)}")
+    return [*passos, f"Transposta dos cofatores, em que as linhas viram colunas: {_texto([list(c) for c in zip(*cofatores)])}", fim]
+
+
 def resolver_determinante(matriz: list[list[float]]) -> Resposta:
     m = _ler(matriz)
     n = len(m)
@@ -69,7 +96,7 @@ def resolver_determinante(matriz: list[list[float]]) -> Resposta:
     valores: dict = {"determinante": para_float(det)}
     if det:
         inversa = [[(-1) ** (i + j) * _det(_menor(m, j, i)) / det for j in range(n)] for i in range(n)]
-        passos.append(f"Como det ≠ 0, a inversa existe: A⁻¹ é a transposta da matriz dos cofatores, dividida por det")
+        passos += _passos_inversa(m, det, inversa)
         valores |= {"matriz": _para_tabela(inversa), "nome_matriz": "A⁻¹"}
         explicacao = "O determinante é diferente de zero, então a matriz tem inversa."
     else:
@@ -132,7 +159,7 @@ def _posto(m: Matriz) -> int:
 
 def resolver_sistema(coeficientes: list[list[float]], termos: list[float]) -> Resposta:
     a = _ler(coeficientes, "matriz de coeficientes")
-    b = [Fraction(str(t)) for t in termos]
+    b = [fracao(t) for t in termos]
     n = len(a)
     if n not in (2, 3) or len(a[0]) != n or len(b) != n:
         raise ErroCalculo("Use 2 equações com 2 incógnitas ou 3 equações com 3 incógnitas, e um termo independente por equação.")

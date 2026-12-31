@@ -69,7 +69,7 @@ def resolver_ostwald(
 ) -> Resposta:
     if [constante, alfa, molaridade].count(None) != 1:
         raise ErroCalculo("Informe exatamente 2 destes 3 dados: constante de ionização, grau de ionização e molaridade.")
-    _exigir(constante=constante, alfa=alfa, molaridade=molaridade)
+    _exigir(**{"constante de ionização": constante, "grau de ionização": alfa, "molaridade": molaridade})
     if alfa is not None and alfa >= 100:
         raise ErroCalculo("O grau de ionização deve ser menor que 100%: a lei vale para eletrólitos fracos.")
     dados, passos = {}, []

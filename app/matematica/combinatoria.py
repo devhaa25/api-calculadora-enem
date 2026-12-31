@@ -7,6 +7,7 @@ from typing import Literal
 
 from app.comum.formato import numero
 from app.comum.modelos import ErroCalculo, Resposta
+from app.matematica.texto import fracao
 
 MAX_N = 170  # 170! é o maior fatorial que cabe em float
 
@@ -51,7 +52,7 @@ def resolver_contagem(
             ]
             explicacao = "O grupo A e B é o mesmo que B e A. Por isso se divide por p!, o número de ordens de cada grupo."
     return Resposta(
-        materia="matematica", titulo=titulo, resultado=f"{numero(total)} possibilidades", formula=formula,
+        materia="matematica", titulo=titulo, resultado=f"{numero(total)} possibilidade{'' if total == 1 else 's'}", formula=formula,
         dados=dados, passos=passos, explicacao=explicacao, valores={"total": total},
     )
 
@@ -67,7 +68,7 @@ def _passos_da_combinacao(n: int, k: int) -> list[str]:
     if menor <= 6:
         cima = "·".join(str(n - i) for i in range(menor))
         baixo = "·".join(str(menor - i) for i in range(menor))
-        conta += f" = {cima} / {baixo}" if menor > 1 else f" = {cima}"
+        conta += f" = {cima} / ({baixo})" if menor > 1 else f" = {cima}"
     passos = [conta if conta.endswith(f"= {total}") else f"{conta} = {total}"]
     if n <= 6 and comb(n, k) <= 10:
         ordens = ["".join("S" if i in lugares else "F" for i in range(n)) for lugares in combinations(range(n), k)]
@@ -80,25 +81,34 @@ def resolver_binomial(n: int, k: int, p: float) -> Resposta:
         raise ErroCalculo("n deve ir de 1 a 1000 e k, de 0 até n.")
     if not 0 <= p <= 1:
         raise ErroCalculo("A probabilidade p vai de 0 a 1. Para porcentagens, divida por 100.")
-    fp = Fraction(str(p))
+    fp = fracao(p)
     q = 1 - fp
     def quantos(numero_de: int, nome: str) -> str:
         return f"{numero_de} {nome}{'' if numero_de == 1 else 's'}"
 
-    cada = float(fp**k * q ** (n - k))
-    resultado = float(comb(n, k) * fp**k * q ** (n - k))
+    exata = fp**k * q ** (n - k)
+    cada, resultado = float(exata), float(comb(n, k) * exata)
+    potencias = f"{numero(p)}^{k}·{numero(q)}^{n - k}"
+    # Abaixo de 10^-300, o computador perde os algarismos e depois arredonda para zero.
+    if 0 < exata < Fraction(1, 10**300):
+        chance = f"A chance de cada ordem é {potencias}, um número menor que 10^-300, igual para todas"
+        conta = f"{numero(comb(n, k))}·{potencias}"
+    else:
+        chance = f"A chance de cada ordem é {potencias} = {numero(cada)}, igual para todas"
+        conta = f"{numero(comb(n, k))}·{numero(cada)}"
+    escrito = f"{numero(resultado)}" if resultado or not exata else None
     return Resposta(
         materia="matematica",
         titulo="Probabilidade binomial",
-        resultado=f"P = {numero(resultado)} = {numero(resultado * 100)}%",
+        resultado=f"P = {escrito} = {numero(resultado * 100)}%" if escrito else "P menor que 10^-300: praticamente impossível",
         formula="P = C(n,k)·p^k·(1 - p)^(n - k); C(n,k) = n! / [k!·(n - k)!]",
         dados={"n": str(n), "k": str(k), "p": numero(p)},
         passos=[
             f"Chance de sucesso: p = {numero(p)}; chance de fracasso: 1 - p = {numero(q)}",
             f"São {quantos(k, 'sucesso')} e {quantos(n - k, 'fracasso')}, que podem sair em ordens diferentes. A combinação C({n},{k}) conta quantas",
             *_passos_da_combinacao(n, k),
-            f"A chance de cada ordem é {numero(p)}^{k}·{numero(q)}^{n - k} = {numero(cada)}, igual para todas",
-            f"Somando todas as ordens: P = {numero(comb(n, k))}·{numero(cada)} = {numero(resultado)}",
+            chance,
+            f"Somando todas as ordens: P = {conta}" + (f" = {escrito}" if escrito else ", que ainda é menor que 10^-300"),
         ],
         explicacao=f"Use quando as tentativas são independentes e têm todas a mesma probabilidade p. Aqui, são exatamente {k} sucesso(s) em {n} tentativa(s).",
         valores={"probabilidade": resultado},

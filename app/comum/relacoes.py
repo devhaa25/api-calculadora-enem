@@ -21,6 +21,10 @@ class Var:
     padrao: float | None = None  # com padrão, a variável nunca é a incógnita
     com_sinal: bool = False
     seno: bool = False  # ângulo em graus que entra na conta como seno
+    grande: bool = False  # aceita valores até 10^30, e não só até 10^12
+    dica: str = ""  # o que fazer se o aluno digitar um valor negativo que não é aceito
+    maximo: float | None = None  # maior valor possível, conferido na entrada e no resultado
+    erro_maximo: str = "A parte não pode ser maior que o total."
 
 
 @dataclass
@@ -34,11 +38,18 @@ class Relacao:
     variaveis: list[Var]
     exemplo: dict[str, float]
     constante: tuple[float, str] | None = None
+    divide: bool = False  # a constante divide o lado direito, em vez de multiplicar
     instrucao: str = field(default="")
 
 
 def _com_unidade(valor: float, unidade: str) -> str:
-    return f"{numero(valor)} {unidade}".strip()
+    # 6·10^24 kg: a potência de 10 da unidade multiplica o número.
+    return f"{numero(valor)}·{unidade}" if unidade.startswith("10^") else f"{numero(valor)} {unidade}".strip()
+
+
+def _conferir_maximo(var: Var, valor: float) -> None:
+    if var.maximo is not None and valor > var.maximo * (1 + 1e-9):
+        raise ErroCalculo(var.erro_maximo)
 
 
 def _fracao(fatores: list[tuple[str, int]]) -> str:
@@ -49,7 +60,7 @@ def _fracao(fatores: list[tuple[str, int]]) -> str:
         for texto, exp in fatores:
             if exp * sinal > 0:
                 if abs(exp) == 2:
-                    texto = (f"({texto})" if "·" in texto else texto) + "²"
+                    texto = (f"({texto})" if "·" in texto and texto[0] != "(" else texto) + "²"
                 textos.append(texto)
         return "·".join(textos)
 
@@ -73,9 +84,10 @@ def resolver_relacao(rel: Relacao, **dados: float | None) -> Resposta:
     simbolos, contas, base = [], [], 1.0
     try:
         if rel.constante:
-            base *= rel.constante[0] ** inverte
-            simbolos.append((rel.constante[1], inverte))
-            contas.append((rel.constante[1], inverte))
+            exp = -inverte if rel.divide else inverte
+            base *= rel.constante[0] ** exp
+            simbolos.append((rel.constante[1], exp))
+            contas.append((rel.constante[1], exp))
         for v in rel.variaveis:
             if v is alvo:
                 continue
@@ -88,7 +100,9 @@ def resolver_relacao(rel: Relacao, **dados: float | None) -> Resposta:
                 x = round(sin(radians(x)), 12)
             else:
                 if not v.com_sinal and x <= 0:
-                    raise ErroCalculo(f"O valor de '{v.rotulo.lower()}' deve ser maior que zero.")
+                    dica = f" {v.dica}" if v.dica and x < 0 else ""
+                    raise ErroCalculo(f"O valor de '{v.rotulo.lower()}' deve ser maior que zero.{dica}")
+                _conferir_maximo(v, x)
                 simbolos.append((v.simbolo, exp))
                 contas.append((par(x), exp))
             base *= x**exp
@@ -100,9 +114,10 @@ def resolver_relacao(rel: Relacao, **dados: float | None) -> Resposta:
         raise ErroCalculo("O resultado é grande demais para ser calculado. Confira os valores.")
 
     raiz = abs(alvo.expoente) == 2
-    if base < 0 and (raiz or not alvo.com_sinal) or base == 0 and (raiz or alvo.expoente > 0 and not alvo.com_sinal):
+    if base < 0 and (raiz or not alvo.com_sinal) or base == 0 and (raiz and not alvo.com_sinal or alvo.expoente > 0 and not alvo.com_sinal):
         raise ErroCalculo("Os sinais ou valores informados não são compatíveis com a fórmula.")
     achado = (sqrt(base) if raiz else base) + 0.0
+    _conferir_maximo(alvo, achado)
     valores[alvo.nome] = achado
 
     def isolada(fatores: list[tuple[str, int]]) -> str:

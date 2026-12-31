@@ -9,12 +9,20 @@ from pydantic import Field
 from app.comum.formato import exato, numero
 from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.comum.validacao import exigir_positivos
-from app.matematica.texto import em_pi
+from app.matematica.texto import em_pi, fracao
 
 NOMES = {
-    3: "Triângulo", 4: "Quadrado", 5: "Pentágono", 6: "Hexágono", 7: "Heptágono", 8: "Octógono",
+    5: "Pentágono", 6: "Hexágono", 7: "Heptágono", 8: "Octógono",
     9: "Eneágono", 10: "Decágono", 11: "Undecágono", 12: "Dodecágono", 15: "Pentadecágono", 20: "Icoságono",
 }
+
+
+def _nome(n: int) -> str:
+    if n == 3:
+        return "Triângulo equilátero"
+    if n == 4:
+        return "Quadrado"
+    return f"{NOMES[n]} regular" if n in NOMES else f"Polígono regular de {n} lados"
 
 
 def resolver_poligono(n: Annotated[int, Field(ge=3, le=1000)], lado: Numero | None = None) -> Resposta:
@@ -46,7 +54,7 @@ def resolver_poligono(n: Annotated[int, Field(ge=3, le=1000)], lado: Numero | No
         valores |= {"perimetro": perimetro, "apotema": apotema, "area": area}
     return Resposta(
         materia="matematica",
-        titulo=f"{NOMES.get(n, f'Polígono de {n} lados')} regular",
+        titulo=_nome(n),
         resultado=resultado,
         formula="S = 180°·(n - 2); diagonais = n·(n - 3) / 2",
         dados=dados,
@@ -63,7 +71,7 @@ def resolver_setor(raio: Numero, angulo: Numero) -> Resposta:
     exigir_positivos(raio=raio)
     if not 0 < angulo <= 360:
         raise ErroCalculo("O ângulo deve ser maior que 0° e no máximo 360°.")
-    parte = Fraction(str(angulo)) / 360
+    parte = fracao(angulo) / 360
     arco, area = float(parte) * 2 * pi * raio, float(parte) * pi * raio**2
     r, g = numero(raio), numero(angulo)
     return Resposta(

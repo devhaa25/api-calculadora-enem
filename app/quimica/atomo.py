@@ -56,6 +56,14 @@ def _nuclideo(simbolo: str, massa: int) -> str:
     return f"{simbolo}-{massa}"
 
 
+def _conferir_massa(simbolo: str, z: int, massa: int) -> None:
+    if massa < z:
+        raise ErroCalculo(f"O número de massa não pode ser menor que o número de prótons ({z}).")
+    # Folga sobre os núcleos já observados: o hidrogênio vai até 7, e o urânio, até cerca de 243.
+    if massa > 3 * z + 5:
+        raise ErroCalculo(f"Não existe átomo de {simbolo} com número de massa {massa}: seriam nêutrons demais para {_quantos(z, 'próton', 'prótons')}. Confira os valores.")
+
+
 def _contar_eletrons(simbolo: str, z: int, carga: int) -> tuple[int, str]:
     eletrons = z - carga
     if eletrons < 0:
@@ -77,9 +85,8 @@ def resolver_particulas(
         raise ErroCalculo("Informe o número de massa ou o número de nêutrons: só um dos dois.")
     dados = {"elemento": f"{simbolo} (Z = {z})"}
     passos = [f"Número atômico de {simbolo}: Z = {z}, então há {z} prótons"]
+    _conferir_massa(simbolo, z, z + neutrons if massa is None else massa)
     if neutrons is None:
-        if massa < z:
-            raise ErroCalculo(f"O número de massa não pode ser menor que o número de prótons ({z}).")
         neutrons = massa - z
         dados["A"] = str(massa)
         passos.append(f"n = A - Z = {massa} - {z} = {neutrons} nêutrons")
@@ -175,7 +182,9 @@ def resolver_distribuicao(elemento: Texto, carga: Carga = 0) -> Resposta:
         passos.append(f"Átomo neutro: {_escrever(neutro)}")
         subniveis = _retirar(neutro, z, carga)
         if carga:
-            passos.append(f"Os elétrons saem da camada mais externa, e não do último subnível preenchido: {_escrever(subniveis)}")
+            # Só nos metais de transição o último subnível preenchido (d ou f) não está na camada mais externa.
+            ressalva = ", e não do último subnível preenchido" if list(_preencher(z))[-1][1] in "df" else ""
+            passos.append(f"Os elétrons saem da camada mais externa{ressalva}: {_escrever(subniveis)}")
     camadas = {letra: sum(n for sub, n in subniveis.items() if int(sub[0]) == i) for i, letra in enumerate(CAMADAS, 1)}
     camadas = {letra: n for letra, n in camadas.items() if n}
     valencia = list(camadas)[-1] if camadas else None
@@ -198,8 +207,7 @@ def resolver_emissoes(
     elemento_final: Texto | None = None, massa_final: NumeroDeMassa | None = None,
 ) -> Resposta:
     simbolo, z = identificar(elemento)
-    if massa < z:
-        raise ErroCalculo(f"O número de massa não pode ser menor que o número de prótons ({z}).")
+    _conferir_massa(simbolo, z, massa)
     por_emissoes = alfas is not None or betas is not None
     por_final = elemento_final is not None and massa_final is not None
     if por_emissoes == por_final or por_emissoes and (elemento_final is not None or massa_final is not None):

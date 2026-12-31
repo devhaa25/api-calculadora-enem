@@ -21,6 +21,8 @@ def _ler_abo(texto: str) -> str:
         raise ErroCalculo(f"O tipo {letra} pode ter dois genótipos: informe {letra}{letra} ou {letra}i.")
     if limpo.upper() == "O":
         return "OO"
+    if set(limpo) & set("ab"):
+        raise ErroCalculo(f"Genótipo ABO inválido: '{texto}'. A e B são sempre maiúsculos, e só o i é minúsculo: AA, Ai, BB, Bi, AB ou ii.")
     # O 'I' maiúsculo é só o símbolo do gene; o 'i' minúsculo é o alelo recessivo.
     par = "".join(sorted(limpo.replace("I", "").replace("i", "O").upper()))
     if par not in GENOTIPOS:

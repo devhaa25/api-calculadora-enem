@@ -1,12 +1,11 @@
 """Geometria plana, espacial e analítica."""
 
-from fractions import Fraction
 from math import hypot, pi, sqrt
 
 from app.comum.formato import exato, numero, par
 from app.comum.modelos import ErroCalculo, Resposta
 from app.comum.validacao import exigir_positivos
-from app.matematica.texto import em_pi
+from app.matematica.texto import em_pi, fracao
 
 # Cada função devolve (nome, fórmula, conta com os valores, resultado, dimensão).
 # A dimensão é 1 para comprimento, 2 para área e 3 para volume.
@@ -197,7 +196,7 @@ def resolver_figura(figuras: dict, figura: str, **medidas: float | None) -> Resp
 
 
 def resolver_dois_pontos(xa: float, ya: float, xb: float, yb: float) -> Resposta:
-    ax, ay, bx, by = (Fraction(str(v)) for v in (xa, ya, xb, yb))
+    ax, ay, bx, by = (fracao(v) for v in (xa, ya, xb, yb))
     dx, dy = bx - ax, by - ay
     if dx == dy == 0:
         raise ErroCalculo("Os dois pontos são iguais. Informe pontos diferentes.")

@@ -32,7 +32,7 @@ def test_probabilidades():
     passos = resolver_binomial(4, 1, 0.5).passos
     assert "C(4,1) = 4! / (1!·3!) = 4" in passos
     assert "As ordens são: SFFF, FSFF, FFSF, FFFS (S = sucesso, F = fracasso)" in passos
-    assert "C(5,3) = 5! / (3!·2!) = 5·4 / 2·1 = 10" in resolver_binomial(5, 3, 0.5).passos
+    assert "C(5,3) = 5! / (3!·2!) = 5·4 / (2·1) = 10" in resolver_binomial(5, 3, 0.5).passos
     assert resolver_binomial(1000, 500, 0.5).valores["probabilidade"] == pytest.approx(0.0252, abs=1e-4)
     assert resolver_binomial(5, 3, 0.5).valores["probabilidade"] == 0.3125
     assert resolver_binomial(3, 0, 0).valores["probabilidade"] == 1
@@ -69,7 +69,7 @@ def test_determinante(matriz, det, inversa):
     r = resolver_determinante(matriz)
     assert r.valores["determinante"] == det
     assert r.valores.get("matriz") == inversa
-    assert r.passos[-1 if inversa is None else -2].endswith(f"= {det}")  # Sarrus confere com Laplace
+    assert any(p.startswith("det") and p.endswith(f"= {det}") for p in r.passos)  # Sarrus confere com Laplace
 
 
 def test_operacoes_com_matrizes():

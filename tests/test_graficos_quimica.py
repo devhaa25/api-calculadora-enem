@@ -272,8 +272,36 @@ def test_curvas_conhecidas(saida):
     assert all(x * y == pytest.approx(82) for t in g["curvas"][0]["trechos"] for x, y in t if x > 20)
     g = grafico(saida, "lei-da-velocidade", k=2, concentracoes=[2, 3], ordens=[2, 1])
     assert [(p["x"], p["y"]) for p in g["pontos"]] == [(2, 24), (4, 96)]
-    caminho = grafico(saida, "emissoes-radioativas", elemento="Th", massa=232, elemento_final="Pb", massa_final=208)["curvas"][0]["trechos"][0]
-    assert caminho[0] == [90, 232] and caminho[6] == [78, 208] and caminho[-1] == [82, 208] and len(caminho) == 11
+    beta, alfa = (c["trechos"][0] for c in grafico(saida, "emissoes-radioativas", elemento="Th", massa=232, elemento_final="Pb", massa_final=208)["curvas"])
+    assert alfa[0] == [90, 232] and alfa[-1] == [78, 208] and len(alfa) == 7
+    assert beta[0] == [78, 208] and beta[-1] == [82, 208] and len(beta) == 5
+
+
+def cores(figura):
+    """As cores usadas em um desenho: cor-1 a cor-5, direto na forma ou no grupo em volta."""
+    return {c for no, _ in nos(figura) for c in re.findall(r"cor-([1-5])", no["atributos"].get("class", ""))}
+
+
+def test_no_maximo_tres_cores_por_desenho(saida):
+    for caso, figura in todas(saida):
+        for imagem in imagens(figura):
+            assert len(cores(imagem)) <= 3, caso
+            assert not any("cor-" in no["atributos"].get("class", "") for no, _ in nos(imagem) if no["tag"] == "text"), caso
+
+
+def cores_do_exemplo(saida, rota):
+    return cores(next(f[0] for (r, _, _), f in zip(saida["casos"], saida["figuras"]) if r == rota))
+
+
+@pytest.mark.parametrize("rota, esperadas", [
+    ("termoquimica", "12"), ("lei-de-hess", "12"), ("energia-de-ligacao", "12"), ("energia-de-ativacao", "123"),
+    ("pilha", "123"), ("formula-ionica", "15"), ("particulas-do-atomo", "15"), ("distribuicao-eletronica", "15"),
+    ("ph", "15"), ("hidrolise-de-sais", "15"), ("solubilidade", "12"), ("diluicao", "12"), ("mistura-de-solucoes", "123"),
+    ("estequiometria", "15"), ("massa-atomica", "12"),
+])
+def test_codigo_de_cores(saida, rota, esperadas):
+    """A mesma grandeza tem a mesma cor em toda a Química: o código está no topo de graficos_quimica.js."""
+    assert cores_do_exemplo(saida, rota) == set(esperadas)
 
 
 def test_contas_dos_desenhos(saida):

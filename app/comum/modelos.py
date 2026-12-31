@@ -13,6 +13,8 @@ def _recusar_minusculo(x: float) -> float:
 
 # Os limites evitam estouro numérico em potências, multiplicações e divisões.
 Numero = Annotated[float, Field(ge=-1e12, le=1e12, allow_inf_nan=False), AfterValidator(_recusar_minusculo)]
+# Para grandezas que passam de 10^12 em exercícios comuns: frequência da luz, massa de um astro, número de Avogadro.
+NumeroGrande = Annotated[float, Field(ge=-1e30, le=1e30, allow_inf_nan=False), AfterValidator(_recusar_minusculo)]
 
 
 class ErroCalculo(ValueError):

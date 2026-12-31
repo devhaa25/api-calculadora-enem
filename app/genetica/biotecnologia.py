@@ -31,8 +31,8 @@ def resolver_divisao(cromossomos: Annotated[int, Field(ge=2, le=1000)], tipo: Li
     else:
         celulas, finais = 4, metade
         passos += [
-            f"Fim da meiose I: os homólogos se separam; 2 células com {metade} cromossomos duplicados e {total} moléculas de DNA cada",
-            f"Fim da meiose II: as cromátides-irmãs se separam; 4 células com {metade} cromossomos e {metade} moléculas de DNA cada",
+            f"Fim da meiose I: os homólogos se separam; 2 células com {contar(metade, 'cromossomo duplicado', 'cromossomos duplicados')} e {total} moléculas de DNA cada",
+            f"Fim da meiose II: as cromátides-irmãs se separam; 4 células com {contar(metade, 'cromossomo')} e {contar(metade, 'molécula')} de DNA cada",
             f"Combinações de cromossomos nos gametas, sem permutação: 2^{metade} = {n(2**metade)}",
         ]
         explicacao = "A meiose reduz o número de cromossomos à metade (2n → n) e forma os gametas. A fecundação restaura o 2n. A permutação e a separação ao acaso dos homólogos geram variabilidade. Se um par não se separa, surgem alterações como a trissomia do 21."
@@ -68,6 +68,9 @@ def resolver_mutacao(original: Texto, mutada: Texto) -> Resposta:
         raise ErroCalculo("As duas sequências são iguais: não há mutação.")
     antes, depois = _traduzir(a), _traduzir(b)
     diferenca = len(b) - len(a)
+    # Só importa o que o ribossomo lê: do primeiro códon até a parada ou até o último códon completo.
+    lido = 3 * len(antes)
+    mesma_leitura = a[:lido] == b[:lido] and len(antes) == len(depois)
     passos = [f"Proteína original: {'-'.join(antes)}", f"Proteína mutada: {'-'.join(depois)}"]
     if diferenca:
         nome = "Inserção" if diferenca > 0 else "Deleção"
@@ -78,13 +81,22 @@ def resolver_mutacao(original: Texto, mutada: Texto) -> Resposta:
         else:
             tipo = f"{nome} sem mudança da fase de leitura"
             passos.append(f"{abs(diferenca)} é múltiplo de 3: os códons seguintes continuam alinhados")
+        # Sem mudar a fase, a parada original só anda junto com os códons que entraram ou saíram.
+        esperado = len(antes) + (diferenca // 3 if diferenca % 3 == 0 else 0)
+        if mesma_leitura:
+            passos[-1] = "A mudança fica fora do trecho traduzido: a proteína não muda"
+        elif depois[-1] == "parada" and (antes[-1] != "parada" or len(depois) < esperado):
+            passos.append("Surgiu um códon de parada antes da hora: a proteína fica mais curta")
     else:
         trocas = [i for i in range(len(a)) if a[i] != b[i]]
         passos.insert(0, "Trocas de base: " + ", ".join(f"{a[i]} → {b[i]} na posição {i + 1}" for i in trocas[:10]) + (" e outras" if len(trocas) > 10 else ""))
         if antes == depois:
             tipo = "Mutação silenciosa"
-            passos.append("Os aminoácidos são os mesmos, porque o código genético é degenerado")
-        elif "parada" in depois and len(depois) < len(antes):
+            passos.append(
+                "A troca fica fora do trecho traduzido: a proteína não muda" if mesma_leitura
+                else "Os aminoácidos são os mesmos, porque o código genético é degenerado"
+            )
+        elif depois[-1] == "parada" and (antes[-1] != "parada" or len(depois) < len(antes)):
             tipo = "Mutação sem sentido"
             passos.append("Surgiu um códon de parada antes da hora: a proteína fica mais curta")
         elif "parada" in antes and len(depois) > len(antes) or "parada" in antes and "parada" not in depois:

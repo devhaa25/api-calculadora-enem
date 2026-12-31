@@ -1,5 +1,6 @@
 """Gráficos e desenhos de Física (app/web/graficos_fisica.js), conferidos com node e uma página de mentira."""
 
+import asyncio
 import json
 import re
 import shutil
@@ -43,6 +44,11 @@ EXTRAS = [
     ("lancamento", {"v0": 30, "angulo": 1}),
     ("lancamento", {"v0": 30, "angulo": 89}),
     ("lancamento", {"v0": 20, "angulo": 45, "altura": 30}),
+    ("lancamento", {"v0": 0, "altura": 20}),
+    ("lancamento", {"v0": 20, "angulo": -30, "altura": 10}),
+    ("lancamento", {"v0": 5, "angulo": -90, "altura": 10}),
+    ("alavanca", {"f1": 100, "d1": 2, "d2": 2}),
+    ("colisao", {"m1": 2, "v1": 3, "m2": 2, "v2": -3, "restituicao": 0}),
     ("bloco", {"massa": 2, "forca": 10, "atrito": 0.2}),
     ("bloco", {"massa": 2, "forca": -10, "atrito": 0.2}),
     ("bloco", {"massa": 3, "angulo": 30, "atrito": 0.2}),
@@ -64,12 +70,15 @@ EXTRAS = [
     ("resistores", {"resistores": [10, 20, 30, 40, 50, 60], "associacao": "serie", "tensao": 100}),
     ("resistores", {"resistores": [10, 20, 30, 40, 50, 60, 70, 80], "associacao": "paralelo"}),
     ("resistores", {"resistores": [1000, 2200, 4700], "associacao": "paralelo", "tensao": 12}),
+    ("resistores", {"resistores": [10] * 8, "associacao": "paralelo", "tensao": 12}),
     ("associacao-de-capacitores", {"capacitancias": [1, 2, 3, 4], "associacao": "serie"}),
     *[("cordas-e-tubos", {"tipo": t, "comprimento": 1, "harmonico": h}) for t in ("corda", "aberto", "fechado") for h in (1, 5)],
     ("cordas-e-tubos", {"tipo": "corda", "comprimento": 1, "harmonico": 20}),
     ("nivel-sonoro", {"nivel": 0}),
     ("efeito-doppler", {"frequencia": 100, "fonte": 300, "observador": 20}),
     ("efeito-doppler", {"frequencia": 100, "observador": 20, "movimento": "afastamento"}),
+    ("efeito-doppler", {"frequencia": 100, "fonte": 20, "observador": 20, "movimento": "fonte_atras"}),
+    ("efeito-doppler", {"frequencia": 100, "fonte": 300, "observador": 20, "movimento": "ouvinte_atras"}),
     ("refracao", {"n1": 1.5, "n2": 1, "angulo": 30}),
     ("refracao", {"n1": 1.5, "n2": 1, "angulo": 60}),
     ("refracao", {"n1": 2.4, "n2": 1, "angulo": 26}),
@@ -148,6 +157,27 @@ console.log(JSON.stringify(saida));
 """
 
 
+async def responder(casos):
+    """[(status, resposta)] de cada (rota, corpo), chamando a API direto, sem o TestClient: são quase mil chamadas,
+    e montar um cliente para cada uma levava sete vezes mais tempo do que as contas."""
+
+    async def pedir(rota, corpo):
+        enviado = []
+
+        async def receber():
+            return {"type": "http.request", "body": json.dumps(corpo).encode()}
+
+        async def enviar(mensagem):
+            enviado.append(mensagem)
+
+        caminho = f"/fisica/{rota}"
+        await app({"type": "http", "method": "POST", "path": caminho, "raw_path": caminho.encode(), "root_path": "", "query_string": b"",
+                   "headers": [(b"content-type", b"application/json")]}, receber, enviar)
+        return enviado[0]["status"], json.loads(b"".join(m.get("body", b"") for m in enviado[1:]))
+
+    return [await pedir(rota, corpo) for rota, corpo in casos]
+
+
 @pytest.fixture(scope="module")
 def saida(tmp_path_factory):
     node = shutil.which("node")
@@ -159,14 +189,13 @@ def saida(tmp_path_factory):
     (pasta / "package.json").write_text('{"type": "module"}')
     (pasta / "roteiro.js").write_text(ROTEIRO, encoding="utf-8")
     casos, indices = [], {}
-    for grupo, lista in (("casos", CASOS), ("extremos", EXTREMOS), ("sem", SEM_DESENHO)):
-        for rota, corpo in lista:
-            r = cliente.post(f"/fisica/{rota}", json=corpo)
-            if grupo != "extremos":
-                assert r.status_code == 200, (rota, corpo, r.json())
-            if r.status_code == 200:
-                indices.setdefault(grupo, []).append(len(casos))
-                casos.append((rota, corpo, r.json()["valores"]))
+    grupos = [(grupo, *caso) for grupo, lista in (("casos", CASOS), ("extremos", EXTREMOS), ("sem", SEM_DESENHO)) for caso in lista]
+    for (grupo, rota, corpo), (status, resposta) in zip(grupos, asyncio.run(responder([caso[1:] for caso in grupos])), strict=True):
+        if grupo != "extremos":
+            assert status == 200, (rota, corpo, resposta)
+        if status == 200:
+            indices.setdefault(grupo, []).append(len(casos))
+            casos.append((rota, corpo, resposta["valores"]))
     genericos = [(rota, opcao) for rota, c in CALCULOS.items() for opcao in (c["modelo"]["opcoes"] if isinstance(c.get("modelo"), dict) else [None])]
     execucao = subprocess.run([node, pasta / "roteiro.js", pasta.as_uri()], input=json.dumps({"casos": casos, "genericos": genericos}), capture_output=True, text=True, timeout=60)
     assert execucao.returncode == 0, execucao.stderr
@@ -326,13 +355,16 @@ def test_raios_se_encontram_na_imagem(saida):
             assert (lente["imagem"][0] > 0) == (v["imagem"] > 0) == (espelho["imagem"][0] < 0)
 
 
-def setas(figura):
-    """Início e fim de cada seta grossa."""
+def setas(figura, com_cor=False):
+    """Início e fim de cada seta grossa; com_cor traz também a classe da cor."""
     caminhos = [n[1] for n in nos(figura) if n[0] == "path"]
     lista = []
     for haste, ponta in zip(caminhos, caminhos[1:]):
-        if haste["class"] == "curva" and ponta["class"] == "ponta":
-            lista.append(tuple(tuple(map(float, re.match(r"M(\S+) ([^L]+)L", c["d"]).groups())) for c in (haste, ponta)))
+        (tipo, *cor), (final, *cor_da_ponta) = haste["class"].split(), ponta["class"].split()
+        if tipo == "curva" and final == "ponta":
+            assert cor[-1:] == cor_da_ponta, "a ponta tem a cor da haste"
+            lugares = tuple(tuple(map(float, re.match(r"M(\S+) ([^L]+)L", c["d"]).groups())) for c in (haste, ponta))
+            lista.append((cor[-1] if cor else None, lugares) if com_cor else lugares)
     return lista
 
 
@@ -374,6 +406,115 @@ def test_reflexao_total_volta_para_o_meio_1(saida):
     assert ate[1] < de[1] and ate[0] > de[0]
     *_, (de, ate) = setas(desenho(saida, "refracao", n1=1.5, n2=1, angulo=30))
     assert ate[1] > de[1] and ate[0] > de[0]
+
+
+# ---------- cores ----------
+
+# O que cada cor quer dizer em cada desenho: um texto do quadro (ou, na energia mecânica e no nó da onda, da legenda).
+# Um desenho pintado com uma cor que não está aqui faz o teste falhar.
+SIGNIFICADO_DA_COR = {
+    "soma-de-vetores": {1: "a = ", 2: "b = ", 3: "S = "}, "decomposicao-de-vetor": {1: "V = "},
+    "bloco": {2: "F = ", 3: "Fat = ", 4: "P = "}, "colisao": {1: "m₁", 2: "m₂"}, "alavanca": {1: "F₁ = ", 2: "F₂ = "},
+    "prensa-hidraulica": {1: "F₁ = ", 2: "F₂ = "}, "trabalho": {1: "d = ", 2: "F = "}, "movimento-circular": {1: "v = ", 3: "a = "},
+    "energia-mecanica": {1: "À esquerda, em azul, fica a energia cinética", 2: "à direita, em laranja, a potencial"},
+    "leis-de-kepler": {1: "R₁ = ", 2: "R₂ = "}, "resistores": {1: "i", 2: "U = "}, "associacao-de-capacitores": {2: "U = "},
+    "lei-de-coulomb": {1: "−", 5: "+"}, "cordas-e-tubos": {1: "de onda|ondas|meia onda", 2: "nó"}, "efeito-doppler": {1: "frente de onda", 2: "fonte", 3: "ouvinte"},
+    "refracao": {1: "θ₁|n₁", 2: "θ₂|n₂"}, "espelhos-e-lentes": {1: "objeto", 2: "imagem"}, "nivel-sonoro": {1: "dB", 5: "dB"},
+    "maquina-termica": {1: "Fonte fria", 5: "Fonte quente"},
+    # Com letras, antes da conta.
+    "forca-centripeta": {1: "v", 2: "Fc"}, "pressao-hidrostatica": {2: "p"}, "empuxo": {2: "E", 4: "P"}, "gravitacao": {2: "F"},
+    "campo-eletrico": {1: "−", 5: "+"}, "campo-de-um-fio": {1: "i", 3: "B"}, "forca-magnetica-carga": {1: "v", 2: "F", 3: "B"},
+    "forca-magnetica-fio": {1: "i", 2: "F", 3: "B"}, "transformador": {1: "U₁", 2: "U₂"}, "resistividade": {2: "A"}, "dilatacao": {2: "ΔL"},
+    "conducao-de-calor": {1: "frio", 5: "quente"}, "primeira-lei-termodinamica": {5: "Q"}, "periodo-de-oscilacao": {1: "O pêndulo vai|O corpo vai"},
+}
+# Estes pares se confundem, ainda mais no daltonismo.
+PARES_PROIBIDOS = [{1, 4}, {2, 5}, {3, 5}, {4, 5}]
+
+
+def cores(no):
+    return {int(c) for n in nos(no) for c in re.findall(r"\bcor-(\d+)", n[1].get("class", ""))}
+
+
+def todas_as_figuras(saida):
+    """(rota, figura, é um gráfico em eixos?) dos resultados, nas duas larguras, e dos desenhos com letras."""
+    for largura in LARGURAS:
+        for (rota, _, _), figuras in zip(saida["dados"], saida[largura]):
+            yield from ((rota, f, rota in saida["rotas"][0]) for f in figuras if f)
+    yield from ((rota, f, False) for (rota, _), f in zip(saida["pedidos"], saida["genericos"]) if f)
+
+
+def test_nenhuma_cor_fixa_no_codigo(saida):
+    codigo = (WEB / "graficos_fisica.js").read_text(encoding="utf-8")
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl|oklch|color-mix)a?\(|\b(?:fill|stroke|color)\s*:", codigo)
+    # A cor vem só das classes: nenhuma forma tem cor própria, e só existem as cinco de estilo.css.
+    for rota, figura, _ in todas_as_figuras(saida):
+        assert not any({"fill", "stroke"} & set(n[1]) for n in nos(figura)), rota
+        assert cores(figura) <= {1, 2, 3, 4, 5}, rota
+
+
+def test_poucas_cores_e_sem_pares_que_se_confundem(saida):
+    for rota, figura, _ in todas_as_figuras(saida):
+        usadas = cores(figura)
+        assert len(usadas) <= 3 and not any(par <= usadas for par in PARES_PROIBIDOS), (rota, usadas)
+
+
+def test_cor_nunca_e_a_unica_pista(saida):
+    vistas = {}
+    for rota, figura, em_eixos in todas_as_figuras(saida):
+        # As letras ficam na cor do texto.
+        assert not any(cores(n) for n in nos(figura) if n[0] in ("text", "figcaption") and not any(f[0] == "svg" for f in nos(n))), rota
+        if em_eixos:
+            # Cada curva tem o seu tipo de traço, e a legenda mostra o traço ao lado do nome.
+            curvas = [n[1]["class"] for n in nos(figura) if n[0] == "path" and n[1].get("class", "").startswith("curva")]
+            assert len({re.sub(r" ?cor-\d", "", c) for c in curvas}) == len(set(curvas)), rota
+            continue
+        textos = [texto_de(n) for n in nos(figura) if n[0] in ("text", "figcaption")]
+        for cor in cores(figura):
+            opcoes = SIGNIFICADO_DA_COR[rota][cor].split("|")
+            assert any(t.startswith(o) or (len(o) > 1 and o in t) for t in textos for o in opcoes), (rota, cor, textos)
+            vistas.setdefault(rota, set()).add(cor)
+    # Nada sobrando na tabela.
+    assert vistas == {rota: set(c) for rota, c in SIGNIFICADO_DA_COR.items()}
+
+
+def test_cores_das_forcas_e_dos_corpos(saida):
+    # Peso e normal em roxo, força em laranja e atrito em verde.
+    assert [cor for cor, _ in setas(desenho(saida, "bloco", massa=2, forca=10, atrito=0.2), com_cor=True)] == ["cor-4", "cor-4", "cor-2", "cor-3"]
+    # Cada corpo tem a mesma cor antes e depois. O corpo 2 está parado no começo, e por isso são três setas.
+    batida = desenho(saida, "colisao", m1=2, v1=6, m2=4, v2=0, restituicao=1)
+    assert [cor for cor, _ in setas(batida, com_cor=True)] == ["cor-1", "cor-1", "cor-2"]
+    assert [n[1]["class"] for n in nos(batida) if n[0] == "rect"] == ["barra cor-1", "barra cor-2"] * 2
+    # Juntos, os dois têm uma velocidade só, que não é de nenhum deles.
+    assert [cor for cor, _ in setas(desenho(saida, "colisao", m1=2, v1=6, m2=4, restituicao=0), com_cor=True)] == ["cor-1", None]
+
+
+def test_projecao_da_forca_no_deslocamento(saida):
+    """F·cos θ termina embaixo da ponta de F e troca de lado quando a força atrapalha."""
+    for angulo, sentido in ((20, 1), (150, -1)):
+        figura = desenho(saida, "trabalho", forca=10, deslocamento=4, angulo=angulo)
+        _, forca, projecao = setas(figura)
+        assert projecao[0] == forca[0] and projecao[1][0] == pytest.approx(forca[1][0]) and (projecao[1][0] - projecao[0][0]) * sentido > 0
+    # A 90°, não há projeção: a força não realiza trabalho.
+    assert "F·cos θ" not in texto_de(desenho(saida, "trabalho", forca=10, deslocamento=4, angulo=90))
+
+
+def test_nome_do_resistor_nao_cobre_o_ramo_ao_lado(saida):
+    """No celular, com oito ramos juntos, os nomes sobem para cima do fio, que fica em y = 28."""
+    indice = next(i for i, (r, c, _) in enumerate(saida["dados"]) if r == "resistores" and c["resistores"] == [10] * 8)
+    nomes = [n for n in nos(saida["celular"][indice][0]) if n[0] == "text" and texto_de(n).startswith("R")]
+    assert len(nomes) == 8 and all(float(n[1]["y"]) < 28 for n in nomes)
+
+
+def test_temperatura_menor_em_azul(saida):
+    """A primeira curva é a azul (cor-1): fica com o corpo, ou o gás, mais frio."""
+    g = conta(saida, "equilibrio-termico", m1=100, c1=1, t1=-10, m2=50, c2=0.5, t2=40)
+    assert [c["nome"] for c in g["curvas"]] == ["corpo 1 (esquenta)", "corpo 2 (esfria)"]
+    for (rota, _, v), g in zip(saida["dados"], saida["contas"]):
+        if g and rota == "equilibrio-termico":
+            inicio = [c["trechos"][0][0][1] for c in g["curvas"]]
+            assert inicio == sorted(inicio)
+        if g and rota == "gases" and len(g["curvas"]) == 2:
+            assert v["t1"] != v["t2"] and g["curvas"][0]["trechos"][0][-1][1] < g["curvas"][1]["trechos"][0][-1][1]
 
 
 @pytest.mark.parametrize("rota", CALCULOS)

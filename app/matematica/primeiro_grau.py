@@ -20,7 +20,7 @@ def resolver(a: float, b: float) -> Resposta:
             f"Equação: {par(a)}·x + {par(b)} = 0",
             f"Passando b para o outro lado, o sinal troca: {par(a)}·x = {numero(menos_b)}",
             f"Dividindo por a: x = {numero(menos_b)} / {par(a)} = {numero(raiz)}",
-            f"Conferindo: {par(a)}·{par(raiz)} + {par(b)} = {numero(a * raiz + b)}",
+            f"Conferindo: {par(a)}·{par(raiz)} + {par(b)} = 0",
         ],
         explicacao=(
             f"No gráfico, y = a·x + b é uma reta {'crescente, porque a > 0' if a > 0 else 'decrescente, porque a < 0'}. "

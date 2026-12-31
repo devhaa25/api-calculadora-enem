@@ -9,6 +9,7 @@ from pydantic import Field
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
+from app.matematica.texto import fracao
 
 ITENS_EXIBIDOS = 15
 Frequencias = Annotated[list[Annotated[int, Field(ge=0, le=10**6)]], Field(min_length=1, max_length=20)]
@@ -24,7 +25,7 @@ def _resolver_lista(valores: list[float]) -> Resposta:
     if not valores:
         raise ErroCalculo("Informe pelo menos um valor.")
     # Frações exatas evitam erros como 0,1 + 0,2 = 0,30000000000000004.
-    dados = sorted(Fraction(str(v)) for v in valores)
+    dados = sorted(fracao(v) for v in valores)
     n = len(dados)
     soma = sum(dados)
     media = soma / n
@@ -82,7 +83,7 @@ def resolver_ponderada(valores: Lista, pesos: Lista) -> Resposta:
         raise ErroCalculo("Informe um peso para cada valor, na mesma ordem.")
     if any(p < 0 for p in pesos) or not any(pesos):
         raise ErroCalculo("Os pesos não podem ser negativos, e pelo menos um deve ser maior que zero.")
-    v, p = ([Fraction(str(x)) for x in lista] for lista in (valores, pesos))
+    v, p = ([fracao(x) for x in lista] for lista in (valores, pesos))
     soma, total = sum(x * y for x, y in zip(v, p)), sum(p)
     media = soma / total
     return Resposta(
@@ -109,7 +110,7 @@ def resolver_tabela(valores: Lista, frequencias: Frequencias) -> Resposta:
         raise ErroCalculo("Há um valor repetido. Escreva cada valor uma vez e some as frequências dele.")
     if not any(frequencias):
         raise ErroCalculo("Pelo menos uma frequência deve ser maior que zero.")
-    linhas = sorted((Fraction(str(v)), f) for v, f in zip(valores, frequencias) if f)
+    linhas = sorted((fracao(v), f) for v, f in zip(valores, frequencias) if f)
     n = sum(f for _, f in linhas)
     soma = sum(v * f for v, f in linhas)
     media = soma / n
@@ -193,7 +194,7 @@ def resolver(
         r = resolver_tabela(list(tabela), [int(f) for f in tabela.values()])
     linhas = sorted([v, int(f)] for v, f in tabela.items() if f)
     menor, maior, n = linhas[0][0], linhas[-1][0], sum(f for _, f in linhas)
-    amplitude = Fraction(str(maior)) - Fraction(str(menor))
+    amplitude = fracao(maior) - fracao(menor)
     modas = r.valores["modas"]
     moda = _juntar([numero(m) for m in modas], " e ") if modas else "não há"
     r.titulo = "Estatística"

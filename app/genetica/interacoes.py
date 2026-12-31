@@ -46,6 +46,19 @@ def _responder(titulo: str, formula: str, prole: Prole, fenotipos: dict[str, Fra
     )
 
 
+def _letal_recessivo(prole: Prole, sobreviventes: dict[str, Fraction], extras: list[str], maior: str, menor: str) -> Resposta:
+    """Quem sobrevive tem ao menos um alelo dominante: os genótipos variam, mas o fenótipo é um só."""
+    hetero = maior + menor
+    resposta = _responder(
+        "Alelo letal", "Proporção entre os sobreviventes = fração / total de sobreviventes", prole, {f"{maior}_": Fraction(1)}, extras,
+        f"O homozigoto recessivo ({menor * 2}) não se desenvolve. Em {hetero} × {hetero}, entre os que nascem, 1/3 é {maior * 2} e 2/3 são {hetero}: todos têm o fenótipo dominante.",
+    )
+    resposta.resultado = f"Genótipos dos sobreviventes: {listar(sobreviventes)}; Proporção {_proporcao(sobreviventes)}; Todos têm o fenótipo dominante"
+    resposta.passos[-1:] = [f"Genótipos dos sobreviventes: {listar(sobreviventes)}", f"Todos têm ao menos um {maior}: o fenótipo é o dominante ({maior}_)"]
+    resposta.valores["sobreviventes"] = {g: str(f) for g, f in sobreviventes.items()}
+    return resposta
+
+
 def resolver_variacao(
     genotipo1: Genotipo, genotipo2: Genotipo, tipo: Literal["incompleta", "codominancia", "letal_dominante", "letal_recessivo"]
 ) -> Resposta:
@@ -63,8 +76,11 @@ def resolver_variacao(
         fenotipos = {g: f / total for g, f in vivos.items()}
         if total < 1:
             extras.append(f"Não sobrevivem: {1 - total} da prole. As frações são recalculadas entre os sobreviventes: divide-se por {total}")
-        alelo = "dominante (AA)" if dominante else "recessivo (aa)"
-        titulo, explicacao = "Alelo letal", f"O homozigoto {alelo} não se desenvolve. Por isso, em Aa × Aa, nascem 2 heterozigotos para cada homozigoto, e não 3 : 1."
+        maior, menor = prole.pai1[0].upper(), prole.pai1[0].lower()
+        if not dominante:
+            return _letal_recessivo(prole, fenotipos, extras, maior, menor)
+        titulo = "Alelo letal"
+        explicacao = f"O homozigoto dominante ({maior * 2}) não se desenvolve. Por isso, em {maior}{menor} × {maior}{menor}, nascem 2 heterozigotos para cada homozigoto recessivo, e não 3 : 1."
     else:
         l1, l2 = prole.pai1[0].upper(), prole.pai1[0].lower()
         meio = "intermediário" if tipo == "incompleta" else "com as duas características"
@@ -95,7 +111,8 @@ def resolver_interacao(
     genotipo1: Genotipo, genotipo2: Genotipo,
     tipo: Literal["complementares", "epistasia_recessiva", "epistasia_dominante", "duplicados"],
 ) -> Resposta:
-    prole = cruzar(genotipo1, genotipo2)
+    # Na epistasia, o primeiro gene escrito é o que esconde o outro: em IiCc, o I.
+    prole = cruzar(genotipo1, genotipo2, ordem_escrita=True)
     genes = len(prole.pai1) // 2
     if genes != 2:
         raise ErroCalculo("A interação gênica usa dois genes, como AaBb × AaBb.")

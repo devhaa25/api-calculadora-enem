@@ -10,8 +10,12 @@ SOBRESCRITOS = {2: "²", 3: "³"}
 
 
 def fracao(x: float) -> Fraction:
-    """Valor exato do que foi digitado: 0,1 vira 1/10."""
-    return Fraction(str(x))
+    """Valor exato do que foi digitado: 0,1 vira 1/10, e 1/3, que a tela envia como 0,3333333333333333, volta a ser 1/3."""
+    exata = Fraction(str(x))
+    if exata.denominator <= 10**6:
+        return exata
+    simples = exata.limit_denominator(1000)
+    return simples if float(simples) == float(x) else exata
 
 
 def conferir_nome(nome: str) -> None:
@@ -74,6 +78,22 @@ def raiz_exata(x: Fraction) -> Fraction | None:
     """Raiz quadrada quando ela é racional, como √(9/4) = 3/2."""
     cima, baixo = isqrt(x.numerator), isqrt(x.denominator)
     return Fraction(cima, baixo) if cima**2 == x.numerator and baixo**2 == x.denominator else None
+
+
+def raiz_simplificada(x: Fraction) -> str:
+    """√x sem quadrados dentro da raiz: √12 vira 2√3, e √(1/2), √2 / 2."""
+    # √(a/b) = √(a·b) / b
+    dentro, fora, fator = x.numerator * x.denominator, 1, 2
+    while fator * fator <= dentro:
+        while dentro % fator**2 == 0:
+            dentro //= fator**2
+            fora *= fator
+        fator += 1
+    k = Fraction(fora, x.denominator)
+    if dentro == 1:
+        return exato(k)
+    cima = f"{'' if k.numerator == 1 else k.numerator}√{dentro}"
+    return cima if k.denominator == 1 else f"{cima} / {k.denominator}"
 
 
 def raiz(x: Fraction) -> tuple[float, str]:

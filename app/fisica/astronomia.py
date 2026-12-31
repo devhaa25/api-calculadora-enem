@@ -1,7 +1,7 @@
 """Aceleração da gravidade em um planeta e 3ª lei de Kepler."""
 
-from app.comum.formato import numero
-from app.comum.modelos import ErroCalculo, Numero, Resposta
+from app.comum.formato import agrupado, numero
+from app.comum.modelos import ErroCalculo, Numero, NumeroGrande, Resposta
 from app.comum.validacao import exigir_positivos
 
 n = numero
@@ -9,7 +9,8 @@ n = numero
 
 def resolver_gravidade(massa: Numero, raio: Numero, altitude: Numero = 0, corpo: Numero | None = None) -> Resposta:
     """Massa do astro em 10^24 kg; raio e altitude em 10^6 m."""
-    exigir_positivos(**{"massa do astro": massa, "raio": raio, "massa do corpo": corpo})
+    exigir_positivos(**{"massa do astro": massa, "raio": raio})
+    exigir_positivos(1e-60, **{"massa do corpo": corpo})
     if altitude < 0:
         raise ErroCalculo("A altitude não pode ser negativa.")
     d = raio + altitude
@@ -19,7 +20,7 @@ def resolver_gravidade(massa: Numero, raio: Numero, altitude: Numero = 0, corpo:
     if altitude:
         dados["h"] = f"{n(altitude)}·10^6 m"
         passos.append(f"Distância até o centro: d = R + h = {n(raio)} + {n(altitude)} = {n(d)}, em 10^6 m")
-    passos.append(f"Nestas unidades, G vale 66,7: g = 66,7·{n(massa)} / {n(d)}² = {n(g)} m/s²")
+    passos.append(f"Nestas unidades, G vale 66,7: g = 66,7·{agrupado(massa)} / {agrupado(d)}² = {n(g)} m/s²")
     resultado, valores = f"g = {n(g)} m/s²", {"g": g}
     if corpo is not None:
         dados["m"] = f"{n(corpo)} kg"
@@ -35,7 +36,7 @@ def resolver_gravidade(massa: Numero, raio: Numero, altitude: Numero = 0, corpo:
 
 
 def resolver_kepler(
-    r1: Numero | None = None, t1: Numero | None = None, r2: Numero | None = None, t2: Numero | None = None
+    r1: NumeroGrande | None = None, t1: NumeroGrande | None = None, r2: NumeroGrande | None = None, t2: NumeroGrande | None = None,
 ) -> Resposta:
     medidas = {"R₁": r1, "T₁": t1, "R₂": r2, "T₂": t2}
     faltam = [k for k, v in medidas.items() if v is None]
@@ -54,7 +55,7 @@ def resolver_kepler(
         achado = ta * (r / ra) ** 1.5
         passos = [
             f"Isolando: {tx}² = {tr}²·({rx} / {rr})³",
-            f"{tx}² = {n(ta)}²·({n(r)} / {n(ra)})³ = {n(achado**2)}",
+            f"{tx}² = {agrupado(ta)}²·({n(r)} / {agrupado(ra)})³ = {n(achado**2)}",
             f"{tx} = √{n(achado**2)} = {n(achado)}",
         ]
     else:
@@ -62,7 +63,7 @@ def resolver_kepler(
         achado = ra * (t / ta) ** (2 / 3)
         passos = [
             f"Isolando: {rx}³ = {rr}³·({tx} / {tr})²",
-            f"{rx}³ = {n(ra)}³·({n(t)} / {n(ta)})² = {n(achado**3)}",
+            f"{rx}³ = {agrupado(ra)}³·({n(t)} / {agrupado(ta)})² = {n(achado**3)}",
             f"{rx} = raiz cúbica de {n(achado**3)} = {n(achado)}",
         ]
     medidas[alvo] = achado

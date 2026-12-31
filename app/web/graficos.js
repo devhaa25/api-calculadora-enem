@@ -2,6 +2,7 @@
 import { montarFormula } from "./formula.js";
 import { curto, diagrama, distribuir, escreverConjunto, figura, graficoDeLinhas, limites, parabola, rotular } from "./desenhos.js";
 import { ROTAS_DE_FUNCOES, funcao } from "./funcoes.js";
+import { desenharCiclo } from "./ciclo.js";
 import { criar, quadro, svg, telaEstreita } from "./svg.js";
 import * as fisica from "./graficos_fisica.js";
 import * as quimica from "./graficos_quimica.js";
@@ -38,8 +39,9 @@ function desenharParabola(corpo, valores) {
     const tentativas = [[fora, abaixo ? 24 : -12], [fora, abaixo ? -12 : 24], [22, 5], [-22, 5]];
     const [dx, dy] = tentativas.find(([a, b]) => cabe(x + a, y + b, p.nome, 9)) ?? tentativas[0];
     nomes.push(svg("text", { x: x + dx, y: y + dy, class: "nome" }, p.nome));
-    if (p.tipo === "vertice") return svg("path", { d: `M${x} ${y - 7}l7 7-7 7-7-7z`, class: "ponto" });
-    return svg("circle", { cx: x, cy: y, r: 5.5, class: p.tipo === "corte" ? "ponto vazado" : "ponto" });
+    // Verde é a resposta (as raízes); laranja, o vértice.
+    if (p.tipo === "vertice") return svg("path", { d: `M${x} ${y - 7}l7 7-7 7-7-7z`, class: `ponto cor-${p.tambem === "raiz" ? 3 : 2}` });
+    return svg("circle", { cx: x, cy: y, r: 5.5, class: p.tipo === "corte" ? "ponto vazado" : "ponto cor-3" });
   });
 
   const numeros = [];
@@ -69,7 +71,7 @@ function desenharParabola(corpo, valores) {
   const imagem = quadro(L, A, `Parábola com a abertura para ${paraCima ? "cima" : "baixo"}. ${legenda.map((l) => l.join(" ")).join("; ")}.`,
     svg("g", { class: "malha" }, ...grade),
     svg("path", { d: `M${margem} ${oy}H${L - margem}M${ox} ${margem}V${A - margem}`, class: "eixo" }),
-    svg("path", { d: `M${ponto(inicio)}Q${ponto(controle)} ${ponto(fim)}`, class: "curva" }),
+    svg("path", { d: `M${ponto(inicio)}Q${ponto(controle)} ${ponto(fim)}`, class: "curva cor-1" }),
     svg("g", { class: "numeros" }, ...numeros), ...sinais, ...nomes);
   return criar("figure", "grafico", imagem, criar("figcaption", "",
     ...legenda.flatMap(([nome, texto], i) => [i ? "; " : "", criar("strong", "", nome), ` ${texto}`])));
@@ -77,7 +79,8 @@ function desenharParabola(corpo, valores) {
 
 /* ---------- funções ---------- */
 
-const TRACOS = ["curva", "curva segunda", "curva terceira"];
+// A 1ª curva é azul; a 2ª, laranja; a 3ª, verde. Uma curva pode pedir outra cor em "cor".
+const traco = ({ cor }, i) => `${["curva", "curva segunda", "curva terceira"][i]} cor-${cor ?? i + 1}`;
 const amostra = (classe) => svg("svg", { viewBox: "0 0 34 10", class: "amostra", "aria-hidden": "true" }, svg("path", { d: "M1 5H33", class: classe }));
 
 function desenharFuncao(rota, corpo, valores) {
@@ -116,9 +119,13 @@ function desenharFuncao(rota, corpo, valores) {
   const sinais = g.pontos.map((p) => {
     const [x, y] = [px(p.x), py(p.y)];
     const lugares = [[-16, -12], [16, -12], [16, 24], [-16, 24], [0, -16], [0, 28], [22, -6], [-22, -6], [22, 18], [-22, 18]];
-    const [dx, dy] = lugares.find(([a, b]) => cabe(x + a, y + b, p.nome, 9, true)) ?? lugares.find(([a, b]) => cabe(x + a, y + b, p.nome, 9)) ?? lugares[0];
+    // Entre pontos vizinhos, o nome precisa ficar mais perto do seu do que dos outros. Fugir da curva vem depois.
+    const distancia = (q, a, b) => Math.hypot(x + a - px(q.x), y + b - 5 - py(q.y));
+    const seus = lugares.filter(([a, b]) => g.pontos.every((q) => q === p || distancia(p, a, b) < distancia(q, a, b) - 2));
+    const achar = (opcoes, longeDaCurva) => opcoes.find(([a, b]) => cabe(x + a, y + b, p.nome, 9, longeDaCurva));
+    const [dx, dy] = achar(seus, true) ?? achar(seus, false) ?? achar(lugares, true) ?? achar(lugares, false) ?? lugares[0];
     nomes.push(svg("text", { x: x + dx, y: y + dy, class: "nome" }, p.nome));
-    return svg("circle", { cx: x, cy: y, r: 5.5, class: p.vazado ? "ponto vazado" : "ponto" });
+    return svg("circle", { cx: x, cy: y, r: 5.5, class: `ponto${p.vazado ? " vazado" : ""}${p.cor ? ` cor-${p.cor}` : ""}` });
   });
 
   const numeros = [];
@@ -142,52 +149,24 @@ function desenharFuncao(rota, corpo, valores) {
   const eixos = [dentro(0, g.y) && `M${margem} ${oy}H${L - margem}`, dentro(0, g.x) && `M${ox} ${margem}V${A - margem}`].filter(Boolean).join("");
   const lista = new Intl.ListFormat("pt-BR");
   const legenda = [
-    ...(g.curvas.length > 1 ? [criar("p", "", ...g.curvas.map(({ nome }, i) => criar("span", "item", amostra(TRACOS[i]), ` ${nome} `)))] : []),
+    ...(g.curvas.length > 1 ? [criar("p", "", ...g.curvas.map((c, i) => criar("span", "item", amostra(traco(c, i)), ` ${c.nome} `)))] : []),
     ...(g.pontos.length ? [criar("p", "", ...g.pontos.flatMap((p, i) => [i ? "; " : "", criar("strong", "", p.nome), ` (${curto(p.x)}; ${curto(p.y)}): ${lista.format(p.papeis)}`]))] : []),
     ...(g.notas.length ? [criar("p", "", g.notas.join(" "))] : []),
   ];
+  const curvas = g.curvas.map((c, i) => svg("path", { d: caminho(c.trechos), class: traco(c, i) }));
   const imagem = quadro(L, A, `Gráfico de ${lista.format(g.curvas.map((c) => c.nome))}. ${legenda.map((l) => l.textContent.trim()).join(" ")}`,
     svg("defs", {}, svg("clipPath", { id: recorte }, svg("rect", { x: margem, y: margem, width: L - 2 * margem, height: A - 2 * margem }))),
     svg("g", { class: "malha" }, ...grade),
     svg("path", { d: eixos, class: "eixo" }),
-    ...g.verticais.map(({ em }) => svg("path", { d: `M${px(em)} ${margem}V${A - margem}`, class: "traco escondido" })),
-    ...g.horizontais.map(({ em }) => svg("path", { d: `M${margem} ${py(em)}H${L - margem}`, class: "traco escondido" })),
+    ...g.verticais.map(({ em, cor }) => svg("path", { d: `M${px(em)} ${margem}V${A - margem}`, class: `traco escondido${cor ? ` cor-${cor}` : ""}` })),
+    ...g.horizontais.map(({ em, cor }) => svg("path", { d: `M${margem} ${py(em)}H${L - margem}`, class: `traco escondido${cor ? ` cor-${cor}` : ""}` })),
     ...g.auxiliares.map((s) => svg("path", { d: caminho([s]), class: "traco escondido" })),
-    ...(g.solucao ?? []).map(([a, b]) => svg("path", { d: `M${px(a)} ${oy}H${px(b)}`, class: "solucao" })),
-    svg("g", { "clip-path": `url(#${recorte})` }, ...g.curvas.map(({ trechos }, i) => svg("path", { d: caminho(trechos), class: TRACOS[i] })).reverse()),
+    ...(g.solucao ?? []).map(([a, b]) => svg("path", { d: `M${px(a)} ${oy}H${px(b)}`, class: "solucao cor-3" })),
+    // A 1ª curva fica por cima, a não ser em retas iguais: ali, a tracejada precisa aparecer sobre a cheia.
+    svg("g", { "clip-path": `url(#${recorte})` }, ...(g.segundaPorCima ? curvas : curvas.reverse())),
     svg("g", { class: "numeros" }, ...numeros, ...nomesDosEixos),
     ...(g.textos ?? []).map(({ x, y, texto }) => svg("text", { x: px(x), y: py(y) + 5 }, texto)), ...sinais, ...nomes);
   return criar("figure", "grafico", imagem, criar("figcaption", "", ...legenda));
-}
-
-/* ---------- ciclo trigonométrico ---------- */
-
-function desenharCiclo(_, { seno, cosseno, principal }) {
-  const [L, A, R] = telaEstreita() ? [360, 320, 105] : [600, 380, 135];
-  const [cx, cy] = [L / 2, A / 2];
-  const [x, y] = [cx + R * cosseno, cy - R * seno];
-  const r = R * 0.2;
-  const angulo = (principal * Math.PI) / 180;
-  // O valor do ângulo fica perto do começo do arco, no lado em que não estão os nomes "sen" e "cos" de cada quadrante.
-  const meio = principal <= 90 ? Math.min(angulo / 2, Math.PI / 9) : principal <= 180 ? -Math.PI / 7 : principal <= 270 ? Math.PI / 9 : Math.PI / 3;
-  const longe = r * 1.9 + 8;
-  const [direita, acima] = [cosseno >= 0 ? 1 : -1, seno >= 0 ? 1 : -1];
-  const partes = [
-    svg("circle", { cx, cy, r: R, class: "contorno" }),
-    svg("path", { d: `M${cx - R - 24} ${cy}H${cx + R + 24}M${cx} ${cy - R - 24}V${cy + R + 24}`, class: "eixo" }),
-    svg("path", { d: `M${x} ${y}V${cy}M${x} ${y}H${cx}`, class: "traco escondido" }),
-    // As partes grossas dos eixos são o cosseno (deitado) e o seno (em pé).
-    svg("path", { d: `M${cx} ${cy}H${x}M${cx} ${cy}V${y}`, class: "solucao" }),
-    svg("path", { d: `M${cx} ${cy}L${x} ${y}`, class: "traco" }),
-    ...(principal ? [svg("path", { d: `M${cx + r} ${cy}A${r} ${r} 0 ${principal > 180 ? 1 : 0} 0 ${cx + r * Math.cos(angulo)} ${cy - r * Math.sin(angulo)}`, class: "traco" }),
-      svg("text", { x: cx + longe * Math.cos(meio), y: cy - longe * Math.sin(meio) + 5 }, `${curto(principal)}°`)] : []),
-    svg("circle", { cx: x, cy: y, r: 5.5, class: "ponto" }),
-    svg("text", { x: x + direita * 16, y: y - acima * 12 + (acima < 0 ? 10 : 0), class: "nome" }, "P"),
-  ];
-  if (Math.abs(cosseno) > 0.15) partes.push(svg("text", { x: (cx + x) / 2, y: cy + (acima > 0 ? 22 : -12) }, "cos"));
-  if (Math.abs(seno) > 0.15) partes.push(svg("text", { x: cx - direita * 22, y: (cy + y) / 2 + 5 }, "sen"));
-  return criar("figure", "grafico", quadro(L, A, `Ciclo trigonométrico com o ângulo de ${curto(principal)}°. Cosseno ${curto(cosseno)} e seno ${curto(seno)}.`, ...partes),
-    criar("figcaption", "", criar("strong", "", "P"), ` (${curto(cosseno)}; ${curto(seno)}): o cosseno é a distância na horizontal, e o seno, na vertical.`));
 }
 
 /* ---------- estatística ---------- */
@@ -218,13 +197,13 @@ function desenharLinhas(_, { linhas, media }) {
     const x = px(g.media);
     const nome = `média ${curto(media)}`;
     const meia = nome.length * 4 + 6;
-    partes.push(svg("path", { d: `M${x} ${cima - 6}V${py(0)}`, class: "traco escondido media" }),
+    partes.push(svg("path", { d: `M${x} ${cima - 6}V${py(0)}`, class: "traco escondido media cor-2" }),
       svg("text", { x: Math.min(Math.max(x, esquerda + meia), L - meia), y: 20, class: "nome-media" }, nome));
     legenda.push("A linha tracejada é a média.");
   } else legenda.push("Os espaços entre os pontos não seguem a escala, porque há valores muito distantes.");
   // A linha e os pontos ficam por cima da média.
-  partes.push(svg("path", { d: `M${g.pontos.map(({ x, altura }) => `${px(x)} ${py(altura)}`).join("L")}`, class: "traco" }),
-    ...g.pontos.map(({ x, altura }) => svg("circle", { cx: px(x), cy: py(altura), r: g.pontos.length > 30 ? 2.5 : 4.5, class: "ponto-linha" })));
+  partes.push(svg("path", { d: `M${g.pontos.map(({ x, altura }) => `${px(x)} ${py(altura)}`).join("L")}`, class: "traco cor-1" }),
+    ...g.pontos.map(({ x, altura }) => svg("circle", { cx: px(x), cy: py(altura), r: g.pontos.length > 30 ? 2.5 : 4.5, class: "ponto-linha cor-1" })));
   const descricao = linhas.slice(0, 20).map(([v, f]) => `${curto(v)}: ${curto(f)}`).join("; ");
   return criar("figure", "grafico", quadro(L, A, `Gráfico de linhas. ${descricao}. Média ${curto(media)}.`, ...partes),
     criar("figcaption", "", legenda.join(" ")));
@@ -279,7 +258,7 @@ function desenharConjuntos(_, { diagrama: dados }) {
   const pintura = svg("g", { class: "pintura" });
   const descricao = Object.entries(dados.regioes).map(([regiao, itens]) => `só em ${[...regiao].join(" e ")}: ${itens.map(rotular).join(", ") || "vazio"}`).join("; ");
   const imagem = quadro(L, A, `Diagrama de Venn. ${descricao}.`, svg("defs", {}, ...defs), pintura,
-    ...nomes.map((n) => forma(n, { class: "contorno" })),
+    ...nomes.map((n, i) => forma(n, { class: `contorno cor-${i + 1}` })),
     ...nomes.map((n) => svg("text", { x: desenho.nomes[n][0], y: desenho.nomes[n][1], class: "conjunto" }, n)), ...textos);
 
   const legenda = criar("figcaption", "", "Escolha uma operação para pintar a região.");
@@ -316,7 +295,8 @@ function desenharFigura(corpo) {
   const afastar = { baixo: [0, 22, "middle"], cima: [0, -9, "middle"], direita: [10, 5, "start"], diagonal: [12, 18, "start"], dentro_direita: [8, 2, "start"], dentro_esquerda: [-8, 0, "end"], inclinado: [-10, -3, "end"], inclinado_direita: [10, -3, "start"], esquerda_do_vertice: [-10, 5, "end"], esquerda: [-10, 5, "end"], centro: [0, 5, "middle"] };
 
   const partes = desenho.partes.map((p) => {
-    const classe = p.tracejada ? "traco escondido" : "traco";
+    const cor = p.cor ? ` cor-${p.cor} destaque` : "";
+    const classe = `${p.tracejada ? "traco escondido" : "traco"}${cor}`;
     if (p.tipo === "poligono") return svg("polygon", { points: p.pontos.map(([a, b]) => `${px(a)},${py(b)}`).join(" "), class: p.classe ?? (desenho.plana ? "traco cheio" : "traco") });
     if (p.tipo === "linha") return svg("path", { d: `M${p.pontos.map(([a, b]) => `${px(a)} ${py(b)}`).join("L")}`, class: p.pontos.length > 2 ? "traco sem-fundo" : classe });
     if (p.tipo === "setor") {
@@ -328,7 +308,7 @@ function desenharFigura(corpo) {
       const inicio = p.inicio ?? 0;
       const fim = em(inicio + graus);
       const arco = `${em(inicio)}A${r} ${r} 0 ${graus > 180 ? 1 : 0} 0 ${fim}`;
-      return svg("path", p.marca ? { d: `M${arco}`, class: "traco" } : { d: `M${cx} ${cy}L${arco}Z`, class: "traco fatia" });
+      return svg("path", p.marca ? { d: `M${arco}`, class: `traco${cor}` } : { d: `M${cx} ${cy}L${arco}Z`, class: `traco fatia${cor}` });
     }
     if (p.tipo === "ponto") return svg("circle", { cx: px(p.x), cy: py(p.y), r: 3.5, class: "ponto" });
     if (p.tipo === "texto") {

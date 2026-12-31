@@ -6,7 +6,7 @@ API em Python que resolve cálculos do ensino médio brasileiro e explica cada p
 
 São 166 cálculos. As rotas seguem o formato `POST /materia/calculo` e estão documentadas em `/docs`.
 
-Os grupos seguem os subtítulos dos objetos de conhecimento da matriz de referência do ENEM. A tela inicial também tem uma calculadora simples e um conversor de números e unidades.
+Os grupos seguem os subtítulos dos objetos de conhecimento da matriz de referência do ENEM. A tela inicial também tem uma calculadora padrão e científica, um conversor de números e unidades e um sumário com busca. Há modo claro e escuro.
 
 ### Matemática
 

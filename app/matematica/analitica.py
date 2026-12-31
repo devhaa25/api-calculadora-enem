@@ -78,7 +78,10 @@ def resolver_retas(a1: Numero, b1: Numero, c1: Numero, a2: Numero, b2: Numero, c
         formula="D = a₁·b₂ - a₂·b₁; perpendiculares quando a₁·a₂ + b₁·b₂ = 0",
         dados={"reta 1": _reta(fa1, fb1, fc1), "reta 2": _reta(fa2, fb2, fc2)},
         passos=passos,
-        explicacao="O ponto de encontro atende às duas equações ao mesmo tempo, por isso é a solução do sistema formado por elas.",
+        explicacao={
+            "paralelas": "Nenhum ponto está nas duas retas, por isso o sistema formado pelas duas equações não tem solução.",
+            "coincidentes": "Todo ponto de uma está na outra, por isso o sistema formado pelas duas equações tem infinitas soluções.",
+        }.get(posicao, "O ponto de encontro atende às duas equações ao mesmo tempo, por isso é a solução do sistema formado por elas."),
         valores=valores,
     )
 
@@ -224,7 +227,7 @@ def resolver_conica(
         no_x, maior = a >= b, max(a, b)
         c2 = abs(fa2 - fb2)
         conta = (
-            f"O maior semieixo está no eixo {'x' if no_x else 'y'}: "
+            ("Os dois semieixos são iguais: " if a == b else f"O maior semieixo está no eixo {'x' if no_x else 'y'}: ") +
             f"c² = {numero(max(fa2, fb2))} - {numero(min(fa2, fb2))} = {numero(c2)}"
         )
         nome, sinal = "Elipse", "+"
@@ -253,7 +256,7 @@ def resolver_conica(
         materia="matematica",
         titulo=nome,
         resultado=f"Focos: {' e '.join(focos)}; excentricidade = {numero(exc)}",
-        formula=f"x² / a² {sinal} y² / b² = 1; " + ("c² = a² + b²" if curva == "hiperbole" else "c² = a² - b², com a > b"),
+        formula=f"x² / a² {sinal} y² / b² = 1; " + ("c² = a² + b²" if curva == "hiperbole" else "c² = a² - b²" if no_x else "c² = b² - a², porque b > a"),
         dados={"a": numero(a), "b": numero(b)},
         passos=passos,
         explicacao=explicacao,

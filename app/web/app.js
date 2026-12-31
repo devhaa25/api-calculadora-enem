@@ -1,3 +1,4 @@
+import { montarAnimacao } from "./animacao.js";
 import { arredondar, arredondarFim } from "./arredondar.js";
 import { criarConjuntos } from "./conjuntos.js";
 import { criarDivisao } from "./divisao.js";
@@ -8,10 +9,14 @@ import { criarLista } from "./lista.js";
 import { montarModelo } from "./modelo.js";
 import { escreverNumero, lerLista, lerNumero } from "./numeros.js";
 import { criarEstatistica } from "./estatistica.js";
+import { criarPainel } from "./explorar.js";
 import { criarFormulaPreenchivel } from "./preencher.js";
 import { criarProporcao } from "./proporcao.js";
 import { criarVariacoes } from "./variacoes.js";
 import { criarPolinomio } from "./polinomio.js";
+import { subscreverResposta, subscreverTextos } from "./quimica.js";
+import { escolhaPrincipal, montarSumario } from "./sumario.js";
+import { criarTabela } from "./tabela.js";
 import { ehNome, nomearResposta, separarLinhas } from "./variavel.js";
 
 const $ = (id) => document.getElementById(id);
@@ -34,7 +39,7 @@ function criar(tag, atributos = {}, ...filhos) {
 
 // Cada campo devolve { nome, el, ler, escrever }. ler() devolve undefined se estiver vazio.
 function criarCampo(def) {
-  const proprios = { quantidades: criarQuantidades, matriz: criarMatriz, par_de_matrizes: criarParDeMatrizes, sistema: criarSistema, proporcao: criarProporcao, divisao: criarDivisao, variacoes: criarVariacoes, polinomio: criarPolinomio, conjuntos: criarConjuntos, estatistica: criarEstatistica };
+  const proprios = { quantidades: criarQuantidades, matriz: criarMatriz, par_de_matrizes: criarParDeMatrizes, sistema: criarSistema, proporcao: criarProporcao, divisao: criarDivisao, variacoes: criarVariacoes, polinomio: criarPolinomio, tabela: criarTabela, conjuntos: criarConjuntos, estatistica: criarEstatistica };
   if (proprios[def.tipo]) return proprios[def.tipo](def);
   if (def.itens) return criarLista(def);
   const id = `campo-${++contador}`;
@@ -205,12 +210,12 @@ function matrizDoResultado({ matriz, nome_matriz }) {
 const avisoArredondado = () => criar("span", { className: "arredondado", title: "O valor foi arredondado para até 2 casas decimais." }, "arredondado");
 
 // Os resultados com π começam em π, e um botão troca para decimal.
-function blocoResultado(r, simples) {
+function blocoResultado(r, simples, exato) {
   const bloco = criar("div");
   const desenhar = (emDecimal) => {
     const texto = emDecimal ? r.resultado_decimal : r.resultado;
     bloco.replaceChildren(...(simples ? separarLinhas(texto) : [texto]).map((linha) => {
-      const { texto: curto, mudou } = arredondar(linha);
+      const { texto: curto, mudou } = exato ? { texto: linha, mudou: false } : arredondar(linha);
       return criar("p", { className: "resultado" }, ...montarFormula(curto), ...(mudou ? [avisoArredondado()] : []));
     }));
     if (!r.resultado_decimal) return;
@@ -231,18 +236,19 @@ function tabelaDeEtapas(etapas) {
     criar("tr", {}, criar("th", { scope: "row" }, nome), criar("td", {}, valor)))));
 }
 
-function mostrarResposta(r, simples, grafico) {
+// exato: o cálculo tem "sem_arredondar" no catálogo, porque todos os algarismos fazem parte da resposta (notação científica).
+function mostrarResposta(r, simples, grafico, exato = false) {
   const linhas = (texto, className) => (simples ? separarLinhas(texto) : [texto])
     .map((linha) => criar("p", { className }, ...montarFormula(linha)));
   const dados = Object.entries(r.dados).map(([k, v]) => `${k} = ${v}`).join("; ");
   // Em conjuntos, o diagrama é a resposta: a lista só aparece quando ele não é desenhado (5 ou 6 conjuntos).
   const { legenda } = r.valores;
   const partes = legenda ? [
-    ...(grafico?.querySelector("svg") ? [] : [blocoResultado(r, simples)]),
+    ...(grafico?.querySelector("svg") ? [] : [blocoResultado(r, simples, exato)]),
     ...(grafico ? [grafico] : []),
   ] : [
     // Nas operações com matrizes, a matriz desenhada é o próprio resultado.
-    ...(r.valores.matriz && r.valores.determinante === undefined ? [] : [blocoResultado(r, simples)]),
+    ...(r.valores.matriz && r.valores.determinante === undefined ? [] : [blocoResultado(r, simples, exato)]),
     ...(r.valores.matriz ? [matrizDoResultado(r.valores)] : []),
     ...(simples ? [] : [criar("p", { className: "dados" }, "Dados: ", ...montarFormula(dados))]),
     ...(grafico ? [grafico] : []),
@@ -255,7 +261,7 @@ function mostrarResposta(r, simples, grafico) {
       ...legenda.map(([simbolo, texto]) => criar("p", { className: "texto" }, criar("strong", {}, `${simbolo}:`), ` ${texto}`)));
   } else {
     partes.push(criar("h3", {}, "Passo a passo"),
-      criar("ol", { className: "passos" }, ...r.passos.map((p) => criar("li", {}, ...montarFormula(arredondarFim(p))))));
+      criar("ol", { className: "passos" }, ...r.passos.map((p) => criar("li", {}, ...montarFormula(exato ? p : arredondarFim(p))))));
   }
   if (r.valores.quadro) partes.push(criar("h3", {}, "Quadro de Punnett"), quadroDePunnett(r.valores));
   if (!legenda) partes.push(criar("h3", {}, "Entenda"), criar("p", { className: "texto" }, ...montarFormula(r.explicacao)));
@@ -269,13 +275,16 @@ const mostrarErro = (mensagem) => $("resposta").replaceChildren(criar("p", { cla
 const endereco = (materia, calculo) => `#${materia.id}/${calculo.rota}`;
 
 function abrir() {
-  const [idMateria, rota] = location.hash.slice(1).split("/");
+  // #matéria/cálculo/opção; a opção é a do seletor principal, como em #matematica/geometria-plana/losango.
+  const [idMateria, rota, opcao] = location.hash.slice(1).split("/");
   const materia = materias.find((m) => m.id === idMateria);
-  $("inicio").hidden = Boolean(materia);
+  const noSumario = idMateria === "sumario";
+  $("inicio").hidden = Boolean(materia) || noSumario;
   $("area").hidden = !materia;
+  $("sumario").hidden = !noSumario;
   if (!materia) {
     atual = undefined;
-    document.title = "Calculadora Ensino Médio";
+    document.title = noSumario ? "Sumário | Calculadora Ensino Médio" : "Calculadora Ensino Médio";
     return;
   }
   const calculo = materia.calculos.find((c) => c.rota === rota) ?? materia.calculos[0];
@@ -302,12 +311,18 @@ function abrir() {
     criar("optgroup", { label: curto(grupo) }, ...calculos.map((c) =>
       criar("option", { value: endereco(materia, c), selected: c === calculo }, c.titulo)))));
   $("seletor").value = endereco(materia, calculo);
+  // Anterior e próximo, na ordem do sumário.
+  const ordem = [...grupos.values()].flat();
+  const lugar = ordem.indexOf(calculo);
+  const vizinho = (outro, rotulo, classe) => outro
+    ? [criar("a", { href: endereco(materia, outro), className: classe }, criar("small", {}, rotulo), criar("strong", {}, outro.titulo))] : [];
+  $("vizinhos").replaceChildren(...vizinho(ordem[lugar - 1], "← Anterior", "anterior"), ...vizinho(ordem[lugar + 1], "Próximo →", "proximo"));
   $("titulo").textContent = calculo.titulo;
   $("resposta").replaceChildren();
-  montarFormulario(calculo);
+  montarFormulario(calculo, opcao);
 }
 
-function montarFormulario(calculo) {
+function montarFormulario(calculo, opcao) {
   const campos = calculo.campos.map(criarCampo);
   // Campos com "quando" só aparecem para certas opções, como o raio no círculo.
   const valorDe = (nome) => campos.find((c) => c.nome === nome).ler();
@@ -320,11 +335,17 @@ function montarFormulario(calculo) {
   });
   const preencher = (valores) => {
     calculo.campos.forEach((def, i) => campos[i].escrever(def.nomes ? valores : valores[def.nome] ?? def.padrao));
+    seguirEquacao();
     atualizarVisiveis();
     atualizarModelo();
     atualizarTextos();
     atualizarGenerico();
+    atualizarAnimacao();
   };
+  // Listas com um espaço para cada substância da equação química.
+  const seguirEquacao = () => calculo.campos.forEach((def, i) => {
+    if (def.da_equacao) campos[i].seguirEquacao(campos.find((c) => c.nome === def.da_equacao));
+  });
 
   // Com "na_formula", os números são digitados na própria fórmula, e não em caixas abaixo dela.
   const naFormula = campos.filter((c, i) => calculo.na_formula && calculo.campos[i].tipo === "numero");
@@ -359,8 +380,15 @@ function montarFormulario(calculo) {
       ...montarFormula(instrucao, { trocar: () => [criar("strong", {}, comVariavel?.variavel() ?? "x")] }),
       aceitaNome ? "\nNo valor que você procura, você também pode digitar um nome, como x." : "");
   };
-  formulario.oninput = () => { atualizarModelo(); atualizarTextos(); };
-  formulario.onchange = () => { atualizarVisiveis(); atualizarModelo(); atualizarTextos(); atualizarGenerico(); };
+  // O vídeo pode valer só para algumas opções, como a prova de Pitágoras.
+  $("animacao").replaceChildren(...(calculo.animacao ? [montarAnimacao(calculo.animacao)] : []));
+  const atualizarAnimacao = () => {
+    const quando = calculo.animacao?.quando;
+    $("animacao").hidden = !calculo.animacao || Boolean(quando && !quando.valores.includes(valorDe(quando.campo)));
+  };
+  formulario.oninput = () => { seguirEquacao(); atualizarModelo(); atualizarTextos(); };
+  // O painel "E se…?" parte dos valores da última conta: ele some quando o aluno muda o formulário.
+  formulario.onchange = () => { $("explorar").replaceChildren(); atualizarVisiveis(); atualizarModelo(); atualizarTextos(); atualizarGenerico(); atualizarAnimacao(); };
   campos.forEach((c) => {
     c.el.addEventListener("focusin", () => { emFoco = c.nome; destacar(); });
     c.el.addEventListener("focusout", () => { emFoco = undefined; destacar(); });
@@ -394,7 +422,9 @@ function montarFormulario(calculo) {
   elementos.splice(posicao, 0, moldura);
   formulario.replaceChildren(...elementos,
     ...(preenchivel ? [preenchivel.el] : []), criar("div", { className: "botoes largo" }, calcular, exemplo, limpar));
-  preencher({});
+  const escolha = escolhaPrincipal(calculo);
+  const existe = [...(escolha?.opcoes ?? []), ...(escolha?.botoes ?? [])].some(([valor]) => valor === opcao);
+  preencher(existe ? { [escolha.nome]: opcao } : {});
   formulario.onsubmit = (evento) => {
     evento.preventDefault();
     enviar(campos, calcular);
@@ -436,6 +466,48 @@ async function enviar(campos, botao) {
   const nomeados = visiveis.filter((c) => c.nomeDado?.()).map((c) => ({ simbolos: c.simbolos, nome: c.nomeDado() }));
 
   botao.disabled = true;
+  $("resposta").style.minHeight = "";
+  const deuCerto = await calcularEMostrar(pedido, corpo, nomeados);
+  botao.disabled = false;
+  if (pedido !== atual) return;
+  const painel = deuCerto && criarPainel(pedido.calculo.rota, corpo, letrasDe(visiveis, pedido.calculo),
+    refazerAoMudar(pedido, corpo, nomeados, visiveis));
+  $("explorar").replaceChildren(...(painel ? [painel] : []));
+}
+
+// { campo: letra }: a da fórmula em que o aluno digita ou, sem ela, o rótulo do campo.
+function letrasDe(campos, calculo) {
+  return Object.fromEntries(campos.filter((c) => c.nome).map((c) => {
+    const def = calculo.campos.find((d) => d.nome === c.nome);
+    return [c.nome, c.entrada?.placeholder || def.rotulo];
+  }));
+}
+
+// Cada movimento do painel muda o campo do formulário e refaz a conta. Só um pedido por vez vai ao servidor:
+// enquanto ele não volta, vale apenas o último movimento.
+function refazerAoMudar(pedido, corpo, nomeados, campos) {
+  let ocupado = false;
+  let mudou = false;
+  return async (nome, valor) => {
+    corpo[nome] = valor;
+    const campo = campos.find((c) => c.nome === nome);
+    campo.escrever(valor);
+    campo.entrada.dispatchEvent(new Event("input", { bubbles: true }));
+    mudou = true;
+    if (ocupado) return;
+    ocupado = true;
+    // A altura fica reservada, para a página não pular se a resposta encolher.
+    $("resposta").style.minHeight = `${$("resposta").offsetHeight}px`;
+    while (mudou && pedido === atual) {
+      mudou = false;
+      await calcularEMostrar(pedido, corpo, nomeados);
+    }
+    ocupado = false;
+  };
+}
+
+// Devolve true quando a API respondeu com um resultado.
+async function calcularEMostrar(pedido, corpo, nomeados) {
   try {
     const r = await fetch(`/${pedido.materia.id}/${pedido.calculo.rota}`, {
       method: "POST",
@@ -443,16 +515,20 @@ async function enviar(campos, botao) {
       body: JSON.stringify(corpo),
     });
     const conteudo = await r.json();
-    if (pedido !== atual) return; // o aluno já trocou de cálculo
+    if (pedido !== atual) return false; // o aluno já trocou de cálculo
     if (r.ok) {
       const grafico = desenharGrafico(pedido.calculo.rota, corpo, conteudo.valores);
-      mostrarResposta(nomearResposta(conteudo, nomeados), pedido.calculo.formato === "simples", grafico);
-    } else mostrarErro(conteudo.erro ?? "Não foi possível calcular. Confira os dados.");
+      const emQuimica = pedido.materia.id === "quimica";
+      const resposta = nomearResposta(conteudo, nomeados);
+      mostrarResposta(emQuimica ? subscreverResposta(resposta) : resposta, pedido.calculo.formato === "simples",
+        emQuimica && grafico ? subscreverTextos(grafico) : grafico, pedido.calculo.sem_arredondar);
+      return true;
+    }
+    mostrarErro(conteudo.erro ?? "Não foi possível calcular. Confira os dados.");
   } catch {
     if (pedido === atual) mostrarErro("Não foi possível falar com o servidor. Verifique se ele está ligado e tente de novo.");
-  } finally {
-    botao.disabled = false;
   }
+  return false;
 }
 
 $("seletor").addEventListener("change", (e) => { location.hash = e.target.value; });
@@ -460,7 +536,8 @@ addEventListener("hashchange", abrir);
 try {
   materias = await (await fetch("calculos.json")).json();
   $("areas").replaceChildren(...materias.map((m) =>
-    criar("a", { href: endereco(m, m.calculos[0]) }, criar("strong", {}, m.sigla), criar("span", {}, m.nome), criar("small", {}, m.descricao))));
+    criar("a", { href: endereco(m, m.calculos[0]) }, criar("strong", {}, m.sigla), criar("span", {}, m.nome))));
+  montarSumario(materias, { busca: $("procurar"), atalhos: $("atalhos"), contagem: $("contagem"), lista: $("capitulos") });
   abrir();
 } catch {
   $("falha").textContent = "Não foi possível carregar a calculadora. Atualize a página.";

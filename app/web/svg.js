@@ -19,7 +19,7 @@ export const telaEstreita = () => matchMedia("(max-width: 46rem)").matches;
 export const quadro = (largura, altura, descricao, ...filhos) =>
   svg("svg", { viewBox: `0 0 ${largura} ${altura}`, role: "img", "aria-label": descricao }, ...filhos);
 
-// Barras deitadas, para comparar partes ou chances. itens: [{ nome, valor, texto }]; valor em qualquer unidade, sem negativos.
+// Barras deitadas, para comparar partes ou chances. itens: [{ nome, valor, texto, cor }]; valor em qualquer unidade, sem negativos. cor: de 1 a 5, como em estilo.css.
 export function barras(itens, descricao, legenda) {
   const L = telaEstreita() ? 360 : 600;
   const [alto, margem] = [34, 14];
@@ -28,11 +28,11 @@ export function barras(itens, descricao, legenda) {
   const fim = L - margem - Math.max(...itens.map((i) => i.texto.length)) * 9 - 8;
   const maior = Math.max(...itens.map((i) => i.valor)) || 1;
   const A = 2 * margem + itens.length * alto;
-  const partes = itens.flatMap(({ nome, valor, texto }, i) => {
+  const partes = itens.flatMap(({ nome, valor, texto, cor = 1 }, i) => {
     const y = margem + i * alto;
     const largura = ((fim - inicio) * valor) / maior;
     return [svg("text", { x: inicio - 8, y: y + 22, style: "text-anchor: end" }, nome),
-      svg("rect", { x: inicio, y: y + 5, width: Math.max(largura, 1), height: alto - 10, class: "barra" }),
+      svg("rect", { x: inicio, y: y + 5, width: Math.max(largura, 1), height: alto - 10, class: `barra cor-${cor}` }),
       svg("text", { x: inicio + largura + 8, y: y + 22, style: "text-anchor: start" }, texto)];
   });
   return criar("figure", "grafico", quadro(L, A, `${descricao}. ${itens.map((i) => `${i.nome}: ${i.texto}`).join("; ")}.`, ...partes),

@@ -1,7 +1,7 @@
 """Ciclo trigonométrico e funções seno e cosseno."""
 
 from fractions import Fraction
-from math import cos, floor, pi, radians, sin
+from math import floor, pi, radians, sin
 from typing import Literal
 
 from app.comum.formato import exato, numero, para_float
@@ -42,8 +42,10 @@ def resolver_ciclo(angulo: Numero) -> Resposta:
             4: (360 - principal, f"360° - {exato(principal)}°"),
         }[quadrante]
         conta_ref = f"Redução ao 1º quadrante: {conta}" + ("" if quadrante == 1 else f" = {exato(ref)}°")
-    x = radians(para_float(principal))
-    s, c = round(sin(x), 12) + 0.0, round(cos(x), 12) + 0.0
+    # Pelo ângulo do 1º quadrante, a conta é exata nos eixos e não perde o cosseno perto de 90°. O sinal vem do quadrante.
+    s, c = sin(radians(para_float(ref))), sin(radians(para_float(90 - ref)))
+    s, c = ((round(v, 15) if v > 0.001 else v) for v in (s, c))
+    s, c = (-s if principal > 180 else s) + 0.0, (-c if 90 < principal < 270 else c) + 0.0
     tem_tangente = principal % 180 != 90
     t = s / c if tem_tangente else None
 

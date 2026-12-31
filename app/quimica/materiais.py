@@ -88,9 +88,11 @@ def resolver_formula_ionica(
     x, y = qa // divisor, qc // divisor
     formula = _com_indice(c, x) + _com_indice(a, y)
     nome = f"{nome_a} de {nome_c}"
+    # O nome da IUPAC, quando o usual é outro.
+    oficial = f"; Nome da IUPAC: hidrogenocarbonato de {nome_c}" if anion == "HCO3" else ""
     classe = "base" if anion == "OH" else "óxido" if anion == "O" else "sal"
     return Resposta(
-        materia="quimica", titulo="Fórmula de um composto iônico", resultado=f"Fórmula: {formula}; Nome: {nome}",
+        materia="quimica", titulo="Fórmula de um composto iônico", resultado=f"Fórmula: {formula}; Nome: {nome}{oficial}",
         formula="x·(carga do cátion) = y·(carga do ânion)",
         dados={"cátion": f"{c}{CARGAS[qc]}⁺ ({nome_c})", "ânion": f"{a}{CARGAS[qa]}⁻ ({nome_a})"},
         passos=[
@@ -146,8 +148,9 @@ def resolver_hidrolise(
     ion, k = ("OH⁻", "Ka") if acido else ("H⁺", "Kb")
     kh = 1e-14 / constante
     x = 2 * kh * molaridade / (kh + sqrt(kh * kh + 4 * kh * molaridade))
-    if x < 1e-6:
-        raise ErroCalculo("A hidrólise é tão pequena que o pH fica praticamente igual a 7, o da água pura.")
+    # Abaixo disso, os íons da própria água pesam na conta.
+    if x < 3e-7:
+        raise ErroCalculo("A solução é tão diluída que os íons da própria água passam a contar, e o pH fica perto de 7.")
     p = -log10(x)
     ph = 14 - p if acido else p
     passos = [

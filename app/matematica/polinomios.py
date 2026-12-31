@@ -8,7 +8,7 @@ from pydantic import Field
 
 from app.comum.formato import exato, numero, para_float
 from app.comum.modelos import ErroCalculo, Numero, Resposta
-from app.matematica.texto import fracao, par_exato, polinomio, potencia, raizes_segundo_grau, soma
+from app.matematica.texto import fracao, par_exato, polinomio, potencia, raiz_exata, raiz_simplificada, raizes_segundo_grau, soma
 
 Coeficientes = Annotated[list[Numero], Field(min_length=1, max_length=11)]
 Inteiros = Annotated[list[Annotated[int, Field(ge=-10_000, le=10_000)]], Field(min_length=2, max_length=9)]
@@ -101,6 +101,44 @@ def _raiz_racional(p: list[Fraction]) -> Fraction | None:
     return None
 
 
+def _biquadrada(p: list[Fraction]) -> tuple[list[tuple[float | None, str]], list[str]]:
+    """Raízes de a·x⁴ + b·x² + c, pela troca de x² por y. Sem y real, devolve a lista vazia: as quatro são complexas."""
+    a, b, c = p[0], p[2], p[4]
+    delta = b * b - 4 * a * c
+    passos = [
+        f"Só há x^4, x² e número: a equação é biquadrada. Trocando x² por y: {polinomio([a, b, c], 'y')} = 0",
+        f"Por Bhaskara: Δ = {par_exato(b)}² - 4·{par_exato(a)}·{par_exato(c)} = {exato(delta)}",
+    ]
+    if delta < 0:
+        return [], [*passos, "Δ negativo: não há y real, então as quatro raízes que faltam são complexas"]
+    # y exato (Fraction) quando a raiz de Δ é racional; senão, em decimal.
+    certa = raiz_exata(delta)
+    if certa is None:
+        ys = [y for y, _ in raizes_segundo_grau(a, b, delta)][::-1]
+        passos.append(f"y = {numero(ys[0])} ou y = {numero(ys[1])}")
+    else:
+        ys = sorted({(-b + certa) / (2 * a), (-b - certa) / (2 * a)}, reverse=True)
+        passos.append(" ou ".join(f"y = {exato(y)}" for y in ys) + (", duas vezes" if len(ys) == 1 else ""))
+    raizes = []
+    for y in ys:
+        valor = sqrt(abs(y))
+        if certa is None:
+            dentro, texto = numero(y), numero(valor)
+        else:
+            dentro, texto = exato(y), raiz_simplificada(abs(y))
+        decimal = f", com {texto} = {numero(valor)}" if "√" in texto else ""
+        if y < 0:
+            i = "i" if texto == "1" else f"({texto})·i" if "/" in texto else f"{texto}·i" if "√" in texto else f"{texto}i"
+            novas = [(None, i), (None, f"-{i}")]
+            comeco = f"x² = {dentro}, que é negativo e dá raízes complexas"
+        else:
+            novas = [(valor, texto), (-valor, f"-{texto}")]
+            comeco = f"x² = {dentro}"
+        passos.append(f"{comeco}: x = {novas[0][1]} ou x = {novas[1][1]}{decimal}")
+        raizes += novas * (2 if len(ys) == 1 else 1)
+    return raizes, passos
+
+
 def resolver_raizes(coeficientes: Inteiros) -> Resposta:
     """Acha as raízes racionais, baixa o grau e termina com Bhaskara."""
     original = p = _sem_zeros([Fraction(c) for c in coeficientes])
@@ -120,7 +158,7 @@ def resolver_raizes(coeficientes: Inteiros) -> Resposta:
         # Dividir pelo denominador da raiz mantém os coeficientes inteiros, sem mudar as raízes.
         p = [c / r.denominator for c in _briot_ruffini(p, r)[:-1]]
         passos.append(f"Testando as candidatas, x = {exato(r)} é raiz. Por Briot-Ruffini, sobra {polinomio(p)}")
-    completo = True
+    completo, biquadrada = True, False
     if len(p) == 2:
         r = -p[1] / p[0]
         raizes.append((para_float(r), exato(r)))
@@ -143,15 +181,22 @@ def resolver_raizes(coeficientes: Inteiros) -> Resposta:
         raizes += novas
         passos.append(f"x = {novas[0][1]} ou x = {novas[1][1]}")
     elif len(p) > 3:
+        passos.append(f"Nenhuma das candidatas é raiz de {polinomio(p)}: as raízes que faltam não são racionais")
         completo = False
-        passos.append(f"Nenhum divisor é raiz de {polinomio(p)}: as raízes que faltam não são racionais")
+        if len(p) == 5 and p[1] == p[3] == 0:
+            biquadrada = True
+            novas, contas = _biquadrada(p)
+            raizes += novas
+            passos += contas
+            completo = bool(novas)
     resultado = "; ".join(f"x{indice(i)} = {t}" for i, (_, t) in enumerate(raizes, 1))
     if completo:
         pass
     elif raizes:
-        resultado += f"; As outras {len(p) - 1} raízes não são racionais"
+        resultado += f"; As outras {len(p) - 1} raízes {'são complexas' if biquadrada else 'não são racionais'}"
     else:
-        resultado = "Não há raízes racionais"
+        resultado = "Não há raízes reais" if biquadrada else "Não há raízes racionais"
+    grau = len(original) - 1
     return Resposta(
         materia="matematica",
         titulo="Raízes de um polinômio",
@@ -160,9 +205,9 @@ def resolver_raizes(coeficientes: Inteiros) -> Resposta:
         dados={"P(x)": polinomio(original)},
         passos=passos,
         explicacao=(
-            f"Um polinômio de grau {len(original) - 1} tem {len(original) - 1} raiz(es), contando as repetidas e as complexas. "
+            f"Um polinômio de grau {grau} tem {grau} {'raiz' if grau == 1 else 'raízes, contando as repetidas e as complexas'}. "
             "Cada raiz encontrada permite dividir o polinômio e baixar o grau em 1."
-            + ("" if completo else " Achar as raízes não racionais de um polinômio de grau 3 ou maior exige métodos que não são do ensino médio.")
+            + ("" if completo or biquadrada else " Esta calculadora só acha as raízes racionais, as que saem por Bhaskara e as das equações biquadradas (x^4, x² e número).")
         ),
         valores={"raizes": [v for v, _ in raizes if v is not None], "textos": [t for _, t in raizes], "completo": completo},
     )

@@ -80,7 +80,7 @@ console.log(JSON.stringify(casos.map((teclas) => {
 """
 
 
-@pytest.mark.parametrize("arquivo", ["simples.js", "expressao.js", "simples.css", "calculadora.png"])
+@pytest.mark.parametrize("arquivo", ["simples.js", "expressao.js", "simples.css"])
 def test_arquivos_servidos(arquivo):
     assert cliente.get(f"/{arquivo}").status_code == 200
 

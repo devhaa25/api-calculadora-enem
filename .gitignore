@@ -4,3 +4,9 @@ __pycache__/
 .pytest_cache/
 .env
 .vercel/
+
+# Só no computador: não fazem parte do site nem do repositório público.
+aprender-manim/
+Pendencias
+CLAUDE.md
+app/web/calculadora.png

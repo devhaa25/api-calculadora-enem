@@ -63,7 +63,7 @@ def resolver_segundo_grau(a: Numero, b: Numero, c: Numero, sinal: Sinal) -> Resp
     elif delta == 0:
         r = -fb / (2 * fa)
         raizes, t = [para_float(r)], exato(r)
-        passos.append(f"Δ = 0: raiz única x = {t}; fora dela, a função tem o sinal de a")
+        passos.append(f"Δ = 0: duas raízes iguais, x = {t}; fora delas, a função tem o sinal de a")
         if sinal_de_a:
             solucao = "todo x real" if com_zero else f"todo x real diferente de {t}"
         else:
@@ -120,6 +120,10 @@ def resolver_modular(a: Numero, b: Numero, c: Numero) -> Resposta:
         formula="|a·x + b| = c, então a·x + b = c ou a·x + b = -c",
         dados={"a": exato(fa), "b": exato(fb), "c": exato(fc)},
         passos=passos,
-        explicacao="Dois números opostos estão à mesma distância do zero, por isso há dois casos.",
+        explicacao=(
+            "O módulo é uma distância, e uma distância nunca é negativa." if c < 0
+            else "Só o zero tem módulo igual a zero, por isso há um caso só." if c == 0
+            else "Dois números opostos estão à mesma distância do zero, por isso há dois casos."
+        ),
         valores={"solucoes": [para_float(x) for x in solucoes]},
     )
