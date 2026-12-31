@@ -8,7 +8,7 @@ São 166 cálculos. As rotas seguem o formato `POST /materia/calculo` e estão d
 
 Os grupos seguem os subtítulos dos objetos de conhecimento da matriz de referência do ENEM. A tela inicial também tem uma calculadora padrão e científica, um conversor de números e unidades e um sumário com busca. Há modo claro e escuro.
 
-O protótipo do projeto por agora foi feito quase que inteiramente por IA (como da pra perceber). Ele é apenas para fins de estudo e aprendizado, irei documentar todos os mecanismo e ferramentas que foram utilizadas em: 
+O protótipo do projeto por agora foi feito quase que inteiramente por IA (como da pra perceber). Ele é apenas para fins de estudo e aprendizado, irei documentar todos os mecanismo e ferramentas que foram utilizadas em: [Documentação](DOCUEMENTATION.md)
 
 ### Matemática
 
