@@ -48,6 +48,11 @@ def _contar_parte(parte: str) -> Counter:
     return pilha[0]
 
 
+def indice(texto: str | int) -> str:
+    """Algarismos pequenos e abaixo da linha: SO4 vira SO₄."""
+    return str(texto).translate(str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉"))
+
+
 def normalizar(formula: str) -> str:
     """Remove espaços, troca H₂O por H2O e usa '·' como ponto de hidratação."""
     return "".join(formula.split()).translate(_SUBSCRITOS).replace(".", "·")

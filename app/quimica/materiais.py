@@ -8,6 +8,7 @@ from pydantic import Field
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta
 from app.comum.validacao import exigir_positivos
+from app.quimica.formula import indice
 
 n = numero
 
@@ -19,8 +20,8 @@ def resolver_mistura_gasosa(quantidades: Lista, pressao: Numero) -> Resposta:
     total = sum(quantidades)
     parciais = [q / total * pressao for q in quantidades]
     return Resposta(
-        materia="quimica", titulo="Mistura gasosa", resultado="Pressões parciais: " + "; ".join(f"P{i} = {n(p)} atm" for i, p in enumerate(parciais, 1)),
-        formula="x = n do gás / n total; P do gás = x·P total",
+        materia="quimica", titulo="Mistura gasosa", resultado="; ".join(f"P{indice(i)} = {n(p)} atm" for i, p in enumerate(parciais, 1)),
+        formula="x do gás = n do gás / n total; P do gás = x·P total",
         dados={"mols": "; ".join(map(n, quantidades)), "P total": f"{n(pressao)} atm"},
         passos=[
             f"Total de mols: {' + '.join(map(n, quantidades))} = {n(total)}",
@@ -41,12 +42,12 @@ def resolver_massa_atomica(massas: Lista, abundancias: Lista) -> Resposta:
     media = sum(m * a for m, a in zip(massas, abundancias)) / sum(abundancias)
     return Resposta(
         materia="quimica", titulo="Massa atômica", resultado=f"Massa atômica = {n(media)} u",
-        formula="massa atômica = (A₁·%₁ + A₂·%₂ + …) / 100",
+        formula="Massa atômica = (A₁·%₁ + A₂·%₂ + …) / 100",
         dados={"massas dos isótopos": "; ".join(map(n, massas)), "abundâncias": "; ".join(f"{n(a)}%" for a in abundancias)},
         passos=[
             f"Massa atômica = ({' + '.join(f'{n(m)}·{n(a)}' for m, a in zip(massas, abundancias))}) / {n(sum(abundancias))} = {n(media)} u",
         ],
-        explicacao="Isótopos são átomos do mesmo elemento com números de nêutrons diferentes. A massa atômica da tabela periódica é a média ponderada das massas deles e fica mais perto da do isótopo mais comum.",
+        explicacao="Isótopos são átomos do mesmo elemento com números de nêutrons diferentes. A massa atômica da tabela periódica é a média ponderada das massas deles: quanto mais comum o isótopo, mais ele pesa na conta.",
         valores={"massa_atomica": media},
     )
 
@@ -64,6 +65,10 @@ ANIONS = {
     "PO4": ("PO4", 3, "fosfato"),
 }
 CARGAS = ["", "", "²", "³"]
+
+
+def _escrever_ion(ion: str, carga: int, sinal: str) -> str:
+    return f"{indice(ion)}{CARGAS[carga]}{sinal}"
 
 
 def _com_indice(ion: str, indice: int) -> str:
@@ -85,7 +90,7 @@ def resolver_formula_ionica(
     nome = f"{nome_a} de {nome_c}"
     classe = "base" if anion == "OH" else "óxido" if anion == "O" else "sal"
     return Resposta(
-        materia="quimica", titulo="Fórmula de um composto iônico", resultado=f"{formula}: {nome}",
+        materia="quimica", titulo="Fórmula de um composto iônico", resultado=f"Fórmula: {formula}; Nome: {nome}",
         formula="x·(carga do cátion) = y·(carga do ânion)",
         dados={"cátion": f"{c}{CARGAS[qc]}⁺ ({nome_c})", "ânion": f"{a}{CARGAS[qa]}⁻ ({nome_a})"},
         passos=[
@@ -98,7 +103,10 @@ def resolver_formula_ionica(
             "Na ligação iônica, o metal perde elétrons e o não metal ganha, e os íons de cargas opostas se atraem. A conta garante apenas a neutralidade: "
             "alguns pares, como prata com hidróxido, não formam um composto estável."
         ),
-        valores={"formula": formula, "nome": nome, "cations": x, "anions": y},
+        valores={
+            "formula": formula, "nome": nome, "cations": x, "anions": y,
+            "cation": _escrever_ion(c, qc, "⁺"), "anion": _escrever_ion(a, qa, "⁻"), "carga_cation": qc, "carga_anion": qa,
+        },
     )
 
 
@@ -116,9 +124,9 @@ def resolver_solubilidade(coeficiente: Numero, agua: Numero, soluto: Numero) -> 
     else:
         tipo, corpo, falta = "saturada com corpo de fundo", soluto - maximo, 0.0
         passos.append(f"{n(soluto)} g passa do máximo: ficam no fundo {n(soluto)} - {n(maximo)} = {n(corpo)} g")
-    final = "" if tipo == "saturada" else f"; corpo de fundo = {n(corpo)} g" if corpo else f"; ainda dissolve {n(falta)} g"
+    final = f"; Dissolvido = {n(maximo)} g; Corpo de fundo = {n(corpo)} g" if corpo else f"; Ainda dissolve {n(falta)} g" if falta else ""
     return Resposta(
-        materia="quimica", titulo="Solubilidade", resultado=f"Solução {tipo}{final}", formula="máximo = S·(massa de água) / 100",
+        materia="quimica", titulo="Solubilidade", resultado=f"Solução {tipo}{final}", formula="Máximo dissolvido = S·(massa de água) / 100; Corpo de fundo = soluto - máximo dissolvido",
         dados={"S": f"{n(coeficiente)} g/100 g de água", "água": f"{n(agua)} g", "soluto": f"{n(soluto)} g"}, passos=passos,
         explicacao="O coeficiente de solubilidade depende da temperatura: é o que mostram as curvas de solubilidade. Uma solução supersaturada tem mais soluto dissolvido que o máximo, mas é instável: basta agitar para o excesso se depositar.",
         valores={"maximo": maximo, "corpo_de_fundo": corpo, "ainda_dissolve": falta},
@@ -151,7 +159,7 @@ def resolver_hidrolise(
     if acido:
         passos.append(f"pH = 14 - {n(p)} = {n(ph)}")
     return Resposta(
-        materia="quimica", titulo="Hidrólise de um sal", resultado=f"pH = {n(ph)} (solução {'básica' if acido else 'ácida'})",
+        materia="quimica", titulo="Hidrólise de um sal", resultado=f"pH = {n(ph)}; Solução {'básica' if acido else 'ácida'}",
         formula=f"Kh = Kw / {k}; [{ion}] ≈ √(Kh·ℳ)", dados={k: n(constante), "ℳ": f"{n(molaridade)} mol/L"}, passos=passos,
         explicacao=(
             "Quem é forte define o meio: sal de base forte com ácido fraco, como o bicarbonato de sódio, deixa a água básica; "
@@ -183,7 +191,7 @@ def resolver_energia_de_ativacao(
         nova = com_catalisador - reagentes
         dados["com catalisador"] = f"{n(com_catalisador)} kJ"
         passos.append(f"Com catalisador: Ea = {n(com_catalisador)} - {par(reagentes)} = {n(nova)} kJ. O ΔH não muda")
-        resultado += f"; com catalisador, Ea = {n(nova)} kJ"
+        resultado += f"; Com catalisador: Ea = {n(nova)} kJ"
         valores["ea_catalisada"] = nova
     return Resposta(
         materia="quimica", titulo="Energia de ativação", resultado=resultado, formula="Ea = E complexo - E reagentes; ΔH = E produtos - E reagentes",

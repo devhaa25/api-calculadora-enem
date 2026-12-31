@@ -29,7 +29,7 @@ def resolver_trabalho(forca: float, deslocamento: float, angulo: float = 0, temp
         potencia = trabalho / tempo
         dados["t"] = f"{numero(tempo)} s"
         passos.append(f"Potência média: P = τ / t = {numero(trabalho)} / {numero(tempo)} = {numero(potencia)} W")
-        resultado += f" e P = {numero(potencia)} W"
+        resultado += f"; P = {numero(potencia)} W"
         valores["potencia"] = potencia
     return Resposta(
         materia="fisica",

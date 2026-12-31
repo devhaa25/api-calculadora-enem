@@ -53,8 +53,8 @@ def resolver(
     return Resposta(
         materia="genetica",
         titulo="Equilíbrio de Hardy-Weinberg",
-        resultado=f"p = {numero(p)} e q = {numero(q)}; "
-        + ", ".join(f"{g} = {numero(f)}" for g, f in frequencias.items()),
+        resultado=f"p = {numero(p)}; q = {numero(q)}; "
+        + "; ".join(f"{g} = {numero(f)}" + (f" (cerca de {round(valores['esperados'][g])} em {populacao})" if populacao else "") for g, f in frequencias.items()),
         formula="p + q = 1; p² + 2·p·q + q² = 1",
         dados=textos,
         passos=passos,

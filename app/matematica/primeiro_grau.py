@@ -1,40 +1,30 @@
-"""Função do 1º grau: raiz, crescimento e valor em um ponto."""
+"""Equação do 1º grau, a·x + b = 0, e a reta que ela representa."""
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Resposta
 
 
-def resolver(a: float, b: float, x: float | None = None) -> Resposta:
+def resolver(a: float, b: float) -> Resposta:
     if a == 0:
-        raise ErroCalculo("O coeficiente 'a' não pode ser zero: a função seria constante.")
+        raise ErroCalculo("O coeficiente 'a' não pode ser zero: não haveria incógnita.")
 
     raiz = -b / a + 0.0  # + 0.0 transforma -0.0 em 0.0
-    passos = [
-        "Raiz: a·x + b = 0, então x = -b / a",
-        f"x = {numero(-b)} / {par(a)} = {numero(raiz)}",
-        f"Corte no eixo y: f(0) = b = {numero(b)}",
-    ]
-    dados = {"a": numero(a), "b": numero(b)}
-    resultado = f"Raiz: x = {numero(raiz)}"
-    valores = {"raiz": raiz, "corte_y": b, "crescente": a > 0}
-    if x is not None:
-        y = a * x + b
-        dados["x"] = numero(x)
-        passos.append(f"f({numero(x)}) = {par(a)}·{par(x)} + {par(b)} = {numero(y)}")
-        resultado += f"; f({numero(x)}) = {numero(y)}"
-        valores["y"] = y
-
-    sinal, tipo = (">", "crescente") if a > 0 else ("<", "decrescente")
+    menos_b = -b + 0.0
     return Resposta(
         materia="matematica",
-        titulo="Função do 1º grau",
-        resultado=resultado,
-        formula="f(x) = a·x + b",
-        dados=dados,
-        passos=passos,
+        titulo="Equação do 1º grau",
+        resultado=f"x = {numero(raiz)}",
+        formula="a·x + b = 0; x = -b / a",
+        dados={"a": numero(a), "b": numero(b)},
+        passos=[
+            f"Equação: {par(a)}·x + {par(b)} = 0",
+            f"Passando b para o outro lado, o sinal troca: {par(a)}·x = {numero(menos_b)}",
+            f"Dividindo por a: x = {numero(menos_b)} / {par(a)} = {numero(raiz)}",
+            f"Conferindo: {par(a)}·{par(raiz)} + {par(b)} = {numero(a * raiz + b)}",
+        ],
         explicacao=(
-            f"O gráfico é uma reta. Como a {sinal} 0, a função é {tipo}. "
-            "A raiz é o ponto em que a reta corta o eixo x."
+            f"No gráfico, y = a·x + b é uma reta {'crescente, porque a > 0' if a > 0 else 'decrescente, porque a < 0'}. "
+            "A solução da equação é o ponto em que ela corta o eixo x."
         ),
-        valores=valores,
+        valores={"raiz": raiz, "corte_y": b, "crescente": a > 0},
     )

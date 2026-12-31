@@ -45,7 +45,7 @@ def resolver_imagem(foco: Numero | None = None, objeto: Numero | None = None, im
     natureza = f"{'real' if imagem > 0 else 'virtual'}, {'invertida' if aumento < 0 else 'direita'} e {tamanho}"
     return Resposta(
         materia="fisica", titulo="Espelhos esféricos e lentes",
-        resultado=f"{falta} = {n(achado)} cm; aumento = {n(aumento)}; imagem {natureza}",
+        resultado=f"{falta} = {n(achado)} cm; Aumento: A = {n(aumento)}; Imagem {natureza}",
         formula="1 / f = 1 / p + 1 / p'; A = -p' / p", dados=dados,
         passos=[
             f"{conta} = {n(1 / achado)}",

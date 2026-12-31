@@ -11,7 +11,7 @@ def resolver_segunda_lei(
     forca: float | None = None, massa: float | None = None, aceleracao: float | None = None
 ) -> Resposta:
     if [forca, massa, aceleracao].count(None) != 1:
-        raise ErroCalculo("Informe exatamente 2 dos 3 dados: forca, massa e aceleracao.")
+        raise ErroCalculo("Informe exatamente 2 dos 3 dados: força, massa e aceleração.")
     exigir_positivos(massa=massa)
     dados = {
         nome: f"{numero(valor)} {unidade}"

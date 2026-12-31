@@ -133,9 +133,9 @@ def resolver_doppler(
     s_cima, s_baixo = ("+", "-") if perto else ("-", "+")
     aparente = frequencia * cima / baixo
     formula = f"f' = f·(v {s_cima} vo) / (v {s_baixo} vf)"
-    efeito = "igual à emitida" if aparente == frequencia else "mais aguda" if aparente > frequencia else "mais grave"
+    efeito = "igual ao emitido" if aparente == frequencia else "mais agudo que o emitido" if aparente > frequencia else "mais grave que o emitido"
     return Resposta(
-        materia="fisica", titulo="Efeito Doppler", resultado=f"f' = {n(aparente)} Hz ({efeito})", formula=formula,
+        materia="fisica", titulo="Efeito Doppler", resultado=f"f' = {n(aparente)} Hz; Som {efeito}", formula=formula,
         dados={"f": f"{n(frequencia)} Hz", "v do som": f"{n(som)} m/s", "vf": f"{n(fonte)} m/s", "vo": f"{n(observador)} m/s"},
         passos=[
             f"{'Na aproximação' if perto else 'No afastamento'}, a frequência percebida {'aumenta' if perto else 'diminui'}: {formula}",
@@ -201,10 +201,10 @@ def resolver_foton(
         if ev > trabalho:
             valores["cinetica_ev"] = ev - trabalho
             passos.append(f"Efeito fotoelétrico: Ec = E - W = {n(ev)} - {n(trabalho)} = {n(ev - trabalho)} eV")
-            resultado += f"; arranca elétrons com até {n(ev - trabalho)} eV"
+            resultado += f"; Arranca elétrons com até {n(ev - trabalho)} eV"
         else:
             passos.append(f"E não passa de W = {n(trabalho)} eV: nenhum elétron é arrancado, por mais intensa que seja a luz")
-            resultado += "; não arranca elétrons desse metal"
+            resultado += "; Não arranca elétrons desse metal"
     return Resposta(
         materia="fisica", titulo="Energia do fóton", resultado=resultado, formula="E = h·f; c = λ·f; Ec = E - W", dados=dados, passos=passos,
         explicacao="A luz troca energia em pacotes, os fótons. Quanto maior a frequência, maior a energia de cada um: por isso raios X e ultravioleta podem danificar células, e ondas de rádio, não. A constante de Planck é h = 4,14·10^-15 eV·s.",

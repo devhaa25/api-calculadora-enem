@@ -9,7 +9,7 @@ from pydantic import Field
 
 from app.comum.formato import numero, par
 from app.comum.modelos import ErroCalculo, Numero, Resposta
-from app.genetica.cruzamento import cruzar, listar
+from app.genetica.cruzamento import com_porcentagem, contar, cruzar, listar
 from app.genetica.interacoes import resolver_aditivos
 
 Genotipo = Annotated[str, Field(min_length=1, max_length=20)]
@@ -38,7 +38,7 @@ def resolver_efeito(
         passos = [f"Fenótipos = 2·n + 1 = 2·{genes} + 1 = {2 * genes + 1}"]
     total = 2 * genes
     if alelos is not None and not 0 <= alelos <= total:
-        raise ErroCalculo(f"Com {genes} par(es) de genes, os alelos aditivos vão de 0 a {total}.")
+        raise ErroCalculo(f"Com {contar(genes, 'par', 'pares')} de genes, os alelos aditivos vão de 0 a {total}.")
 
     efeito = (maximo - minimo) / total
     classes = [
@@ -48,19 +48,19 @@ def resolver_efeito(
         f"Efeito de cada alelo aditivo: ({numero(maximo)} - {par(minimo)}) / (2·{genes}) = {numero(efeito)}",
         "Valor conforme o número de alelos aditivos: " + "; ".join(f"{c['alelos']} → {numero(c['valor'])}" for c in classes),
     ]
-    resultado = f"Cada alelo aditivo soma {numero(efeito)}; há {total + 1} fenótipos"
+    resultado = f"Cada alelo aditivo soma {numero(efeito)}; São {total + 1} fenótipos possíveis"
     valores = {"efeito": efeito, "genes": genes, "fenotipos": total + 1, "classes": classes}
     if alelos is not None:
         valor = classes[alelos]["valor"]
         dados["alelos aditivos"] = str(alelos)
-        passos.append(f"Com {alelos} alelo(s) aditivo(s): {numero(minimo)} + {alelos}·{numero(efeito)} = {numero(valor)}")
-        resultado += f"; com {alelos} alelo(s) aditivo(s), o valor é {numero(valor)}"
+        passos.append(f"Com {contar(alelos, 'alelo aditivo', 'alelos aditivos')}: {numero(minimo)} + {alelos}·{numero(efeito)} = {numero(valor)}")
+        resultado += f"; Com {contar(alelos, 'alelo aditivo', 'alelos aditivos')}, o valor é {numero(valor)}"
         valores["valor"] = valor
     proporcao = " : ".join(str(comb(total, k)) for k in range(total + 1))
     passos.append(f"No cruzamento entre heterozigotos para todos os genes, a proporção é {proporcao}, em um total de 4^{genes} = {4**genes}")
     return Resposta(
         materia="genetica", titulo="Herança quantitativa", resultado=resultado,
-        formula="Efeito de cada alelo = (máximo - mínimo) / (2·n)",
+        formula="Efeito de cada alelo = (máximo - mínimo) / (2·n); Fenótipos = 2·n + 1",
         dados=dados, passos=passos,
         explicacao=(
             "Na herança quantitativa (poligênica), cada alelo aditivo, escrito com letra maiúscula, soma o mesmo valor ao mínimo. "
@@ -141,7 +141,7 @@ def _restrita_ao_y(pai_afetado: bool) -> Resposta:
     filhos = Fraction(int(pai_afetado))
     return Resposta(
         materia="genetica", titulo="Herança restrita ao sexo (cromossomo Y)",
-        resultado=f"Afetados: 0 das filhas e {filhos} dos filhos homens ({filhos / 2} do total)",
+        resultado=f"Filhas afetadas: 0%; Filhos homens afetados: {com_porcentagem(filhos)}; Total de afetados: {com_porcentagem(filhos / 2)}",
         formula="Filho homem = X da mãe + Y do pai",
         dados={"pai com a característica": "sim" if pai_afetado else "não"},
         passos=[
@@ -176,7 +176,7 @@ def resolver_sexo(
     total = (filhas + filhos) / 2
     return Resposta(
         materia="genetica", titulo="Herança influenciada pelo sexo",
-        resultado=f"Afetados: {filhas} das filhas e {filhos} dos filhos homens ({total} do total)",
+        resultado=f"Filhas afetadas: {com_porcentagem(filhas)}; Filhos homens afetados: {com_porcentagem(filhos)}; Total de afetados: {com_porcentagem(total)}",
         formula="P(afetado) = [P(entre as filhas) + P(entre os filhos homens)] / 2",
         dados={"mãe": prole.pai1, "pai": prole.pai2},
         passos=[

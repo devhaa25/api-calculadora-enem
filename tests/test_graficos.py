@@ -32,7 +32,7 @@ console.log(JSON.stringify({
   regioes: [2, 3, 4].map((n) => { const g = d.diagrama(n); return Object.entries(g.lugares).map(([r, l]) => [r, [-1, 0, 1].map((k) => d.conjuntosDoPonto(g.formas, l.x + (k * l.largura) / 2.4, l.y))]); }),
   linhasDaEstatistica: [d.graficoDeLinhas([[1, 1], [3, 4], [5, 1], [7, 2]], 4), d.graficoDeLinhas([[5, 3]], 5), d.graficoDeLinhas([[1, 2], [2, 1], [1000, 1]], 251)],
   conjuntos: [[4, 5, 6], [0.5, 1], []].map(d.escreverConjunto),
-  arredondados: ["37,6991 u³", "5,5", "0,0036 J", "0,001234", "2,04082·10^-5", "0,999", "R$ 1.268,24", "12π"].map(arredondar),
+  arredondados: ["37,6991 u³", "5,5", "0,0036 J", "0,001234", "2,04082·10^-5", "9,9995·10^-6", "0,999", "R$ 1.268,24", "12π"].map(arredondar),
   passos: ["a = 10·0,866025 = 8,66025", "sen = 0,866025·2", "x = 1,23456·10^5 m", "A = 45π u² ≈ 141,372 u²"].map(arredondarFim),
   numeros: [0, -2.5, 1 / 3, 1e12, 0.00001].map(d.rotular),
   linhas: [d.distribuir(["1", "2", "3"], 118, 7), d.distribuir(Array.from({ length: 60 }, (_, i) => String(i + 1)), 88, 7), d.distribuir([], 88, 7)],
@@ -54,8 +54,8 @@ def saida(tmp_path_factory):
     if not node:
         pytest.skip("node não está instalado")
     pasta = tmp_path_factory.mktemp("web")
-    for nome in ("desenhos.js", "arredondar.js"):
-        shutil.copy(WEB / nome, pasta)
+    for arquivo in WEB.glob("*.js"):
+        shutil.copy(arquivo, pasta)
     (pasta / "package.json").write_text('{"type": "module"}')
     (pasta / "roteiro.js").write_text(ROTEIRO, encoding="utf-8")
     equacoes = []
@@ -151,7 +151,7 @@ def test_grafico_de_linhas(saida):
 
 def test_arredondamento(saida):
     assert [(r["texto"], r["mudou"]) for r in saida["arredondados"]] == [
-        ("37,7 u³", True), ("5,5", False), ("0,0036 J", False), ("0,0012", True), ("2,04·10^-5", True), ("1", True), ("R$ 1.268,24", False), ("12π", False),
+        ("37,7 u³", True), ("5,5", False), ("0,0036 J", False), ("0,0012", True), ("2,04·10^-5", True), ("1·10^-5", True), ("1", True), ("R$ 1.268,24", False), ("12π", False),
     ]
     # O fator da conta mantém os algarismos; só o valor final é arredondado.
     assert saida["passos"] == ["a = 10·0,866025 = 8,66", "sen = 0,866025·2", "x = 1,23·10^5 m", "A = 45π u² ≈ 141,37 u²"]

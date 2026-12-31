@@ -45,7 +45,8 @@ def resolver(equacao: str, conhecidos: list[tuple[str, float, Unidade]], alvo: s
 
     coef = eq.coeficientes
     limitante = min(nomes, key=lambda s: mols[s] / coef[s])
-    valores: dict = {"coeficientes": coef}
+    valores: dict = {"coeficientes": coef, "proporcoes": {s: mols[s] / coef[s] for s in nomes}}
+    observacao = ""
     if len(nomes) > 1:
         passos += [f"{s}: n / coeficiente = {numero(mols[s])} / {coef[s]} = {numero(mols[s] / coef[s])}" for s in nomes]
         menor = mols[limitante] / coef[limitante]
@@ -55,6 +56,7 @@ def resolver(equacao: str, conhecidos: list[tuple[str, float, Unidade]], alvo: s
             passos.append(f"O menor valor indica o reagente limitante: {limitante}")
             passos += [f"Sobra de {s}: {numero(n)} mol" for s, n in sobras.items()]
             valores["limitante"] = limitante
+            observacao = f"; Reagente limitante: {limitante}" + "".join(f"; Sobra de {s} = {numero(q)} mol" for s, q in sobras.items())
         else:
             passos.append("Os valores são iguais: os reagentes estão na proporção exata e nenhum sobra.")
             valores["limitante"] = None
@@ -78,8 +80,8 @@ def resolver(equacao: str, conhecidos: list[tuple[str, float, Unidade]], alvo: s
     return Resposta(
         materia="quimica",
         titulo="Estequiometria",
-        resultado=f"{numero(massa)} g de {alvo} ({numero(n)} mol)",
-        formula="n = m / M; os coeficientes dão a proporção em mol",
+        resultado=f"m({alvo}) = {numero(massa)} g; n({alvo}) = {numero(n)} mol{observacao}",
+        formula="n = m / M; Os coeficientes dão a proporção em mol",
         dados=dados,
         passos=passos,
         explicacao=(

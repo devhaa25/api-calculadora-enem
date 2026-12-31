@@ -7,6 +7,7 @@ from app.comum.formato import numero, par, para_float
 from app.comum.modelos import ErroCalculo, Lista, Numero, Resposta, Texto
 from app.comum.validacao import exigir_positivos
 from app.quimica.balanceamento import Equacao, balancear
+from app.quimica.entalpia import classificar
 
 n = numero
 
@@ -36,7 +37,7 @@ def resolver_termoquimica(equacao: Texto, entalpias: Lista) -> Resposta:
     dh = para_float(hp - hr)
     tipo = "exotérmica: libera calor" if dh < 0 else "endotérmica: absorve calor" if dh > 0 else "sem troca de calor"
     return Resposta(
-        materia="quimica", titulo="Variação de entalpia", resultado=f"ΔH = {n(dh)} kJ",
+        materia="quimica", titulo="Variação de entalpia", resultado=f"ΔH = {n(dh)} kJ; {classificar(dh)}",
         formula="ΔH = ΣH(produtos) - ΣH(reagentes)",
         dados={"equação": str(eq), **{f"H({s})": f"{n(v)} kJ/mol" for s, v in h.items()}},
         passos=[
@@ -46,7 +47,7 @@ def resolver_termoquimica(equacao: Texto, entalpias: Lista) -> Resposta:
             f"ΔH = {n(hp)} - {par(hr)} = {n(dh)} kJ",
         ],
         explicacao=f"A reação é {tipo}. O valor é para as quantidades em mol da equação balanceada. Substâncias simples no estado mais estável, como O2 e H2, têm entalpia de formação zero.",
-        valores={"delta_h": dh, "coeficientes": eq.coeficientes},
+        valores={"delta_h": dh, "reagentes": para_float(hr), "produtos": para_float(hp), "coeficientes": eq.coeficientes},
     )
 
 
@@ -69,9 +70,9 @@ def resolver_equilibrio(equacao: Texto, concentracoes: Lista) -> Resposta:
         kc = _finito(v2 / _finito(v1))
     except OverflowError:
         kc = _finito(float("inf"))
-    favorecido = "os produtos" if kc > 1 else "os reagentes" if kc < 1 else "nenhum dos lados"
+    favorecido = "O equilíbrio favorece os produtos" if kc > 1 else "O equilíbrio favorece os reagentes" if kc < 1 else "O equilíbrio não favorece nenhum dos lados"
     return Resposta(
-        materia="quimica", titulo="Constante de equilíbrio", resultado=f"Kc = {n(kc)}",
+        materia="quimica", titulo="Constante de equilíbrio", resultado=f"Kc = {n(kc)}; {favorecido}",
         formula=f"Kc = ({f2}) / ({f1})",
         dados={"equação": str(eq), **{f"[{s}]": f"{n(v)} mol/L" for s, v in c.items()}},
         passos=[
@@ -79,7 +80,7 @@ def resolver_equilibrio(equacao: Texto, concentracoes: Lista) -> Resposta:
             f"Kc = ({f2}) / ({f1})",
             f"Kc = [{c2}] / [{c1}] = {n(v2)} / {n(v1)} = {n(kc)}",
         ],
-        explicacao=f"Esse valor de Kc indica que o equilíbrio favorece {favorecido}. Sólidos e líquidos puros não entram na conta: use 1 para eles. Kc só muda com a temperatura.",
+        explicacao="Kc maior que 1 indica que o equilíbrio favorece os produtos; menor que 1, os reagentes. Sólidos e líquidos puros não entram na conta: use 1 para eles. Kc só muda com a temperatura.",
         valores={"kc": kc, "coeficientes": eq.coeficientes},
     )
 
@@ -112,7 +113,7 @@ def resolver_pilha(especie1: Texto, potencial1: Numero, especie2: Texto, potenci
     (e_an, anodo), (e_cat, catodo) = sorted([(potencial1, especie1.strip()), (potencial2, especie2.strip())])
     ddp = para_float(Fraction(str(e_cat)) - Fraction(str(e_an)))
     return Resposta(
-        materia="quimica", titulo="Pilha", resultado=f"ΔE° = {n(ddp)} V; cátodo: {catodo}; ânodo: {anodo}",
+        materia="quimica", titulo="Pilha", resultado=f"ΔE° = {n(ddp)} V; Cátodo (polo positivo): {catodo}; Ânodo (polo negativo): {anodo}",
         formula="ΔE° = E°red(cátodo) - E°red(ânodo)",
         dados={f"E°({especie1.strip()})": f"{n(potencial1)} V", f"E°({especie2.strip()})": f"{n(potencial2)} V"},
         passos=[
@@ -157,7 +158,8 @@ def resolver_meia_vida(
             resultado, conta = f"m₀ = {n(inicial)}", f"m₀ = m·2^x = {n(final)}·{n(2**x)}"
     passos += [f"{conta} = {resultado.split(' = ')[1]}", f"Resta {n(100 * final / inicial)}% da quantidade inicial"]
     return Resposta(
-        materia="quimica", titulo="Meia-vida", resultado=resultado, formula="m = m₀ / 2^x, com x = t / P", dados=dados, passos=passos,
+        materia="quimica", titulo="Meia-vida", resultado=f"{resultado}; Resta {n(100 * final / inicial)}% da quantidade inicial",
+        formula="m = m₀ / 2^x; x = t / P", dados=dados, passos=passos,
         explicacao="A cada meia-vida (P), a quantidade do radioisótopo cai à metade. Tempo e meia-vida devem estar na mesma unidade.",
         valores={"inicial": inicial, "final": final, "tempo": tempo, "meia_vida": meia_vida, "meias_vidas": x},
     )
@@ -172,8 +174,8 @@ def resolver_mistura(concentracoes: Lista, volumes: Lista) -> Resposta:
     soluto, total = sum(c * v for c, v in zip(cs, vs)), sum(vs)
     final = para_float(soluto / total)
     return Resposta(
-        materia="quimica", titulo="Mistura de soluções", resultado=f"C = {n(final)}; volume total = {n(total)}",
-        formula="C = (C₁·V₁ + C₂·V₂ + ...) / (V₁ + V₂ + ...)",
+        materia="quimica", titulo="Mistura de soluções", resultado=f"C = {n(final)}; Volume total = {n(total)}",
+        formula="C = (C₁·V₁ + C₂·V₂ + …) / (V₁ + V₂ + …)",
         dados={f"solução {i}": f"C = {n(c)}, V = {n(v)}" for i, (c, v) in enumerate(zip(cs, vs), 1)},
         passos=[
             f"Soluto total: {' + '.join(f'{n(c)}·{n(v)}' for c, v in zip(cs, vs))} = {n(soluto)}",

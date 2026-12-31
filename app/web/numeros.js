@@ -33,5 +33,10 @@ export function lerLista(texto) {
   return itens.map(lerNumero);
 }
 
-// 1.7e-8 vira 1,7*10^-8, a mesma forma que o aluno digita.
-export const escreverNumero = (n) => String(n).replace(".", ",").replace(/e\+?(-?\d+)$/, "*10^$1");
+// 1.7e-8 vira 1,7*10^-8, a mesma forma que o aluno digita. Números curtos com muitos zeros também: 9*10^9 e 2*10^-5.
+export function escreverNumero(n) {
+  const [mantissa, expoente] = n.toExponential().split("e").map(Number);
+  const muitosZeros = expoente >= 7 || (n !== 0 && expoente <= -4);
+  const texto = muitosZeros && String(mantissa).length <= 5 ? `${mantissa}e${expoente}` : String(n);
+  return texto.replace(".", ",").replace(/e\+?(-?\d+)$/, "*10^$1");
+}

@@ -15,7 +15,7 @@ WEB = Path(__file__).parent.parent / "app/web"
 cliente = TestClient(app)
 
 CASOS = [
-    ("primeiro-grau", {"a": 2, "b": -6, "x": 5}),
+    ("primeiro-grau", {"a": 2, "b": -6}),
     ("primeiro-grau", {"a": -3, "b": 0}),
     ("inequacao-primeiro-grau", {"a": -2, "b": 6, "sinal": "maior"}),
     ("inequacao-segundo-grau", {"a": 1, "b": -5, "c": 6, "sinal": "maior_igual"}),
@@ -92,8 +92,8 @@ def saida(tmp_path_factory):
     if not node:
         pytest.skip("node não está instalado")
     pasta = tmp_path_factory.mktemp("web")
-    for nome in ("funcoes.js", "desenhos.js", "arredondar.js"):
-        shutil.copy(WEB / nome, pasta)
+    for arquivo in WEB.glob("*.js"):
+        shutil.copy(arquivo, pasta)
     (pasta / "package.json").write_text('{"type": "module"}')
     (pasta / "roteiro.js").write_text(ROTEIRO, encoding="utf-8")
     entrada = []
@@ -111,7 +111,9 @@ def grafico(saida, rota, **corpo):
 
 
 def test_todas_as_funcoes_tem_caso(saida):
-    assert {rota for rota, _ in TODOS} == set(saida["rotas"])
+    # As rotas das outras matérias são testadas em test_graficos_<matéria>.py.
+    matematica = {c["rota"] for m in json.loads((WEB / "calculos.json").read_text(encoding="utf-8")) if m["id"] == "matematica" for c in m["calculos"]}
+    assert {rota for rota, _ in TODOS} == set(saida["rotas"]) & matematica
 
 
 def test_curvas_e_pontos_dentro_da_janela(saida):

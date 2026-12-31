@@ -133,9 +133,9 @@ def test_emissoes():
     assert (v["alfas"], v["betas"]) == (6, 4)
     v = resolver_emissoes("U", 238, elemento_final="82", massa_final=206).valores
     assert (v["alfas"], v["betas"]) == (8, 6)
-    assert resolver_emissoes("Th", 232, elemento_final="Ra", massa_final=228).resultado == "1 emissão alfa e 0 emissões beta"
-    assert resolver_emissoes("U", 238, alfas=1).resultado == "Th-234 (Z = 90 e A = 234)"
-    assert resolver_emissoes("C", 14, betas=1).resultado == "N-14 (Z = 7 e A = 14)"
+    assert resolver_emissoes("Th", 232, elemento_final="Ra", massa_final=228).resultado == "1 emissão alfa (α); 0 emissões beta (β)"
+    assert resolver_emissoes("U", 238, alfas=1).resultado == "Núcleo final: Th-234; Z = 90; A = 234"
+    assert resolver_emissoes("C", 14, betas=1).resultado == "Núcleo final: N-14; Z = 7; A = 14"
 
 
 def test_titulacao():

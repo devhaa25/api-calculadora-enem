@@ -15,11 +15,11 @@ ESPERADOS = {
     "empuxo": 200, "prensa-hidraulica": 5000, "calor-sensivel": 6000, "calor-latente": 4000, "dilatacao": 0.006,
     "gases": 3, "ondas": 0.5, "lei-de-coulomb": 0.6, "campo-eletrico": 900000, "potencial-eletrico": 180000,
     "energia-eletrica": 82.5, "forca-magnetica-carga": 0.04, "forca-magnetica-fio": 0.6, "campo-de-um-fio": 4e-5,
-    "clapeyron": 1, "velocidade-media-reacao": 0.03, "eletrolise": 6.35, "coligativas": 1.04, "pressao-osmotica": 7.626,
+    "clapeyron": 2, "velocidade-media-reacao": 0.2, "eletrolise": 108, "coligativas": 5.2, "pressao-osmotica": 24.6,
     "titulacao": 0.1, "alavanca": 400, "conducao-de-calor": 6000, "inducao-eletromagnetica": 12, "transformador": 12,
     "teorema-de-tales": 15, "forca-centripeta": 8000, "energia-cinetica": 240000, "energia-potencial": 600,
     "energia-elastica": 1, "capacidade-termica": 50, "corrente-eletrica": 1.5, "resistividade": 0.68,
-    "volume-molar": 0.25, "porcentagem-em-massa": 0.9, "partes-por-milhao": 1.5, "grau-de-polimerizacao": 2000,
+    "volume-molar": 2, "porcentagem-em-massa": 10, "partes-por-milhao": 3, "grau-de-polimerizacao": 2000,
 }
 
 

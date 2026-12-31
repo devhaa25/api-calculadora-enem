@@ -24,7 +24,7 @@ def resolver_lancamento(v0: Numero, angulo: Numero = 0, altura: Numero = 0, g: N
     tipo = {0: "horizontal", 90: "vertical"}.get(angulo, "oblíquo")
     return Resposta(
         materia="fisica", titulo=f"Lançamento {tipo}",
-        resultado=f"tempo = {n(tempo)} s; alcance = {n(alcance)} m; altura máxima = {n(maxima)} m",
+        resultado=f"Altura máxima: {n(maxima)} m; Alcance: {n(alcance)} m; Tempo até o chão: {n(tempo)} s",
         formula="v₀ₓ = v₀·cos θ; v₀ᵧ = v₀·sen θ; H = h₀ + v₀ᵧ² / (2·g); A = v₀ₓ·t",
         dados={"v₀": f"{n(v0)} m/s", "θ": f"{n(angulo)}°", "h₀": f"{n(altura)} m", "g": f"{n(g)} m/s²"},
         passos=[
@@ -90,7 +90,7 @@ def resolver_colisao(m1: Numero, v1: Numero, m2: Numero, v2: Numero = 0, restitu
     tipo = {0: "perfeitamente inelástica", 1: "perfeitamente elástica"}.get(restituicao, "parcialmente elástica")
     return Resposta(
         materia="fisica", titulo="Colisão unidimensional",
-        resultado=f"v₁' = {n(f1)} m/s e v₂' = {n(f2)} m/s",
+        resultado=f"v₁' = {n(f1)} m/s; v₂' = {n(f2)} m/s",
         formula="m₁·v₁ + m₂·v₂ = m₁·v₁' + m₂·v₂'; e = (v₂' - v₁') / (v₁ - v₂)",
         dados={"m₁": f"{n(m1)} kg", "v₁": f"{n(v1)} m/s", "m₂": f"{n(m2)} kg", "v₂": f"{n(v2)} m/s", "e": n(restituicao)},
         passos=[
@@ -124,8 +124,8 @@ def resolver_encontro(
     else:
         explicacao = "No mesmo sentido, a velocidade relativa é a diferença entre os módulos das velocidades."
     return Resposta(
-        materia="fisica", titulo="Encontro de dois móveis", resultado=f"t = {n(t)} {tempo}; posição = {n(posicao)} {distancia}",
-        formula="S = S₀ + v·t; no encontro, S₁ = S₂",
+        materia="fisica", titulo="Encontro de dois móveis", resultado=f"t = {n(t)} {tempo}; Posição do encontro: {n(posicao)} {distancia}",
+        formula="S = S₀ + v·t; No encontro: S₁ = S₂",
         dados={
             "S₀₁": f"{n(s1)} {distancia}", "v₁": f"{n(v1)} {rapidez}",
             "S₀₂": f"{n(s2)} {distancia}", "v₂": f"{n(v2)} {rapidez}",
@@ -160,8 +160,8 @@ def resolver_centro_de_massa(massas: Lista, xs: Lista, ys: Lista | None = None) 
     if ys:
         dados["posições y"] = "; ".join(map(n, ys))
     return Resposta(
-        materia="fisica", titulo="Centro de massa", resultado="Centro de massa: " + "; ".join(f"{k} = {n(v)}" for k, v in achados.items()),
-        formula="x = (m₁·x₁ + m₂·x₂ + …) / (m₁ + m₂ + …)", dados=dados, passos=passos,
+        materia="fisica", titulo="Centro de massa", resultado="; ".join(f"{k} do centro de massa = {n(v)}" for k, v in achados.items()),
+        formula="x = (m₁·x₁ + m₂·x₂ + …) / (m₁ + m₂ + …)" + ("; y = (m₁·y₁ + m₂·y₂ + …) / (m₁ + m₂ + …)" if ys else ""), dados=dados, passos=passos,
         explicacao="É a média das posições, com as massas como pesos: fica mais perto do corpo mais pesado. O sistema se move como se toda a massa e as forças externas estivessem nesse ponto. O corpo apoiado só não tomba se a vertical desse ponto cair dentro da base.",
         valores=achados,
     )

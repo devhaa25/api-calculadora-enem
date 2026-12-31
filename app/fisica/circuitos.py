@@ -10,6 +10,10 @@ from app.comum.validacao import exigir_positivos
 UNIDADES = {"U": "V", "R": "Ω", "i": "A", "P": "W"}
 
 
+def _indice(i: int) -> str:
+    return str(i).translate(str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉"))
+
+
 def resolver_ohm(
     tensao: float | None = None,
     resistencia: float | None = None,
@@ -19,7 +23,7 @@ def resolver_ohm(
     informados = {"U": tensao, "R": resistencia, "i": corrente, "P": potencia}
     dados = {k: v for k, v in informados.items() if v is not None}
     if len(dados) != 2:
-        raise ErroCalculo("Informe exatamente 2 dos 4 dados: tensao, resistencia, corrente e potencia.")
+        raise ErroCalculo("Informe exatamente 2 dos 4 dados: tensão, resistência, corrente e potência.")
     exigir_positivos(tensao=tensao, resistencia=resistencia, corrente=corrente, potencia=potencia)
 
     g = dict(dados)
@@ -49,7 +53,7 @@ def resolver_ohm(
     return Resposta(
         materia="fisica",
         titulo="Lei de Ohm e potência elétrica",
-        resultado=" e ".join(f"{k} = {numero(g[k])} {UNIDADES[k]}" for k in UNIDADES if k not in dados),
+        resultado="; ".join(f"{k} = {numero(g[k])} {UNIDADES[k]}" for k in UNIDADES if k not in dados),
         formula="U = R·i; P = U·i = R·i²",
         dados={k: f"{numero(v)} {UNIDADES[k]}" for k, v in dados.items()},
         passos=passos,
@@ -88,15 +92,15 @@ def resolver_resistores(
         dados["U"] = f"{numero(tensao)} V"
         total = tensao / equivalente
         passos.append(f"Corrente total: i = U / Req = {numero(tensao)} / {numero(equivalente)} = {numero(total)} A")
-        resultado += f" e i = {numero(total)} A"
+        resultado += f"; i = {numero(total)} A"
         por_resistor = []
         for i, r in enumerate(resistores, 1):
             u, corrente = (r * total, total) if serie else (tensao, tensao / r)
             por_resistor.append({"resistencia": r, "tensao": u, "corrente": corrente, "potencia": u * corrente})
             if serie:
-                passos.append(f"U{i} = R{i}·i = {numero(r)}·{numero(total)} = {numero(u)} V")
+                passos.append(f"U{_indice(i)} = R{_indice(i)}·i = {numero(r)}·{numero(total)} = {numero(u)} V")
             else:
-                passos.append(f"i{i} = U / R{i} = {numero(tensao)} / {numero(r)} = {numero(corrente)} A")
+                passos.append(f"i{_indice(i)} = U / R{_indice(i)} = {numero(tensao)} / {numero(r)} = {numero(corrente)} A")
         valores |= {"corrente_total": total, "potencia_total": tensao * total, "resistores": por_resistor}
     return Resposta(
         materia="fisica",
@@ -192,7 +196,7 @@ def resolver_capacitor(capacitancia: Numero | None = None, tensao: Numero | None
         resultado, conta = f"C = {n(capacitancia)} μF", f"C = Q / U = {n(carga)} / {n(tensao)}"
     energia = carga * tensao / 2 * 1e-6
     return Resposta(
-        materia="fisica", titulo="Capacitor", resultado=f"{resultado}; energia = {n(energia)} J",
+        materia="fisica", titulo="Capacitor", resultado=f"{resultado}; Energia armazenada: Ep = {n(energia)} J",
         formula="Q = C·U; Ep = Q·U / 2", dados=dados,
         passos=[
             "Q = C·U (com C em μF e U em V, a carga sai em μC)",

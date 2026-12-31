@@ -7,6 +7,7 @@ from pydantic import Field
 
 from app.comum.formato import numero
 from app.comum.modelos import ErroCalculo, Lista, Resposta, Texto
+from app.genetica.cruzamento import contar
 from app.genetica.molecular import AMINOACIDOS, CODIGO
 
 n = numero
@@ -36,8 +37,8 @@ def resolver_divisao(cromossomos: Annotated[int, Field(ge=2, le=1000)], tipo: Li
         ]
         explicacao = "A meiose reduz o número de cromossomos à metade (2n → n) e forma os gametas. A fecundação restaura o 2n. A permutação e a separação ao acaso dos homólogos geram variabilidade. Se um par não se separa, surgem alterações como a trissomia do 21."
     return Resposta(
-        materia="genetica", titulo=tipo.capitalize(), resultado=f"{celulas} células com {finais} cromossomos cada",
-        formula="mitose: 2n → 2 células 2n; meiose: 2n → 4 células n", dados={"2n": str(total)}, passos=passos, explicacao=explicacao,
+        materia="genetica", titulo=tipo.capitalize(), resultado=f"{celulas} células com {contar(finais, 'cromossomo')} cada",
+        formula="Mitose: 2n → 2 células com 2n" if tipo == "mitose" else "Meiose: 2n → 4 células com n; n = 2n / 2", dados={"2n": str(total)}, passos=passos, explicacao=explicacao,
         valores={"celulas": celulas, "cromossomos": finais, "dna_apos_duplicacao": 2 * total},
     )
 
@@ -70,7 +71,7 @@ def resolver_mutacao(original: Texto, mutada: Texto) -> Resposta:
     passos = [f"Proteína original: {'-'.join(antes)}", f"Proteína mutada: {'-'.join(depois)}"]
     if diferenca:
         nome = "Inserção" if diferenca > 0 else "Deleção"
-        passos.insert(0, f"{nome} de {abs(diferenca)} base(s)")
+        passos.insert(0, f"{nome} de {contar(abs(diferenca), 'base')}")
         if diferenca % 3:
             tipo = f"{nome} com mudança da fase de leitura"
             passos.append(f"{abs(diferenca)} não é múltiplo de 3: todos os códons depois desse ponto são lidos de outra forma")
@@ -91,13 +92,13 @@ def resolver_mutacao(original: Texto, mutada: Texto) -> Resposta:
             passos.append("O códon de parada virou um aminoácido: a proteína fica mais longa")
         else:
             tipo = "Mutação de sentido trocado"
-            passos.append("Troca(s) de aminoácido: " + ", ".join(f"{x} → {y} na posição {i}" for i, (x, y) in enumerate(zip(antes, depois), 1) if x != y))
+            passos.append("Troca de aminoácido: " + ", ".join(f"{x} → {y} na posição {i}" for i, (x, y) in enumerate(zip(antes, depois), 1) if x != y))
     return Resposta(
-        materia="genetica", titulo="Mutação gênica", resultado=f"{tipo}: {'-'.join(antes)} → {'-'.join(depois)}",
+        materia="genetica", titulo="Mutação gênica", resultado=f"{tipo}; Original: {'-'.join(antes)}; Mutada: {'-'.join(depois)}",
         formula="3 bases = 1 códon = 1 aminoácido", dados={"original": a, "mutada": b}, passos=passos,
         explicacao=(
             "Mutação gênica é uma mudança na sequência de bases. Só passa aos filhos se ocorrer nas células que formam os gametas. "
-            "Na anemia falciforme, a troca de uma única base muda o aminoácido glutâmico para valina."
+            "Na anemia falciforme, a mudança de uma única base troca o ácido glutâmico por valina."
         ),
         valores={"tipo": tipo, "original": antes, "mutada": depois},
     )
@@ -106,7 +107,7 @@ def resolver_mutacao(original: Texto, mutada: Texto) -> Resposta:
 def resolver_pcr(ciclos: Annotated[int, Field(ge=1, le=60)], iniciais: Annotated[int, Field(ge=1, le=10**9)] = 1) -> Resposta:
     total = iniciais * 2**ciclos
     return Resposta(
-        materia="genetica", titulo="Cópias de DNA por PCR", resultado=f"{n(total)} moléculas de DNA", formula="N = N₀·2^n",
+        materia="genetica", titulo="Cópias de DNA por PCR", resultado=f"N = {n(total)} moléculas de DNA", formula="N = N₀·2^n",
         dados={"N₀": str(iniciais), "ciclos (n)": str(ciclos)},
         passos=[
             f"Cada ciclo dobra o número de moléculas: depois do primeiro, {n(iniciais)}·2 = {n(2 * iniciais)}",
@@ -136,16 +137,16 @@ def resolver_paternidade(mae: Lista, filho: Lista, suposto_pai: Lista) -> Respos
         f"As outras só podem vir do pai: {listar(paternas)}",
     ]
     if not paternas:
-        resultado, situacao = "Inconclusivo: todas as bandas do filho existem na mãe", "inconclusivo"
+        resultado, situacao = "Resultado inconclusivo; Todas as bandas do filho existem na mãe", "inconclusivo"
         passos.append("Sem banda exclusivamente paterna, é preciso analisar outros trechos do DNA")
     elif ausentes:
-        resultado, situacao = f"Paternidade excluída: faltam as bandas {listar(ausentes)}", "excluida"
+        resultado, situacao = f"Paternidade excluída; {'Falta a banda' if len(ausentes) == 1 else 'Faltam as bandas'} {listar(ausentes).replace('; ', ' e ')} no suposto pai", "excluida"
         passos.append(f"O suposto pai não tem: {listar(ausentes)}")
     else:
-        resultado, situacao = "Compatível: o suposto pai tem todas as bandas paternas", "compativel"
+        resultado, situacao = "Paternidade compatível; O suposto pai tem todas as bandas que vieram do pai", "compativel"
         passos.append("O suposto pai tem todas elas")
     return Resposta(
-        materia="genetica", titulo="Teste de paternidade", resultado=resultado, formula="bandas do filho - bandas da mãe = bandas do pai",
+        materia="genetica", titulo="Teste de paternidade", resultado=resultado, formula="Bandas que vieram do pai = bandas do filho - bandas da mãe",
         dados={"mãe": listar(m), "filho": listar(f), "suposto pai": listar(p)}, passos=passos,
         explicacao=(
             "Metade do DNA nuclear vem da mãe e metade vem do pai, então toda banda do filho deve existir em um dos dois. "
@@ -171,7 +172,7 @@ def resolver_aconselhamento(mae: Situacao, pai: Situacao) -> Resposta:
     portador = pm * (1 - pp) + pp * (1 - pm)
     return Resposta(
         materia="genetica", titulo="Risco de doença recessiva",
-        resultado=f"P(filho afetado) = {afetado} = {n(100 * afetado)}%", formula="P(aa) = P(mãe transmite a)·P(pai transmite a)",
+        resultado=f"P(filho aa, afetado) = {afetado} = {n(100 * afetado)}%; P(filho Aa, portador) = {portador} = {n(100 * portador)}%", formula="P(aa) = P(mãe transmite a)·P(pai transmite a)",
         dados={"mãe": dm, "pai": dp},
         passos=[
             f"Mãe: {jm}", f"Pai: {jp}",

@@ -2,28 +2,12 @@
 import { montarFormula } from "./formula.js";
 import { curto, diagrama, distribuir, escreverConjunto, figura, graficoDeLinhas, limites, parabola, rotular } from "./desenhos.js";
 import { ROTAS_DE_FUNCOES, funcao } from "./funcoes.js";
+import { criar, quadro, svg, telaEstreita } from "./svg.js";
+import * as fisica from "./graficos_fisica.js";
+import * as quimica from "./graficos_quimica.js";
+import * as genetica from "./graficos_genetica.js";
 
 let contador = 0;
-
-function svg(tag, atributos = {}, ...filhos) {
-  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [nome, valor] of Object.entries(atributos)) if (valor !== undefined) el.setAttribute(nome, valor);
-  el.append(...filhos);
-  return el;
-}
-
-function criar(tag, classe, ...filhos) {
-  const el = document.createElement(tag);
-  if (classe) el.className = classe;
-  el.append(...filhos);
-  return el;
-}
-
-// Em telas estreitas, o quadro tem menos unidades: assim as letras não encolhem junto com o desenho.
-const telaEstreita = () => matchMedia("(max-width: 46rem)").matches;
-
-const quadro = (largura, altura, descricao, ...filhos) =>
-  svg("svg", { viewBox: `0 0 ${largura} ${altura}`, role: "img", "aria-label": descricao }, ...filhos);
 
 /* ---------- 2º grau ---------- */
 
@@ -111,8 +95,8 @@ function desenharFuncao(rota, corpo, valores) {
   // Pontos a cada 4 unidades ao longo das curvas, para os nomes não ficarem em cima delas.
   // Nomes dos eixos, no fim de cada um.
   const [eixoX, eixoY] = g.nomesDosEixos ?? [];
-  const nomesDosEixos = eixoX ? [svg("text", { x: L - margem - 12, y: oy - 8 }, eixoX), svg("text", { x: ox + 18, y: margem + 12 }, eixoY)] : [];
-  if (eixoX) ocupados.push([L - margem - 24, oy - 21, L - margem, oy - 5], [ox + 5, margem, ox + 31, margem + 15]);
+  const nomesDosEixos = eixoX ? [svg("text", { x: L - margem, y: oy - 8, style: "text-anchor: end" }, eixoX), svg("text", { x: ox + 8, y: margem + 12, style: "text-anchor: start" }, eixoY)] : [];
+  if (eixoX) ocupados.push([L - margem - eixoX.length * 8 - 4, oy - 21, L - margem, oy - 5], [ox + 5, margem, ox + 11 + eixoY.length * 8, margem + 15]);
   const naCurva = g.curvas.flatMap(({ trechos }) => trechos.flatMap((t) => t.slice(1).flatMap(([x, y], i) => {
     const [de, ate] = [[px(t[i][0]), py(t[i][1])], [px(x), py(y)]];
     const n = Math.max(1, Math.ceil(Math.hypot(ate[0] - de[0], ate[1] - de[1]) / 4));
@@ -395,6 +379,8 @@ function desenharChave() {
 // modo: a opção escolhida, quando o desenho depende dela.
 export function desenharGenerico(rota, modo) {
   if (rota === "divisao-de-polinomios") return desenharChave();
+  const daMateria = fisica.GENERICOS[rota] ?? quimica.GENERICOS[rota] ?? genetica.GENERICOS[rota];
+  if (daMateria) return daMateria(modo);
   if (!GENERICOS[rota]) return undefined;
   const [nome, legenda] = GENERICOS[rota](modo);
   const desenho = desenharFigura({ figura: nome, modo });
@@ -423,6 +409,9 @@ const GRAFICOS = {
   "lei-dos-cossenos": (_, valores) => desenharFigura({ ...valores, figura: "triangulo_qualquer" }),
   "lei-dos-senos": (_, valores) => desenharSolucoes([valores, valores.segunda_solucao].filter(Boolean)),
   "setor-circular": (corpo) => desenharFigura({ ...corpo, figura: "setor" }),
+  ...fisica.DESENHOS,
+  ...quimica.DESENHOS,
+  ...genetica.DESENHOS,
 };
 
 // corpo: o que o aluno digitou; valores: a resposta da API. Devolve undefined se o cálculo não tiver gráfico.

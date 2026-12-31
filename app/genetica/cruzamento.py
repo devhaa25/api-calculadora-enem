@@ -6,6 +6,7 @@ from fractions import Fraction
 from itertools import product
 from math import lcm
 
+from app.comum.formato import numero
 from app.comum.modelos import ErroCalculo, Resposta
 
 MAX_GENES = 4
@@ -38,6 +39,17 @@ def _fenotipo(genotipo: str) -> str:
     """'AaBb' vira 'A_B_': basta um alelo dominante para expressar a característica."""
     pares = (genotipo[i : i + 2] for i in range(0, len(genotipo), 2))
     return "".join(p[0] + "_" if p[0].isupper() else p for p in pares)
+
+
+def contar(n: int, um: str, varios: str = "") -> str:
+    """'1 gene', '2 genes'. O plural só é informado quando não basta juntar um s."""
+    return f"{n} {um if n == 1 else varios or um + 's'}"
+
+
+def com_porcentagem(f: Fraction) -> str:
+    """1/4 (25%). Nada ou tudo fica só em porcentagem, para o 1 não parecer uma contagem."""
+    porcento = f"{numero(float(100 * f))}%"
+    return porcento if f.denominator == 1 else f"{f} ({porcento})"
 
 
 def listar(fracoes: dict[str, Fraction]) -> str:
@@ -91,11 +103,16 @@ def resolver(genotipo1: str, genotipo2: str) -> Resposta:
         )
     explicacao += " O cálculo considera dominância completa; o símbolo _ indica qualquer alelo (A_ = AA ou Aa)."
 
+    resultado = f"Fenótipos: {listar(fenotipos)}; Proporção {proporcao}"
+    # Com três genes ou mais, a lista de genótipos ficaria enorme: eles continuam no passo a passo.
+    if len(genotipos) <= 9:
+        resultado += f"; Genótipos: {listar(genotipos)}"
+
     return Resposta(
         materia="genetica",
         titulo=f"Cruzamento ({lei})",
-        resultado=f"Fenótipos: {listar(fenotipos)} (proporção {proporcao})",
-        formula="Probabilidade = casos favoráveis / total de combinações do quadro de Punnett",
+        resultado=resultado,
+        formula="P = casos favoráveis / total de combinações do quadro de Punnett",
         dados={"indivíduo 1": pai1, "indivíduo 2": pai2},
         passos=[
             f"Gametas de {pai1}: {', '.join(gametas1)}",

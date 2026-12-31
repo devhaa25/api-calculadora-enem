@@ -32,7 +32,7 @@ def nomes(campo):
     return campo.get("nomes") or [campo["nome"]]
 
 
-@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/modelo.js", "/formula.js", "/grades.js", "/lista.js", "/proporcao.js", "/variavel.js", "/divisao.js", "/preencher.js", "/conjuntos.js", "/arredondar.js", "/estatistica.js", "/variacoes.js", "/polinomio.js", "/funcoes.js", "/estilo.css", "/calculos.json", "/docs"])
+@pytest.mark.parametrize("arquivo", ["/", "/app.js", "/numeros.js", "/modelo.js", "/formula.js", "/grades.js", "/lista.js", "/proporcao.js", "/variavel.js", "/divisao.js", "/preencher.js", "/conjuntos.js", "/arredondar.js", "/estatistica.js", "/variacoes.js", "/tema.js", "/polinomio.js", "/funcoes.js", "/plano.js", "/svg.js", "/graficos_fisica.js", "/graficos_quimica.js", "/graficos_genetica.js", "/estilo.css", "/calculos.json", "/docs"])
 def test_arquivos_servidos(arquivo):
     assert cliente.get(arquivo).status_code == 200
 
@@ -124,3 +124,18 @@ def test_nomes_curtos_correspondem_a_grupos():
         assert curtos.keys() <= grupos
         no_menu = [curtos.get(g, g) for g in grupos]
         assert len(set(no_menu)) == len(no_menu)
+
+
+def test_navegador_confere_se_ha_versao_nova():
+    for arquivo in ("/", "/app.js", "/estilo.css", "/calculos.json"):
+        r = cliente.get(arquivo)
+        assert r.headers["cache-control"] == "no-cache", arquivo
+        # Sem mudança, a resposta vem vazia.
+        repetida = cliente.get(arquivo, headers={"If-None-Match": r.headers["etag"]})
+        assert repetida.status_code == 304 and repetida.headers["cache-control"] == "no-cache", arquivo
+
+
+def test_toda_area_tem_cor():
+    estilo = (Path(__file__).parent.parent / "app/web/estilo.css").read_text(encoding="utf-8")
+    for materia in MATERIAS:
+        assert f'#areas a[href^="#{materia["id"]}/"] {{ background: #' in estilo

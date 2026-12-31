@@ -1,6 +1,7 @@
 """Análise combinatória e probabilidade."""
 
 from fractions import Fraction
+from itertools import combinations
 from math import comb, factorial, perm, prod
 from typing import Literal
 
@@ -55,6 +56,25 @@ def resolver_contagem(
     )
 
 
+def _passos_da_combinacao(n: int, k: int) -> list[str]:
+    """Mostra de onde sai o C(n,k) e, quando são poucas, escreve todas as ordens."""
+    total = numero(comb(n, k))
+    if k in (0, n):
+        return [f"C({n},{k}) = 1: só existe uma ordem, com {'todos os fracassos' if k == 0 else 'todos os sucessos'}"]
+    # Simplificar pelo maior fatorial deixa a conta curta: 4! / (1!·3!) = 4 / 1.
+    menor = min(k, n - k)
+    conta = f"C({n},{k}) = {n}! / ({k}!·{n - k}!)"
+    if menor <= 6:
+        cima = "·".join(str(n - i) for i in range(menor))
+        baixo = "·".join(str(menor - i) for i in range(menor))
+        conta += f" = {cima} / {baixo}" if menor > 1 else f" = {cima}"
+    passos = [conta if conta.endswith(f"= {total}") else f"{conta} = {total}"]
+    if n <= 6 and comb(n, k) <= 10:
+        ordens = ["".join("S" if i in lugares else "F" for i in range(n)) for lugares in combinations(range(n), k)]
+        passos.append(f"As ordens são: {', '.join(ordens)} (S = sucesso, F = fracasso)")
+    return passos
+
+
 def resolver_binomial(n: int, k: int, p: float) -> Resposta:
     if not 1 <= n <= 1000 or not 0 <= k <= n:
         raise ErroCalculo("n deve ir de 1 a 1000 e k, de 0 até n.")
@@ -62,17 +82,23 @@ def resolver_binomial(n: int, k: int, p: float) -> Resposta:
         raise ErroCalculo("A probabilidade p vai de 0 a 1. Para porcentagens, divida por 100.")
     fp = Fraction(str(p))
     q = 1 - fp
+    def quantos(numero_de: int, nome: str) -> str:
+        return f"{numero_de} {nome}{'' if numero_de == 1 else 's'}"
+
+    cada = float(fp**k * q ** (n - k))
     resultado = float(comb(n, k) * fp**k * q ** (n - k))
     return Resposta(
         materia="matematica",
         titulo="Probabilidade binomial",
         resultado=f"P = {numero(resultado)} = {numero(resultado * 100)}%",
-        formula="P = C(n,k)·p^k·(1 - p)^(n - k)",
+        formula="P = C(n,k)·p^k·(1 - p)^(n - k); C(n,k) = n! / [k!·(n - k)!]",
         dados={"n": str(n), "k": str(k), "p": numero(p)},
         passos=[
-            f"Probabilidade de fracasso: 1 - {numero(p)} = {numero(q)}",
-            f"Formas de distribuir os sucessos: C({n},{k}) = {numero(comb(n, k))}",
-            f"P = {numero(comb(n, k))}·{numero(p)}^{k}·{numero(q)}^{n - k} = {numero(resultado)}",
+            f"Chance de sucesso: p = {numero(p)}; chance de fracasso: 1 - p = {numero(q)}",
+            f"São {quantos(k, 'sucesso')} e {quantos(n - k, 'fracasso')}, que podem sair em ordens diferentes. A combinação C({n},{k}) conta quantas",
+            *_passos_da_combinacao(n, k),
+            f"A chance de cada ordem é {numero(p)}^{k}·{numero(q)}^{n - k} = {numero(cada)}, igual para todas",
+            f"Somando todas as ordens: P = {numero(comb(n, k))}·{numero(cada)} = {numero(resultado)}",
         ],
         explicacao=f"Use quando as tentativas são independentes e têm todas a mesma probabilidade p. Aqui, são exatamente {k} sucesso(s) em {n} tentativa(s).",
         valores={"probabilidade": resultado},

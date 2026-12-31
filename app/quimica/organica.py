@@ -13,16 +13,16 @@ PREFIXOS = ["met", "et", "prop", "but", "pent", "hex", "hept", "oct", "non", "de
 
 # função: (nome, fórmula geral, mínimo de carbonos, H a mais que 2·n, outros átomos, característica)
 FUNCOES = {
-    "alcano": ("Alcano", "CnH2n+2", 1, 2, "", "só ligações simples entre carbonos"),
-    "alceno": ("Alceno", "CnH2n", 2, 0, "", "uma ligação dupla entre carbonos"),
-    "alcino": ("Alcino", "CnH2n-2", 2, -2, "", "uma ligação tripla entre carbonos"),
-    "cicloalcano": ("Cicloalcano", "CnH2n", 3, 0, "", "cadeia fechada, só com ligações simples"),
-    "alcool": ("Álcool", "CnH2n+2O", 1, 2, "O", "hidroxila (-OH) em carbono saturado"),
-    "aldeido": ("Aldeído", "CnH2nO", 1, 0, "O", "carbonila na ponta da cadeia (-CHO)"),
-    "cetona": ("Cetona", "CnH2nO", 3, 0, "O", "carbonila (C=O) entre dois carbonos"),
-    "acido": ("Ácido carboxílico", "CnH2nO2", 1, 0, "O2", "carboxila (-COOH)"),
-    "amina": ("Amina primária", "CnH2n+3N", 1, 3, "N", "nitrogênio ligado à cadeia (-NH2)"),
-    "amida": ("Amida", "CnH2n+1NO", 1, 1, "NO", "nitrogênio ligado à carbonila (-CONH2)"),
+    "alcano": ("Alcano", "CₙH₂ₙ₊₂", 1, 2, "", "só ligações simples entre carbonos"),
+    "alceno": ("Alceno", "CₙH₂ₙ", 2, 0, "", "uma ligação dupla entre carbonos"),
+    "alcino": ("Alcino", "CₙH₂ₙ₋₂", 2, -2, "", "uma ligação tripla entre carbonos"),
+    "cicloalcano": ("Cicloalcano", "CₙH₂ₙ", 3, 0, "", "cadeia fechada, só com ligações simples"),
+    "alcool": ("Álcool", "CₙH₂ₙ₊₂O", 1, 2, "O", "hidroxila (-OH) em carbono saturado"),
+    "aldeido": ("Aldeído", "CₙH₂ₙO", 1, 0, "O", "carbonila na ponta da cadeia (-CHO)"),
+    "cetona": ("Cetona", "CₙH₂ₙO", 3, 0, "O", "carbonila (C=O) entre dois carbonos"),
+    "acido": ("Ácido carboxílico", "CₙH₂ₙO₂", 1, 0, "O2", "carboxila (-COOH)"),
+    "amina": ("Amina primária", "CₙH₂ₙ₊₃N", 1, 3, "N", "nitrogênio ligado à cadeia (-NH2)"),
+    "amida": ("Amida", "CₙH₂ₙ₊₁NO", 1, 1, "NO", "nitrogênio ligado à carbonila (-CONH2)"),
 }
 COMUNS = {
     "metano": "principal componente do gás natural e do biogás", "propano": "um dos gases do botijão (GLP)",
@@ -105,7 +105,7 @@ def resolver_composto(
     if nome in COMUNS:
         passos.append(f"No cotidiano: {COMUNS[nome]}")
     return Resposta(
-        materia="quimica", titulo=f"{classe} com {carbonos} carbono{'s' if carbonos > 1 else ''}", resultado=f"{nome}: {formula}",
+        materia="quimica", titulo=f"{classe} com {carbonos} carbono{'s' if carbonos > 1 else ''}", resultado=f"Nome: {nome}; Fórmula: {formula}",
         formula=f"{classe}: {geral}", dados={"função": classe, "carbonos": str(carbonos)}, passos=passos,
         explicacao=(
             "O nome tem três partes: o prefixo conta os carbonos, o meio mostra as ligações (an, en ou in) e o final mostra a função. "
@@ -141,10 +141,11 @@ def resolver_combustiveis(
     if len(achados) == 2:
         for chave, texto, melhor in (("energia_por_grama", "Mais energia por grama", max), ("co2_por_mj", "Menos CO2 para a mesma energia", min)):
             x, y = (a[chave] for a in achados)
-            passos.append(f"{texto}: " + ("empate" if x == y else melhor(achados, key=lambda a: a[chave])["formula"]))
+            passos.append(f"{texto}: " + ("praticamente iguais" if abs(x - y) <= 0.01 * max(x, y) else melhor(achados, key=lambda a: a[chave])["formula"]))
+            resultado += f"; {passos[-1]}"
     return Resposta(
         materia="quimica", titulo="Comparação de combustíveis", resultado=resultado,
-        formula="energia por grama = |ΔH| / M; CO2 por energia = nº de C·M(CO2) / |ΔH|", dados=dados, passos=passos,
+        formula="Energia por grama = |ΔH| / M; CO2 por energia = nº de C·M(CO2) / |ΔH|", dados=dados, passos=passos,
         explicacao=(
             "A combustão completa de cada mol libera um mol de CO2 por carbono. Para a mesma energia, quem emite menos CO2 contribui menos para o efeito estufa. "
             "Nos biocombustíveis, parte desse CO2 foi retirada do ar pela planta. A entalpia de combustão é negativa; aqui se usa o módulo."

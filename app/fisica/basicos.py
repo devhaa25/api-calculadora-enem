@@ -28,7 +28,7 @@ def resolver_notacao(valor: Numero) -> Resposta:
     comparacao = "maior ou igual a" if ordem > expoente else "menor que"
     return Resposta(
         materia="fisica", titulo="Notação científica e ordem de grandeza",
-        resultado=f"{n(mantissa)}·10^{expoente}; ordem de grandeza: 10^{ordem}",
+        resultado=f"{n(mantissa)}·10^{expoente}; Ordem de grandeza: 10^{ordem}",
         formula="N = a·10^n, com 1 ≤ a < 10", dados={"N": escrito},
         passos=[
             movimento,
@@ -65,8 +65,8 @@ def resolver_soma_de_vetores(a: Numero, b: Numero, angulo: Numero) -> Resposta:
         passos.append("Os vetores se anulam: a resultante é zero")
     passos.append(f"Diferença: |a - b| = √(a² + b² - 2·a·b·cos θ) = {n(d)}")
     return Resposta(
-        materia="fisica", titulo="Soma de vetores", resultado=f"Soma: S = {n(s)}; diferença: D = {n(d)}",
-        formula="S = √(a² + b² + 2·a·b·cos θ)", dados={"a": n(a), "b": n(b), "θ": f"{n(angulo)}°"}, passos=passos,
+        materia="fisica", titulo="Soma de vetores", resultado=f"Soma: S = {n(s)}; Diferença: D = {n(d)}",
+        formula="S = √(a² + b² + 2·a·b·cos θ); D = √(a² + b² - 2·a·b·cos θ)", dados={"a": n(a), "b": n(b), "θ": f"{n(angulo)}°"}, passos=passos,
         explicacao="Grandezas vetoriais, como força e velocidade, têm módulo, direção e sentido: não basta somar os números. As escalares, como massa e tempo, somam-se normalmente. θ é o ângulo entre os vetores com a mesma origem.",
         valores=valores,
     )

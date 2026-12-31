@@ -1,6 +1,6 @@
 // Arredondamento só na tela: a API devolve os valores com mais algarismos.
 const CASAS = 2;
-const DECIMAL = /(\d+),(\d{3,})/g;
+const DECIMAL = /(\d+),(\d{3,})(?:·10\^(-?\d+))?/g;
 
 function arredondarNumero(inteiro, decimais) {
   // Abaixo de 0,1, duas casas apagariam o valor (0,0036 viraria 0): ficam dois algarismos significativos.
@@ -14,7 +14,12 @@ function arredondarNumero(inteiro, decimais) {
 }
 
 export function arredondar(texto) {
-  const novo = texto.replace(DECIMAL, (_, inteiro, decimais) => arredondarNumero(inteiro, decimais));
+  const novo = texto.replace(DECIMAL, (_, inteiro, decimais, expoente) => {
+    const numero = arredondarNumero(inteiro, decimais);
+    if (expoente === undefined) return numero;
+    // 9,9995·10^-6 chega a 10·10^-6, que se escreve 1·10^-5.
+    return numero === "10" && inteiro === "9" ? `1·10^${Number(expoente) + 1}` : `${numero}·10^${expoente}`;
+  });
   return { texto: novo, mudou: novo !== texto };
 }
 

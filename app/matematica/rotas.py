@@ -37,7 +37,6 @@ rotas = APIRouter(prefix="/matematica", tags=["Matemática"])
 class EntradaPrimeiroGrau(BaseModel):
     a: Numero
     b: Numero
-    x: Numero | None = Field(None, description="Opcional: ponto em que se quer f(x)")
 
 
 class EntradaSegundoGrau(BaseModel):
@@ -51,9 +50,9 @@ def calcular_segundo_grau(entrada: EntradaSegundoGrau) -> Resposta:
     return segundo_grau.resolver(entrada.a, entrada.b, entrada.c)
 
 
-@rotas.post("/primeiro-grau", summary="Analisa f(x) = ax + b")
+@rotas.post("/primeiro-grau", summary="Resolve a·x + b = 0")
 def calcular_primeiro_grau(entrada: EntradaPrimeiroGrau) -> Resposta:
-    return primeiro_grau.resolver(entrada.a, entrada.b, entrada.x)
+    return primeiro_grau.resolver(entrada.a, entrada.b)
 
 
 class EntradaLogaritmo(BaseModel):

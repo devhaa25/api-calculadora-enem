@@ -38,5 +38,16 @@ def tratar_entrada_invalida(_: Request, erro: RequestValidationError) -> JSONRes
     return JSONResponse(status_code=422, content={"erro": f"Dados ausentes ou inválidos.{detalhe}"})
 
 
+class ArquivosDaTela(StaticFiles):
+    """Faz o navegador conferir a cada visita se há versão nova, para nunca misturar arquivos novos com antigos.
+
+    Se nada mudou, a resposta é um 304 vazio, e ele usa a cópia que já tem."""
+
+    def file_response(self, *args, **kwargs):
+        resposta = super().file_response(*args, **kwargs)
+        resposta.headers["Cache-Control"] = "no-cache"
+        return resposta
+
+
 # Fica por último para não encobrir as rotas da API.
-app.mount("/", StaticFiles(directory=Path(__file__).parent / "web", html=True), name="web")
+app.mount("/", ArquivosDaTela(directory=Path(__file__).parent / "web", html=True), name="web")

@@ -28,7 +28,7 @@ def test_variacoes(g1, g2, tipo, fracoes):
     ],
 )
 def test_interacoes(tipo, proporcao):
-    assert f"(proporção {proporcao})" in resolver_interacao("AaBb", "AaBb", tipo).resultado
+    assert f"Proporção {proporcao}" in resolver_interacao("AaBb", "AaBb", tipo).resultado
 
 
 def test_ligacao():

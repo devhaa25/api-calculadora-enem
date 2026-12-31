@@ -8,7 +8,7 @@ from pydantic import Field
 
 from app.comum.formato import numero, para_float
 from app.comum.modelos import ErroCalculo, Numero, Resposta
-from app.genetica.cruzamento import ler_genotipo, listar_gametas
+from app.genetica.cruzamento import contar, ler_genotipo, listar_gametas
 
 Genotipo = Annotated[str, Field(min_length=1, max_length=20)]
 MAX_GENES = 10
@@ -50,7 +50,7 @@ def resolver_gametas(genotipo: Genotipo, genotipo2: Genotipo | None = None) -> R
         if listas[-1]:
             passos.append(f"São eles: {', '.join(listas[-1])}, cada um com probabilidade {Fraction(1, 2**n)}")
 
-    resultado = f"{tipos[0]} tipo(s) de gameta"
+    resultado = contar(tipos[0], "tipo de gameta", "tipos de gametas")
     valores = {"tipos_de_gametas": tipos, "gametas": listas}
     if genotipo2 is None:
         dados = {"indivíduo": "".join(individuos[0])}
@@ -64,8 +64,9 @@ def resolver_gametas(genotipo: Genotipo, genotipo2: Genotipo | None = None) -> R
             f"Fenótipos diferentes, com dominância completa: {_multiplicar(por_fenotipo)}",
         ]
         resultado = (
-            f"{tipos[0]} e {tipos[1]} tipo(s) de gameta; {combinacoes} combinação(ões), "
-            f"{genotipos} genótipo(s) e {fenotipos} fenótipo(s) possíveis"
+            f"Indivíduo 1: {contar(tipos[0], 'tipo de gameta', 'tipos de gametas')}; Indivíduo 2: {contar(tipos[1], 'tipo de gameta', 'tipos de gametas')}; "
+            f"{contar(combinacoes, 'combinação', 'combinações')} de gametas; "
+            f"{contar(genotipos, 'genótipo possível', 'genótipos possíveis')} e {contar(fenotipos, 'fenótipo possível', 'fenótipos possíveis')} nos filhos"
         )
         valores |= {"combinacoes": combinacoes, "genotipos": genotipos, "fenotipos": fenotipos}
     return Resposta(
@@ -128,13 +129,13 @@ def resolver_descendencia(
         total = p**k * q ** (n - k)
         formula = "P = p^k·(1 - p)^(n - k)"
         passos.append(f"P = {potencias(k)} = {_mostrar(total)}")
-        descricao = f"{k} de {n} filho(s) em uma ordem definida"
+        descricao = f"{k} de {contar(n, 'filho')}, em uma ordem definida"
         motivo = "Como a ordem dos nascimentos já está fixada, existe uma só sequência, e basta multiplicar."
     elif condicao == "qualquer_ordem":
         total = chance_de(k)
         formula = "P = C(n,k)·p^k·(1 - p)^(n - k)"
         passos += [f"Ordens possíveis: C({n},{k}) = {comb(n, k)}", f"P = {comb(n, k)} · {potencias(k)} = {_mostrar(total)}"]
-        descricao = f"exatamente {k} de {n} filho(s), em qualquer ordem"
+        descricao = f"exatamente {k} de {contar(n, 'filho')}, em qualquer ordem"
         motivo = "Como a ordem não importa, a probabilidade de uma sequência é multiplicada pelo número de sequências possíveis."
     else:
         menores = [chance_de(i) for i in range(k)]
@@ -145,14 +146,14 @@ def resolver_descendencia(
             passos.append(f"P = 1 - ({' + '.join(map(_mostrar, menores))}) = {_mostrar(total)}")
         else:
             passos.append("Ter ao menos 0 filhos com a característica é certo: P = 1")
-        descricao = f"ao menos {k} de {n} filho(s)"
+        descricao = f"ao menos {k} de {contar(n, 'filho')}"
         motivo = "É mais simples calcular o que não serve (ter menos do que o pedido) e descontar de 1, que é o total."
     explicacao = f"Cada nascimento é independente: os filhos anteriores não mudam a chance do próximo. {motivo}"
     if sexo != "indiferente":
         explicacao += " O fator 1/2 do sexo só vale para genes autossômicos, que não dependem do sexo."
     return Resposta(
         materia="genetica", titulo="Probabilidade na descendência",
-        resultado=f"P = {_mostrar(total)} ({numero(para_float(100 * total))}%): {descricao}, {alvo}",
+        resultado=f"P = {_mostrar(total)} = {numero(para_float(100 * total))}%; {descricao[0].upper() + descricao[1:]}{', ' if sexo == 'indiferente' else ': '}{alvo}",
         formula=formula, dados=dados, passos=passos, explicacao=explicacao,
         valores={"probabilidade": para_float(total), "fracao": _mostrar(total)},
     )

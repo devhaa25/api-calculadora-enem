@@ -37,6 +37,10 @@ Cada matéria é um pacote em `app/` com `rotas.py` (modelos de entrada e rotas 
 
 - **Gráficos de funções:** `app/web/funcoes.js` calcula janela, curvas e pontos de cada rota de Conhecimentos algébricos e algébricos/geométricos, das cônicas e dos complexos (no plano cartesiano, com a mesma escala nos dois eixos), e `desenharFuncao`, em `graficos.js`, desenha todas. Para uma função nova, basta uma entrada em `FUNCOES`. Polinômios são digitados com um espaço por coeficiente (`"tipo": "polinomio"`, `polinomio.js`); na divisão, a chave é só um desenho acima dos campos, com D(x) no dividendo e d(x) no divisor.
 
+- **Tela inicial e modo escuro:** as cores são variáveis no começo de `estilo.css`, trocadas em `[data-tema="escuro"]`; use sempre as variáveis, para um desenho novo funcionar nos dois modos. `tema.js` guarda a escolha no navegador. `descricao`, em cada matéria de `calculos.json`, é a frase do cartão.
+
+- **Desenhos por matéria:** `graficos_fisica.js`, `graficos_quimica.js` e `graficos_genetica.js` exportam `FUNCOES` (gráficos em eixos, montados com as peças de `plano.js`), `DESENHOS` (SVG próprio, com os ajudantes de `svg.js`) e `GENERICOS` (desenho com letras, antes da conta). Cada um tem o seu `tests/test_graficos_<matéria>.py`, que confere com node valores conhecidos e textos fora do quadro ou sobrepostos.
+
 - **Matrizes:** o tipo `par_de_matrizes` (`grades.js`) põe A e B lado a lado, com o sinal da operação, e ajusta os tamanhos que precisam combinar. `valores.matriz` e `valores.nome_matriz` são desenhados no resultado (`A + B = (…)`).
 
 - **Arredondamento e π:** a API devolve os valores com 6 algarismos ou mais; quem arredonda para 2 casas e mostra o aviso é a tela (`app/web/arredondar.js`). Um resultado com π vem em `resultado`, e o mesmo em decimal, em `resultado_decimal` (use `em_pi`, de `app/matematica/texto.py`). `modelo` e `exemplos` podem ter opções aninhadas, uma escolha dentro de outra.

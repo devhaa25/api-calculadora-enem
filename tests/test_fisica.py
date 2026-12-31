@@ -23,7 +23,7 @@ def test_duas_solucoes():
     # Lançado para cima a 20 m/s, passa por 15 m na subida e na descida.
     r = resolver(v0=20, a=-10, d=15)
     assert [s["t"] for s in r.valores["solucoes"]] == pytest.approx([1, 3])
-    assert " ou " in r.resultado
+    assert r.resultado == "1ª solução: v = 10 m/s e t = 1 s; 2ª solução: v = -10 m/s e t = 3 s"
 
 
 def test_volta_ao_ponto_de_partida():

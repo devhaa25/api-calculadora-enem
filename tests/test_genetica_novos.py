@@ -52,7 +52,7 @@ def test_quantitativa():
     assert resolver_efeito(0, 60, fenotipos=7).valores["genes"] == 3
     assert resolver_quantitativa("efeito", 1500, 2500, genes=2, alelos=2).valores == v
     prole = resolver_quantitativa("cruzamento", genotipo1="AaBb", genotipo2="AaBb")
-    assert "(proporção 1 : 4 : 6 : 4 : 1)" in prole.resultado
+    assert "Proporção 1 : 4 : 6 : 4 : 1" in prole.resultado
 
 
 @pytest.mark.parametrize(
@@ -102,7 +102,7 @@ def test_sintese(sequencia, fita):
 def test_leitura_a_partir_do_aug_e_sobra():
     r = resolver_sintese("GGAUGGUGCA", "rnam", "aug")
     assert r.valores["aminoacidos"] == ["Met", "Val"] and r.valores["codon_de_parada"] is None
-    assert "Sobra(m) 2 base(s)" in r.passos[-1]
+    assert "Sobram 2 bases" in r.passos[-1]
     assert resolver_sintese("UAAGGG", "rnam").valores["aminoacidos"] == []
 
 

@@ -48,9 +48,10 @@ def resolver_quantidade(
     total = particulas * por_particula
     if por_particula > 1:
         passos.append(f"Cada {substancia} tem {n(por_particula)} átomos: total = {n(particulas)}·{n(por_particula)} = {n(total)} átomos")
+    linhas = {"m": f"m = {n(massa)} g", "n": f"n = {n(mol)} mol", "N": f"N = {n(particulas)} partículas"}
     return Resposta(
         materia="quimica", titulo="Massa, mol e número de partículas",
-        resultado=f"{n(mol)} mol = {n(massa)} g = {n(particulas)} partículas",
+        resultado="; ".join(linha for simbolo, linha in linhas.items() if simbolo not in dado),
         formula="n = m / M; N = n·6,02·10^23", dados={"substância": substancia, **dado}, passos=passos,
         explicacao=(
             "O mol é uma quantidade fixa, como a dúzia: 6,02·10^23 partículas (constante de Avogadro). "
@@ -80,8 +81,9 @@ def resolver_composicao(formula: Texto, massa: Numero | None = None) -> Resposta
         passos += [f"Massa de {e} na amostra: {n(porcentagens[e])}·{n(massa)} / 100 = {n(m)} g" for e, m in massas.items()]
     return Resposta(
         materia="quimica", titulo="Massa molar e composição percentual",
-        resultado=f"M = {n(molar)} g/mol; " + ", ".join(f"{e} = {n(round(p, 2) if p >= 0.01 else p)}%" for e, p in porcentagens.items()),
-        formula="M = soma de (quantidade de átomos × massa atômica); % do elemento = 100·(massa do elemento em 1 mol) / M", dados=dados, passos=passos,
+        resultado=f"M = {n(molar)} g/mol; "
+        + "; ".join(f"{e} = {n(round(p, 2) if p >= 0.01 else p)}%" + (f", ou {n(massas[e])} g na amostra" if massas else "") for e, p in porcentagens.items()),
+        formula="M = soma de (quantidade de átomos × massa atômica); Porcentagem do elemento = 100·(massa do elemento em 1 mol) / M", dados=dados, passos=passos,
         explicacao=(
             "A massa molar é a massa de 1 mol da substância (cerca de 6,02·10^23 partículas). "
             "Pela lei de Proust, a proporção em massa entre os elementos é sempre a mesma, qualquer que seja o tamanho da amostra. "
@@ -143,10 +145,10 @@ def resolver_formula_minima(elementos: Texto, massas: Lista, massa_molar: Numero
         molecular = _escrever({s: i * fator for s, i in indices.items()})
         passos.append(f"Quantas vezes a mínima cabe na molecular: {n(massa_molar)} / {n(molar_minima)} = {n(razao)}, ou seja, {fator}")
         passos.append(f"Multiplicando os índices por {fator}: {molecular}")
-        resultado += f"; fórmula molecular: {molecular}"
+        resultado += f"; Fórmula molecular: {molecular}"
     return Resposta(
         materia="quimica", titulo="Fórmula mínima e molecular", resultado=resultado,
-        formula="n = m / massa atômica; fórmula molecular = fórmula mínima × (M / M da mínima)", dados=dados, passos=passos,
+        formula="n = m / massa atômica; Fórmula molecular = fórmula mínima × (M / M da mínima)", dados=dados, passos=passos,
         explicacao=(
             "Com porcentagens, imagine 100 g da substância: cada % vira gramas. A fórmula mínima é a menor proporção inteira entre os átomos; a molecular é um múltiplo dela. "
             "Pequenas diferenças vêm de dados arredondados."

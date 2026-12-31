@@ -460,7 +460,7 @@ addEventListener("hashchange", abrir);
 try {
   materias = await (await fetch("calculos.json")).json();
   $("areas").replaceChildren(...materias.map((m) =>
-    criar("a", { href: endereco(m, m.calculos[0]) }, criar("strong", {}, m.sigla), criar("span", {}, m.nome))));
+    criar("a", { href: endereco(m, m.calculos[0]) }, criar("strong", {}, m.sigla), criar("span", {}, m.nome), criar("small", {}, m.descricao))));
   abrir();
 } catch {
   $("falha").textContent = "Não foi possível carregar a calculadora. Atualize a página.";

@@ -3,6 +3,7 @@
     "id": "matematica",
     "sigla": "MAT",
     "nome": "Matemática",
+    "descricao": "Álgebra, Funções, Geometria",
     "calculos": [
       {
         "grupo": "Conhecimentos numéricos",
@@ -914,8 +915,8 @@
             },
             "poligono": {
               "figura": "poligono",
-              "n": 6,
-              "lado": 2
+              "n": 4,
+              "lado": 5
             }
           }
         },
@@ -1974,6 +1975,10 @@
           [
             "Probabilidade binomial:",
             "a chance de ter k sucessos em n tentativas iguais."
+          ],
+          [
+            "Combinação C(n, k):",
+            "em quantas ordens diferentes os k sucessos podem sair."
           ]
         ],
         "instrucao": "Clique nas letras da fórmula para digitar os valores.\np vai de 0 a 1.",
@@ -2009,20 +2014,20 @@
       {
         "grupo": "Conhecimentos algébricos",
         "rota": "primeiro-grau",
-        "titulo": "Função do 1º grau",
+        "titulo": "Equação do 1º grau",
         "formato": "simples",
         "na_formula": true,
         "introducao": [
           [
-            "Função do 1º grau:",
-            "tem a forma f(x) = a·x + b, com a ≠ 0."
+            "Equação do 1º grau:",
+            "tem a forma a·x + b = 0, com a ≠ 0."
           ],
           [
-            "Raiz:",
-            "o valor de x que faz f(x) = 0."
+            "Solução:",
+            "o valor de x que torna a igualdade verdadeira."
           ]
         ],
-        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha x só se quiser calcular f(x).",
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os dois coeficientes. Se faltar um termo na equação, use 0.",
         "campos": [
           {
             "nome": "a",
@@ -2035,21 +2040,14 @@
             "rotulo": "b",
             "tipo": "numero",
             "obrigatorio": true
-          },
-          {
-            "nome": "x",
-            "rotulo": "x (opcional)",
-            "tipo": "numero",
-            "obrigatorio": false
           }
         ],
         "exemplo": {
           "a": 2,
-          "b": -6,
-          "x": 5
+          "b": -6
         },
         "modelo": [
-          "f({x:x}) = {a:a}·{x:x} + {b:b}"
+          "{a:a}·x + {b:b} = 0"
         ]
       },
       {
@@ -3620,6 +3618,7 @@
     "id": "fisica",
     "sigla": "FIS",
     "nome": "Física",
+    "descricao": "Mecânica, Termologia, Óptica",
     "nomes_curtos": {
       "Conhecimentos básicos e fundamentais": "Conhecimentos básicos",
       "O movimento, o equilíbrio e a descoberta de leis físicas": "Movimento e equilíbrio",
@@ -3634,7 +3633,19 @@
         "grupo": "Conhecimentos básicos e fundamentais",
         "rota": "notacao-cientifica",
         "titulo": "Notação científica",
-        "instrucao": "Aceita números como 0,00045, 149600000 ou 25*10^-4.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Notação científica:",
+            "um número de 1 até menos de 10 vezes uma potência de 10."
+          ],
+          [
+            "Ordem de grandeza:",
+            "a potência de 10 mais próxima do número."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nAceita números como 0,00045, 149600000 ou 25*10^-4.",
         "campos": [
           {
             "nome": "valor",
@@ -3644,7 +3655,7 @@
           }
         ],
         "exemplo": {
-          "valor": 0.00045
+          "valor": 45000
         },
         "modelo": [
           "{valor:N} = a·10^n, com 1 ≤ a < 10"
@@ -3654,7 +3665,19 @@
         "grupo": "Conhecimentos básicos e fundamentais",
         "rota": "soma-de-vetores",
         "titulo": "Soma de vetores",
-        "instrucao": "Informe os módulos e o ângulo entre os vetores, de 0° a 180°.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Vetor:",
+            "tem módulo (tamanho), direção e sentido."
+          ],
+          [
+            "Vetor soma (S):",
+            "sozinho, tem o mesmo efeito dos dois juntos."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO ângulo é o que os vetores formam quando partem do mesmo ponto, de 0° a 180°.",
         "campos": [
           {
             "nome": "a",
@@ -3689,7 +3712,19 @@
         "grupo": "Conhecimentos básicos e fundamentais",
         "rota": "decomposicao-de-vetor",
         "titulo": "Decomposição de um vetor",
-        "instrucao": "O ângulo é medido a partir do eixo x.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Decompor:",
+            "trocar um vetor por dois, um na horizontal e outro na vertical."
+          ],
+          [
+            "Componentes:",
+            "Vx fica no eixo x, e Vy, no eixo y."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO ângulo é medido a partir do eixo x, de 0° a 360°.",
         "campos": [
           {
             "nome": "modulo",
@@ -3718,7 +3753,15 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "velocidade-media",
         "titulo": "Velocidade média",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Velocidade média:",
+            "quanto a posição muda, em média, a cada unidade de tempo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nPara passar de km/h a m/s, divida por 3,6.",
         "campos": [
           {
             "nome": "v",
@@ -3747,7 +3790,7 @@
         ],
         "exemplo": {
           "d": 100,
-          "t": 8
+          "t": 5
         },
         "modelo": [
           "{v:v} = {d:ΔS} / {t:Δt}"
@@ -3757,7 +3800,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "encontro-de-moveis",
         "titulo": "Encontro de dois móveis",
-        "instrucao": "Movimento uniforme na mesma reta. Use velocidade negativa para quem se move no sentido contrário.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Movimento uniforme:",
+            "a velocidade não muda."
+          ],
+          [
+            "Encontro:",
+            "o instante em que os dois ocupam a mesma posição."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nUse velocidade negativa para quem se move no sentido contrário.",
         "campos": [
           {
             "nome": "unidades",
@@ -3774,7 +3829,8 @@
                 "km",
                 "Quilômetros e km/h"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "s1",
@@ -3809,6 +3865,25 @@
           "s2": 300,
           "v2": -70
         },
+        "exemplos": {
+          "campo": "unidades",
+          "opcoes": {
+            "m": {
+              "unidades": "m",
+              "s1": 0,
+              "v1": 20,
+              "s2": 100,
+              "v2": -5
+            },
+            "km": {
+              "unidades": "km",
+              "s1": 0,
+              "v1": 80,
+              "s2": 300,
+              "v2": -70
+            }
+          }
+        },
         "modelo": [
           "S₁ = {s1:S₀₁} + {v1:v₁}·t",
           "S₂ = {s2:S₀₂} + {v2:v₂}·t",
@@ -3819,7 +3894,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "muv",
         "titulo": "Movimento uniformemente variado",
-        "instrucao": "Preencha 3 dos 5 primeiros campos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Movimento uniformemente variado:",
+            "a velocidade muda sempre o mesmo tanto a cada segundo."
+          ],
+          [
+            "Aceleração:",
+            "quanto a velocidade varia a cada segundo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 5 valores: os outros 2 serão calculados.",
         "campos": [
           {
             "nome": "v0",
@@ -3869,9 +3956,9 @@
           }
         ],
         "exemplo": {
-          "v0": 20,
-          "a": -10,
-          "d": 15
+          "v0": 10,
+          "a": 2,
+          "t": 5
         },
         "modelo": [
           "{v:v} = {v0:v₀} + {a:a}·{t:t}",
@@ -3883,7 +3970,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "lancamento",
         "titulo": "Lançamentos",
-        "instrucao": "Use ângulo 0 para o horizontal e 90 para o vertical.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Lançamento:",
+            "o corpo sai com uma velocidade e só a gravidade age sobre ele."
+          ],
+          [
+            "Alcance:",
+            "a distância percorrida na horizontal até o chão."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nUse ângulo 0 para o lançamento horizontal e 90 para o vertical.",
         "campos": [
           {
             "nome": "v0",
@@ -3924,16 +4023,31 @@
         "modelo": [
           "v₀ₓ = {v0:v₀}·cos {angulo:θ|°}",
           "v₀ᵧ = {v0:v₀}·sen {angulo:θ|°}",
-          "altura máxima = {altura:h₀} + v₀ᵧ² / (2·{g:g})",
-          "t = (v₀ᵧ + √(v₀ᵧ² + 2·{g:g}·{altura:h₀})) / {g:g}",
-          "alcance = v₀ₓ·t"
+          "Altura máxima = {altura:h₀} + v₀ᵧ² / (2·{g:g})",
+          "Alcance = v₀ₓ·tempo"
         ]
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "movimento-circular",
         "titulo": "Movimento circular uniforme",
-        "instrucao": "Preencha o raio e mais 1 campo.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Movimento circular uniforme:",
+            "volta em círculo com o valor da velocidade constante."
+          ],
+          [
+            "Período:",
+            "o tempo de uma volta."
+          ],
+          [
+            "Frequência:",
+            "o número de voltas por segundo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha o raio e mais 1 valor.",
         "campos": [
           {
             "nome": "raio",
@@ -3981,7 +4095,15 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "forca-centripeta",
         "titulo": "Força centrípeta",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Força centrípeta:",
+            "a resultante que aponta para o centro e faz o corpo girar."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "f",
@@ -4029,7 +4151,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "segunda-lei-newton",
         "titulo": "2ª lei de Newton",
-        "instrucao": "Preencha 2 dos 3 campos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Força resultante:",
+            "a soma de todas as forças que agem no corpo."
+          ],
+          [
+            "2ª lei de Newton:",
+            "a resultante é igual à massa vezes a aceleração."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "forca",
@@ -4068,7 +4202,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "bloco",
         "titulo": "Bloco com atrito",
-        "instrucao": "O bloco parte do repouso. A força é paralela ao plano e positiva quando aponta para cima dele.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Atrito:",
+            "força que se opõe ao deslizamento entre as superfícies."
+          ],
+          [
+            "Normal:",
+            "força com que o apoio empurra o bloco, perpendicular a ele."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO bloco parte do repouso. A força é paralela ao plano, e positiva quando aponta para cima dele.",
         "campos": [
           {
             "nome": "massa",
@@ -4110,22 +4256,35 @@
           }
         ],
         "exemplo": {
-          "massa": 3,
+          "massa": 2,
           "angulo": 30,
+          "forca": 20,
           "atrito": 0.2
         },
         "modelo": [
-          "P_x = {massa:m}·{g:g}·sen {angulo:θ|°}",
+          "Px = {massa:m}·{g:g}·sen {angulo:θ|°}",
           "N = {massa:m}·{g:g}·cos {angulo:θ|°}",
-          "F_[at] = {atrito:μ}·N",
-          "a = (|{forca:F} - P_x| - F_[at]) / {massa:m}"
+          "Fat = {atrito:μ}·N",
+          "a = (|{forca:F} - Px| - Fat) / {massa:m}"
         ]
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "forca-elastica",
         "titulo": "Força elástica",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Força elástica:",
+            "a força da mola, que cresce junto com a deformação."
+          ],
+          [
+            "Deformação:",
+            "quanto a mola foi esticada ou comprimida."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "f",
@@ -4154,7 +4313,7 @@
         ],
         "exemplo": {
           "k": 200,
-          "x": 0.1
+          "x": 0.5
         },
         "modelo": [
           "{f:F} = {k:k}·{x:x}"
@@ -4164,7 +4323,15 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "quantidade-de-movimento",
         "titulo": "Quantidade de movimento",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Quantidade de movimento:",
+            "a massa do corpo vezes a sua velocidade."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "q",
@@ -4203,7 +4370,15 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "impulso",
         "titulo": "Impulso",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Impulso:",
+            "a força vezes o tempo em que ela age."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "i",
@@ -4232,7 +4407,7 @@
         ],
         "exemplo": {
           "f": 50,
-          "t": 0.2
+          "t": 2
         },
         "modelo": [
           "{i:I} = {f:F}·{t:Δt}"
@@ -4242,7 +4417,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "colisao",
         "titulo": "Colisões",
-        "instrucao": "O corpo 1 vem atrás do corpo 2. Use sinal negativo para quem se move no sentido contrário.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Quantidade de movimento:",
+            "é a mesma antes e depois da batida."
+          ],
+          [
+            "Restituição (e):",
+            "1 na batida elástica; 0 quando os corpos seguem juntos."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO corpo 1 vem atrás do corpo 2. Use sinal negativo para quem se move no sentido contrário.\nO coeficiente de restituição vai de 0 a 1.",
         "campos": [
           {
             "nome": "m1",
@@ -4286,7 +4473,7 @@
           "v1": 6,
           "m2": 4,
           "v2": 0,
-          "restituicao": 0
+          "restituicao": 1
         },
         "modelo": [
           "{m1:m₁}·{v1:v₁} + {m2:m₂}·{v2:v₂} = {m1:m₁}·v₁' + {m2:m₂}·v₂'",
@@ -4297,48 +4484,84 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "centro-de-massa",
         "titulo": "Centro de massa",
-        "instrucao": "Digite massas e posições na mesma ordem, separadas por ponto e vírgula. As posições y são opcionais.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Centro de massa:",
+            "a média das posições dos corpos, com as massas como pesos."
+          ]
+        ],
+        "instrucao": "Digite as massas e as posições na mesma ordem. As posições y são opcionais.",
         "campos": [
           {
             "nome": "massas",
             "rotulo": "Massas (m)",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 20,
+              "nome": "massa"
+            }
           },
           {
             "nome": "xs",
             "rotulo": "Posições x",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 20,
+              "nome": "posição"
+            }
           },
           {
             "nome": "ys",
             "rotulo": "Posições y (opcional)",
             "tipo": "lista",
-            "obrigatorio": false
+            "obrigatorio": false,
+            "itens": {
+              "minimo": 2,
+              "maximo": 20,
+              "nome": "posição"
+            }
           }
         ],
         "exemplo": {
           "massas": [
             1,
-            3
+            1,
+            2
           ],
           "xs": [
             0,
+            4,
+            2
+          ],
+          "ys": [
+            0,
+            0,
             4
           ]
-        },
-        "modelo": [
-          "x = (m₁·x₁ + m₂·x₂ + …) / ({massas:m₁ + m₂ + …|| + })",
-          "x: {xs:x₁; x₂; …||; }",
-          "y: {ys:y₁; y₂; …||; }"
-        ]
+        }
       },
       {
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "alavanca",
         "titulo": "Equilíbrio de uma alavanca",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Alavanca:",
+            "barra que gira em torno de um ponto de apoio."
+          ],
+          [
+            "Momento:",
+            "a força vezes a distância até o apoio; no equilíbrio, os dois são iguais."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "f2",
@@ -4376,7 +4599,7 @@
         "exemplo": {
           "f1": 300,
           "d1": 2,
-          "d2": 1.5
+          "d2": 1
         },
         "modelo": [
           "{f1:F₁}·{d1:d₁} = {f2:F₂}·{d2:d₂}"
@@ -4386,7 +4609,15 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "densidade",
         "titulo": "Densidade",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Densidade:",
+            "a massa que cabe em cada unidade de volume."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "d",
@@ -4414,8 +4645,8 @@
           }
         ],
         "exemplo": {
-          "m": 540,
-          "v": 0.2
+          "m": 600,
+          "v": 2
         },
         "modelo": [
           "{d:d} = {m:m} / {v:V}"
@@ -4425,7 +4656,15 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "pressao",
         "titulo": "Pressão",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Pressão:",
+            "a força dividida pela área em que ela age."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "p",
@@ -4454,7 +4693,7 @@
         ],
         "exemplo": {
           "f": 600,
-          "a": 0.03
+          "a": 2
         },
         "modelo": [
           "{p:p} = {f:F} / {a:A}"
@@ -4464,7 +4703,15 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "pressao-hidrostatica",
         "titulo": "Pressão de um líquido",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Pressão do líquido:",
+            "o efeito do peso do líquido que está acima do ponto."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nA gravidade já vem com 10 m/s², mas você pode trocar.",
         "campos": [
           {
             "nome": "p",
@@ -4511,7 +4758,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "empuxo",
         "titulo": "Empuxo",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Empuxo:",
+            "força para cima que o líquido faz no corpo mergulhado."
+          ],
+          [
+            "Volume submerso:",
+            "a parte do corpo que está dentro do líquido."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nA gravidade já vem com 10 m/s², mas você pode trocar.",
         "campos": [
           {
             "nome": "e",
@@ -4548,7 +4807,7 @@
         ],
         "exemplo": {
           "d": 1000,
-          "v": 0.02
+          "v": 2
         },
         "modelo": [
           "{e:E} = {d:d}·{v:V}·{g:g}"
@@ -4558,7 +4817,19 @@
         "grupo": "O movimento, o equilíbrio e a descoberta de leis físicas",
         "rota": "prensa-hidraulica",
         "titulo": "Prensa hidráulica",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Prensa hidráulica:",
+            "usa um líquido para aumentar a força."
+          ],
+          [
+            "Princípio de Pascal:",
+            "a pressão aplicada no líquido chega igual a todos os pontos."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "f2",
@@ -4595,8 +4866,8 @@
         ],
         "exemplo": {
           "f1": 100,
-          "a1": 0.01,
-          "a2": 0.5
+          "a1": 1,
+          "a2": 5
         },
         "modelo": [
           "{f1:F₁} / {a1:A₁} = {f2:F₂} / {a2:A₂}"
@@ -4606,7 +4877,19 @@
         "grupo": "Energia, trabalho e potência",
         "rota": "trabalho",
         "titulo": "Trabalho e potência",
-        "instrucao": "Preencha o tempo se quiser a potência média.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Trabalho:",
+            "a energia que a força transfere ao corpo no deslocamento."
+          ],
+          [
+            "Potência média:",
+            "o trabalho realizado a cada segundo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nO tempo é opcional: serve para calcular a potência média.",
         "campos": [
           {
             "nome": "forca",
@@ -4653,7 +4936,15 @@
         "grupo": "Energia, trabalho e potência",
         "rota": "energia-cinetica",
         "titulo": "Energia cinética",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Energia cinética:",
+            "a energia de um corpo em movimento."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "e",
@@ -4681,7 +4972,7 @@
           }
         ],
         "exemplo": {
-          "m": 1200,
+          "m": 1000,
           "v": 20
         },
         "modelo": [
@@ -4692,7 +4983,15 @@
         "grupo": "Energia, trabalho e potência",
         "rota": "energia-potencial",
         "titulo": "Energia potencial gravitacional",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Energia potencial gravitacional:",
+            "a energia guardada pela altura do corpo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nA gravidade já vem com 10 m/s², mas você pode trocar.",
         "campos": [
           {
             "nome": "e",
@@ -4739,7 +5038,15 @@
         "grupo": "Energia, trabalho e potência",
         "rota": "energia-elastica",
         "titulo": "Energia potencial elástica",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Energia potencial elástica:",
+            "a energia guardada na mola esticada ou comprimida."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "e",
@@ -4768,7 +5075,7 @@
         ],
         "exemplo": {
           "k": 200,
-          "x": 0.1
+          "x": 0.5
         },
         "modelo": [
           "{e:Eel} = {k:k}·{x:x}² / 2"
@@ -4778,7 +5085,19 @@
         "grupo": "Energia, trabalho e potência",
         "rota": "energia-mecanica",
         "titulo": "Conservação da energia",
-        "instrucao": "Preencha a altura final para achar a velocidade, ou a velocidade final para achar a altura.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Energia mecânica:",
+            "a soma da energia cinética com a potencial."
+          ],
+          [
+            "Conservação:",
+            "sem atrito, essa soma não muda."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a altura final (h) para achar a velocidade, ou a velocidade final (v) para achar a altura.",
         "campos": [
           {
             "nome": "massa",
@@ -4834,14 +5153,23 @@
           "h": 0
         },
         "modelo": [
-          "{massa:m}·{v0:v₀}² / 2 + {massa:m}·{g:g}·{h0:h₀} = {massa:m}·{v:v}² / 2 + {massa:m}·{g:g}·{h:h}"
+          "Em = {massa:m}·{v0:v₀}² / 2 + {massa:m}·{g:g}·{h0:h₀}",
+          "Em = {massa:m}·{v:v}² / 2 + {massa:m}·{g:g}·{h:h}"
         ]
       },
       {
         "grupo": "A Mecânica e o funcionamento do Universo",
         "rota": "gravitacao",
         "titulo": "Gravitação universal",
-        "instrucao": "Massa do corpo 1 em 10^24 kg (Terra = 6) e distância em 10^6 m (raio da Terra = 6,4). Deixe 1 campo em branco.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Gravitação universal:",
+            "dois corpos com massa sempre se atraem."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nMassa M em 10^24 kg (Terra = 6) e distância em 10^6 m (raio da Terra = 6,4).",
         "campos": [
           {
             "nome": "f",
@@ -4856,7 +5184,7 @@
             "rotulo": "Massa do corpo 1 (M)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "10^24 kg",
+            "unidade": "10²⁴ kg",
             "simbolo": "M"
           },
           {
@@ -4872,14 +5200,14 @@
             "rotulo": "Distância entre os centros (d)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "10^6 m",
+            "unidade": "10⁶ m",
             "simbolo": "d"
           }
         ],
         "exemplo": {
           "m1": 6,
-          "m2": 70,
-          "d": 6.4
+          "m2": 100,
+          "d": 10
         },
         "modelo": [
           "{f:F} = G·{m1:M}·{m2:m} / {d:d}²",
@@ -4890,28 +5218,40 @@
         "grupo": "A Mecânica e o funcionamento do Universo",
         "rota": "aceleracao-da-gravidade",
         "titulo": "Gravidade e peso",
-        "instrucao": "Massa em 10^24 kg (Terra = 6) e distâncias em 10^6 m (raio da Terra = 6,4). A massa do corpo é opcional.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Gravidade (g):",
+            "a aceleração com que os corpos caem em um astro."
+          ],
+          [
+            "Peso (P):",
+            "a força com que o astro atrai o corpo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nMassa M em 10^24 kg (Terra = 6) e distâncias em 10^6 m (raio da Terra = 6,4).\nA massa m do corpo é opcional.",
         "campos": [
           {
             "nome": "massa",
             "rotulo": "Massa do astro (M)",
             "tipo": "numero",
             "obrigatorio": true,
-            "unidade": "10^24 kg"
+            "unidade": "10²⁴ kg"
           },
           {
             "nome": "raio",
             "rotulo": "Raio do astro (R)",
             "tipo": "numero",
             "obrigatorio": true,
-            "unidade": "10^6 m"
+            "unidade": "10⁶ m"
           },
           {
             "nome": "altitude",
             "rotulo": "Altitude (h)",
             "tipo": "numero",
             "obrigatorio": false,
-            "unidade": "10^6 m",
+            "unidade": "10⁶ m",
             "padrao": 0
           },
           {
@@ -4937,7 +5277,15 @@
         "grupo": "A Mecânica e o funcionamento do Universo",
         "rota": "leis-de-kepler",
         "titulo": "Leis de Kepler",
-        "instrucao": "Use a mesma unidade nos dois raios e nos dois períodos. Deixe 1 campo em branco.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "3ª lei de Kepler:",
+            "quadrado do período dividido pelo cubo do raio: igual para quem gira no mesmo astro."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nUse a mesma unidade nos dois raios e nos dois períodos.",
         "campos": [
           {
             "nome": "r1",
@@ -4981,7 +5329,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "corrente-eletrica",
         "titulo": "Corrente elétrica",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Corrente elétrica:",
+            "a carga que passa pelo fio a cada segundo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "i",
@@ -5009,7 +5365,7 @@
           }
         ],
         "exemplo": {
-          "q": 90,
+          "q": 120,
           "t": 60
         },
         "modelo": [
@@ -5020,7 +5376,23 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "lei-de-ohm",
         "titulo": "Lei de Ohm e potência",
-        "instrucao": "Preencha 2 dos 4 campos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Resistência:",
+            "a dificuldade que o material oferece à corrente."
+          ],
+          [
+            "Lei de Ohm:",
+            "com a resistência constante, a tensão é proporcional à corrente."
+          ],
+          [
+            "Potência:",
+            "a energia transformada a cada segundo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 4 valores: os outros 2 serão calculados.",
         "campos": [
           {
             "nome": "tensao",
@@ -5068,7 +5440,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "resistividade",
         "titulo": "Resistência de um fio",
-        "instrucao": "Para 2,5 mm², escreva 2,5*10^-6. Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Resistividade (ρ):",
+            "depende só do material: quanto menor, melhor o condutor."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nPara 1 mm², escreva 10^-6.",
         "campos": [
           {
             "nome": "r",
@@ -5106,7 +5486,7 @@
         "exemplo": {
           "rho": 1.7e-08,
           "l": 100,
-          "a": 2.5e-06
+          "a": 1e-06
         },
         "modelo": [
           "{r:R} = {rho:ρ}·{l:L} / {a:A}"
@@ -5116,13 +5496,26 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "resistores",
         "titulo": "Associação de resistores",
-        "instrucao": "Preencha a tensão se quiser as correntes.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Em série:",
+            "a corrente é a mesma em todos, e a tensão se divide."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nDigite as resistências em ohms (Ω). A tensão é opcional: preencha se quiser as correntes.",
         "campos": [
           {
             "nome": "resistores",
-            "rotulo": "Resistências em Ω, separadas por ponto e vírgula",
+            "rotulo": "Resistências (Ω)",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 20,
+              "nome": "resistência"
+            }
           },
           {
             "nome": "associacao",
@@ -5138,7 +5531,8 @@
                 "paralelo",
                 "Em paralelo"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "tensao",
@@ -5156,16 +5550,66 @@
           "associacao": "paralelo",
           "tensao": 12
         },
+        "exemplos": {
+          "campo": "associacao",
+          "opcoes": {
+            "serie": {
+              "resistores": [
+                2,
+                4
+              ],
+              "associacao": "serie",
+              "tensao": 12
+            },
+            "paralelo": {
+              "resistores": [
+                6,
+                3
+              ],
+              "associacao": "paralelo",
+              "tensao": 12
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "associacao",
+          "opcoes": {
+            "serie": {
+              "introducao": [
+                [
+                  "Em série:",
+                  "um depois do outro, no mesmo caminho."
+                ],
+                [
+                  "Resultado:",
+                  "a corrente é a mesma em todos, e a tensão se divide."
+                ]
+              ]
+            },
+            "paralelo": {
+              "introducao": [
+                [
+                  "Em paralelo:",
+                  "cada um em um caminho, ligados aos mesmos dois pontos."
+                ],
+                [
+                  "Resultado:",
+                  "a tensão é a mesma em todos, e a corrente se divide."
+                ]
+              ]
+            }
+          }
+        },
         "modelo": {
           "campo": "associacao",
           "opcoes": {
             "serie": [
-              "R_[eq] = {resistores:R₁ + R₂ + …|| + }",
-              "i = {tensao:U} / R_[eq]"
+              "Req = {resistores:R₁ + R₂ + …|| + }",
+              "i = {tensao:U} / Req"
             ],
             "paralelo": [
-              "1 / R_[eq] = {resistores:1 / R₁ + 1 / R₂ + …|| + |1 / }",
-              "i = {tensao:U} / R_[eq]"
+              "1 / Req = {resistores:1 / R₁ + 1 / R₂ + …|| + |1 / }",
+              "i = {tensao:U} / Req"
             ]
           }
         }
@@ -5174,7 +5618,19 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "gerador-real",
         "titulo": "Gerador elétrico real",
-        "instrucao": "Preencha E, r e mais 1 campo.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Força eletromotriz (E):",
+            "a tensão total que o gerador produz."
+          ],
+          [
+            "Resistência interna (r):",
+            "faz parte da energia virar calor dentro do gerador."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha E, r e mais 1 valor.",
         "campos": [
           {
             "nome": "fem",
@@ -5229,7 +5685,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "energia-eletrica",
         "titulo": "Consumo de energia elétrica",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Quilowatt-hora (kWh):",
+            "a energia de um aparelho de 1000 W ligado por 1 hora."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "e",
@@ -5257,8 +5721,8 @@
           }
         ],
         "exemplo": {
-          "p": 5500,
-          "t": 15
+          "p": 5000,
+          "t": 10
         },
         "modelo": [
           "{e:E} = {p:P}·{t:t} / 1000"
@@ -5268,7 +5732,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "lei-de-coulomb",
         "titulo": "Lei de Coulomb",
-        "instrucao": "Para 2 μC, escreva 2*10^-6. Deixe em branco 1 campo, exceto k.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Força elétrica:",
+            "atrai cargas de sinais opostos e repele as de mesmo sinal."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nUse as cargas sem sinal. Para 20 μC, escreva 2*10^-5. A constante k já vem com o valor do vácuo.",
         "campos": [
           {
             "nome": "f",
@@ -5312,9 +5784,9 @@
           }
         ],
         "exemplo": {
-          "q1": 2e-06,
-          "q2": 3e-06,
-          "d": 0.3
+          "q1": 2e-05,
+          "q2": 5e-05,
+          "d": 3
         },
         "modelo": [
           "{f:F} = {k:k}·{q1:q₁}·{q2:q₂} / {d:d}²"
@@ -5324,7 +5796,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "campo-eletrico",
         "titulo": "Campo elétrico",
-        "instrucao": "Para 4 μC, escreva 4*10^-6. Deixe em branco 1 campo, exceto k.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Campo elétrico:",
+            "a força que cada unidade de carga sofreria naquele ponto."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nUse a carga sem sinal. Para 4 μC, escreva 4*10^-6. A constante k já vem com o valor do vácuo.",
         "campos": [
           {
             "nome": "e",
@@ -5361,7 +5841,7 @@
         ],
         "exemplo": {
           "q": 4e-06,
-          "d": 0.2
+          "d": 2
         },
         "modelo": [
           "{e:E} = {k:k}·{q:Q} / {d:d}²"
@@ -5371,7 +5851,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "potencial-eletrico",
         "titulo": "Potencial elétrico",
-        "instrucao": "Para 4 μC, escreva 4*10^-6. Deixe em branco 1 campo, exceto k.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Potencial elétrico:",
+            "a energia que cada unidade de carga teria naquele ponto."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nPara 4 μC, escreva 4*10^-6. A constante k já vem com o valor do vácuo.",
         "campos": [
           {
             "nome": "v",
@@ -5408,7 +5896,7 @@
         ],
         "exemplo": {
           "q": 4e-06,
-          "d": 0.2
+          "d": 2
         },
         "modelo": [
           "{v:V} = {k:k}·{q:Q} / {d:d}"
@@ -5418,7 +5906,19 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "capacitor",
         "titulo": "Capacitor",
-        "instrucao": "Preencha 2 dos 3 campos. A energia armazenada também é calculada.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Capacitor:",
+            "guarda cargas opostas em duas placas e, com elas, energia."
+          ],
+          [
+            "Capacitância:",
+            "a carga guardada para cada volt."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nA energia armazenada também é calculada.",
         "campos": [
           {
             "nome": "capacitancia",
@@ -5446,8 +5946,8 @@
           }
         ],
         "exemplo": {
-          "capacitancia": 50,
-          "tensao": 12
+          "capacitancia": 10,
+          "tensao": 100
         },
         "modelo": [
           "{carga:Q} = {capacitancia:C}·{tensao:U}",
@@ -5458,13 +5958,26 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "associacao-de-capacitores",
         "titulo": "Associação de capacitores",
-        "instrucao": "Preencha a tensão se quiser a carga total.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Em série:",
+            "todos têm a mesma carga, e as tensões se somam."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nDigite as capacitâncias em microfarads (μF). A tensão é opcional: preencha se quiser a carga total.",
         "campos": [
           {
             "nome": "capacitancias",
-            "rotulo": "Capacitâncias em μF, separadas por ponto e vírgula",
+            "rotulo": "Capacitâncias (μF)",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 20,
+              "nome": "capacitância"
+            }
           },
           {
             "nome": "associacao",
@@ -5480,7 +5993,8 @@
                 "paralelo",
                 "Em paralelo"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "tensao",
@@ -5498,16 +6012,66 @@
           "associacao": "serie",
           "tensao": 12
         },
+        "exemplos": {
+          "campo": "associacao",
+          "opcoes": {
+            "serie": {
+              "capacitancias": [
+                6,
+                3
+              ],
+              "associacao": "serie",
+              "tensao": 12
+            },
+            "paralelo": {
+              "capacitancias": [
+                2,
+                4
+              ],
+              "associacao": "paralelo",
+              "tensao": 12
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "associacao",
+          "opcoes": {
+            "serie": {
+              "introducao": [
+                [
+                  "Em série:",
+                  "um depois do outro, no mesmo caminho."
+                ],
+                [
+                  "Resultado:",
+                  "todos têm a mesma carga, e as tensões se somam."
+                ]
+              ]
+            },
+            "paralelo": {
+              "introducao": [
+                [
+                  "Em paralelo:",
+                  "cada um em um caminho, ligados aos mesmos dois pontos."
+                ],
+                [
+                  "Resultado:",
+                  "todos têm a mesma tensão, e as cargas se somam."
+                ]
+              ]
+            }
+          }
+        },
         "modelo": {
           "campo": "associacao",
           "opcoes": {
             "serie": [
-              "1 / C_[eq] = {capacitancias:1 / C₁ + 1 / C₂ + …|| + |1 / }",
-              "Q = C_[eq]·{tensao:U}"
+              "1 / Ceq = {capacitancias:1 / C₁ + 1 / C₂ + …|| + |1 / }",
+              "Q = Ceq·{tensao:U}"
             ],
             "paralelo": [
-              "C_[eq] = {capacitancias:C₁ + C₂ + …|| + }",
-              "Q = C_[eq]·{tensao:U}"
+              "Ceq = {capacitancias:C₁ + C₂ + …|| + }",
+              "Q = Ceq·{tensao:U}"
             ]
           }
         }
@@ -5516,7 +6080,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "forca-magnetica-carga",
         "titulo": "Força magnética em uma carga",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Força magnética:",
+            "age na carga que se move em um campo, perpendicular aos dois."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nUse a carga sem sinal. O ângulo já vem com 90°.",
         "campos": [
           {
             "nome": "f",
@@ -5561,8 +6133,8 @@
         ],
         "exemplo": {
           "q": 2e-06,
-          "v": 50000,
-          "b": 0.4
+          "v": 500000,
+          "b": 1
         },
         "modelo": [
           "{f:F} = {q:q}·{v:v}·{b:B}·sen {angulo:θ|°}"
@@ -5572,7 +6144,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "forca-magnetica-fio",
         "titulo": "Força magnética em um fio",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Força magnética no fio:",
+            "empurra o fio com corrente que está dentro de um campo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nO ângulo entre o fio e o campo já vem com 90°.",
         "campos": [
           {
             "nome": "f",
@@ -5616,9 +6196,9 @@
           }
         ],
         "exemplo": {
-          "b": 0.5,
+          "b": 1,
           "i": 4,
-          "l": 0.3
+          "l": 2
         },
         "modelo": [
           "{f:F} = {b:B}·{i:i}·{l:L}·sen {angulo:θ|°}"
@@ -5628,7 +6208,15 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "campo-de-um-fio",
         "titulo": "Campo magnético de um fio",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Campo de um fio:",
+            "a corrente cria um campo magnético em círculos ao redor do fio."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "b",
@@ -5657,7 +6245,7 @@
         ],
         "exemplo": {
           "i": 10,
-          "d": 0.05
+          "d": 1
         },
         "modelo": [
           "{b:B} = μ₀·{i:i} / (2·π·{d:d})",
@@ -5668,7 +6256,19 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "inducao-eletromagnetica",
         "titulo": "Indução eletromagnética",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Fluxo magnético:",
+            "mede quanto campo atravessa a espira."
+          ],
+          [
+            "Indução:",
+            "a variação do fluxo cria uma tensão na espira."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nO número de espiras já vem com 1.",
         "campos": [
           {
             "nome": "fem",
@@ -5703,9 +6303,9 @@
           }
         ],
         "exemplo": {
-          "n": 200,
-          "fluxo": 0.03,
-          "t": 0.5
+          "n": 50,
+          "fluxo": 2,
+          "t": 5
         },
         "modelo": [
           "{fem:ε} = {n:N}·{fluxo:ΔΦ} / {t:Δt}"
@@ -5715,7 +6315,19 @@
         "grupo": "Fenômenos Elétricos e Magnéticos",
         "rota": "transformador",
         "titulo": "Transformador",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Transformador:",
+            "aumenta ou diminui a tensão alternada com dois enrolamentos."
+          ],
+          [
+            "Primário e secundário:",
+            "o enrolamento em que a energia entra e o de que ela sai."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "u2",
@@ -5761,7 +6373,19 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "ondas",
         "titulo": "Equação fundamental das ondas",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Comprimento de onda (λ):",
+            "a distância entre duas cristas seguidas."
+          ],
+          [
+            "Frequência:",
+            "o número de oscilações por segundo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "v",
@@ -5790,7 +6414,7 @@
         ],
         "exemplo": {
           "v": 340,
-          "f": 680
+          "f": 170
         },
         "modelo": [
           "{v:v} = {lambda_:λ}·{f:f}"
@@ -5800,7 +6424,15 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "periodo-de-oscilacao",
         "titulo": "Pêndulo simples e massa-mola",
-        "instrucao": "Deixe em branco 1 campo, exceto a gravidade.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Período:",
+            "o tempo de uma oscilação completa, de ida e volta."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 1 dos 2: o que ficar vazio será calculado.\nA gravidade já vem com 10 m/s², mas você pode trocar.",
         "campos": [
           {
             "nome": "sistema",
@@ -5816,7 +6448,8 @@
                 "mola",
                 "Massa-mola"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "comprimento",
@@ -5887,6 +6520,50 @@
           "sistema": "pendulo",
           "comprimento": 2.5
         },
+        "exemplos": {
+          "campo": "sistema",
+          "opcoes": {
+            "pendulo": {
+              "sistema": "pendulo",
+              "comprimento": 2.5
+            },
+            "mola": {
+              "sistema": "mola",
+              "massa": 1,
+              "constante": 4
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "sistema",
+          "opcoes": {
+            "pendulo": {
+              "introducao": [
+                [
+                  "Período:",
+                  "o tempo de uma oscilação completa, de ida e volta."
+                ],
+                [
+                  "Pêndulo simples:",
+                  "um corpo preso a um fio; a massa não altera o período."
+                ]
+              ]
+            },
+            "mola": {
+              "introducao": [
+                [
+                  "Período:",
+                  "o tempo de uma oscilação completa, de ida e volta."
+                ],
+                [
+                  "Massa-mola:",
+                  "um corpo que vai e volta preso a uma mola."
+                ]
+              ],
+              "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado."
+            }
+          }
+        },
         "modelo": {
           "campo": "sistema",
           "opcoes": {
@@ -5903,7 +6580,19 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "cordas-e-tubos",
         "titulo": "Cordas e tubos sonoros",
-        "instrucao": "N = 1 é o som fundamental. O tubo fechado só tem harmônicos ímpares.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Harmônico (N):",
+            "cada um dos modos em que a corda ou o ar pode vibrar."
+          ],
+          [
+            "Som fundamental:",
+            "o mais grave de todos, com N = 1."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nNa corda, v é a velocidade da onda na própria corda.",
         "campos": [
           {
             "nome": "tipo",
@@ -5923,7 +6612,8 @@
                 "fechado",
                 "Tubo fechado"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "comprimento",
@@ -5953,6 +6643,70 @@
           "comprimento": 0.85,
           "harmonico": 3
         },
+        "exemplos": {
+          "campo": "tipo",
+          "opcoes": {
+            "corda": {
+              "tipo": "corda",
+              "comprimento": 1,
+              "velocidade": 200,
+              "harmonico": 2
+            },
+            "aberto": {
+              "tipo": "aberto",
+              "comprimento": 1,
+              "harmonico": 1
+            },
+            "fechado": {
+              "tipo": "fechado",
+              "comprimento": 0.85,
+              "harmonico": 3
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "tipo",
+          "opcoes": {
+            "corda": {
+              "introducao": [
+                [
+                  "Corda:",
+                  "fica presa, sem vibrar, nas duas pontas."
+                ],
+                [
+                  "Harmônico (N):",
+                  "o número de meias ondas que cabem na corda."
+                ]
+              ]
+            },
+            "aberto": {
+              "introducao": [
+                [
+                  "Tubo aberto:",
+                  "o ar vibra livre nas duas pontas."
+                ],
+                [
+                  "Harmônico (N):",
+                  "o número de meias ondas que cabem no tubo."
+                ]
+              ],
+              "instrucao": "Clique nas letras da fórmula para digitar os valores.\nN = 1 é o som fundamental. No ar, o som viaja a cerca de 340 m/s."
+            },
+            "fechado": {
+              "introducao": [
+                [
+                  "Tubo fechado:",
+                  "o ar vibra livre na ponta aberta e fica parado na fechada."
+                ],
+                [
+                  "Harmônico (N):",
+                  "o número de quartos de onda no tubo, sempre ímpar."
+                ]
+              ],
+              "instrucao": "Clique nas letras da fórmula para digitar os valores.\nN = 1 é o som fundamental. Use só harmônicos ímpares: 1, 3, 5…"
+            }
+          }
+        },
         "modelo": {
           "campo": "tipo",
           "opcoes": {
@@ -5972,7 +6726,19 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "nivel-sonoro",
         "titulo": "Nível sonoro (decibéis)",
-        "instrucao": "Preencha só 1 campo. Para 10^-5 W/m², escreva 10^-5.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Nível sonoro:",
+            "compara um som com o mais fraco que se consegue ouvir."
+          ],
+          [
+            "Decibel (dB):",
+            "a cada 10 dB a mais, a intensidade fica 10 vezes maior."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha só 1 valor: o outro será calculado. Para 10^-5 W/m², escreva 10^-5.",
         "campos": [
           {
             "nome": "intensidade",
@@ -6002,7 +6768,15 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "efeito-doppler",
         "titulo": "Efeito Doppler",
-        "instrucao": "Informe as velocidades sem sinal. Use 0 para quem está parado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Efeito Doppler:",
+            "o som muda de altura quando a fonte ou o ouvinte se move."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nDigite as velocidades sem sinal e use 0 para quem está parado.",
         "campos": [
           {
             "nome": "frequencia",
@@ -6041,7 +6815,8 @@
                 "afastamento",
                 "Se afastando"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "som",
@@ -6053,9 +6828,53 @@
           }
         ],
         "exemplo": {
-          "frequencia": 700,
+          "frequencia": 310,
           "fonte": 30,
           "movimento": "aproximacao"
+        },
+        "exemplos": {
+          "campo": "movimento",
+          "opcoes": {
+            "aproximacao": {
+              "frequencia": 310,
+              "fonte": 30,
+              "movimento": "aproximacao"
+            },
+            "afastamento": {
+              "frequencia": 370,
+              "fonte": 30,
+              "movimento": "afastamento"
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "movimento",
+          "opcoes": {
+            "aproximacao": {
+              "introducao": [
+                [
+                  "Efeito Doppler:",
+                  "o som muda de altura quando a fonte ou o ouvinte se move."
+                ],
+                [
+                  "Aproximação:",
+                  "as ondas chegam mais juntas, e o som fica mais agudo."
+                ]
+              ]
+            },
+            "afastamento": {
+              "introducao": [
+                [
+                  "Efeito Doppler:",
+                  "o som muda de altura quando a fonte ou o ouvinte se move."
+                ],
+                [
+                  "Afastamento:",
+                  "as ondas chegam mais espaçadas, e o som fica mais grave."
+                ]
+              ]
+            }
+          }
         },
         "modelo": {
           "campo": "movimento",
@@ -6073,7 +6892,23 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "refracao",
         "titulo": "Refração",
-        "instrucao": "Índices comuns: ar 1, água 1,33, vidro 1,5. O ângulo é medido a partir da normal.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Refração:",
+            "a luz muda de velocidade ao trocar de meio e pode desviar."
+          ],
+          [
+            "Índice de refração (n):",
+            "quantas vezes a luz é mais lenta no meio que no vácuo."
+          ],
+          [
+            "Normal:",
+            "a reta perpendicular à superfície, de onde se medem os ângulos."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nÍndices comuns: ar 1, água 1,33 e vidro 1,5.",
         "campos": [
           {
             "nome": "n1",
@@ -6108,7 +6943,23 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "espelhos-e-lentes",
         "titulo": "Espelhos esféricos e lentes",
-        "instrucao": "Preencha 2 dos 3 campos. O foco é negativo no espelho convexo e na lente divergente.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Foco:",
+            "ponto por onde passam os raios que chegam paralelos ao eixo."
+          ],
+          [
+            "Imagem real:",
+            "forma-se no encontro dos raios e pode ser projetada."
+          ],
+          [
+            "Imagem virtual:",
+            "forma-se no prolongamento dos raios."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nO foco é negativo no espelho convexo e na lente divergente. A imagem virtual tem p' negativo.",
         "campos": [
           {
             "nome": "foco",
@@ -6148,7 +6999,23 @@
         "grupo": "Oscilações, ondas, óptica e radiação",
         "rota": "energia-do-foton",
         "titulo": "Energia do fóton",
-        "instrucao": "Preencha a frequência ou o comprimento de onda. A função trabalho é opcional e serve para o efeito fotoelétrico.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Fóton:",
+            "pacote de energia da luz."
+          ],
+          [
+            "Efeito fotoelétrico:",
+            "a luz arranca elétrons de um metal."
+          ],
+          [
+            "Função trabalho (W):",
+            "a energia mínima para arrancar um elétron."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a frequência ou o comprimento de onda. A função trabalho é opcional.",
         "campos": [
           {
             "nome": "frequencia",
@@ -6174,8 +7041,8 @@
           }
         ],
         "exemplo": {
-          "comprimento": 400,
-          "trabalho": 2.3
+          "comprimento": 300,
+          "trabalho": 2
         },
         "modelo": [
           "E = h·{frequencia:f} = h·c / {comprimento:λ}",
@@ -6186,7 +7053,19 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "calor-sensivel",
         "titulo": "Calor sensível",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Calor sensível:",
+            "muda a temperatura sem mudar o estado físico."
+          ],
+          [
+            "Calor específico:",
+            "o calor que aquece 1 g do material em 1 °C."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nPara a água, c = 1.",
         "campos": [
           {
             "nome": "q",
@@ -6234,7 +7113,15 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "capacidade-termica",
         "titulo": "Capacidade térmica",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Capacidade térmica:",
+            "o calor que aquece o corpo inteiro em 1 °C."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "c",
@@ -6273,7 +7160,15 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "calor-latente",
         "titulo": "Calor latente",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Calor latente:",
+            "muda o estado físico sem mudar a temperatura."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nPara a água, L = 80 na fusão e 540 na vaporização.",
         "campos": [
           {
             "nome": "q",
@@ -6312,7 +7207,15 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "equilibrio-termico",
         "titulo": "Equilíbrio térmico",
-        "instrucao": "Para a água, o calor específico é 1 cal/(g·°C).",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Equilíbrio térmico:",
+            "os corpos trocam calor até ficarem com a mesma temperatura."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPara a água, o calor específico é 1.",
         "campos": [
           {
             "nome": "m1",
@@ -6366,14 +7269,28 @@
           "t2": 20
         },
         "modelo": [
-          "{m1:m₁}·{c1:c₁}·(T_f - {t1:T₁}) + {m2:m₂}·{c2:c₂}·(T_f - {t2:T₂}) = 0"
+          "Q₁ = {m1:m₁}·{c1:c₁}·(Tf - {t1:T₁})",
+          "Q₂ = {m2:m₂}·{c2:c₂}·(Tf - {t2:T₂})",
+          "Q₁ + Q₂ = 0"
         ]
       },
       {
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "conducao-de-calor",
         "titulo": "Condução de calor",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Condução:",
+            "o calor atravessa o material, do lado quente para o frio."
+          ],
+          [
+            "Fluxo de calor:",
+            "a energia que passa a cada segundo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 4 dos 5: o que ficar vazio será calculado.",
         "campos": [
           {
             "nome": "fluxo",
@@ -6417,10 +7334,10 @@
           }
         ],
         "exemplo": {
-          "k": 0.8,
+          "k": 1,
           "a": 2,
-          "dt": 15,
-          "e": 0.004
+          "dt": 20,
+          "e": 0.1
         },
         "modelo": [
           "{fluxo:Φ} = {k:k}·{a:A}·{dt:ΔT} / {e:e}"
@@ -6430,7 +7347,19 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "dilatacao",
         "titulo": "Dilatação linear",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Dilatação:",
+            "quase todo material aumenta de tamanho quando esquenta."
+          ],
+          [
+            "Coeficiente (α):",
+            "quanto cada metro cresce a cada 1 °C."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4: o que ficar vazio será calculado.\nPara 0,000012, você também pode escrever 1,2*10^-5.",
         "campos": [
           {
             "nome": "dl",
@@ -6466,7 +7395,7 @@
           }
         ],
         "exemplo": {
-          "l0": 10,
+          "l0": 100,
           "alfa": 1.2e-05,
           "dt": 50
         },
@@ -6478,7 +7407,15 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "gases",
         "titulo": "Lei geral dos gases",
-        "instrucao": "Temperaturas em kelvin (°C + 273). Deixe 1 campo em branco.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Gás ideal:",
+            "na mesma quantidade de gás, pressão vezes volume, dividido por temperatura, não muda."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 5 dos 6: o que ficar vazio será calculado.\nUse as temperaturas em kelvin (°C + 273).",
         "campos": [
           {
             "nome": "p2",
@@ -6544,7 +7481,19 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "primeira-lei-termodinamica",
         "titulo": "1ª lei da termodinâmica",
-        "instrucao": "Preencha 2 dos 3 campos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "1ª lei:",
+            "o calor recebido vira trabalho ou energia interna."
+          ],
+          [
+            "Energia interna:",
+            "a energia das partículas do gás; aumenta com a temperatura."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3: o que ficar vazio será calculado.\nQ é negativo se o gás perde calor, e τ, se ele é comprimido.",
         "campos": [
           {
             "nome": "calor",
@@ -6583,7 +7532,19 @@
         "grupo": "O calor e os fenômenos térmicos",
         "rota": "maquina-termica",
         "titulo": "Máquinas térmicas",
-        "instrucao": "Preencha 2 dos 3 primeiros campos. As temperaturas são opcionais e dão o limite de Carnot.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Máquina térmica:",
+            "transforma em trabalho parte do calor que recebe."
+          ],
+          [
+            "Rendimento (η):",
+            "a parte do calor recebido que vira trabalho."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 primeiros valores. As temperaturas são opcionais e dão o rendimento máximo (Carnot).",
         "campos": [
           {
             "nome": "calor_quente",
@@ -6633,7 +7594,7 @@
         "modelo": [
           "{calor_quente:Q₁} = {trabalho:τ} + {calor_frio:Q₂}",
           "η = {trabalho:τ} / {calor_quente:Q₁}",
-          "η_[Carnot] = 1 - {t_fria:T₂} / {t_quente:T₁}"
+          "Rendimento de Carnot = 1 - {t_fria:T₂} / {t_quente:T₁}"
         ]
       }
     ]
@@ -6642,6 +7603,7 @@
     "id": "quimica",
     "sigla": "QUI",
     "nome": "Química",
+    "descricao": "Geral, Orgânica, Físico-Química",
     "nomes_curtos": {
       "Representação das transformações químicas": "Representação das transformações",
       "Materiais, suas propriedades e usos": "Materiais",
@@ -6656,7 +7618,23 @@
         "grupo": "Transformações químicas",
         "rota": "particulas-do-atomo",
         "titulo": "Partículas do átomo",
-        "instrucao": "Preencha o elemento (símbolo ou número atômico) e o número de massa ou o de nêutrons. A carga é 0 no átomo neutro.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Número atômico (Z):",
+            "a quantidade de prótons, que identifica o elemento."
+          ],
+          [
+            "Número de massa (A):",
+            "a soma dos prótons e dos nêutrons."
+          ],
+          [
+            "Íon:",
+            "átomo que perdeu ou ganhou elétrons e ficou com carga."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva o elemento e preencha o número de massa ou o de nêutrons. No átomo neutro, a carga é 0.",
         "campos": [
           {
             "nome": "elemento",
@@ -6700,7 +7678,18 @@
         "grupo": "Transformações químicas",
         "rota": "distribuicao-eletronica",
         "titulo": "Distribuição eletrônica",
-        "instrucao": "Escreva o símbolo ou o número atômico. Para íons, informe a carga: 2 para Fe²⁺, -1 para Cl⁻.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Distribuição eletrônica:",
+            "como os elétrons ocupam as camadas e os subníveis do átomo."
+          ],
+          [
+            "Diagrama de Pauling:",
+            "a ordem de energia dos subníveis, seguindo as setas."
+          ]
+        ],
+        "instrucao": "Escreva o símbolo ou o número atômico. No átomo neutro, a carga é 0. Para íons, use 2 para Fe²⁺ e -1 para Cl⁻.",
         "campos": [
           {
             "nome": "elemento",
@@ -6719,29 +7708,46 @@
         "exemplo": {
           "elemento": "Fe",
           "carga": 2
-        },
-        "modelo": [
-          "elétrons = Z - {carga:carga}",
-          "1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p"
-        ]
+        }
       },
       {
         "grupo": "Transformações químicas",
         "rota": "massa-atomica",
         "titulo": "Massa atômica",
-        "instrucao": "Digite as massas e as abundâncias dos isótopos na mesma ordem, separadas por ponto e vírgula.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Isótopos:",
+            "átomos do mesmo elemento com números de nêutrons diferentes."
+          ],
+          [
+            "Massa atômica:",
+            "a média das massas dos isótopos, com as abundâncias como pesos."
+          ]
+        ],
+        "instrucao": "Digite a massa e a abundância de cada isótopo, na mesma ordem. As abundâncias somam 100%.",
         "campos": [
           {
             "nome": "massas",
-            "rotulo": "Massas dos isótopos (A)",
+            "rotulo": "Massas dos isótopos, em u",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 10,
+              "nome": "isótopo"
+            }
           },
           {
             "nome": "abundancias",
             "rotulo": "Abundâncias em %",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 10,
+              "nome": "abundância"
+            }
           }
         ],
         "exemplo": {
@@ -6753,18 +7759,25 @@
             75,
             25
           ]
-        },
-        "modelo": [
-          "massa atômica = (A₁·p₁ + A₂·p₂ + …) / 100",
-          "A: {massas:A₁; A₂; …||; }",
-          "p: {abundancias:p₁; p₂; …|%|; }"
-        ]
+        }
       },
       {
         "grupo": "Transformações químicas",
         "rota": "clapeyron",
         "titulo": "Equação de Clapeyron",
-        "instrucao": "Temperatura em kelvin (°C + 273). Deixe em branco 1 dos campos sem valor padrão.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Equação de Clapeyron:",
+            "relaciona pressão, volume, quantidade e temperatura de um gás ideal."
+          ],
+          [
+            "Temperatura:",
+            "sempre em kelvin: some 273 à temperatura em °C."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4 valores: P, V, n e T. O valor de R já vem pronto.",
         "campos": [
           {
             "nome": "n",
@@ -6809,8 +7822,8 @@
         ],
         "exemplo": {
           "p": 2,
-          "v": 12.3,
-          "t": 300
+          "v": 41,
+          "t": 500
         },
         "modelo": [
           "{p:P}·{v:V} = {n:n}·{r:R}·{t:T}"
@@ -6820,7 +7833,15 @@
         "grupo": "Transformações químicas",
         "rota": "volume-molar",
         "titulo": "Volume molar dos gases",
-        "instrucao": "Deixe em branco a quantidade ou o volume.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Volume molar:",
+            "o volume ocupado por 1 mol de gás: 22,4 L a 0 °C e 1 atm."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a quantidade (n) ou o volume (V). O volume molar já vem pronto.",
         "campos": [
           {
             "nome": "n",
@@ -6848,7 +7869,7 @@
           }
         ],
         "exemplo": {
-          "v": 5.6
+          "v": 44.8
         },
         "modelo": [
           "{n:n} = {v:V} / {vm:Vm}"
@@ -6858,13 +7879,29 @@
         "grupo": "Transformações químicas",
         "rota": "mistura-de-gases",
         "titulo": "Mistura gasosa",
-        "instrucao": "Digite os mols de cada gás, separados por ponto e vírgula.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Pressão parcial:",
+            "a pressão que cada gás teria se estivesse sozinho no recipiente."
+          ],
+          [
+            "Lei de Dalton:",
+            "a soma das pressões parciais é a pressão total."
+          ]
+        ],
+        "instrucao": "Digite a quantidade de cada gás e a pressão total da mistura.",
         "campos": [
           {
             "nome": "quantidades",
             "rotulo": "Quantidades em mol (n)",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 10,
+              "nome": "gás"
+            }
           },
           {
             "nome": "pressao",
@@ -6880,17 +7917,25 @@
             3,
             5
           ],
-          "pressao": 4
-        },
-        "modelo": [
-          "P₁ = n₁·{pressao:P} / ({quantidades:n₁ + n₂ + …|| + })"
-        ]
+          "pressao": 10
+        }
       },
       {
         "grupo": "Representação das transformações químicas",
         "rota": "massa-molar",
         "titulo": "Massa molar e composição percentual",
-        "instrucao": "Respeite maiúsculas e minúsculas: Co é cobalto, CO é monóxido de carbono. A massa da amostra é opcional: com ela, sai também a massa de cada elemento.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Massa molar (M):",
+            "a massa de 1 mol da substância, em g/mol."
+          ],
+          [
+            "Composição percentual:",
+            "quanto cada elemento representa na massa da substância."
+          ]
+        ],
+        "instrucao": "Respeite maiúsculas e minúsculas: Co é cobalto, CO é monóxido de carbono.\nCom a massa da amostra, sai também a massa de cada elemento.",
         "campos": [
           {
             "nome": "formula",
@@ -6908,23 +7953,30 @@
         ],
         "exemplo": {
           "formula": "CaCO3",
-          "massa": 50
-        },
-        "modelo": [
-          "M({formula:fórmula}) = Σ (nº de átomos × massa atômica)",
-          "% do elemento = 100·(massa do elemento em 1 mol) / M({formula:fórmula})",
-          "Massa do elemento na amostra = %·{massa:m} / 100"
-        ]
+          "massa": 100
+        }
       },
       {
         "grupo": "Representação das transformações químicas",
         "rota": "quantidade-de-materia",
         "titulo": "Massa, mol e partículas",
-        "instrucao": "Preencha a fórmula e só mais 1 campo. Para o número de partículas, escreva 3,01*10^23.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Mol:",
+            "quantidade fixa de 6,02·10^23 partículas, como a dúzia são 12."
+          ],
+          [
+            "Massa molar (M):",
+            "a massa de 1 mol, calculada pela fórmula da substância."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva a fórmula da substância e preencha só 1 valor: n, m ou N. Para digitar 3,01·10^23, escreva 3,01e23.",
         "campos": [
           {
             "nome": "formula",
-            "rotulo": "Fórmula",
+            "rotulo": "Fórmula da substância",
             "tipo": "texto",
             "obrigatorio": true
           },
@@ -6957,7 +8009,7 @@
           "massa": 36
         },
         "modelo": [
-          "{mol:n} = {massa:m} / M({formula:fórmula})",
+          "{mol:n} = {massa:m} / M",
           "{particulas:N} = {mol:n}·6,02·10^23"
         ]
       },
@@ -6965,11 +8017,22 @@
         "grupo": "Representação das transformações químicas",
         "rota": "formula-minima",
         "titulo": "Fórmula mínima e molecular",
-        "instrucao": "Informe os elementos e as porcentagens (ou massas) na mesma ordem, separados por ponto e vírgula. Com a massa molar, sai também a fórmula molecular.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Fórmula mínima:",
+            "a menor proporção inteira entre os átomos da substância."
+          ],
+          [
+            "Fórmula molecular:",
+            "os átomos de uma molécula, um múltiplo da fórmula mínima."
+          ]
+        ],
+        "instrucao": "Digite os elementos e as porcentagens (ou massas) na mesma ordem. Com a massa molar, sai também a fórmula molecular.",
         "campos": [
           {
             "nome": "elementos",
-            "rotulo": "Elementos",
+            "rotulo": "Elementos, separados por ponto e vírgula",
             "tipo": "texto",
             "obrigatorio": true,
             "linha_propria": true
@@ -6978,7 +8041,12 @@
             "nome": "massas",
             "rotulo": "Porcentagens ou massas",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 10,
+              "nome": "valor"
+            }
           },
           {
             "nome": "massa_molar",
@@ -6989,23 +8057,29 @@
           }
         ],
         "exemplo": {
-          "elementos": "C; H; O",
+          "elementos": "C; H",
           "massas": [
-            40,
-            6.7,
-            53.3
+            80,
+            20
           ],
-          "massa_molar": 180
-        },
-        "modelo": [
-          "nº de mols de cada elemento = {massas:% ou massa||; } / massa atômica",
-          "molecular = mínima × ({massa_molar:M} / M da mínima)"
-        ]
+          "massa_molar": 30
+        }
       },
       {
         "grupo": "Representação das transformações químicas",
         "rota": "balanceamento",
         "titulo": "Balanceamento de equações",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Balancear:",
+            "igualar a quantidade de átomos de cada elemento nos dois lados."
+          ],
+          [
+            "Coeficiente:",
+            "o número antes da fórmula, o único que pode mudar."
+          ]
+        ],
         "instrucao": "Separe as substâncias com + e os lados com ->.",
         "campos": [
           {
@@ -7023,6 +8097,21 @@
         "grupo": "Representação das transformações químicas",
         "rota": "estequiometria",
         "titulo": "Estequiometria",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Estequiometria:",
+            "cálculo das quantidades de uma reação pela proporção em mol."
+          ],
+          [
+            "Reagente limitante:",
+            "o que acaba primeiro e define quanto produto se forma."
+          ],
+          [
+            "Rendimento:",
+            "a parte do produto esperado que foi de fato obtida."
+          ]
+        ],
         "instrucao": "A equação é balanceada automaticamente. Com 2 ou mais reagentes, o limitante é identificado.",
         "campos": [
           {
@@ -7073,6 +8162,21 @@
         "grupo": "Materiais, suas propriedades e usos",
         "rota": "formula-ionica",
         "titulo": "Fórmula de compostos iônicos",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Cátion:",
+            "íon positivo, que perdeu elétrons."
+          ],
+          [
+            "Ânion:",
+            "íon negativo, que ganhou elétrons."
+          ],
+          [
+            "Composto iônico:",
+            "tem carga total zero: as cargas dos íons se anulam."
+          ]
+        ],
         "instrucao": "Escolha o cátion e o ânion para ver a fórmula e o nome.",
         "campos": [
           {
@@ -7196,15 +8300,81 @@
           "cation": "Al",
           "anion": "SO4"
         },
-        "modelo": [
-          "x·(carga do cátion) = y·(carga do ânion)"
-        ]
+        "exemplos": {
+          "campo": "cation",
+          "opcoes": {
+            "Na": {
+              "cation": "Na",
+              "anion": "HCO3"
+            },
+            "K": {
+              "cation": "K",
+              "anion": "I"
+            },
+            "Ag": {
+              "cation": "Ag",
+              "anion": "NO3"
+            },
+            "NH4": {
+              "cation": "NH4",
+              "anion": "CO3"
+            },
+            "Mg": {
+              "cation": "Mg",
+              "anion": "OH"
+            },
+            "Ca": {
+              "cation": "Ca",
+              "anion": "PO4"
+            },
+            "Ba": {
+              "cation": "Ba",
+              "anion": "SO4"
+            },
+            "Zn": {
+              "cation": "Zn",
+              "anion": "S"
+            },
+            "Fe2": {
+              "cation": "Fe2",
+              "anion": "Br"
+            },
+            "Cu2": {
+              "cation": "Cu2",
+              "anion": "Cl"
+            },
+            "Pb2": {
+              "cation": "Pb2",
+              "anion": "F"
+            },
+            "Fe3": {
+              "cation": "Fe3",
+              "anion": "O"
+            },
+            "Al": {
+              "cation": "Al",
+              "anion": "SO4"
+            }
+          }
+        }
       },
       {
         "grupo": "Água",
         "rota": "solubilidade",
         "titulo": "Solubilidade",
-        "instrucao": "O coeficiente é a massa máxima de soluto em 100 g de água, em uma certa temperatura.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Coeficiente (S):",
+            "a massa máxima de soluto que se dissolve em 100 g de água."
+          ],
+          [
+            "Corpo de fundo:",
+            "o soluto que passa do máximo e não se dissolve."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os 3 valores. S depende da temperatura.",
         "campos": [
           {
             "nome": "coeficiente",
@@ -7242,7 +8412,23 @@
         "grupo": "Água",
         "rota": "concentracao",
         "titulo": "Concentração de soluções",
-        "instrucao": "Preencha o soluto e mais 2 campos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Molaridade (ℳ):",
+            "a quantidade de soluto, em mol, em cada litro de solução."
+          ],
+          [
+            "Concentração comum (C):",
+            "a massa de soluto, em gramas, em cada litro de solução."
+          ],
+          [
+            "Massa molar (M):",
+            "calculada pela fórmula do soluto."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva a fórmula do soluto e preencha 2 dos 3 valores.",
         "campos": [
           {
             "nome": "soluto",
@@ -7277,19 +8463,30 @@
         ],
         "exemplo": {
           "soluto": "NaOH",
-          "massa": 20,
-          "volume": 0.5
+          "massa": 80,
+          "volume": 2
         },
         "modelo": [
-          "{molaridade:ℳ} = {massa:m} / (M({soluto:soluto})·{volume:V})",
-          "C = {massa:m} / {volume:V}"
+          "{molaridade:ℳ} = {massa:m} / (M·{volume:V})"
         ]
       },
       {
         "grupo": "Água",
         "rota": "porcentagem-em-massa",
         "titulo": "Porcentagem em massa: título e pureza",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Título:",
+            "a parte da massa da solução que é soluto."
+          ],
+          [
+            "Pureza:",
+            "a parte da massa da amostra que é a substância desejada."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores.",
         "campos": [
           {
             "nome": "p",
@@ -7317,8 +8514,8 @@
           }
         ],
         "exemplo": {
-          "m1": 4.5,
-          "m": 500
+          "m1": 20,
+          "m": 200
         },
         "modelo": [
           "{p:p} = 100·{m1:m₁} / {m:m}"
@@ -7328,7 +8525,15 @@
         "grupo": "Água",
         "rota": "diluicao",
         "titulo": "Diluição",
-        "instrucao": "Preencha 3 dos 4 campos, com a mesma unidade nos dois volumes e nas duas concentrações.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Diluir:",
+            "acrescentar solvente; a quantidade de soluto não muda."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4 valores, com a mesma unidade nos dois volumes e nas duas concentrações.",
         "campos": [
           {
             "nome": "c1",
@@ -7360,7 +8565,7 @@
           }
         ],
         "exemplo": {
-          "c1": 2,
+          "c1": 4,
           "v1": 100,
           "v2": 400
         },
@@ -7372,41 +8577,70 @@
         "grupo": "Água",
         "rota": "mistura-de-solucoes",
         "titulo": "Mistura de soluções",
-        "instrucao": "Para soluções do mesmo soluto, na mesma ordem nos dois campos. Separe com ponto e vírgula.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Mistura:",
+            "soluções do mesmo soluto que se juntam, sem reagir."
+          ],
+          [
+            "Concentração final:",
+            "fica sempre entre a menor e a maior das concentrações."
+          ]
+        ],
+        "instrucao": "Digite a concentração e o volume de cada solução, na mesma ordem e nas mesmas unidades.",
         "campos": [
           {
             "nome": "concentracoes",
             "rotulo": "Concentrações",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 10,
+              "nome": "solução"
+            }
           },
           {
             "nome": "volumes",
             "rotulo": "Volumes",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 10,
+              "nome": "volume"
+            }
           }
         ],
         "exemplo": {
           "concentracoes": [
-            0.5,
-            2
+            1,
+            4
           ],
           "volumes": [
             200,
             100
           ]
-        },
-        "modelo": [
-          "C = (C₁·V₁ + C₂·V₂ + …) / ({volumes:V₁ + V₂ + …|| + })",
-          "C₁; C₂; … = {concentracoes:concentrações||; }"
-        ]
+        }
       },
       {
         "grupo": "Água",
         "rota": "titulacao",
         "titulo": "Titulação ácido-base",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos. Use a mesma unidade nos dois volumes.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Titulação:",
+            "descobre uma concentração pelo volume gasto até a neutralização."
+          ],
+          [
+            "Ponto de equivalência:",
+            "quando os mols de H⁺ e de OH⁻ são iguais."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4 valores: Cₐ, Vₐ, Cᵦ e Vᵦ. Use a mesma unidade nos dois volumes.\nx é o número de H⁺ do ácido (2 no H2SO4) e y, o de OH⁻ da base (1 no NaOH).",
         "campos": [
           {
             "nome": "ca",
@@ -7456,10 +8690,10 @@
           }
         ],
         "exemplo": {
-          "va": 25,
+          "va": 20,
           "x": 2,
           "cb": 0.1,
-          "vb": 50
+          "vb": 40
         },
         "modelo": [
           "{ca:Cₐ}·{va:Vₐ}·{x:x} = {cb:Cᵦ}·{vb:Vᵦ}·{y:y}"
@@ -7469,7 +8703,23 @@
         "grupo": "Água",
         "rota": "coligativas",
         "titulo": "Ebulioscopia e crioscopia",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Ebulioscopia:",
+            "o soluto aumenta a temperatura de ebulição do solvente."
+          ],
+          [
+            "Crioscopia:",
+            "o soluto diminui a temperatura de congelamento do solvente."
+          ],
+          [
+            "Fator i:",
+            "o número de partículas que cada soluto libera: 1 no açúcar, 2 no NaCl."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores: ΔT, K e W. Para a água, K é 0,52 na ebulição e 1,86 no congelamento.",
         "campos": [
           {
             "nome": "dt",
@@ -7505,7 +8755,7 @@
         ],
         "exemplo": {
           "k": 0.52,
-          "w": 1,
+          "w": 5,
           "i": 2
         },
         "modelo": [
@@ -7516,7 +8766,23 @@
         "grupo": "Água",
         "rota": "pressao-osmotica",
         "titulo": "Pressão osmótica",
-        "instrucao": "Temperatura em kelvin (°C + 273). Deixe em branco 1 dos campos sem valor padrão.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Osmose:",
+            "passagem do solvente, pela membrana, para o lado mais concentrado."
+          ],
+          [
+            "Pressão osmótica (π):",
+            "a pressão que impede a osmose."
+          ],
+          [
+            "Fator i:",
+            "o número de partículas que cada soluto libera: 1 no açúcar, 2 no NaCl."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores: π, ℳ e T. A temperatura é em kelvin (°C + 273).",
         "campos": [
           {
             "nome": "pressao",
@@ -7559,9 +8825,8 @@
           }
         ],
         "exemplo": {
-          "m": 0.15,
-          "t": 310,
-          "i": 2
+          "m": 1,
+          "t": 300
         },
         "modelo": [
           "{pressao:π} = {m:ℳ}·{r:R}·{t:T}·{i:i}"
@@ -7571,7 +8836,22 @@
         "grupo": "Transformações químicas e energia",
         "rota": "termoquimica",
         "titulo": "Termoquímica",
-        "instrucao": "Entalpias de formação em kJ/mol, na ordem da equação e separadas por ponto e vírgula. Use 0 para substâncias simples.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Variação de entalpia (ΔH):",
+            "o calor trocado em uma reação a pressão constante."
+          ],
+          [
+            "Exotérmica:",
+            "libera calor, com ΔH negativo."
+          ],
+          [
+            "Endotérmica:",
+            "absorve calor, com ΔH positivo."
+          ]
+        ],
+        "instrucao": "Digite as entalpias de formação, em kJ/mol, na ordem da equação. Use 0 para substâncias simples.",
         "campos": [
           {
             "nome": "equacao",
@@ -7581,9 +8861,14 @@
           },
           {
             "nome": "entalpias",
-            "rotulo": "Entalpias",
+            "rotulo": "Entalpias de formação, em kJ/mol",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 12,
+              "nome": "substância"
+            }
           }
         ],
         "exemplo": {
@@ -7594,43 +8879,74 @@
             -394,
             -286
           ]
-        },
-        "modelo": [
-          "ΔH = ΣH(produtos) - ΣH(reagentes)",
-          "H, na ordem da equação = {entalpias:H₁; H₂; …||; }"
-        ]
+        }
       },
       {
         "grupo": "Transformações químicas e energia",
         "rota": "energia-de-ligacao",
         "titulo": "Entalpia por energias de ligação",
-        "instrucao": "Conte as ligações pela equação balanceada. Informe quantidades e energias na mesma ordem, separadas por ponto e vírgula.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Energia de ligação:",
+            "a energia para romper 1 mol de uma ligação."
+          ],
+          [
+            "Romper:",
+            "absorve energia."
+          ],
+          [
+            "Formar:",
+            "libera energia."
+          ]
+        ],
+        "instrucao": "Conte as ligações pela equação balanceada. Digite as quantidades e as energias na mesma ordem.",
         "campos": [
           {
             "nome": "quantidades_rompidas",
             "rotulo": "Ligações rompidas: quantidades",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "ligação"
+            }
           },
           {
             "nome": "energias_rompidas",
-            "rotulo": "Ligações rompidas: energias",
+            "rotulo": "Ligações rompidas: energias, em kJ/mol",
             "tipo": "lista",
             "obrigatorio": true,
-            "unidade": "kJ/mol"
+            "unidade": "kJ/mol",
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "energia"
+            }
           },
           {
             "nome": "quantidades_formadas",
             "rotulo": "Ligações formadas: quantidades",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "ligação"
+            }
           },
           {
             "nome": "energias_formadas",
-            "rotulo": "Ligações formadas: energias",
+            "rotulo": "Ligações formadas: energias, em kJ/mol",
             "tipo": "lista",
             "obrigatorio": true,
-            "unidade": "kJ/mol"
+            "unidade": "kJ/mol",
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "energia"
+            }
           }
         ],
         "exemplo": {
@@ -7648,31 +8964,47 @@
           "energias_formadas": [
             432
           ]
-        },
-        "modelo": [
-          "ΔH = Σ (quantidade × energia) das rompidas - Σ (quantidade × energia) das formadas",
-          "Rompidas: ({quantidades_rompidas:quantidades||; }) × ({energias_rompidas:energias||; })",
-          "Formadas: ({quantidades_formadas:quantidades||; }) × ({energias_formadas:energias||; })"
-        ]
+        }
       },
       {
         "grupo": "Transformações químicas e energia",
         "rota": "lei-de-hess",
         "titulo": "Lei de Hess",
-        "instrucao": "Informe o ΔH de cada equação e o fator aplicado a ela: 1 mantém, -1 inverte, 2 dobra. Separe com ponto e vírgula.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Lei de Hess:",
+            "o ΔH depende só do início e do fim, e não do caminho da reação."
+          ],
+          [
+            "Fator:",
+            "1 mantém a equação, -1 inverte e 2 dobra."
+          ]
+        ],
+        "instrucao": "Digite o ΔH de cada equação e o fator aplicado a ela, na mesma ordem.",
         "campos": [
           {
             "nome": "entalpias",
-            "rotulo": "ΔH das equações",
+            "rotulo": "ΔH das equações, em kJ",
             "tipo": "lista",
             "obrigatorio": true,
-            "unidade": "kJ"
+            "unidade": "kJ",
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "equação"
+            }
           },
           {
             "nome": "fatores",
             "rotulo": "Fatores",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "fator"
+            }
           }
         ],
         "exemplo": {
@@ -7686,17 +9018,23 @@
             2,
             -1
           ]
-        },
-        "modelo": [
-          "ΔH = f₁·ΔH₁ + f₂·ΔH₂ + …",
-          "ΔH₁; ΔH₂; … = {entalpias:entalpias||; }",
-          "f₁; f₂; … = {fatores:fatores||; }"
-        ]
+        }
       },
       {
         "grupo": "Transformações químicas e energia",
         "rota": "nox",
         "titulo": "Número de oxidação (NOX)",
+        "formato": "simples",
+        "introducao": [
+          [
+            "NOX:",
+            "a carga que o átomo teria se todas as ligações fossem iônicas."
+          ],
+          [
+            "Regra:",
+            "a soma dos NOX é zero na substância neutra e igual à carga no íon."
+          ]
+        ],
         "instrucao": "Para íons, escreva a fórmula sem a carga e informe a carga ao lado: MnO4 e -1.",
         "campos": [
           {
@@ -7715,16 +9053,28 @@
         ],
         "exemplo": {
           "formula": "KMnO4"
-        },
-        "modelo": [
-          "Σ (nº de átomos × NOX) = {carga:carga}"
-        ]
+        }
       },
       {
         "grupo": "Transformações químicas e energia",
         "rota": "pilha",
         "titulo": "Pilhas",
-        "instrucao": "Informe os potenciais padrão de redução.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Pilha:",
+            "transforma energia química em elétrica."
+          ],
+          [
+            "Cátodo:",
+            "tem o maior potencial de redução e recebe elétrons (redução)."
+          ],
+          [
+            "Ânodo:",
+            "tem o menor potencial de redução e perde elétrons (oxidação)."
+          ]
+        ],
+        "instrucao": "Digite os dois metais (ou espécies) e os potenciais padrão de redução.",
         "campos": [
           {
             "nome": "especie1",
@@ -7758,18 +9108,25 @@
           "potencial1": -0.76,
           "especie2": "Cu",
           "potencial2": 0.34
-        },
-        "modelo": [
-          "ΔE° = E°(maior) - E°(menor)",
-          "E°({especie1:espécie 1}) = {potencial1:E₁}",
-          "E°({especie2:espécie 2}) = {potencial2:E₂}"
-        ]
+        }
       },
       {
         "grupo": "Transformações químicas e energia",
         "rota": "eletrolise",
         "titulo": "Eletrólise (lei de Faraday)",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Eletrólise:",
+            "reação não espontânea provocada pela corrente elétrica."
+          ],
+          [
+            "Lei de Faraday:",
+            "a massa depositada é proporcional à carga que passa."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 4 dos 5 valores: m, M, i, t e z. A constante de Faraday (F) já vem pronta.",
         "campos": [
           {
             "nome": "m",
@@ -7820,10 +9177,10 @@
           }
         ],
         "exemplo": {
-          "molar": 63.5,
+          "molar": 108,
           "i": 10,
-          "t": 1930,
-          "z": 2
+          "t": 9650,
+          "z": 1
         },
         "modelo": [
           "{m:m} = {molar:M}·{i:i}·{t:t} / ({z:z}·{f:F})"
@@ -7833,7 +9190,19 @@
         "grupo": "Transformações químicas e energia",
         "rota": "meia-vida",
         "titulo": "Meia-vida",
-        "instrucao": "Preencha 3 dos 4 campos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Meia-vida (P):",
+            "o tempo para a quantidade do radioisótopo cair à metade."
+          ],
+          [
+            "x:",
+            "quantas meias-vidas se passaram."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 3 dos 4 valores, com o tempo e a meia-vida na mesma unidade.",
         "campos": [
           {
             "nome": "inicial",
@@ -7870,14 +9239,27 @@
           "meia_vida": 5
         },
         "modelo": [
-          "{final:m} = {inicial:m₀} / 2^[{tempo:t} / {meia_vida:P}]"
+          "{final:m} = {inicial:m₀} / 2^x",
+          "x = {tempo:t} / {meia_vida:P}"
         ]
       },
       {
         "grupo": "Transformações químicas e energia",
         "rota": "emissoes-radioativas",
         "titulo": "Emissões alfa e beta",
-        "instrucao": "Para achar o núcleo final, preencha α e β. Para contar as emissões, preencha o elemento e a massa finais.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Alfa (α):",
+            "2 prótons e 2 nêutrons; a massa cai 4 e o número atômico, 2."
+          ],
+          [
+            "Beta (β):",
+            "elétron emitido; a massa não muda e o número atômico sobe 1."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nEscreva o elemento inicial e a massa dele (A). Depois, siga um dos caminhos:\n• Para achar o núcleo final, preencha α e β.\n• Para contar as emissões, preencha o elemento final e a massa dele (A').",
         "campos": [
           {
             "nome": "elemento",
@@ -7931,7 +9313,19 @@
         "grupo": "Dinâmica das transformações químicas",
         "rota": "velocidade-media-reacao",
         "titulo": "Velocidade média da reação",
-        "instrucao": "Deixe em branco 1 campo, entre os que não vêm preenchidos.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Velocidade média:",
+            "quanto a concentração varia em cada unidade de tempo."
+          ],
+          [
+            "Coeficiente (a):",
+            "o número antes da substância na equação balanceada."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores: v, Δ[X] e Δt. Use a variação sem o sinal.",
         "campos": [
           {
             "nome": "v",
@@ -7966,7 +9360,7 @@
           }
         ],
         "exemplo": {
-          "dc": 0.6,
+          "dc": 4,
           "a": 2,
           "t": 10
         },
@@ -7978,7 +9372,18 @@
         "grupo": "Dinâmica das transformações químicas",
         "rota": "lei-da-velocidade",
         "titulo": "Lei da velocidade",
-        "instrucao": "v = k·[A]^a·[B]^b. Informe concentrações e ordens na mesma sequência, separadas por ponto e vírgula.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Lei da velocidade:",
+            "v = k·[A]^a·[B]^b, com concentrações em mol/L."
+          ],
+          [
+            "Ordem:",
+            "o expoente de cada concentração, obtido em experimentos."
+          ]
+        ],
+        "instrucao": "Digite a constante e, na mesma sequência, as concentrações e as ordens.",
         "campos": [
           {
             "nome": "k",
@@ -7988,20 +9393,30 @@
           },
           {
             "nome": "concentracoes",
-            "rotulo": "Concentrações",
+            "rotulo": "Concentrações, em mol/L",
             "tipo": "lista",
             "obrigatorio": true,
-            "unidade": "mol/L"
+            "unidade": "mol/L",
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "reagente"
+            }
           },
           {
             "nome": "ordens",
             "rotulo": "Ordens (expoentes)",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 1,
+              "maximo": 10,
+              "nome": "ordem"
+            }
           }
         ],
         "exemplo": {
-          "k": 0.5,
+          "k": 2,
           "concentracoes": [
             2,
             3
@@ -8010,18 +9425,29 @@
             2,
             1
           ]
-        },
-        "modelo": [
-          "v = {k:k}·[A]^a·[B]^b·…",
-          "[A]; [B]; … = {concentracoes:concentrações||; }",
-          "a; b; … = {ordens:ordens||; }"
-        ]
+        }
       },
       {
         "grupo": "Dinâmica das transformações químicas",
         "rota": "energia-de-ativacao",
         "titulo": "Energia de ativação",
-        "instrucao": "Leia as energias no gráfico da reação. O catalisador é opcional.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Energia de ativação (Ea):",
+            "a energia mínima para a reação começar."
+          ],
+          [
+            "Complexo ativado:",
+            "o estado de maior energia, no topo do gráfico."
+          ],
+          [
+            "Catalisador:",
+            "diminui a energia de ativação e não muda o ΔH."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nLeia as energias no gráfico da reação. Er, Ec e Ep são obrigatórias, e a do catalisador (Ecat) é opcional.",
         "campos": [
           {
             "nome": "reagentes",
@@ -8068,7 +9494,18 @@
         "grupo": "Transformação Química e Equilíbrio",
         "rota": "equilibrio-quimico",
         "titulo": "Equilíbrio químico (Kc)",
-        "instrucao": "Concentrações em mol/L no equilíbrio, na ordem da equação e separadas por ponto e vírgula. Use 1 para sólidos e líquidos puros.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Equilíbrio:",
+            "as reações direta e inversa têm a mesma velocidade."
+          ],
+          [
+            "Kc:",
+            "produtos divididos por reagentes, cada um elevado ao seu coeficiente."
+          ]
+        ],
+        "instrucao": "Digite as concentrações no equilíbrio, em mol/L, na ordem da equação. Use 1 para sólidos e líquidos puros.",
         "campos": [
           {
             "nome": "equacao",
@@ -8078,9 +9515,14 @@
           },
           {
             "nome": "concentracoes",
-            "rotulo": "Concentrações",
+            "rotulo": "Concentrações, em mol/L",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 2,
+              "maximo": 12,
+              "nome": "substância"
+            }
           }
         ],
         "exemplo": {
@@ -8090,18 +9532,25 @@
             2,
             4
           ]
-        },
-        "modelo": [
-          "a A + b B ⇌ c C + d D",
-          "Kc = [C]^c·[D]^d / ([A]^a·[B]^b)",
-          "Concentrações, na ordem da equação = {concentracoes:[A]; [B]; [C]; [D]||; }"
-        ]
+        }
       },
       {
         "grupo": "Transformação Química e Equilíbrio",
         "rota": "constante-de-ionizacao",
         "titulo": "Constante de ionização (Ostwald)",
-        "instrucao": "Preencha 2 dos 3 campos. Vale para ácidos e bases fracos. Para potências de 10, escreva 1,8*10^-5.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Grau de ionização (α):",
+            "a porcentagem das moléculas que forma íons."
+          ],
+          [
+            "Lei de Ostwald:",
+            "ao diluir um ácido ou uma base fraca, o α aumenta."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores. Para digitar 1,8·10^-5, escreva 1,8e-5.",
         "campos": [
           {
             "nome": "constante",
@@ -8128,8 +9577,8 @@
           }
         ],
         "exemplo": {
-          "alfa": 2,
-          "molaridade": 0.05
+          "alfa": 10,
+          "molaridade": 0.09
         },
         "modelo": [
           "{constante:K} = ({alfa:α|%})²·{molaridade:ℳ} / (1 - {alfa:α|%})"
@@ -8139,7 +9588,19 @@
         "grupo": "Transformação Química e Equilíbrio",
         "rota": "ph",
         "titulo": "pH e pOH",
-        "instrucao": "Preencha só 1 campo. Para potências de 10, escreva 10^-3 ou 2*10^-5.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "pH:",
+            "mede a acidez, de 0 a 14. Abaixo de 7 é ácido; acima, básico."
+          ],
+          [
+            "pOH:",
+            "mede a basicidade. A soma de pH e pOH é 14, a 25 °C."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha só 1 valor. Para digitar 2·10^-5, escreva 2e-5.",
         "campos": [
           {
             "nome": "ph",
@@ -8157,7 +9618,7 @@
           },
           {
             "nome": "h",
-            "rotulo": "[H⁺]",
+            "rotulo": "Concentração de H⁺ ([H⁺])",
             "tipo": "numero",
             "obrigatorio": false,
             "unidade": "mol/L",
@@ -8165,7 +9626,7 @@
           },
           {
             "nome": "oh",
-            "rotulo": "[OH⁻]",
+            "rotulo": "Concentração de OH⁻ ([OH⁻])",
             "tipo": "numero",
             "obrigatorio": false,
             "unidade": "mol/L",
@@ -8185,7 +9646,15 @@
         "grupo": "Transformação Química e Equilíbrio",
         "rota": "hidrolise-de-sais",
         "titulo": "Hidrólise de sais",
-        "instrucao": "Para potências de 10, escreva 1,8*10^-5. Se o ácido e a base são fortes, o pH é 7.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Hidrólise:",
+            "reação dos íons do sal com a água, que muda o pH."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os 2 valores. Para digitar 1,8·10^-5, escreva 1,8e-5. Se o ácido e a base são fortes, o pH é 7.",
         "campos": [
           {
             "nome": "origem",
@@ -8220,7 +9689,7 @@
         ],
         "exemplo": {
           "origem": "acido_fraco",
-          "constante": 1.8e-05,
+          "constante": 1e-05,
           "molaridade": 0.1
         },
         "modelo": {
@@ -8235,13 +9704,64 @@
               "[H⁺] ≈ √(Kh·{molaridade:ℳ})"
             ]
           }
+        },
+        "exemplos": {
+          "campo": "origem",
+          "opcoes": {
+            "base_fraca": {
+              "origem": "base_fraca",
+              "constante": 1e-05,
+              "molaridade": 0.1
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "origem",
+          "opcoes": {
+            "acido_fraco": {
+              "introducao": [
+                [
+                  "Hidrólise:",
+                  "reação dos íons do sal com a água, que muda o pH."
+                ],
+                [
+                  "Ácido fraco e base forte:",
+                  "o ânion libera OH⁻ e a solução fica básica."
+                ]
+              ]
+            },
+            "base_fraca": {
+              "introducao": [
+                [
+                  "Hidrólise:",
+                  "reação dos íons do sal com a água, que muda o pH."
+                ],
+                [
+                  "Ácido forte e base fraca:",
+                  "o cátion libera H⁺ e a solução fica ácida."
+                ]
+              ]
+            }
+          }
         }
       },
       {
         "grupo": "Transformação Química e Equilíbrio",
         "rota": "produto-de-solubilidade",
         "titulo": "Produto de solubilidade (Kps)",
-        "instrucao": "Preencha a solubilidade ou o Kps. x e y são os índices da fórmula do sal: em PbI₂, x = 1 e y = 2.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Kps:",
+            "o produto das concentrações dos íons na solução saturada."
+          ],
+          [
+            "Solubilidade (S):",
+            "quantos mols do sal se dissolvem em 1 litro."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a solubilidade (S) ou o Kps. Para digitar 4·10^-9, escreva 4e-9.\nx e y são os índices da fórmula do sal: em PbI₂, x = 1 e y = 2.",
         "campos": [
           {
             "nome": "cations",
@@ -8286,7 +9806,18 @@
         "grupo": "Compostos de Carbono",
         "rota": "compostos-organicos",
         "titulo": "Compostos orgânicos",
-        "instrucao": "Cadeia sem ramificações, de 1 a 10 carbonos.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Alcano:",
+            "só ligações simples entre carbonos."
+          ],
+          [
+            "Fórmula geral:",
+            "CₙH₂ₙ₊₂, em que n é o número de carbonos."
+          ]
+        ],
+        "instrucao": "Escolha a função e digite o número de carbonos, de 1 a 10. A cadeia não tem ramificações.",
         "campos": [
           {
             "nome": "funcao",
@@ -8344,42 +9875,173 @@
           }
         ],
         "exemplo": {
-          "funcao": "alcool",
-          "carbonos": 2
+          "funcao": "alcano",
+          "carbonos": 3
         },
-        "modelo": {
+        "exemplos": {
           "campo": "funcao",
           "opcoes": {
-            "alcano": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}+2]"
-            ],
-            "alceno": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}]"
-            ],
-            "alcino": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}-2]"
-            ],
-            "cicloalcano": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}]"
-            ],
-            "alcool": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}+2]O"
-            ],
-            "aldeido": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}]O"
-            ],
-            "cetona": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}]O"
-            ],
-            "acido": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}]O₂"
-            ],
-            "amina": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}+3]N"
-            ],
-            "amida": [
-              "C_[{carbonos:n}]H_[2·{carbonos:n}+1]NO"
-            ]
+            "alceno": {
+              "funcao": "alceno",
+              "carbonos": 2
+            },
+            "alcino": {
+              "funcao": "alcino",
+              "carbonos": 2
+            },
+            "cicloalcano": {
+              "funcao": "cicloalcano",
+              "carbonos": 6
+            },
+            "alcool": {
+              "funcao": "alcool",
+              "carbonos": 2
+            },
+            "aldeido": {
+              "funcao": "aldeido",
+              "carbonos": 1
+            },
+            "cetona": {
+              "funcao": "cetona",
+              "carbonos": 3
+            },
+            "acido": {
+              "funcao": "acido",
+              "carbonos": 2
+            },
+            "amina": {
+              "funcao": "amina",
+              "carbonos": 2
+            },
+            "amida": {
+              "funcao": "amida",
+              "carbonos": 2
+            }
+          }
+        },
+        "por_opcao": {
+          "campo": "funcao",
+          "opcoes": {
+            "alcano": {
+              "introducao": [
+                [
+                  "Alcano:",
+                  "só ligações simples entre carbonos."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙ₊₂, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "alceno": {
+              "introducao": [
+                [
+                  "Alceno:",
+                  "uma ligação dupla entre carbonos."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙ, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "alcino": {
+              "introducao": [
+                [
+                  "Alcino:",
+                  "uma ligação tripla entre carbonos."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙ₋₂, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "cicloalcano": {
+              "introducao": [
+                [
+                  "Cicloalcano:",
+                  "cadeia fechada, só com ligações simples."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙ, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "alcool": {
+              "introducao": [
+                [
+                  "Álcool:",
+                  "hidroxila (-OH) em carbono saturado."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙ₊₂O, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "aldeido": {
+              "introducao": [
+                [
+                  "Aldeído:",
+                  "carbonila na ponta da cadeia (-CHO)."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙO, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "cetona": {
+              "introducao": [
+                [
+                  "Cetona:",
+                  "carbonila (C=O) entre dois carbonos."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙO, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "acido": {
+              "introducao": [
+                [
+                  "Ácido carboxílico:",
+                  "carboxila (-COOH) na ponta da cadeia."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙO₂, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "amina": {
+              "introducao": [
+                [
+                  "Amina primária:",
+                  "grupo -NH₂ ligado à cadeia."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙ₊₃N, em que n é o número de carbonos."
+                ]
+              ]
+            },
+            "amida": {
+              "introducao": [
+                [
+                  "Amida:",
+                  "nitrogênio ligado à carbonila (-CONH₂)."
+                ],
+                [
+                  "Fórmula geral:",
+                  "CₙH₂ₙ₊₁NO, em que n é o número de carbonos."
+                ]
+              ]
+            }
           }
         }
       },
@@ -8387,7 +10049,19 @@
         "grupo": "Compostos de Carbono",
         "rota": "grau-de-polimerizacao",
         "titulo": "Grau de polimerização",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Polímero:",
+            "molécula muito grande, formada pela repetição de monômeros."
+          ],
+          [
+            "Grau de polimerização (n):",
+            "quantos monômeros formam o polímero."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores.",
         "campos": [
           {
             "nome": "n",
@@ -8425,7 +10099,15 @@
         "grupo": "Relações da Química com as tecnologias, a sociedade e o meio ambiente",
         "rota": "partes-por-milhao",
         "titulo": "Partes por milhão (ppm)",
-        "instrucao": "Deixe em branco 1 campo, que será calculado.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "ppm:",
+            "partes por milhão: 1 mg de soluto em cada 1 kg de solução."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha 2 dos 3 valores.",
         "campos": [
           {
             "nome": "c",
@@ -8453,7 +10135,7 @@
           }
         ],
         "exemplo": {
-          "m1": 3,
+          "m1": 6,
           "m": 2
         },
         "modelo": [
@@ -8464,7 +10146,14 @@
         "grupo": "Energias químicas no cotidiano",
         "rota": "combustiveis",
         "titulo": "Comparação de combustíveis",
-        "instrucao": "Informe a entalpia de combustão, em kJ/mol. O segundo combustível é opcional.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Entalpia de combustão:",
+            "o calor liberado na queima de 1 mol do combustível."
+          ]
+        ],
+        "instrucao": "Digite a fórmula e a entalpia de combustão, em kJ/mol, com ou sem o sinal negativo. O segundo combustível é opcional.",
         "campos": [
           {
             "nome": "formula1",
@@ -8494,15 +10183,11 @@
           }
         ],
         "exemplo": {
-          "formula1": "C2H6O",
-          "entalpia1": -1367,
+          "formula1": "CH4",
+          "entalpia1": -890,
           "formula2": "C8H18",
           "entalpia2": -5471
-        },
-        "modelo": [
-          "energia por grama = |{entalpia1:ΔH₁}| / M₁",
-          "para comparar: |{entalpia2:ΔH₂}| / M₂"
-        ]
+        }
       }
     ]
   },
@@ -8510,19 +10195,26 @@
     "id": "genetica",
     "sigla": "GEN",
     "nome": "Genética",
+    "descricao": "Leis de Mendel, DNA, Populações",
     "calculos": [
       {
         "grupo": "Moléculas, células e tecidos",
         "rota": "divisao-celular",
         "titulo": "Mitose e meiose",
-        "instrucao": "Informe o número de cromossomos da célula diploide. Na espécie humana, 2n = 46.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Mitose:",
+            "uma divisão que forma 2 células iguais à original."
+          ],
+          [
+            "Meiose:",
+            "duas divisões que formam 4 células com metade dos cromossomos."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha o número de cromossomos da célula diploide (2n). Na espécie humana, 2n = 46.",
         "campos": [
-          {
-            "nome": "cromossomos",
-            "rotulo": "Cromossomos (2n)",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
           {
             "nome": "tipo",
             "rotulo": "Divisão",
@@ -8537,18 +10229,38 @@
                 "meiose",
                 "Meiose"
               ]
-            ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "cromossomos",
+            "rotulo": "Cromossomos (2n)",
+            "tipo": "numero",
+            "obrigatorio": true
           }
         ],
         "exemplo": {
-          "cromossomos": 46,
-          "tipo": "meiose"
+          "tipo": "mitose",
+          "cromossomos": 46
+        },
+        "exemplos": {
+          "campo": "tipo",
+          "opcoes": {
+            "mitose": {
+              "tipo": "mitose",
+              "cromossomos": 46
+            },
+            "meiose": {
+              "tipo": "meiose",
+              "cromossomos": 46
+            }
+          }
         },
         "modelo": {
           "campo": "tipo",
           "opcoes": {
             "mitose": [
-              "{cromossomos:2n} → 2 células com 2n"
+              "{cromossomos:2n} → 2 células com {cromossomos:2n}"
             ],
             "meiose": [
               "{cromossomos:2n} → 4 células com n = {cromossomos:2n} / 2"
@@ -8560,7 +10272,15 @@
         "grupo": "Moléculas, células e tecidos",
         "rota": "chargaff",
         "titulo": "Regra de Chargaff",
-        "instrucao": "Informe a porcentagem de uma das bases em um DNA de fita dupla. Com o total de bases das duas fitas, saem também as quantidades.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Regra de Chargaff:",
+            "no DNA de fita dupla, A = T e C = G."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha a porcentagem da base escolhida. O total de bases das duas fitas (N) é opcional.",
         "campos": [
           {
             "nome": "base",
@@ -8584,7 +10304,8 @@
                 "G",
                 "Guanina (G)"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "porcentagem",
@@ -8601,32 +10322,57 @@
           }
         ],
         "exemplo": {
-          "base": "C",
-          "porcentagem": 20,
+          "base": "A",
+          "porcentagem": 30,
           "total": 1000
+        },
+        "exemplos": {
+          "campo": "base",
+          "opcoes": {
+            "A": {
+              "base": "A",
+              "porcentagem": 30,
+              "total": 1000
+            },
+            "T": {
+              "base": "T",
+              "porcentagem": 30,
+              "total": 1000
+            },
+            "C": {
+              "base": "C",
+              "porcentagem": 20,
+              "total": 1000
+            },
+            "G": {
+              "base": "G",
+              "porcentagem": 20,
+              "total": 1000
+            }
+          }
         },
         "modelo": {
           "campo": "base",
           "opcoes": {
             "A": [
-              "T = A = {porcentagem:porcentagem de A|%}",
-              "C = G = 50% - {porcentagem:porcentagem de A|%}",
-              "quantidade = porcentagem·{total:total de bases}"
+              "T = A = {porcentagem:A|%}",
+              "C = G = 50% - {porcentagem:A|%}",
+              "bases de cada tipo = porcentagem·{total:N}"
             ],
             "T": [
-              "A = T = {porcentagem:porcentagem de T|%}",
-              "C = G = 50% - {porcentagem:porcentagem de T|%}",
-              "quantidade = porcentagem·{total:total de bases}"
+              "A = T = {porcentagem:T|%}",
+              "C = G = 50% - {porcentagem:T|%}",
+              "bases de cada tipo = porcentagem·{total:N}"
             ],
             "C": [
-              "G = C = {porcentagem:porcentagem de C|%}",
-              "A = T = 50% - {porcentagem:porcentagem de C|%}",
-              "quantidade = porcentagem·{total:total de bases}"
+              "G = C = {porcentagem:C|%}",
+              "A = T = 50% - {porcentagem:C|%}",
+              "bases de cada tipo = porcentagem·{total:N}"
             ],
             "G": [
-              "C = G = {porcentagem:porcentagem de G|%}",
-              "A = T = 50% - {porcentagem:porcentagem de G|%}",
-              "quantidade = porcentagem·{total:total de bases}"
+              "C = G = {porcentagem:G|%}",
+              "A = T = 50% - {porcentagem:G|%}",
+              "bases de cada tipo = porcentagem·{total:N}"
             ]
           }
         }
@@ -8635,7 +10381,22 @@
         "grupo": "Moléculas, células e tecidos",
         "rota": "sintese-proteica",
         "titulo": "Transcrição e tradução",
-        "instrucao": "Escreva as bases, com ou sem espaços e hifens. A fita molde é lida no sentido 3' → 5'; a codificante e o RNAm, no sentido 5' → 3'.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Transcrição:",
+            "a cópia de um trecho do DNA em RNAm."
+          ],
+          [
+            "Tradução:",
+            "a leitura do RNAm, de 3 em 3 bases, para montar a proteína."
+          ],
+          [
+            "Códon:",
+            "três bases do RNAm, que indicam um aminoácido ou a parada."
+          ]
+        ],
+        "instrucao": "Escreva as bases, com ou sem espaços. A fita molde é lida no sentido 3' → 5'; a codificante e o RNAm, no sentido 5' → 3'.",
         "campos": [
           {
             "nome": "sequencia",
@@ -8686,19 +10447,67 @@
           "fita": "molde",
           "inicio": "primeira_base"
         },
+        "exemplos": {
+          "campo": "fita",
+          "opcoes": {
+            "molde": {
+              "campo": "inicio",
+              "opcoes": {
+                "primeira_base": {
+                  "sequencia": "TAC AAA CCG ATT",
+                  "fita": "molde",
+                  "inicio": "primeira_base"
+                },
+                "aug": {
+                  "sequencia": "CC TAC AAA CCG ATT",
+                  "fita": "molde",
+                  "inicio": "aug"
+                }
+              }
+            },
+            "codificante": {
+              "campo": "inicio",
+              "opcoes": {
+                "primeira_base": {
+                  "sequencia": "ATG TTT GGC TAA",
+                  "fita": "codificante",
+                  "inicio": "primeira_base"
+                },
+                "aug": {
+                  "sequencia": "GG ATG TTT GGC TAA",
+                  "fita": "codificante",
+                  "inicio": "aug"
+                }
+              }
+            },
+            "rnam": {
+              "campo": "inicio",
+              "opcoes": {
+                "primeira_base": {
+                  "sequencia": "AUG UUU GGC UAA",
+                  "fita": "rnam",
+                  "inicio": "primeira_base"
+                },
+                "aug": {
+                  "sequencia": "GG AUG UUU GGC UAA",
+                  "fita": "rnam",
+                  "inicio": "aug"
+                }
+              }
+            }
+          }
+        },
         "modelo": {
           "campo": "fita",
           "opcoes": {
             "molde": [
-              "DNA → RNAm: A → U, T → A, C → G, G → C",
-              "aminoácidos = bases traduzidas / 3"
+              "Do DNA para o RNAm: A → U, T → A, C → G, G → C"
             ],
             "codificante": [
-              "DNA → RNAm: T → U; A, C e G não mudam",
-              "aminoácidos = bases traduzidas / 3"
+              "Do DNA para o RNAm: T → U; A, C e G não mudam"
             ],
             "rnam": [
-              "aminoácidos = bases traduzidas / 3"
+              "3 bases = 1 códon = 1 aminoácido"
             ]
           }
         }
@@ -8707,7 +10516,15 @@
         "grupo": "Moléculas, células e tecidos",
         "rota": "pcr",
         "titulo": "PCR",
-        "instrucao": "Cada ciclo dobra o número de moléculas de DNA.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "PCR:",
+            "a técnica que copia um trecho de DNA, dobrando-o a cada ciclo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha o número de ciclos (n). N₀ é a quantidade de moléculas no começo.",
         "campos": [
           {
             "nome": "iniciais",
@@ -8725,35 +10542,61 @@
         ],
         "exemplo": {
           "iniciais": 1,
-          "ciclos": 30
+          "ciclos": 10
         },
         "modelo": [
-          "N = {iniciais:N₀}·2^({ciclos:n})"
+          "N = {iniciais:N₀}·2^[{ciclos:n}]"
         ]
       },
       {
         "grupo": "Moléculas, células e tecidos",
         "rota": "teste-de-paternidade",
         "titulo": "Teste de paternidade",
-        "instrucao": "Digite as posições ou os tamanhos das bandas de cada pessoa, separados por ponto e vírgula.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Banda:",
+            "um pedaço de DNA, separado pelo tamanho."
+          ],
+          [
+            "Paternidade:",
+            "toda banda do filho precisa existir na mãe ou no pai."
+          ]
+        ],
+        "instrucao": "Digite o tamanho de cada banda, um por espaço. Bandas iguais têm o mesmo número.",
         "campos": [
           {
             "nome": "mae",
             "rotulo": "Bandas da mãe",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 1,
+              "maximo": 20,
+              "nome": "banda"
+            }
           },
           {
             "nome": "filho",
             "rotulo": "Bandas do filho",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 1,
+              "maximo": 20,
+              "nome": "banda"
+            }
           },
           {
             "nome": "suposto_pai",
             "rotulo": "Bandas do suposto pai",
             "tipo": "lista",
-            "obrigatorio": true
+            "obrigatorio": true,
+            "itens": {
+              "minimo": 1,
+              "maximo": 20,
+              "nome": "banda"
+            }
           }
         ],
         "exemplo": {
@@ -8773,19 +10616,24 @@
             7,
             12
           ]
-        },
-        "modelo": [
-          "bandas do pai = bandas do filho - bandas da mãe",
-          "filho: {filho:f₁; f₂; …||; }",
-          "mãe: {mae:m₁; m₂; …||; }",
-          "suposto pai: {suposto_pai:p₁; p₂; …||; }"
-        ]
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "gametas",
         "titulo": "Tipos de gametas",
-        "instrucao": "Duas letras por gene, até 10 genes. Preencha o indivíduo 2 para ver as combinações do cruzamento.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Gameta:",
+            "a célula de reprodução, com um alelo de cada gene."
+          ],
+          [
+            "Tipos de gametas:",
+            "são 2^n, em que n é o número de pares heterozigotos (Aa)."
+          ]
+        ],
+        "instrucao": "Escreva duas letras por gene, até 10 genes, como AaBb.\nPreencha o indivíduo 2 só para ver as combinações do cruzamento.",
         "campos": [
           {
             "nome": "genotipo",
@@ -8803,17 +10651,24 @@
         "exemplo": {
           "genotipo": "AaBbCc",
           "genotipo2": "AaBbCc"
-        },
-        "modelo": [
-          "tipos de gametas = 2^n, com n = número de pares heterozigotos",
-          "combinações = gametas do {genotipo:indivíduo 1} × gametas do {genotipo2:indivíduo 2}"
-        ]
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "cruzamento",
         "titulo": "Leis de Mendel",
-        "instrucao": "Duas letras por gene, até 4 genes: Aa, AaBb.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "1ª lei:",
+            "os dois alelos de um gene se separam na formação dos gametas."
+          ],
+          [
+            "2ª lei:",
+            "genes em cromossomos diferentes se separam de forma independente."
+          ]
+        ],
+        "instrucao": "Escreva duas letras por gene, até 4 genes, como Aa ou AaBb.\nA letra maiúscula é o alelo dominante, e a minúscula, o recessivo.",
         "campos": [
           {
             "nome": "genotipo1",
@@ -8829,37 +10684,28 @@
           }
         ],
         "exemplo": {
-          "genotipo1": "AaBb",
-          "genotipo2": "AaBb"
-        },
-        "modelo": [
-          "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
-        ]
+          "genotipo1": "Aa",
+          "genotipo2": "Aa"
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "descendencia",
         "titulo": "Probabilidade na descendência",
-        "instrucao": "Informe a chance de cada filho ter a característica, como 1/4 em Aa × Aa. Escolha o sexo só se a pergunta pedir menina ou menino.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Probabilidade na descendência:",
+            "a chance de k entre n filhos terem uma característica."
+          ],
+          [
+            "Nascimentos independentes:",
+            "um filho não muda a chance do próximo."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha os 3: p vai de 0 a 1, como 1/4 em Aa × Aa.\nEscolha o sexo só se a pergunta pedir menina ou menino: nesse caso, p é multiplicado por 1/2.",
         "campos": [
-          {
-            "nome": "chance",
-            "rotulo": "Chance em cada filho (p)",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "filhos",
-            "rotulo": "Total de filhos (n)",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
-          {
-            "nome": "afetados",
-            "rotulo": "Filhos com a característica (k)",
-            "tipo": "numero",
-            "obrigatorio": true
-          },
           {
             "nome": "condicao",
             "rotulo": "Condição",
@@ -8878,7 +10724,8 @@
                 "ao_menos",
                 "Ao menos k"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "sexo",
@@ -8898,31 +10745,130 @@
                 "menino",
                 "Menino"
               ]
-            ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "chance",
+            "rotulo": "Chance em cada filho (p)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "filhos",
+            "rotulo": "Total de filhos (n)",
+            "tipo": "numero",
+            "obrigatorio": true
+          },
+          {
+            "nome": "afetados",
+            "rotulo": "Filhos com a característica (k)",
+            "tipo": "numero",
+            "obrigatorio": true
           }
         ],
         "exemplo": {
-          "chance": 0.25,
-          "filhos": 3,
-          "afetados": 1,
           "condicao": "qualquer_ordem",
-          "sexo": "indiferente"
+          "sexo": "indiferente",
+          "chance": 0.5,
+          "filhos": 4,
+          "afetados": 2
+        },
+        "exemplos": {
+          "campo": "condicao",
+          "opcoes": {
+            "qualquer_ordem": {
+              "campo": "sexo",
+              "opcoes": {
+                "indiferente": {
+                  "condicao": "qualquer_ordem",
+                  "sexo": "indiferente",
+                  "chance": 0.5,
+                  "filhos": 4,
+                  "afetados": 2
+                },
+                "menina": {
+                  "condicao": "qualquer_ordem",
+                  "sexo": "menina",
+                  "chance": 0.5,
+                  "filhos": 2,
+                  "afetados": 1
+                },
+                "menino": {
+                  "condicao": "qualquer_ordem",
+                  "sexo": "menino",
+                  "chance": 0.5,
+                  "filhos": 2,
+                  "afetados": 1
+                }
+              }
+            },
+            "ordem_definida": {
+              "campo": "sexo",
+              "opcoes": {
+                "indiferente": {
+                  "condicao": "ordem_definida",
+                  "sexo": "indiferente",
+                  "chance": 0.5,
+                  "filhos": 4,
+                  "afetados": 2
+                },
+                "menina": {
+                  "condicao": "ordem_definida",
+                  "sexo": "menina",
+                  "chance": 0.5,
+                  "filhos": 2,
+                  "afetados": 1
+                },
+                "menino": {
+                  "condicao": "ordem_definida",
+                  "sexo": "menino",
+                  "chance": 0.5,
+                  "filhos": 2,
+                  "afetados": 1
+                }
+              }
+            },
+            "ao_menos": {
+              "campo": "sexo",
+              "opcoes": {
+                "indiferente": {
+                  "condicao": "ao_menos",
+                  "sexo": "indiferente",
+                  "chance": 0.5,
+                  "filhos": 4,
+                  "afetados": 2
+                },
+                "menina": {
+                  "condicao": "ao_menos",
+                  "sexo": "menina",
+                  "chance": 0.5,
+                  "filhos": 2,
+                  "afetados": 1
+                },
+                "menino": {
+                  "condicao": "ao_menos",
+                  "sexo": "menino",
+                  "chance": 0.5,
+                  "filhos": 2,
+                  "afetados": 1
+                }
+              }
+            }
+          }
         },
         "modelo": {
           "campo": "condicao",
           "opcoes": {
             "qualquer_ordem": [
-              "P = C({filhos:n}, {afetados:k})·p^[{afetados:k}]·(1 - p)^[{filhos:n} - {afetados:k}]",
-              "p = {chance:chance em cada filho}, multiplicada por 1/2 se o sexo importar"
+              "P = C({filhos:n}, {afetados:k})·{chance:p}^[{afetados:k}]·(1 - {chance:p})^[{filhos:n} - {afetados:k}]"
             ],
             "ordem_definida": [
-              "P = p^[{afetados:k}]·(1 - p)^[{filhos:n} - {afetados:k}]",
-              "p = {chance:chance em cada filho}, multiplicada por 1/2 se o sexo importar"
+              "P = {chance:p}^[{afetados:k}]·(1 - {chance:p})^[{filhos:n} - {afetados:k}]"
             ],
             "ao_menos": [
               "P = 1 - [P(0) + P(1) + … + P({afetados:k} - 1)]",
-              "P(i) = C({filhos:n}, i)·p^i·(1 - p)^[{filhos:n} - i]",
-              "p = {chance:chance em cada filho}, multiplicada por 1/2 se o sexo importar"
+              "P(i) = C({filhos:n}, i)·{chance:p}^i·(1 - {chance:p})^[{filhos:n} - i]"
             ]
           }
         }
@@ -8931,7 +10877,18 @@
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "aconselhamento-genetico",
         "titulo": "Risco de doença recessiva",
-        "instrucao": "Escolha a situação de cada um do casal, como em um heredograma.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Doença recessiva:",
+            "só aparece em quem tem dois alelos recessivos (aa)."
+          ],
+          [
+            "Portador:",
+            "quem é Aa: não tem a doença, mas pode transmitir o alelo."
+          ]
+        ],
+        "instrucao": "Escolha a situação da mãe e a do pai.",
         "campos": [
           {
             "nome": "mae",
@@ -8940,16 +10897,16 @@
             "obrigatorio": true,
             "opcoes": [
               [
-                "afetado",
-                "Afetado (aa)"
-              ],
-              [
                 "portador",
                 "Normal, com pai, mãe ou filho afetado"
               ],
               [
                 "irmao_afetado",
                 "Normal, com irmão afetado e pais normais"
+              ],
+              [
+                "afetado",
+                "Afetado (aa)"
               ],
               [
                 "sem_historico",
@@ -8965,16 +10922,16 @@
             "obrigatorio": true,
             "opcoes": [
               [
-                "afetado",
-                "Afetado (aa)"
-              ],
-              [
                 "portador",
                 "Normal, com pai, mãe ou filho afetado"
               ],
               [
                 "irmao_afetado",
                 "Normal, com irmão afetado e pais normais"
+              ],
+              [
+                "afetado",
+                "Afetado (aa)"
               ],
               [
                 "sem_historico",
@@ -8985,31 +10942,141 @@
           }
         ],
         "exemplo": {
-          "mae": "irmao_afetado",
+          "mae": "portador",
           "pai": "portador"
         },
-        "modelo": [
-          "P(aa) = P(mãe transmite a)·P(pai transmite a)"
-        ]
+        "exemplos": {
+          "campo": "mae",
+          "opcoes": {
+            "afetado": {
+              "campo": "pai",
+              "opcoes": {
+                "afetado": {
+                  "mae": "afetado",
+                  "pai": "afetado"
+                },
+                "portador": {
+                  "mae": "afetado",
+                  "pai": "portador"
+                },
+                "irmao_afetado": {
+                  "mae": "afetado",
+                  "pai": "irmao_afetado"
+                },
+                "sem_historico": {
+                  "mae": "afetado",
+                  "pai": "sem_historico"
+                }
+              }
+            },
+            "portador": {
+              "campo": "pai",
+              "opcoes": {
+                "afetado": {
+                  "mae": "portador",
+                  "pai": "afetado"
+                },
+                "portador": {
+                  "mae": "portador",
+                  "pai": "portador"
+                },
+                "irmao_afetado": {
+                  "mae": "portador",
+                  "pai": "irmao_afetado"
+                },
+                "sem_historico": {
+                  "mae": "portador",
+                  "pai": "sem_historico"
+                }
+              }
+            },
+            "irmao_afetado": {
+              "campo": "pai",
+              "opcoes": {
+                "afetado": {
+                  "mae": "irmao_afetado",
+                  "pai": "afetado"
+                },
+                "portador": {
+                  "mae": "irmao_afetado",
+                  "pai": "portador"
+                },
+                "irmao_afetado": {
+                  "mae": "irmao_afetado",
+                  "pai": "irmao_afetado"
+                },
+                "sem_historico": {
+                  "mae": "irmao_afetado",
+                  "pai": "sem_historico"
+                }
+              }
+            },
+            "sem_historico": {
+              "campo": "pai",
+              "opcoes": {
+                "afetado": {
+                  "mae": "sem_historico",
+                  "pai": "afetado"
+                },
+                "portador": {
+                  "mae": "sem_historico",
+                  "pai": "portador"
+                },
+                "irmao_afetado": {
+                  "mae": "sem_historico",
+                  "pai": "irmao_afetado"
+                },
+                "sem_historico": {
+                  "mae": "sem_historico",
+                  "pai": "sem_historico"
+                }
+              }
+            }
+          }
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "dominancia-e-letais",
         "titulo": "Dominância incompleta, codominância e letais",
-        "instrucao": "Use apenas um gene, como Aa.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Dominância incompleta:",
+            "o heterozigoto (Aa) tem uma característica intermediária."
+          ]
+        ],
+        "instrucao": "Escreva o genótipo dos dois, com apenas um gene, como Aa.",
+        "por_opcao": {
+          "campo": "tipo",
+          "opcoes": {
+            "codominancia": {
+              "introducao": [
+                [
+                  "Codominância:",
+                  "o heterozigoto (Aa) mostra as duas características ao mesmo tempo."
+                ]
+              ]
+            },
+            "letal_dominante": {
+              "introducao": [
+                [
+                  "Letal em AA:",
+                  "quem tem dois alelos A não sobrevive e sai da proporção."
+                ]
+              ]
+            },
+            "letal_recessivo": {
+              "introducao": [
+                [
+                  "Letal em aa:",
+                  "quem tem dois alelos a não sobrevive e sai da proporção."
+                ]
+              ]
+            }
+          }
+        },
         "campos": [
-          {
-            "nome": "genotipo1",
-            "rotulo": "Indivíduo 1",
-            "tipo": "texto",
-            "obrigatorio": true
-          },
-          {
-            "nome": "genotipo2",
-            "rotulo": "Indivíduo 2",
-            "tipo": "texto",
-            "obrigatorio": true
-          },
           {
             "nome": "tipo",
             "rotulo": "Tipo",
@@ -9032,29 +11099,50 @@
                 "letal_recessivo",
                 "Letal em aa"
               ]
-            ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "genotipo1",
+            "rotulo": "Indivíduo 1",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "genotipo2",
+            "rotulo": "Indivíduo 2",
+            "tipo": "texto",
+            "obrigatorio": true
           }
         ],
         "exemplo": {
+          "tipo": "incompleta",
           "genotipo1": "Aa",
-          "genotipo2": "Aa",
-          "tipo": "incompleta"
+          "genotipo2": "Aa"
         },
-        "modelo": {
+        "exemplos": {
           "campo": "tipo",
           "opcoes": {
-            "incompleta": [
-              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
-            ],
-            "codominancia": [
-              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
-            ],
-            "letal_dominante": [
-              "P = combinações favoráveis / combinações que sobrevivem"
-            ],
-            "letal_recessivo": [
-              "P = combinações favoráveis / combinações que sobrevivem"
-            ]
+            "incompleta": {
+              "tipo": "incompleta",
+              "genotipo1": "Aa",
+              "genotipo2": "Aa"
+            },
+            "codominancia": {
+              "tipo": "codominancia",
+              "genotipo1": "Aa",
+              "genotipo2": "Aa"
+            },
+            "letal_dominante": {
+              "tipo": "letal_dominante",
+              "genotipo1": "Aa",
+              "genotipo2": "Aa"
+            },
+            "letal_recessivo": {
+              "tipo": "letal_recessivo",
+              "genotipo1": "Aa",
+              "genotipo2": "Aa"
+            }
           }
         }
       },
@@ -9062,6 +11150,17 @@
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "alelos-multiplos",
         "titulo": "Alelos múltiplos (coelhos)",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Alelos múltiplos:",
+            "um gene com mais de dois alelos na população."
+          ],
+          [
+            "Dominância:",
+            "C (selvagem) > cᶜʰ (chinchila) > cʰ (himalaia) > c (albino)."
+          ]
+        ],
         "instrucao": "Escolha o genótipo dos dois coelhos. Entre parênteses está a pelagem de cada um.",
         "campos": [
           {
@@ -9162,19 +11261,71 @@
           }
         ],
         "exemplo": {
-          "genotipo1": "C/ch",
-          "genotipo2": "cch/c"
+          "genotipo1": "C/C",
+          "genotipo2": "c/c"
         },
-        "modelo": [
-          "Dominância: C > c^[ch] > c^[h] > c",
-          "P = combinações favoráveis / total de combinações dos gametas"
-        ]
+        "exemplos": {
+          "campo": "genotipo1",
+          "opcoes": {
+            "C/C": {
+              "genotipo1": "C/C",
+              "genotipo2": "c/c"
+            },
+            "C/cch": {
+              "genotipo1": "C/cch",
+              "genotipo2": "cch/ch"
+            },
+            "C/ch": {
+              "genotipo1": "C/ch",
+              "genotipo2": "cch/c"
+            },
+            "C/c": {
+              "genotipo1": "C/c",
+              "genotipo2": "C/c"
+            },
+            "cch/cch": {
+              "genotipo1": "cch/cch",
+              "genotipo2": "ch/ch"
+            },
+            "cch/ch": {
+              "genotipo1": "cch/ch",
+              "genotipo2": "ch/c"
+            },
+            "cch/c": {
+              "genotipo1": "cch/c",
+              "genotipo2": "C/ch"
+            },
+            "ch/ch": {
+              "genotipo1": "ch/ch",
+              "genotipo2": "cch/cch"
+            },
+            "ch/c": {
+              "genotipo1": "ch/c",
+              "genotipo2": "C/cch"
+            },
+            "c/c": {
+              "genotipo1": "c/c",
+              "genotipo2": "C/C"
+            }
+          }
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "tipos-sanguineos",
         "titulo": "Sistemas ABO e Rh",
-        "instrucao": "Genótipos ABO: AA, Ai, BB, Bi, AB ou ii. O fator Rh é opcional: RR, Rr ou rr.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Sistema ABO:",
+            "os alelos A e B são codominantes, e os dois dominam o alelo i."
+          ],
+          [
+            "Fator Rh:",
+            "R (positivo) é dominante, e r (negativo), recessivo."
+          ]
+        ],
+        "instrucao": "No ABO, escreva AA, Ai, BB, Bi, AB ou ii.\nO fator Rh é opcional: RR, Rr ou rr.",
         "campos": [
           {
             "nome": "mae",
@@ -9203,33 +11354,69 @@
         ],
         "exemplo": {
           "mae": "Ai",
-          "pai": "Bi",
+          "pai": "AB",
           "rh_mae": "rr",
           "rh_pai": "Rr"
-        },
-        "modelo": [
-          "P = casos favoráveis / (alelos da {mae:mãe} × alelos do {pai:pai})",
-          "P(ABO e Rh) = P(ABO)·P(Rh)"
-        ]
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "interacao-genica",
         "titulo": "Interação gênica",
-        "instrucao": "Use dois genes, como AaBb.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Interação gênica:",
+            "dois ou mais genes atuam na mesma característica."
+          ],
+          [
+            "Genes complementares:",
+            "a característica exige um dominante de cada gene."
+          ]
+        ],
+        "instrucao": "Escreva o genótipo dos dois, com dois genes, como AaBb.",
+        "por_opcao": {
+          "campo": "tipo",
+          "opcoes": {
+            "epistasia_recessiva": {
+              "introducao": [
+                [
+                  "Interação gênica:",
+                  "dois ou mais genes atuam na mesma característica."
+                ],
+                [
+                  "Epistasia recessiva:",
+                  "o par aa esconde o efeito do outro gene."
+                ]
+              ]
+            },
+            "epistasia_dominante": {
+              "introducao": [
+                [
+                  "Interação gênica:",
+                  "dois ou mais genes atuam na mesma característica."
+                ],
+                [
+                  "Epistasia dominante:",
+                  "um só alelo A esconde o efeito do outro gene."
+                ]
+              ]
+            },
+            "duplicados": {
+              "introducao": [
+                [
+                  "Interação gênica:",
+                  "dois ou mais genes atuam na mesma característica."
+                ],
+                [
+                  "Genes duplicados:",
+                  "basta um alelo dominante, de qualquer um dos genes."
+                ]
+              ]
+            }
+          }
+        },
         "campos": [
-          {
-            "nome": "genotipo1",
-            "rotulo": "Indivíduo 1",
-            "tipo": "texto",
-            "obrigatorio": true
-          },
-          {
-            "nome": "genotipo2",
-            "rotulo": "Indivíduo 2",
-            "tipo": "texto",
-            "obrigatorio": true
-          },
           {
             "nome": "tipo",
             "rotulo": "Tipo",
@@ -9252,29 +11439,50 @@
                 "duplicados",
                 "Genes duplicados (15:1)"
               ]
-            ]
+            ],
+            "linha_propria": true
+          },
+          {
+            "nome": "genotipo1",
+            "rotulo": "Indivíduo 1",
+            "tipo": "texto",
+            "obrigatorio": true
+          },
+          {
+            "nome": "genotipo2",
+            "rotulo": "Indivíduo 2",
+            "tipo": "texto",
+            "obrigatorio": true
           }
         ],
         "exemplo": {
+          "tipo": "complementares",
           "genotipo1": "AaBb",
-          "genotipo2": "AaBb",
-          "tipo": "epistasia_recessiva"
+          "genotipo2": "AaBb"
         },
-        "modelo": {
+        "exemplos": {
           "campo": "tipo",
           "opcoes": {
-            "complementares": [
-              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
-            ],
-            "epistasia_recessiva": [
-              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
-            ],
-            "epistasia_dominante": [
-              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
-            ],
-            "duplicados": [
-              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})"
-            ]
+            "complementares": {
+              "tipo": "complementares",
+              "genotipo1": "AaBb",
+              "genotipo2": "AaBb"
+            },
+            "epistasia_recessiva": {
+              "tipo": "epistasia_recessiva",
+              "genotipo1": "AaBb",
+              "genotipo2": "AaBb"
+            },
+            "epistasia_dominante": {
+              "tipo": "epistasia_dominante",
+              "genotipo1": "AaBb",
+              "genotipo2": "AaBb"
+            },
+            "duplicados": {
+              "tipo": "duplicados",
+              "genotipo1": "AaBb",
+              "genotipo2": "AaBb"
+            }
           }
         }
       },
@@ -9282,7 +11490,27 @@
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "heranca-quantitativa",
         "titulo": "Herança quantitativa",
-        "instrucao": "No efeito, informe os valores extremos (como os de aabb e AABB) e o número de pares de genes ou o de fenótipos. No cruzamento, use de 1 a 4 genes.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Herança quantitativa:",
+            "vários genes somam seus efeitos, como na altura."
+          ],
+          [
+            "Alelo aditivo:",
+            "o que soma um valor fixo ao mínimo; é escrito com letra maiúscula."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha o mínimo, o máximo e só um destes: n ou F. O k é opcional.",
+        "por_opcao": {
+          "campo": "calculo",
+          "opcoes": {
+            "cruzamento": {
+              "instrucao": "Escreva os genótipos com duas letras por gene, de 1 a 4 genes, como AaBb.\nNa fórmula, n é o número de pares de genes."
+            }
+          }
+        },
         "campos": [
           {
             "nome": "calculo",
@@ -9339,7 +11567,7 @@
           },
           {
             "nome": "fenotipos",
-            "rotulo": "Número de fenótipos",
+            "rotulo": "Fenótipos (F)",
             "tipo": "numero",
             "obrigatorio": false,
             "quando": {
@@ -9351,7 +11579,7 @@
           },
           {
             "nome": "alelos",
-            "rotulo": "Alelos aditivos do indivíduo (opcional)",
+            "rotulo": "Alelos aditivos do indivíduo (k)",
             "tipo": "numero",
             "obrigatorio": false,
             "quando": {
@@ -9388,21 +11616,37 @@
         ],
         "exemplo": {
           "calculo": "efeito",
-          "minimo": 1500,
-          "maximo": 2500,
+          "minimo": 10,
+          "maximo": 50,
           "genes": 2,
-          "alelos": 2
+          "alelos": 3
+        },
+        "exemplos": {
+          "campo": "calculo",
+          "opcoes": {
+            "efeito": {
+              "calculo": "efeito",
+              "minimo": 10,
+              "maximo": 50,
+              "genes": 2,
+              "alelos": 3
+            },
+            "cruzamento": {
+              "calculo": "cruzamento",
+              "genotipo1": "AaBb",
+              "genotipo2": "AaBb"
+            }
+          }
         },
         "modelo": {
           "campo": "calculo",
           "opcoes": {
             "efeito": [
-              "{fenotipos:fenótipos} = 2·{genes:n} + 1",
-              "efeito de cada alelo = ({maximo:máximo} - {minimo:mínimo}) / (2·{genes:n})",
-              "valor = {minimo:mínimo} + {alelos:alelos aditivos}·efeito"
+              "efeito = ({maximo:máximo} - {minimo:mínimo}) / (2·{genes:n})",
+              "{fenotipos:F} = 2·{genes:n} + 1",
+              "valor = {minimo:mínimo} + {alelos:k}·efeito"
             ],
             "cruzamento": [
-              "P = combinações favoráveis / (gametas do {genotipo1:indivíduo 1} × gametas do {genotipo2:indivíduo 2})",
               "número máximo de fenótipos = 2·n + 1"
             ]
           }
@@ -9412,7 +11656,19 @@
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "ligacao-genica",
         "titulo": "Ligação gênica e permutação",
-        "instrucao": "Informe a taxa, ou então as contagens de descendentes parentais e recombinantes.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Ligação gênica:",
+            "genes no mesmo cromossomo tendem a ser herdados juntos."
+          ],
+          [
+            "Permutação:",
+            "a troca de pedaços entre cromossomos homólogos (crossing-over)."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha só a taxa, ou então P e R.",
         "campos": [
           {
             "nome": "arranjo",
@@ -9428,7 +11684,8 @@
                 "trans",
                 "Ab/aB (trans)"
               ]
-            ]
+            ],
+            "linha_propria": true
           },
           {
             "nome": "taxa",
@@ -9439,13 +11696,13 @@
           },
           {
             "nome": "parentais",
-            "rotulo": "Descendentes parentais",
+            "rotulo": "Descendentes parentais (P)",
             "tipo": "numero",
             "obrigatorio": false
           },
           {
             "nome": "recombinantes",
-            "rotulo": "Descendentes recombinantes",
+            "rotulo": "Descendentes recombinantes (R)",
             "tipo": "numero",
             "obrigatorio": false
           }
@@ -9454,17 +11711,53 @@
           "arranjo": "cis",
           "taxa": 20
         },
-        "modelo": [
-          "{taxa:taxa|%} = {recombinantes:recombinantes} / ({parentais:parentais} + {recombinantes:recombinantes})",
-          "cada gameta parental = (100% - {taxa:taxa|%}) / 2",
-          "cada gameta recombinante = {taxa:taxa|%} / 2"
-        ]
+        "exemplos": {
+          "campo": "arranjo",
+          "opcoes": {
+            "cis": {
+              "arranjo": "cis",
+              "taxa": 20
+            },
+            "trans": {
+              "arranjo": "trans",
+              "parentais": 80,
+              "recombinantes": 20
+            }
+          }
+        },
+        "modelo": {
+          "campo": "arranjo",
+          "opcoes": {
+            "cis": [
+              "{taxa:taxa|%} = {recombinantes:R} / ({parentais:P} + {recombinantes:R})",
+              "cada gameta recombinante = {taxa:taxa|%} / 2",
+              "cada gameta parental = (100% - {taxa:taxa|%}) / 2"
+            ],
+            "trans": [
+              "{taxa:taxa|%} = {recombinantes:R} / ({parentais:P} + {recombinantes:R})",
+              "cada gameta recombinante = {taxa:taxa|%} / 2",
+              "cada gameta parental = (100% - {taxa:taxa|%}) / 2"
+            ]
+          }
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "mapa-genico",
         "titulo": "Mapa gênico",
-        "instrucao": "Distâncias entre os genes A, B e C, em unidades de recombinação.",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "Mapa gênico:",
+            "a ordem dos genes no cromossomo e a distância entre eles."
+          ],
+          [
+            "UR:",
+            "unidade de recombinação: 1 UR equivale a 1% de recombinantes."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha as 3 distâncias entre os genes A, B e C.",
         "campos": [
           {
             "nome": "ab",
@@ -9489,20 +11782,31 @@
           }
         ],
         "exemplo": {
-          "ab": 17,
+          "ab": 15,
           "bc": 5,
-          "ac": 12
+          "ac": 10
         },
         "modelo": [
-          "maior distância = soma das outras duas",
-          "A-B = {ab:AB}; B-C = {bc:BC}; A-C = {ac:AC}"
+          "A-B = {ab:AB}; B-C = {bc:BC}; A-C = {ac:AC}",
+          "maior distância = soma das outras duas"
         ]
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "ligada-ao-sexo",
         "titulo": "Herança ligada ao sexo",
-        "instrucao": "Escreva XAXa para a mãe e XAY para o pai.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Herança ligada ao sexo:",
+            "o gene fica no cromossomo X, como no daltonismo."
+          ],
+          [
+            "Homem (XY):",
+            "tem um só X, que vem da mãe, e por isso um só alelo do gene."
+          ]
+        ],
+        "instrucao": "Escreva XAXA, XAXa ou XaXa para a mãe e XAY ou XaY para o pai.",
         "campos": [
           {
             "nome": "mae",
@@ -9530,7 +11834,8 @@
                 "dominante",
                 "Dominante"
               ]
-            ]
+            ],
+            "linha_propria": true
           }
         ],
         "exemplo": {
@@ -9538,17 +11843,52 @@
           "pai": "XAY",
           "heranca": "recessiva"
         },
-        "modelo": [
-          "filha = X da {mae:mãe} + X do {pai:pai}",
-          "filho homem = X da {mae:mãe} + Y do {pai:pai}",
-          "P(afetado) = [P(entre as filhas) + P(entre os filhos homens)] / 2"
-        ]
+        "exemplos": {
+          "campo": "heranca",
+          "opcoes": {
+            "recessiva": {
+              "mae": "XAXa",
+              "pai": "XAY",
+              "heranca": "recessiva"
+            },
+            "dominante": {
+              "mae": "XAXa",
+              "pai": "XAY",
+              "heranca": "dominante"
+            }
+          }
+        }
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "influenciada-pelo-sexo",
         "titulo": "Influenciada pelo sexo e restrita ao Y",
-        "instrucao": "Na calvície, C é dominante nos homens e recessivo nas mulheres: use CC, Cc ou cc.",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Influenciada pelo sexo:",
+            "o mesmo genótipo pode se manifestar só em um dos sexos."
+          ],
+          [
+            "Calvície:",
+            "C é dominante nos homens e recessivo nas mulheres."
+          ]
+        ],
+        "instrucao": "Escreva CC, Cc ou cc para a mãe e para o pai.",
+        "por_opcao": {
+          "campo": "tipo",
+          "opcoes": {
+            "restrita_y": {
+              "introducao": [
+                [
+                  "Restrita ao Y:",
+                  "o gene só existe no cromossomo Y e passa de pai para filho homem."
+                ]
+              ],
+              "instrucao": "Escolha se o pai tem a característica."
+            }
+          }
+        },
         "campos": [
           {
             "nome": "tipo",
@@ -9619,16 +11959,27 @@
           "mae": "Cc",
           "pai": "Cc"
         },
-        "modelo": {
+        "exemplos": {
           "campo": "tipo",
           "opcoes": {
-            "influenciada": [
-              "P(afetado) = [P(entre as filhas) + P(entre os filhos homens)] / 2"
-            ],
-            "restrita_y": [
-              "filha = X da mãe + X do pai",
-              "filho homem = X da mãe + Y do pai"
-            ]
+            "influenciada": {
+              "tipo": "influenciada",
+              "mae": "Cc",
+              "pai": "Cc"
+            },
+            "restrita_y": {
+              "campo": "pai_afetado",
+              "opcoes": {
+                "sim": {
+                  "tipo": "restrita_y",
+                  "pai_afetado": "sim"
+                },
+                "nao": {
+                  "tipo": "restrita_y",
+                  "pai_afetado": "nao"
+                }
+              }
+            }
           }
         }
       },
@@ -9636,37 +11987,49 @@
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "hardy-weinberg",
         "titulo": "Hardy-Weinberg",
-        "instrucao": "Preencha só 1 das 4 frequências, de 0 a 1 (4% = 0,04).",
+        "formato": "simples",
+        "na_formula": true,
+        "introducao": [
+          [
+            "p e q:",
+            "as frequências do alelo dominante (A) e do recessivo (a)."
+          ],
+          [
+            "Equilíbrio:",
+            "sem forças evolutivas, as frequências não mudam entre gerações."
+          ]
+        ],
+        "instrucao": "Clique nas letras da fórmula para digitar os valores.\nPreencha só 1 das 4 frequências, de 0 a 1 (4% = 0,04). A população (N) é opcional.",
         "campos": [
           {
             "nome": "p",
-            "rotulo": "Alelo dominante (p)",
+            "rotulo": "Frequência do alelo dominante (p)",
             "tipo": "numero",
             "obrigatorio": false,
             "simbolo": "p"
           },
           {
             "nome": "q",
-            "rotulo": "Alelo recessivo (q)",
+            "rotulo": "Frequência do alelo recessivo (q)",
             "tipo": "numero",
             "obrigatorio": false,
             "simbolo": "q"
           },
           {
             "nome": "recessivos",
-            "rotulo": "Indivíduos aa",
+            "rotulo": "Frequência dos recessivos",
             "tipo": "numero",
             "obrigatorio": false
           },
           {
             "nome": "dominantes",
-            "rotulo": "Indivíduos A_",
+            "rotulo": "Frequência dos dominantes",
             "tipo": "numero",
             "obrigatorio": false
           },
           {
             "nome": "populacao",
-            "rotulo": "População (opcional)",
+            "rotulo": "População (N)",
             "tipo": "numero",
             "obrigatorio": false
           }
@@ -9677,16 +12040,27 @@
         },
         "modelo": [
           "{p:p} + {q:q} = 1",
-          "{p:p}² + 2·{p:p}·{q:q} + {q:q}² = 1",
           "{recessivos:aa} = {q:q}²",
-          "{dominantes:(AA + Aa)} = 1 - {q:q}²",
-          "indivíduos = frequência·{populacao:população}"
+          "{dominantes:AA + Aa} = 1 - {recessivos:aa}",
+          "p² + 2·p·q + q² = 1",
+          "indivíduos = frequência·{populacao:N}"
         ]
       },
       {
         "grupo": "Hereditariedade e diversidade da vida",
         "rota": "mutacao-genica",
         "titulo": "Mutação gênica",
+        "formato": "simples",
+        "introducao": [
+          [
+            "Mutação gênica:",
+            "uma mudança na sequência de bases do DNA."
+          ],
+          [
+            "Códon:",
+            "três bases, que indicam um aminoácido ou a parada."
+          ]
+        ],
         "instrucao": "Escreva o RNAm ou a fita codificante do DNA, a partir do primeiro códon.",
         "campos": [
           {
@@ -9707,10 +12081,7 @@
         "exemplo": {
           "original": "GUG CAC CUG ACU CCU GAG",
           "mutada": "GUG CAC CUG ACU CCU GUG"
-        },
-        "modelo": [
-          "3 bases = 1 códon = 1 aminoácido"
-        ]
+        }
       }
     ]
   }

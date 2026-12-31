@@ -6,7 +6,7 @@ from fractions import Fraction
 from typing import Literal
 
 from app.comum.modelos import ErroCalculo, Resposta
-from app.genetica.cruzamento import listar
+from app.genetica.cruzamento import com_porcentagem, listar
 
 
 def resolver(mae: str, pai: str, heranca: Literal["recessiva", "dominante"] = "recessiva") -> Resposta:
@@ -49,7 +49,7 @@ def resolver(mae: str, pai: str, heranca: Literal["recessiva", "dominante"] = "r
     return Resposta(
         materia="genetica",
         titulo="Herança ligada ao sexo",
-        resultado=f"Afetados: {p_filhas} das filhas e {p_filhos} dos filhos homens ({p_total} do total)",
+        resultado=f"Filhas afetadas: {com_porcentagem(p_filhas)}; Filhos homens afetados: {com_porcentagem(p_filhos)}; Total de afetados: {com_porcentagem(p_total)}",
         formula="P(afetado) = [P(entre as filhas) + P(entre os filhos homens)] / 2",
         dados={"mãe": genotipo_mae, "pai": genotipo_pai, "herança": f"{heranca} ligada ao X"},
         passos=[

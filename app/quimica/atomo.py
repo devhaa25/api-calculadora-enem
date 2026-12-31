@@ -92,8 +92,9 @@ def resolver_particulas(
     passos.append(conta[0].upper() + conta[1:])
     return Resposta(
         materia="quimica", titulo="Partículas do átomo",
-        resultado=f"{escrever_ion(simbolo, carga)}: {z} prótons, {neutrons} nêutrons, {eletrons} elétrons e A = {massa}",
-        formula="A = Z + n; elétrons = Z - carga", dados=dados, passos=passos,
+        resultado=(f"Íon: {escrever_ion(simbolo, carga)}; " if carga else "")
+        + f"Prótons: Z = {z}; Nêutrons: n = {neutrons}; Elétrons: {eletrons}; Número de massa: A = {massa}",
+        formula="A = Z + n; Elétrons = Z - carga", dados=dados, passos=passos,
         explicacao=(
             "O número de prótons (Z) identifica o elemento e nunca muda em uma reação química: só elétrons são ganhos ou perdidos. "
             "Isótopos têm o mesmo Z; isóbaros, o mesmo A; isótonos, o mesmo número de nêutrons; isoeletrônicos, o mesmo número de elétrons."
@@ -185,7 +186,7 @@ def resolver_distribuicao(elemento: Texto, carga: Carga = 0) -> Resposta:
     passos.append(f"Posição de {simbolo} na tabela periódica: {posicao}")
     return Resposta(
         materia="quimica", titulo="Distribuição eletrônica", resultado=f"{ion}: {_escrever(subniveis)}",
-        formula="Elétrons = Z - carga; máximo por subnível: s = 2, p = 6, d = 10, f = 14",
+        formula="Elétrons = Z - carga; Máximo por subnível: s = 2, p = 6, d = 10, f = 14",
         dados={"elemento": f"{simbolo} (Z = {z})", "carga": f"{carga:+d}" if carga else "0"}, passos=passos,
         explicacao="Os elétrons ocupam primeiro os subníveis de menor energia, na ordem das diagonais do diagrama de Pauling: por isso o 4s vem antes do 3d." + observacao,
         valores={"simbolo": simbolo, "z": z, "eletrons": eletrons, "subniveis": subniveis, "camadas": camadas, "periodo": periodo, "grupo": grupo},
@@ -215,7 +216,7 @@ def resolver_emissoes(
             raise ErroCalculo("Essas emissões não levam a um núcleo possível. Confira as quantidades.")
         final = SIMBOLOS[z2 - 1]
         passos.append(f"O elemento com Z = {z2} é {final}")
-        resultado = f"{_nuclideo(final, a2)} (Z = {z2} e A = {a2})"
+        resultado = f"Núcleo final: {_nuclideo(final, a2)}; Z = {z2}; A = {a2}"
     else:
         final, z2 = identificar(elemento_final)
         a2 = massa_final
@@ -232,7 +233,7 @@ def resolver_emissoes(
             f"Só a emissão alfa muda a massa: {massa} = {a2} + 4·α, então α = ({massa} - {a2}) / 4 = {alfas}",
             f"Carga: {z} = {z2} + 2·{alfas} - β, então β = {z2} + {2 * alfas} - {z} = {betas}",
         ]
-        resultado = f"{_quantos(alfas, 'emissão', 'emissões')} alfa e {_quantos(betas, 'emissão', 'emissões')} beta"
+        resultado = f"{_quantos(alfas, 'emissão', 'emissões')} alfa (α); {_quantos(betas, 'emissão', 'emissões')} beta (β)"
     passos.append(f"Conferindo: A: {massa} = {a2} + 4·{alfas}; Z: {z} = {z2} + 2·{alfas} - {betas}")
     return Resposta(
         materia="quimica", titulo="Emissões alfa e beta", resultado=resultado,
@@ -241,5 +242,8 @@ def resolver_emissoes(
             "A partícula alfa tem 2 prótons e 2 nêutrons: A diminui 4 e Z diminui 2 (lei de Soddy). Na emissão beta, um nêutron vira próton e um elétron é emitido: "
             "A não muda e Z aumenta 1. A radiação gama é só energia e não altera A nem Z."
         ),
-        valores={"simbolo": final, "z": z2, "a": a2, "alfas": alfas, "betas": betas},
+        valores={
+            "simbolo": final, "z": z2, "a": a2, "alfas": alfas, "betas": betas,
+            "inicial": {"nome": _nuclideo(simbolo, massa), "z": z, "a": massa}, "final": {"nome": _nuclideo(final, a2), "z": z2, "a": a2},
+        },
     )

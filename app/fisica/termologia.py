@@ -13,8 +13,8 @@ def resolver_equilibrio(m1: Numero, c1: Numero, t1: Numero, m2: Numero, c2: Nume
     tf = (a * t1 + b * t2) / (a + b)
     q = a * (tf - t1)
     return Resposta(
-        materia="fisica", titulo="Equilíbrio térmico", resultado=f"Temperatura final = {n(tf)} °C",
-        formula="Q₁ + Q₂ = 0, com Q = m·c·(Tf - T)",
+        materia="fisica", titulo="Equilíbrio térmico", resultado=f"Temperatura final: Tf = {n(tf)} °C; Calor trocado: {n(abs(q))} cal",
+        formula="Q = m·c·(Tf - T); Q₁ + Q₂ = 0",
         dados={"corpo 1": f"{n(m1)} g, {n(c1)} cal/(g·°C), {n(t1)} °C", "corpo 2": f"{n(m2)} g, {n(c2)} cal/(g·°C), {n(t2)} °C"},
         passos=[
             f"{n(m1)}·{n(c1)}·(Tf - {par(t1)}) + {n(m2)}·{n(c2)}·(Tf - {par(t2)}) = 0",
@@ -73,6 +73,8 @@ def resolver_maquina(
     if trabalho <= 0 or calor_frio <= 0:
         raise ErroCalculo("Uma máquina térmica rejeita sempre parte do calor: Q₁ deve ser maior que Q₂ e que o trabalho.")
     rendimento = trabalho / calor_quente
+    achada = passos[0].split(" = ")
+    resultado = f"{achada[0]} = {achada[-1]}; Rendimento: η = {n(rendimento * 100)}%"
     passos.append(f"η = τ / Q₁ = {n(trabalho)} / {n(calor_quente)} = {n(rendimento)} = {n(rendimento * 100)}%")
     valores = {"calor_quente": calor_quente, "calor_frio": calor_frio, "trabalho": trabalho, "rendimento": rendimento}
     explicacao = "Pela 2ª lei da termodinâmica, nenhuma máquina transforma todo o calor recebido em trabalho."
@@ -84,9 +86,10 @@ def resolver_maquina(
         passos.append(f"Rendimento máximo (Carnot): 1 - T₂ / T₁ = 1 - {n(t_fria)} / {n(t_quente)} = {n(carnot * 100)}%")
         possivel = rendimento <= carnot * (1 + 1e-9)
         valores |= {"carnot": carnot, "possivel": possivel}
+        resultado += f"; Rendimento máximo (Carnot): {n(carnot * 100)}%"
         explicacao += " O rendimento está dentro do limite de Carnot." if possivel else " O rendimento passa do limite de Carnot: essa máquina é impossível."
     return Resposta(
-        materia="fisica", titulo="Máquina térmica", resultado=f"η = {n(rendimento * 100)}%",
+        materia="fisica", titulo="Máquina térmica", resultado=resultado,
         formula="Q₁ = τ + Q₂; η = τ / Q₁; Carnot: η = 1 - T₂ / T₁", dados=dados, passos=passos,
         explicacao=explicacao, valores=valores,
     )

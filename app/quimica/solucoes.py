@@ -48,7 +48,7 @@ def resolver_concentracao(
     return Resposta(
         materia="quimica",
         titulo="Concentração de soluções",
-        resultado=f"{resultado} e C = {numero(comum)} g/L",
+        resultado=f"{resultado}; C = {numero(comum)} g/L",
         formula="ℳ = n / V; C = m / V; n = m / M",
         dados=dados,
         passos=passos,
@@ -76,7 +76,7 @@ def resolver_diluicao(
     return Resposta(
         materia="quimica",
         titulo="Diluição",
-        resultado=f"{falta} = {numero(g[falta])}; volume de solvente adicionado = {numero(agua)}",
+        resultado=f"{falta} = {numero(g[falta])}; Solvente adicionado = {numero(agua)}",
         formula="C₁·V₁ = C₂·V₂",
         dados={k: numero(v) for k, v in dados.items()},
         passos=[
@@ -123,7 +123,7 @@ def resolver_ph(
     return Resposta(
         materia="quimica",
         titulo="pH e pOH",
-        resultado=f"pH = {numero(ph)} e pOH = {numero(poh)} (meio {meio})",
+        resultado=f"pH = {numero(ph)}; pOH = {numero(poh)}; Meio {meio}",
         formula="pH = -log [H⁺]; pOH = -log [OH⁻]; pH + pOH = 14",
         dados={nome: numero(valor) + (" mol/L" if nome.startswith("[") else "")},
         passos=passos,

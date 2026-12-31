@@ -154,7 +154,7 @@ def resolver(
     informadas = {"v0": v0, "v": v, "a": a, "t": t, "d": d}
     grandezas = {nome: valor for nome, valor in informadas.items() if valor is not None}
     if len(grandezas) != 3:
-        raise ErroCalculo("Informe exatamente 3 das 5 grandezas: v0, v, a, t e d (deslocamento).")
+        raise ErroCalculo("Informe exatamente 3 das 5 grandezas: v₀, v, a, t e ΔS.")
     if grandezas.get("t", 0) < 0:
         raise ErroCalculo("O tempo não pode ser negativo.")
 
@@ -170,8 +170,10 @@ def resolver(
 
     solucoes = _resolver_grandezas(grandezas, passos)
     faltavam = [nome for nome in NOMES if nome not in grandezas]
-    resultado = " ou ".join(
-        " e ".join(f"{NOMES[n]} = {_com_unidade(n, s[n])}" for n in faltavam) for s in solucoes
+    achados = [[f"{NOMES[n]} = {_com_unidade(n, s[n])}" for n in faltavam] for s in solucoes]
+    # Uma informação por linha: cada solução na sua ou, se for uma só, cada grandeza.
+    resultado = "; ".join(achados[0]) if len(achados) == 1 else "; ".join(
+        f"{i}ª solução: {' e '.join(textos)}" for i, textos in enumerate(achados, 1)
     )
 
     explicacao = "No MUV a aceleração é constante, ou seja, a velocidade varia sempre a mesma quantidade a cada segundo."

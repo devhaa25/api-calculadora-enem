@@ -83,7 +83,7 @@ def resolver(formula: Texto, carga: int = 0) -> Resposta:
     media = any(v.denominator > 1 for v in nox.values())
     return Resposta(
         materia="quimica", titulo="Número de oxidação (NOX)",
-        resultado=", ".join(f"{e} = {_sinal(v)}" for e, v in ordenado.items()),
+        resultado="; ".join(f"{e} = {_sinal(v)}" for e, v in ordenado.items()),
         formula="Soma de (átomos × NOX) = carga da espécie", dados={"fórmula": texto, "carga": str(carga)}, passos=passos,
         explicacao="Em uma substância neutra, a soma dos NOX é zero; em um íon, é igual à carga."
         + (" O valor fracionário é uma média: há átomos do mesmo elemento com NOX diferentes." if media else "")

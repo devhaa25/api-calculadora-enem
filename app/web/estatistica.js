@@ -20,6 +20,7 @@ export function criarEstatistica(def) {
     criar("thead", {}, criar("tr", {}, criar("th", {}, "nº"), criar("th", {}, "Valor (x)"), criar("th", {}, "Frequência (f)"))), corpo));
   let linhas = []; // [{ x, f, tr }]
   let ativa;
+  let montada = false;
 
   const coluna = (entrada) => (linhas.some((l) => l.x === entrada) ? "x" : "f");
   const linhaDe = (entrada) => linhas.findIndex((l) => l.x === entrada || l.f === entrada);
@@ -165,9 +166,26 @@ export function criarEstatistica(def) {
     return tecla;
   }));
 
+  const el = criar("fieldset", { className: "largo" }, criar("legend", {}, def.rotulo),
+    criar("div", { className: "calculadora-estatistica" }, visor, teclado), aviso);
+
+  // Digitar sem clicar antes: o número vai para a célula marcada, como em uma calculadora de verdade.
+  document.addEventListener("keydown", function aoTeclar(e) {
+    if (!el.isConnected) {
+      // O formulário já foi trocado por outro: este ouvinte não serve mais.
+      if (montada) document.removeEventListener("keydown", aoTeclar);
+      return;
+    }
+    montada = true;
+    if (e.ctrlKey || e.altKey || e.metaKey || !/^([\d,.;-]|Backspace)$/.test(e.key)) return;
+    if (e.target.closest?.("input, select, textarea, dialog")) return;
+    // Com o foco na célula, o próprio navegador escreve a tecla nela.
+    focar(ativa);
+    ativa.setSelectionRange(ativa.value.length, ativa.value.length);
+  });
+
   return {
-    el: criar("fieldset", { className: "largo" }, criar("legend", {}, def.rotulo),
-      criar("div", { className: "calculadora-estatistica" }, visor, teclado), aviso),
+    el,
     ler() {
       limparAviso();
       const numero = (entrada) => {

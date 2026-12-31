@@ -93,8 +93,8 @@ def resolver(mae: str, pai: str, rh_mae: str | None = None, rh_pai: str | None =
     return Resposta(
         materia="genetica",
         titulo="Sistemas ABO e Rh" if rh_mae is not None else "Sistema ABO",
-        resultado=f"Tipos possíveis: {listar(tipos)}",
-        formula="Probabilidade = casos favoráveis / total de combinações dos gametas",
+        resultado=f"Tipos possíveis: {listar(tipos)}" + ("; Há possibilidade de eritroblastose fetal" if valores.get("risco_eritroblastose") else ""),
+        formula="P = casos favoráveis / total de combinações dos gametas" + ("; P(ABO e Rh) = P(ABO)·P(Rh)" if rh_mae is not None else ""),
         dados=dados,
         passos=passos,
         explicacao=explicacao,

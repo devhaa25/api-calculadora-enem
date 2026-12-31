@@ -6,6 +6,7 @@ from pydantic import Field
 
 from app.comum.formato import numero
 from app.comum.modelos import ErroCalculo, Numero, Resposta, Texto
+from app.genetica.cruzamento import contar
 
 # Código genético padrão, com as bases na ordem U, C, A, G; * indica parada.
 _BASES = "UCAG"
@@ -79,20 +80,20 @@ def resolver_sintese(
     if lidos:
         passos += [
             "Tradução: " + "; ".join(f"{c} = {s}" for c, s in zip(lidos, siglas)),
-            "Anticódons do RNAt: " + ", ".join(c.translate(RNA_PARA_RNA) for c in lidos),
+            "Anticódons do RNAt (3' → 5'): " + ", ".join(c.translate(RNA_PARA_RNA) for c in lidos),
             "Siglas: " + ", ".join(f"{AMINOACIDOS[x][0]} é {AMINOACIDOS[x][1]}" for x in dict.fromkeys(letras)),
         ]
     if parada:
         passos.append(f"{parada} é códon de parada: não corresponde a aminoácido e encerra a tradução")
     elif sobra:
-        passos.append(f"Sobra(m) {sobra} base(s) no fim, que não forma(m) um códon")
+        passos.append(f"{'Sobra 1 base' if sobra == 1 else 'Sobram 2 bases'} no fim, sem formar um códon")
     if siglas:
-        proteina = f"proteína: {'-'.join(siglas)} ({len(siglas)} aminoácido(s))"
+        proteina = f"Proteína: {'-'.join(siglas)} ({contar(len(siglas), 'aminoácido')})"
     else:
-        proteina = "nenhum aminoácido, pois a leitura começa em um códon de parada"
+        proteina = "Nenhum aminoácido, pois a leitura começa em um códon de parada"
     return Resposta(
         materia="genetica", titulo="Transcrição e tradução", resultado=f"RNAm: {_escrever(rna)}; {proteina}",
-        formula="DNA → RNAm → proteína; 3 bases = 1 códon = 1 aminoácido",
+        formula="DNA → RNAm → Proteína; 3 bases = 1 códon = 1 aminoácido",
         dados={"sequência": _escrever(limpa), "tipo": tipo},
         passos=passos,
         explicacao=(
@@ -123,7 +124,7 @@ def resolver_chargaff(
         f"Sobram para {x} e {y}: 100% - {numero(2 * porcentagem)}% = {numero(2 * outra)}%",
         f"{x} e {y} são iguais entre si: {numero(2 * outra)}% / 2 = {numero(outra)}% cada",
     ]
-    resultado = ", ".join(f"{b} = {numero(v)}%" for b, v in porcentagens.items())
+    resultado = f"A = T = {numero(porcentagens['A'])}%; C = G = {numero(porcentagens['C'])}%"
     dados = {base: f"{numero(porcentagem)}%"}
     valores = {"porcentagens": porcentagens}
     if total is not None:
@@ -138,7 +139,7 @@ def resolver_chargaff(
             f"Em {total} bases: " + ", ".join(f"{b} = {v}" for b, v in quantidades.items()),
             f"Ligações de hidrogênio (2 em cada par A-T e 3 em cada par C-G): 2·{at} + 3·{cg} = {pontes}",
         ]
-        resultado += f"; {pontes} ligações de hidrogênio"
+        resultado += f"; A = T = {contar(at, 'base')}; C = G = {contar(cg, 'base')}; {pontes} ligações de hidrogênio"
         valores |= {"quantidades": quantidades, "ligacoes_de_hidrogenio": pontes}
     return Resposta(
         materia="genetica", titulo="Regra de Chargaff", resultado=resultado, formula="A = T; C = G; A + T + C + G = 100%",

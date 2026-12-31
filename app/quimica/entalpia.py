@@ -8,6 +8,11 @@ from app.comum.modelos import ErroCalculo, Lista, Resposta
 n = numero
 
 
+def classificar(dh: float) -> str:
+    """Linha do resultado: libera ou absorve calor."""
+    return "Reação exotérmica: libera calor" if dh < 0 else "Reação endotérmica: absorve calor" if dh > 0 else "Sem troca de calor"
+
+
 def _tipo(dh: float) -> str:
     return "exotérmica: libera calor" if dh < 0 else "endotérmica: absorve calor" if dh > 0 else "sem troca de calor"
 
@@ -28,7 +33,7 @@ def resolver_ligacoes(
     c2, formadas = _somar(quantidades_formadas, energias_formadas, "formadas")
     dh = para_float(rompidas - formadas)
     return Resposta(
-        materia="quimica", titulo="Entalpia por energias de ligação", resultado=f"ΔH = {n(dh)} kJ",
+        materia="quimica", titulo="Entalpia por energias de ligação", resultado=f"ΔH = {n(dh)} kJ; {classificar(dh)}",
         formula="ΔH = ΣE(ligações rompidas) - ΣE(ligações formadas)",
         dados={"ligações rompidas": c1, "ligações formadas": c2},
         passos=[
@@ -57,8 +62,8 @@ def resolver_hess(entalpias: Lista, fatores: Lista) -> Resposta:
         return " e ".join(acoes) or "mantida"
 
     return Resposta(
-        materia="quimica", titulo="Lei de Hess", resultado=f"ΔH = {n(dh)} kJ",
-        formula="ΔH = f₁·ΔH₁ + f₂·ΔH₂ + ...",
+        materia="quimica", titulo="Lei de Hess", resultado=f"ΔH = {n(dh)} kJ; {classificar(dh)}",
+        formula="ΔH = f₁·ΔH₁ + f₂·ΔH₂ + …",
         dados={f"ΔH da equação {i}": f"{n(h)} kJ" for i, h in enumerate(entalpias, 1)},
         passos=[
             *(f"Equação {i} {ajuste(f)}: {par(f)}·{par(h)} = {n(p)} kJ" for i, (h, f, p) in enumerate(zip(entalpias, fatores, parcelas), 1)),

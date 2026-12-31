@@ -13,7 +13,7 @@ Os grupos seguem os subtítulos dos objetos de conhecimento da matriz de referê
 - **Conhecimentos numéricos:** MDC e MMC, Fatoração e divisores, Regra de três, Divisão proporcional, Aumentos e descontos, Juros simples e compostos, Progressões (PA e PG), Análise combinatória, Operações com conjuntos
 - **Conhecimentos geométricos:** Geometria plana (com polígonos regulares), Geometria espacial (com relação de Euler), Setor circular, Teorema de Tales, Triângulo retângulo (Pitágoras, trigonometria e relações métricas), Lei dos cossenos, Lei dos senos
 - **Conhecimentos de estatística e probabilidade:** Estatística (com frequências, pesos e gráfico), Probabilidade, Probabilidade binomial
-- **Conhecimentos algébricos:** Função do 1º grau, Equação do 2º grau, Inequação do 1º grau, Inequação do 2º grau, Equação modular, Equação exponencial, Logaritmo, Função racional, Divisão de polinômios, Raízes de um polinômio, Ciclo trigonométrico, Funções seno e cosseno
+- **Conhecimentos algébricos:** Equação do 1º grau, Equação do 2º grau, Inequação do 1º grau, Inequação do 2º grau, Equação modular, Equação exponencial, Logaritmo, Função racional, Divisão de polinômios, Raízes de um polinômio, Ciclo trigonométrico, Funções seno e cosseno
 - **Conhecimentos algébricos/geométricos:** Geometria analítica, Distância de ponto a reta, Posição entre duas retas, Paralela e perpendicular por um ponto, Circunferência, Sistema linear
 - **Fora da matriz do ENEM:** Operações com matrizes, Determinante e inversa, Binômio de Newton, Cônicas, Operações com complexos, Módulo e forma trigonométrica
 

@@ -8,8 +8,9 @@ from app.matematica.progressoes import resolver_pa, resolver_pg, resolver_soma
 
 
 def test_primeiro_grau():
-    r = primeiro_grau.resolver(-2, 8, 1)
-    assert r.valores == {"raiz": 4, "corte_y": 8, "crescente": False, "y": 6}
+    r = primeiro_grau.resolver(-2, 8)
+    assert r.valores == {"raiz": 4, "corte_y": 8, "crescente": False}
+    assert r.resultado == "x = 4"
     with pytest.raises(ErroCalculo):
         primeiro_grau.resolver(0, 1)
 

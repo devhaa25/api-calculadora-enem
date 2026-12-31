@@ -9,7 +9,7 @@ from pydantic import Field
 from app.comum.formato import numero
 from app.comum.modelos import ErroCalculo, Numero, Resposta
 from app.comum.validacao import exigir_positivos
-from app.genetica.cruzamento import Prole, cruzar, listar
+from app.genetica.cruzamento import Prole, contar, cruzar, listar
 
 Genotipo = Annotated[str, Field(min_length=1, max_length=20)]
 
@@ -28,7 +28,7 @@ def _proporcao(fracoes: dict[str, Fraction]) -> str:
 
 def _responder(titulo: str, formula: str, prole: Prole, fenotipos: dict[str, Fraction], extras: list[str], explicacao: str) -> Resposta:
     return Resposta(
-        materia="genetica", titulo=titulo, resultado=f"{listar(fenotipos)} (proporção {_proporcao(fenotipos)})", formula=formula,
+        materia="genetica", titulo=titulo, resultado=f"Fenótipos: {listar(fenotipos)}; Proporção {_proporcao(fenotipos)}", formula=formula,
         dados={"indivíduo 1": prole.pai1, "indivíduo 2": prole.pai2},
         passos=[
             f"Gametas de {prole.pai1}: {', '.join(prole.gametas1)}",
@@ -84,9 +84,9 @@ def resolver_aditivos(genotipo1: Genotipo, genotipo2: Genotipo) -> Resposta:
     prole = cruzar(genotipo1, genotipo2)
     genes = len(prole.pai1) // 2
     contagem = _agrupar(prole.genotipos, lambda g: sum(c.isupper() for c in g))
-    fenotipos = {f"com {k} alelo(s) aditivo(s)": contagem[k] for k in sorted(contagem, reverse=True)}
+    fenotipos = {f"com {contar(k, 'alelo aditivo', 'alelos aditivos')}": contagem[k] for k in sorted(contagem, reverse=True)}
     return _responder(
-        "Herança quantitativa", f"Número máximo de fenótipos = 2·n + 1 = {2 * genes + 1}, com n = {genes} par(es) de genes", prole, fenotipos, [],
+        "Herança quantitativa", f"Número máximo de fenótipos = 2·n + 1 = {2 * genes + 1}, com n = {contar(genes, 'par', 'pares')} de genes", prole, fenotipos, [],
         "Cada alelo aditivo, escrito com letra maiúscula, soma o mesmo efeito, como na cor da pele e na altura. O fenótipo depende só de quantos alelos aditivos há, não de quais.",
     )
 
@@ -117,7 +117,7 @@ def resolver_interacao(
     titulo, explicacao = {
         "complementares": ("Genes complementares", "A característica só aparece quando há ao menos um dominante de cada gene. Entre dois duplo-heterozigotos, a proporção é 9 : 7."),
         "epistasia_recessiva": ("Epistasia recessiva", f"O par {ra * 2} esconde o efeito do gene {b}, como na pelagem de camundongos. Entre dois duplo-heterozigotos, a proporção é 9 : 3 : 4."),
-        "epistasia_dominante": ("Epistasia dominante", f"Um só alelo {a} já esconde o efeito do gene {b}, como na cor das penas de galinhas. Entre dois duplo-heterozigotos, a proporção é 12 : 3 : 1."),
+        "epistasia_dominante": ("Epistasia dominante", f"Um só alelo {a} já esconde o efeito do gene {b}, como na cor dos frutos da abóbora. Entre dois duplo-heterozigotos, a proporção é 12 : 3 : 1."),
         "duplicados": ("Genes duplicados", "Basta um alelo dominante, de qualquer dos genes, para expressar a característica. Entre dois duplo-heterozigotos, a proporção é 15 : 1."),
     }[tipo]
     fenotipos = _agrupar(prole.genotipos, nomear)
@@ -148,8 +148,8 @@ def resolver_ligacao(
     genitor = "/".join(parental)
     return Resposta(
         materia="genetica", titulo="Ligação gênica e permutação",
-        resultado=f"Distância = {numero(taxa)} UR; gametas: " + ", ".join(f"{g} = {numero(f)}%" for g, f in gametas.items()),
-        formula="1% de recombinação = 1 unidade de recombinação (UR, ou centimorgan)",
+        resultado=f"Distância = {numero(taxa)} UR; Parentais: {parental[0]} = {parental[1]} = {numero(p)}%; Recombinantes: {recomb[0]} = {recomb[1]} = {numero(r)}%",
+        formula="Taxa = recombinantes / (parentais + recombinantes); 1% de recombinação = 1 UR (unidade de recombinação, ou centimorgan)",
         dados={"genitor": genitor, **dados},
         passos=[
             *passos,
@@ -174,7 +174,7 @@ def resolver_mapa(ab: Numero, bc: Numero, ac: Numero) -> Resposta:
     d1, d2 = distancia[frozenset(ordem[:2])], distancia[frozenset(ordem[1:])]
     mapa = f"{ordem[0]} ({numero(d1)} UR) {ordem[1]} ({numero(d2)} UR) {ordem[2]}"
     return Resposta(
-        materia="genetica", titulo="Mapa gênico", resultado=f"Ordem dos genes: {'-'.join(ordem)}",
+        materia="genetica", titulo="Mapa gênico", resultado=f"Ordem dos genes: {'-'.join(ordem)}; Distância {ordem[0]}-{ordem[1]} = {numero(d1)} UR; Distância {ordem[1]}-{ordem[2]} = {numero(d2)} UR",
         formula="Maior distância = soma das outras duas",
         dados={"A-B": f"{numero(ab)} UR", "B-C": f"{numero(bc)} UR", "A-C": f"{numero(ac)} UR"},
         passos=[

@@ -29,6 +29,11 @@ def test_contagem(dados, total):
 
 
 def test_probabilidades():
+    passos = resolver_binomial(4, 1, 0.5).passos
+    assert "C(4,1) = 4! / (1!·3!) = 4" in passos
+    assert "As ordens são: SFFF, FSFF, FFSF, FFFS (S = sucesso, F = fracasso)" in passos
+    assert "C(5,3) = 5! / (3!·2!) = 5·4 / 2·1 = 10" in resolver_binomial(5, 3, 0.5).passos
+    assert resolver_binomial(1000, 500, 0.5).valores["probabilidade"] == pytest.approx(0.0252, abs=1e-4)
     assert resolver_binomial(5, 3, 0.5).valores["probabilidade"] == 0.3125
     assert resolver_binomial(3, 0, 0).valores["probabilidade"] == 1
     assert sum(resolver_binomial(8, k, 0.3).valores["probabilidade"] for k in range(9)) == pytest.approx(1)

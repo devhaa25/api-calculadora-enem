@@ -7,6 +7,25 @@
   --erro: #b3261e;
   --cor: #0f172a;
   --sobre-cor: #ffffff;
+  --cartao: #ffffff;
+  --borda-do-cartao: transparent;
+  --borda-da-ferramenta: #cbd5e1;
+  color-scheme: light;
+}
+/* Modo escuro: só as cores mudam. Tudo na página, até os desenhos, usa estas variáveis. */
+[data-tema="escuro"] {
+  --fundo: #0f172a;
+  --papel: #1a2438;
+  --tinta: #f1f5f9;
+  --suave: #b6c2d3;
+  --linha: #46556c;
+  --erro: #ff9a90;
+  --cor: #e2e8f0;
+  --sobre-cor: #0f172a;
+  --cartao: #1a2438;
+  --borda-do-cartao: rgb(255 255 255 / 0.45);
+  --borda-da-ferramenta: #7d8da5;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -25,22 +44,34 @@ h3 { margin: 1.5rem 0 0.4rem; font-size: 1rem; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--cor); outline-offset: 2px; }
 
-#inicio { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem; background: none; border: 0; }
-#inicio p { margin: 1rem 0 1.75rem; }
-.menu { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
-#areas { display: grid; gap: 1.25rem; }
-#areas a { padding: 0; }
-#areas strong { display: grid; place-items: center; width: 7rem; height: 5rem; font-size: 1.7rem; background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; }
-#areas a:hover strong { background: var(--tinta); color: var(--sobre-cor); }
-#areas span { display: block; margin-top: 0.3rem; }
-.ferramentas { display: grid; gap: 1rem; margin: 1.5rem 12% 0 0; }
-#abrir-simples, #abrir-conversor { display: grid; justify-items: center; gap: 0.6rem; padding: 0.75rem; font-size: 1.1rem; font-weight: 600; background: none; border: 2px solid transparent; }
-#abrir-conversor { border-color: var(--tinta); background: var(--papel); }
-#abrir-conversor svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-#abrir-simples:hover { border-color: var(--tinta); }
-#abrir-conversor:hover { background: var(--tinta); color: var(--sobre-cor); }
-/* O fundo branco da imagem some sobre a cor da página. */
-#abrir-simples img { mix-blend-mode: multiply; width: clamp(6.5rem, 26vw, 10rem); height: auto; }
+#inicio { max-width: 62.5rem; margin: 0 auto; padding: 2.75rem 1.25rem; background: none; border: 0; }
+.menu h2 { margin: 0 0 1.1rem; color: var(--suave); font-size: 1.15rem; font-weight: 600; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+.topo p { margin: 0.4rem 0 0; color: var(--suave); }
+#trocar-tema { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.3rem 0.9rem; font-size: 0.9rem; font-weight: 600; }
+#trocar-tema svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-tema="escuro"]) .sol, [data-tema="escuro"] .lua { display: none; }
+.menu { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 2.75rem; }
+.menu section { display: flex; flex-direction: column; }
+#areas { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+#areas a { display: grid; align-content: center; justify-items: center; min-height: 10.5rem; padding: 1rem 0.5rem; text-align: center; color: #fff; background: #4b5563; border: 1px solid var(--borda-do-cartao); border-radius: 12px; box-shadow: 0 3px 8px rgb(15 23 42 / 0.18); transition: transform 0.15s, box-shadow 0.15s; }
+#areas a:hover, .ferramenta:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgb(15 23 42 / 0.25); }
+#areas a[href^="#matematica/"] { background: #4a739a; }
+#areas a[href^="#fisica/"] { background: #b95646; }
+#areas a[href^="#quimica/"] { background: #775f86; }
+#areas a[href^="#genetica/"] { background: #577657; }
+#areas strong { font-size: 2.75rem; line-height: 1.2; }
+#areas span { margin-top: 0.35rem; font-size: 1.2rem; font-weight: 600; }
+#areas small { font-size: 0.875rem; }
+.ferramentas { display: flex; flex: 1; flex-direction: column; gap: 1.1rem; }
+.ferramenta { display: grid; align-content: center; justify-items: center; padding: 1rem; color: inherit; background: var(--cartao); border: 1px solid var(--borda-da-ferramenta); border-radius: 12px; box-shadow: 0 1px 3px rgb(15 23 42 / 0.08); transition: transform 0.15s, box-shadow 0.15s; }
+.nome-da-ferramenta { font-size: 1.2rem; font-weight: 600; }
+.ferramenta small { color: var(--suave); font-size: 0.875rem; font-weight: 400; }
+#abrir-simples { flex: 1; }
+#abrir-simples svg { width: 6.75rem; margin-bottom: 1rem; }
+#abrir-conversor { grid-template-columns: auto 1fr; justify-items: start; column-gap: 1.1rem; padding: 0.9rem 1.4rem; text-align: left; }
+#abrir-conversor svg { grid-row: 1 / 3; align-self: center; width: 2.2rem; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { #areas a, .ferramenta { transition: none; } }
 .voltar { display: inline-block; padding: 0.4rem 0; color: var(--suave); }
 .voltar:hover { color: var(--tinta); text-decoration: underline; }
 #falha:empty { display: none; }
@@ -239,6 +270,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .ponto { fill: var(--tinta); stroke: var(--tinta); stroke-width: 2; }
 .ponto.vazado { fill: var(--papel); }
 .ponto-linha { fill: var(--tinta); }
+.barra { fill: var(--linha); stroke: var(--tinta); stroke-width: 1.5; }
 .grafico .nome-media { font-weight: 600; }
 .traco.escondido.media { stroke: var(--tinta); stroke-width: 2; }
 .contorno, .traco { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -264,6 +296,27 @@ th { color: var(--cor); }
 
 @media (max-width: 46rem) {
   #calculos { display: none; }
+  #inicio { padding: 1.5rem 0.9rem; }
+  #inicio h1 { font-size: clamp(0.95rem, 4.5vw, 1.6rem); }
+  .menu h2 { margin-bottom: 0.75rem; font-size: 1rem; }
+  /* Título e botão na mesma linha; a frase ocupa a largura toda embaixo deles. */
+  .topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 0.6rem; margin-bottom: 1.75rem; }
+  .topo > div { display: contents; }
+  .topo p { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .topo p { font-size: 0.9rem; }
+  #trocar-tema { padding: 0.3rem 0.6rem; font-size: 0.8rem; white-space: nowrap; }
+  .menu { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  #areas, .ferramentas { gap: 0.8rem; }
+  #areas a { min-height: 6.75rem; padding: 0.75rem 0.4rem; }
+  #areas strong { font-size: 1.85rem; }
+  #areas span, .nome-da-ferramenta { font-size: 1rem; }
+  #areas small, .ferramenta small { font-size: 0.75rem; line-height: 1.35; }
+  .ferramentas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ferramenta, #abrir-conversor { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 1rem 0.5rem; text-align: center; }
+  /* No celular, Conversões vem primeiro. */
+  #abrir-conversor { order: -1; }
+  #abrir-conversor svg { grid-row: auto; width: 3rem; margin-bottom: 1.2rem; }
+  #abrir-simples svg { width: 4.25rem; margin-bottom: 0.8rem; }
   .seletor { display: block; font-size: 0.9rem; font-weight: 600; }
   .seletor select { background: var(--papel); }
   .corpo { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1rem; }
@@ -282,3 +335,37 @@ th { color: var(--cor); }
   .visor-tabela { height: 14rem; }
   .linha { grid-template-columns: 1fr 1fr; padding-bottom: 0.5rem; border-bottom: 1px solid var(--linha); }
 }
+
+/* ---------- desenhos de Física ---------- */
+/* (só estilos usados em graficos_fisica.js) */
+.ponta { fill: var(--tinta); stroke: none; }
+.traco.fino { stroke-width: 1.5; }
+.traco.sombra { fill: var(--linha); }
+.traco.nucleo { fill: var(--linha); fill-rule: evenodd; }
+
+/* fim de Física */
+
+/* ---------- desenhos de Química ---------- */
+/* (só estilos usados em graficos_quimica.js) */
+.liquido { fill: var(--linha); opacity: 0.55; }
+.ponte { fill: none; stroke: var(--suave); stroke-width: 9; stroke-linejoin: round; }
+.contorno.orbita { stroke: var(--suave); stroke-width: 1.2; }
+.grafico .camada { font-size: 13px; stroke-width: 8px; }
+.grafico .externa, .grafico .variacao { font-weight: 700; }
+.grafico .atomo { font-size: 16px; font-weight: 600; stroke-width: 7px; }
+
+/* fim de Química */
+
+/* ---------- desenhos de Genética ---------- */
+/* (só estilos usados em graficos_genetica.js) */
+/* Opções longas, que ficariam cortadas na largura padrão. */
+.campo.largo > select:has([value="irmao_afetado"], [value="qualquer_ordem"], [value="influenciada"], [value="complementares"]) { max-width: 24rem; }
+.barra.destacada, .pessoa.cheia { fill: var(--tinta); }
+.pessoa { fill: var(--papel); stroke: var(--tinta); stroke-width: 2; }
+.celula-de-codon { fill: var(--papel); stroke: var(--tinta); stroke-width: 1.2; }
+.celula-de-codon.destacada { fill: var(--linha); stroke-width: 2.5; }
+.celula-de-codon + text { stroke: none; }
+.grafico .nome-da-etapa, .grafico .gameta { font-weight: 600; }
+.grafico .genotipo { stroke: none; }
+
+/* fim de Genética */
